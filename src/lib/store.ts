@@ -1,0 +1,147 @@
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { exerciseById } from "../../content";
+import { BADGES, dayKey, exerciseXp, LESSON_XP, PROJECT_XP, touchStreak, type Streak } from "./progress";
+import type { DeviceMode } from "./types";
+
+export interface Done {
+  day: string;
+  xp: number;
+  clean: boolean;
+}
+export interface Data {
+  onboarded: boolean;
+  name: string;
+  device: DeviceMode;
+  tracks: string[];
+  goal: number;
+  fontSize: number;
+  ligatures: boolean;
+  reminder: boolean;
+  xp: number;
+  streak: Streak;
+  lessons: Record<string, string>;
+  exercises: Record<string, Done>;
+  projects: Record<string, { code: string; step: number; done: boolean }>;
+  bookmarks: string[];
+  badges: Record<string, string>;
+  minutes: Record<string, number>;
+  offlineLesson: boolean;
+}
+interface Actions {
+  set: (patch: Partial<Data>) => void;
+  finishLesson: (id: string) => void;
+  finishExercise: (id: string, hints: number, sawSolution: boolean) => number;
+  saveProject: (id: string, patch: { code?: string; step?: number }) => void;
+  finishProject: (id: string) => void;
+  toggleBookmark: (id: string) => void;
+  addMinute: () => void;
+  restore: (raw: string) => boolean;
+  reset: () => void;
+}
+
+export const initial: Data = {
+  onboarded: false, name: "", device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false, reminder: false,
+  xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 },
+  lessons: {}, exercises: {}, projects: {}, bookmarks: [], badges: {}, minutes: {}, offlineLesson: false,
+};
+
+/** Menggabungkan progres baru dengan streak hari ini dan lencana yang baru terbuka. */
+function advance(state: Data, patch: Partial<Data>): Partial<Data> {
+  const next = { ...state, ...patch };
+  const today = dayKey();
+  const streak = touchStreak(next.streak, today);
+  const done = Object.entries(next.exercises);
+  const facts = {
+    lessons: Object.keys(next.lessons).length,
+    exercises: done.length,
+    modes: new Set(done.map(([id]) => exerciseById.get(id)?.exercise.mode).filter(Boolean)).size,
+    projects: Object.values(next.projects).filter((p) => p.done).length,
+    longest: streak.longest,
+    offline: next.offlineLesson,
+    noHelp: done.filter(([, d]) => d.clean).length,
+    allExercises: [...exerciseById.keys()].every((id) => next.exercises[id]),
+  };
+  const badges = { ...next.badges };
+  for (const badge of BADGES) if (!badges[badge.id] && badge.earned(facts)) badges[badge.id] = today;
+  return { ...patch, streak, badges };
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+/** Memeriksa isi backup sebelum menimpa progres. */
+export function parseBackup(raw: string): Data | null {
+  try {
+    const file: unknown = JSON.parse(raw);
+    if (!isRecord(file) || file.app !== "WithCodingPro" || file.schema !== 1 || !isRecord(file.data)) return null;
+    const data = file.data;
+    for (const [key, sample] of Object.entries(initial)) {
+      const value = data[key];
+      if (value === undefined) return null;
+      if (Array.isArray(sample) ? !Array.isArray(value) || value.some((v) => typeof v !== "string") : typeof value !== typeof sample) return null;
+      if (isRecord(sample) && !isRecord(value)) return null;
+    }
+    const d = data as unknown as Data;
+    const { current, longest, lastDay, freezes } = d.streak;
+    if (![d.xp, d.goal, d.fontSize, current, longest, freezes].every((n) => Number.isFinite(n) && n >= 0)) return null;
+    if (lastDay !== null && !/^\d{4}-\d{2}-\d{2}$/.test(lastDay)) return null;
+    if (!["mobile", "desktop", "both"].includes(d.device)) return null;
+    if (Object.values(d.projects).some((p) => !isRecord(p) || typeof p.code !== "string" || typeof p.step !== "number")) return null;
+    if (Object.values(d.exercises).some((e) => !isRecord(e))) return null;
+    return Object.fromEntries(Object.keys(initial).map((k) => [k, data[k]])) as unknown as Data;
+  } catch {
+    return null;
+  }
+}
+
+export const dataOf = (state: Data): Data =>
+  Object.fromEntries(Object.keys(initial).map((k) => [k, state[k as keyof Data]])) as unknown as Data;
+export const serialize = (state: Data): string =>
+  JSON.stringify({ app: "WithCodingPro", schema: 1, exportedAt: new Date().toISOString(), data: dataOf(state) }, null, 2);
+
+export const useStore = create<Data & Actions>()(
+  persist(
+    (set, get) => ({
+      ...initial,
+      set: (patch) => set(patch),
+      finishLesson: (id) => {
+        const s = get();
+        if (s.lessons[id]) return;
+        set(advance(s, { lessons: { ...s.lessons, [id]: dayKey() }, xp: s.xp + LESSON_XP, offlineLesson: s.offlineLesson || !navigator.onLine }));
+      },
+      finishExercise: (id, hints, sawSolution) => {
+        const s = get();
+        const entry = exerciseById.get(id);
+        if (!entry || s.exercises[id]) {
+          set(advance(s, {}));
+          return 0;
+        }
+        const xp = exerciseXp(entry.exercise.xp, hints, sawSolution);
+        const clean = hints === 0 && !sawSolution;
+        set(advance(s, { exercises: { ...s.exercises, [id]: { day: dayKey(), xp, clean } }, xp: s.xp + xp }));
+        return xp;
+      },
+      saveProject: (id, patch) =>
+        set((s) => {
+          const old = s.projects[id] ?? { code: "", step: 0, done: false };
+          return { projects: { ...s.projects, [id]: { ...old, ...patch } } };
+        }),
+      finishProject: (id) => {
+        const s = get();
+        const project = s.projects[id];
+        if (!project || project.done) return;
+        set(advance(s, { projects: { ...s.projects, [id]: { ...project, done: true } }, xp: s.xp + PROJECT_XP }));
+      },
+      toggleBookmark: (id) =>
+        set((s) => ({ bookmarks: s.bookmarks.includes(id) ? s.bookmarks.filter((b) => b !== id) : [...s.bookmarks, id] })),
+      addMinute: () => set((s) => ({ minutes: { ...s.minutes, [dayKey()]: (s.minutes[dayKey()] ?? 0) + 1 } })),
+      restore: (raw) => {
+        const data = parseBackup(raw);
+        if (data) set(data);
+        return data !== null;
+      },
+      reset: () => set(initial),
+    }),
+    { name: "withcodingpro", version: 1, storage: createJSONStorage(() => localStorage), partialize: (s) => dataOf(s) },
+  ),
+);

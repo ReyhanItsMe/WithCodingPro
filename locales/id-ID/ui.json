@@ -1,0 +1,270 @@
+{
+  "_meta": {
+    "code": "id-ID",
+    "name": "Bahasa Indonesia",
+    "direction": "ltr",
+    "schemaVersion": 1
+  },
+  "nav": {
+    "home": "Beranda",
+    "tracks": "Materi",
+    "sandbox": "Coba",
+    "profile": "Profil",
+    "settings": "Pengaturan"
+  },
+  "common": {
+    "back": "Kembali",
+    "next": "Lanjut",
+    "skip": "Lewati",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "try": "Coba",
+    "minutes": "{n} menit",
+    "xp": "{n} XP",
+    "soon": "Segera",
+    "done": "Selesai",
+    "not_found": "Halaman ini tidak ditemukan.",
+    "go_home": "Ke Beranda",
+    "crash": "Halaman ini gagal ditampilkan. Progresmu tetap tersimpan.",
+    "reload": "Muat ulang"
+  },
+  "onb": {
+    "step": "Langkah {n} dari {total}",
+    "perm_title": "Izin yang dipakai",
+    "perm_body": "Belajar bisa dimulai tanpa memberi izin apa pun.",
+    "notif": "Notifikasi",
+    "notif_why": "Untuk pengingat belajar pukul 19.00. Jika ditolak, semua materi tetap bisa dibuka.",
+    "notif_ask": "Izinkan",
+    "notif_on": "Diizinkan",
+    "notif_off": "Tidak diberikan. Kamu bisa mencobanya lagi di Pengaturan.",
+    "net": "Internet",
+    "net_why": "Hanya dipakai saat kamu menekan Cek pembaruan.",
+    "net_state": "Tanpa dialog izin",
+    "file": "Penyimpanan",
+    "file_why": "Kamu memilih sendiri lokasi file saat mengekspor. Aplikasi tidak bisa membuka file lain.",
+    "file_state": "Tidak diminta",
+    "never": "Kamera, mikrofon, lokasi, dan kontak tidak pernah diminta.",
+    "intro_title": "Belajar dengan memperbaiki kode",
+    "intro_body": "Kode ini harus mencetak 1 sampai 5, tetapi berhenti di 4. Ketuk operator yang ditandai.",
+    "intro_out": "Hasil",
+    "intro_ok": "Benar. Dengan <=, angka 5 ikut dihitung. Latihan di WithCodingPro berjalan seperti ini, juga saat offline.",
+    "intro_tap": "Ganti operator, sekarang {op}",
+    "device_title": "Kamu belajar pakai apa?",
+    "device_found": "Terdeteksi: {os} {bits}-bit, RAM {ram} GB.",
+    "mobile": "HP saja",
+    "mobile_tip": "Tombol simbol muncul di bawah editor. Acode cocok untuk proyek yang lebih besar.",
+    "desktop": "Desktop saja",
+    "desktop_tip": "Materi dan editor tampil berdampingan. Pasang VS Code dan Git untuk proyekmu.",
+    "both": "HP dan desktop",
+    "both_tip": "Pindahkan progres dengan file cadangan .wcpbackup dari Pengaturan.",
+    "track_title": "Apa yang ingin kamu pelajari?",
+    "track_body": "Pilih satu atau lebih. Bisa diubah kapan saja.",
+    "profile_title": "Sedikit tentang kamu",
+    "name": "Nama panggilan",
+    "name_ph": "Boleh dikosongkan",
+    "goal": "Target belajar per hari",
+    "start": "Mulai belajar"
+  },
+  "home": {
+    "hi": "Halo, {name}",
+    "hi_anon": "Halo",
+    "continue": "Lanjutkan",
+    "start": "Mulai dari sini",
+    "open": "Buka materi",
+    "all_done": "Semua materi di jalurmu selesai",
+    "all_done_body": "Pilih jalur lain atau kerjakan proyek.",
+    "today": "Hari ini",
+    "goal": "{done} dari {goal} menit",
+    "streak": "Streak {n} hari",
+    "your_tracks": "Jalurmu",
+    "lessons": "{done} dari {total} materi",
+    "project": "Proyek pertama",
+    "project_go": "Kerjakan",
+    "project_continue": "Lanjutkan proyek",
+    "project_done": "Buka lagi"
+  },
+  "tracks": {
+    "title": "Materi",
+    "search": "Cari materi",
+    "all": "Semua",
+    "empty": "Tidak ada materi yang cocok. Coba kata lain atau hapus filter.",
+    "clear": "Hapus filter",
+    "saved": "Tersimpan",
+    "todo": "Belum selesai",
+    "upcoming": "Sedang disiapkan"
+  },
+  "level": {
+    "beginner": "Pemula",
+    "intermediate": "Menengah"
+  },
+  "lesson": {
+    "wrong": "Salah",
+    "right": "Benar",
+    "trouble": "Kalau muncul error",
+    "meaning": "Artinya",
+    "cause": "Penyebab",
+    "fix": "Perbaikan",
+    "practice": "Latihan",
+    "finish": "Tandai selesai",
+    "finished": "Materi selesai",
+    "save": "Simpan materi",
+    "unsave": "Hapus dari tersimpan"
+  },
+  "mode": {
+    "fill_blank": "Isi",
+    "replace_code": "Ganti",
+    "delete_code": "Hapus",
+    "fix_bug": "Fix",
+    "scratch": "Tulis"
+  },
+  "practice": {
+    "brief": "Soal",
+    "editor": "Editor",
+    "result": "Hasil",
+    "check": "Cek jawaban",
+    "checking": "Memeriksa",
+    "reset": "Ulangi",
+    "hint": "Buka petunjuk {n} dari {total}",
+    "hint_cost": "Setiap petunjuk mengurangi XP 20%.",
+    "solution": "Lihat solusi",
+    "solution_title": "Solusi",
+    "solution_cost": "Dengan melihat solusi, latihan ini bernilai 5 XP.",
+    "pass": "Jawaban benar",
+    "xp": "+{xp} XP",
+    "again": "Sudah pernah selesai, XP tidak bertambah.",
+    "fail": "Belum tepat",
+    "none": "Tekan Cek jawaban untuk melihat hasilnya.",
+    "got": "Hasilmu: {value}",
+    "output": "Output",
+    "preview": "Pratinjau",
+    "timeout": "Kode berjalan lebih dari 2 detik lalu dihentikan. Periksa apakah perulangannya bisa berakhir.",
+    "next": "Latihan berikutnya",
+    "to_lesson": "Kembali ke materi",
+    "keys": "Tombol simbol",
+    "code_label": "Editor kode"
+  },
+  "project": {
+    "step": "Langkah {n} dari {total}",
+    "sample": "Contoh",
+    "check": "Periksa langkah ini",
+    "finish": "Selesaikan proyek",
+    "done": "Proyek selesai",
+    "done_body": "Simpan filenya, lalu buka di browser mana pun.",
+    "export": "Simpan file HTML",
+    "saved": "File tersimpan.",
+    "save_failed": "File gagal disimpan. Coba lokasi lain.",
+    "prev": "Langkah sebelumnya"
+  },
+  "sandbox": {
+    "title": "Coba kode",
+    "run": "Jalankan",
+    "running": "Berjalan",
+    "empty": "Belum ada output.",
+    "web_note": "JavaScript di dalam HTML tidak dijalankan. Pakai tab JS.",
+    "clear": "Kosongkan"
+  },
+  "profile": {
+    "title": "Profil",
+    "level": "Level {n}",
+    "next": "{n} XP lagi ke level berikutnya",
+    "max": "Level tertinggi",
+    "xp": "Total XP",
+    "streak": "Streak",
+    "longest": "Terpanjang",
+    "freeze": "Freeze",
+    "exercises": "Latihan",
+    "minutes": "Menit belajar",
+    "badges": "Lencana",
+    "locked": "Belum terbuka",
+    "by_mode": "Latihan selesai"
+  },
+  "levels": {
+    "0": "Pemula",
+    "1": "Penjelajah Kode",
+    "2": "Perakit Proyek",
+    "3": "Pemecah Bug",
+    "4": "Arsitek"
+  },
+  "rarity": {
+    "bronze": "Perunggu",
+    "silver": "Perak",
+    "gold": "Emas",
+    "legend": "Legendaris"
+  },
+  "badge": {
+    "first_lesson": {
+      "name": "Langkah Pertama",
+      "how": "Selesaikan satu materi"
+    },
+    "first_exercise": {
+      "name": "Tangan Pertama",
+      "how": "Selesaikan satu latihan"
+    },
+    "offline": {
+      "name": "Penjelajah Offline",
+      "how": "Selesaikan materi tanpa internet"
+    },
+    "all_modes": {
+      "name": "Tangan Dingin",
+      "how": "Selesaikan kelima jenis latihan"
+    },
+    "no_help": {
+      "name": "Dokter Bug",
+      "how": "10 latihan tanpa petunjuk"
+    },
+    "builder": {
+      "name": "Pembangun Sejati",
+      "how": "Selesaikan satu proyek"
+    },
+    "streak_7": {
+      "name": "Konsisten 7 Hari",
+      "how": "Belajar 7 hari beruntun"
+    },
+    "finisher": {
+      "name": "Tuntas",
+      "how": "Selesaikan semua latihan"
+    }
+  },
+  "badge_new": "Lencana baru",
+  "settings": {
+    "title": "Pengaturan",
+    "learning": "Belajar",
+    "editor": "Editor",
+    "data": "Data",
+    "about": "Tentang",
+    "goal": "Target harian",
+    "tracks": "Jalur belajar",
+    "font": "Ukuran huruf kode",
+    "ligatures": "Gabungkan simbol",
+    "ligatures_hint": "Menampilkan != dan => sebagai satu simbol.",
+    "reminder": "Pengingat pukul 19.00",
+    "reminder_na": "Pengingat hanya tersedia di Android.",
+    "reminder_denied": "Izin notifikasi belum diberikan. Aktifkan di pengaturan sistem.",
+    "export": "Simpan cadangan",
+    "export_hint": "Progres dan profil dalam satu file .wcpbackup.",
+    "import": "Pulihkan cadangan",
+    "import_ok": "Cadangan dipulihkan.",
+    "import_bad": "File ini bukan cadangan WithCodingPro yang sah. Progresmu tidak berubah.",
+    "import_confirm": "Progres saat ini akan diganti dengan isi cadangan. Lanjutkan?",
+    "reset": "Hapus semua progres",
+    "reset_confirm": "Semua progres di perangkat ini akan dihapus dan tidak bisa dikembalikan. Lanjutkan?",
+    "yes_reset": "Hapus",
+    "yes_import": "Ganti",
+    "no": "Batal",
+    "update": "Cek pembaruan",
+    "checking": "Memeriksa",
+    "latest": "Kamu memakai versi terbaru.",
+    "available": "Versi {version} tersedia.",
+    "download": "Buka halaman unduhan",
+    "update_fail": "Tidak bisa memeriksa. Pastikan internet aktif, lalu coba lagi.",
+    "version": "Versi",
+    "device": "Perangkat",
+    "intro": "Ulangi pengenalan",
+    "privacy": "Progres disimpan di perangkat ini. Tidak ada pelacakan.",
+    "saved": "Tersimpan."
+  },
+  "reminder": {
+    "title": "Waktunya belajar",
+    "body": "Satu latihan singkat cukup untuk menjaga streak."
+  }
+}

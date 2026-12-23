@@ -1,0 +1,123 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RUST_VERSION: 1.100.1
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17 }
+      - run: rustup toolchain install $RUST_VERSION --profile minimal -t aarch64-linux-android -t armv7-linux-androideabi && rustup default $RUST_VERSION
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri, key: android }
+      - run: npm ci
+      - name: Cek versi
+        run: node scripts/check-version.mjs "$TAG"
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+      - run: npm test
+      - name: Siapkan proyek Android
+        run: |
+          echo "NDK_HOME=${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}" >> "$GITHUB_ENV"
+          export NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          npx tauri android init --ci --skip-targets-install
+          npx tauri icon app-icon.svg
+          node scripts/prepare-android.mjs
+      - name: Build APK 32-bit dan 64-bit
+        run: npx tauri android build --ci --apk --split-per-abi --target aarch64 armv7
+      - name: Tanda tangani dan periksa APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_BASE64" || { echo "::error::Secret ANDROID_KEYSTORE_BASE64 belum diisi"; exit 1; }
+          TOOLS="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          KEY="$RUNNER_TEMP/release.p12"
+          trap 'rm -f "$KEY"' EXIT
+          echo "$KEYSTORE_BASE64" | base64 -d > "$KEY"
+          VERSION=$(node -p "require('./package.json').version")
+          mkdir -p out
+          find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' -print
+          for PAIR in arm64:arm64-v8a arm:armeabi-v7a; do
+            FLAVOR=${PAIR%%:*}; ABI=${PAIR##*:}
+            SRC=$(find "src-tauri/gen/android/app/build/outputs/apk/$FLAVOR" -name '*release*.apk' | head -1)
+            OUT="out/WithCodingPro-v$VERSION-android-$ABI.apk"
+            "$TOOLS/zipalign" -f -P 16 4 "$SRC" "$OUT"
+            "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias withcodingpro --ks-pass env:KEYSTORE_PASSWORD "$OUT"
+            rm -f "$OUT.idsig"
+            "$TOOLS/apksigner" verify --verbose --print-certs "$OUT"
+            INFO=$("$TOOLS/aapt" dump badging "$OUT")
+            echo "$INFO" | grep -E "^package|dkVersion|uses-permission|native-code"
+            echo "$INFO" | grep -q "native-code: '$ABI'$" || { echo "::error::ABI APK salah, seharusnya $ABI"; exit 1; }
+          done
+          ls -lh out
+      - uses: actions/upload-artifact@v7
+        with: { name: android, path: out/*, if-no-files-found: error }
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows, os: windows-latest, args: "--bundles nsis,msi" }
+          - { name: linux, os: ubuntu-22.04, args: "--bundles appimage,deb,rpm" }
+          - { name: macos, os: macos-latest, args: "--target universal-apple-darwin --bundles dmg", targets: "-t aarch64-apple-darwin -t x86_64-apple-darwin" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - if: matrix.name == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev patchelf libfuse2 xdg-utils
+      - run: rustup toolchain install $RUST_VERSION --profile minimal ${{ matrix.targets }} && rustup default $RUST_VERSION
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri }
+      - run: npm ci
+      - run: npx tauri build --ci ${{ matrix.args }}
+      - name: Kumpulkan installer
+        run: |
+          mkdir -p out
+          find src-tauri/target -path '*/release/bundle/*' -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.rpm' -o -name '*.dmg' \) -exec cp {} out/ \;
+          ls -lh out
+      - uses: actions/upload-artifact@v7
+        with: { name: "desktop-${{ matrix.name }}", path: out/*, if-no-files-found: error }
+
+  # APK tetap dirilis walaupun salah satu build desktop gagal.
+  publish:
+    needs: [android, desktop]
+    if: ${{ !cancelled() && needs.android.result == 'success' && github.ref_type == 'tag' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { path: files, merge-multiple: true }
+      - name: Terbitkan rilis
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd files
+          sha256sum -- * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "WithCodingPro $TAG" --generate-notes
+          gh release upload "$TAG" --clobber -- *
