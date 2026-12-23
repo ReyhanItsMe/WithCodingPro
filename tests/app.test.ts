@@ -6,7 +6,7 @@ import { t } from "../src/lib/i18n";
 import { compareVersions } from "../src/lib/native";
 import { BADGES, exerciseXp, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
 import { buildProgram, evaluate, type runJs } from "../src/lib/runner";
-import { computeBadgeFacts, initial, parseBackup, serialize } from "../src/lib/store";
+import { computeBadgeFacts, initial, parseBackup, serialize, useStore } from "../src/lib/store";
 
 /** Menjalankan program worker yang sama persis di dalam node:vm. */
 const runInVm: typeof runJs = async (code, exprs) => {
@@ -51,6 +51,11 @@ describe("materi", () => {
       for (const src of tool.sources) expect(src.url.startsWith("https://")).toBe(true);
     }
   });
+  it("semua tautan tools diizinkan oleh capability Tauri", () => {
+    const file = JSON.parse(readFileSync("src-tauri/capabilities/default.json", "utf8")) as { permissions: (string | { identifier: string; allow: { url: string }[] })[] };
+    const allowed = file.permissions.flatMap((p) => (typeof p === "object" && p.identifier === "opener:allow-open-url" ? p.allow.map((x) => x.url) : []));
+    expect(tools.flatMap((x) => x.sources.map((s) => s.url)).filter((url) => !allowed.includes(url))).toEqual([]);
+  });
   it.each(exercises.map((x) => [x.id, x] as const))("%s: solusi lulus, kode awal gagal", async (_, x) => {
     const solved = await evaluate(x.checks, x.lang, x.solution, runInVm);
     expect(solved, JSON.stringify(solved)).toMatchObject({ passed: true });
@@ -85,6 +90,30 @@ describe("progres", () => {
     expect(levelOf(9999).next).toBeNull();
     const facts = computeBadgeFacts(initial, 0);
     for (const b of BADGES) expect(b.progress(facts).target).toBeGreaterThan(0);
+  });
+});
+
+describe("bonus XP lencana", () => {
+  it("masuk ke total XP satu kali saja", () => {
+    useStore.setState(initial);
+    useStore.getState().finishLesson(lessons[0].id);
+    expect(useStore.getState().badges.first_lesson).toBeTruthy();
+    expect(useStore.getState().xp).toBe(10 + 20);
+    useStore.getState().finishLesson(lessons[1].id);
+    expect(useStore.getState().xp).toBe(10 + 20 + 10);
+    useStore.setState(initial);
+  });
+  it("ditambahkan ke data lama versi 1", async () => {
+    const old = { ...initial, xp: 10, badges: { first_lesson: "2026-12-20" } };
+    const file = JSON.parse(serialize(old)) as { schema: number };
+    expect(parseBackup(JSON.stringify({ ...file, schema: 1 }))?.xp).toBe(30);
+    expect(parseBackup(JSON.stringify(file))?.xp).toBe(10);
+    localStorage.setItem("withcodingpro", JSON.stringify({ state: old, version: 1 }));
+    await useStore.persist.rehydrate();
+    expect(useStore.getState().xp).toBe(30);
+    await useStore.persist.rehydrate();
+    expect(useStore.getState().xp).toBe(30);
+    useStore.setState(initial);
   });
 });
 

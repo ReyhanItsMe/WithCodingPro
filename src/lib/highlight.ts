@@ -1,6 +1,6 @@
-import { css, cssLanguage } from "@codemirror/lang-css";
-import { html, htmlLanguage } from "@codemirror/lang-html";
-import { javascript, javascriptLanguage } from "@codemirror/lang-javascript";
+import { parser as cssParser } from "@lezer/css";
+import { configureNesting, parser as htmlParser } from "@lezer/html";
+import { parser as javascriptParser } from "@lezer/javascript";
 import { tagHighlighter, tags as t } from "@lezer/highlight";
 import type { Lang } from "./types";
 
@@ -17,9 +17,14 @@ export const highlighter = tagHighlighter([
   { tag: [t.regexp, t.escape, t.invalid], class: "tk-special" },
 ]);
 
-export const parserFor = (lang: Lang) =>
-  (lang === "html" ? htmlLanguage : lang === "css" ? cssLanguage : javascriptLanguage).parser;
-export const languageFor = (lang: Lang) => (lang === "html" ? html() : lang === "css" ? css() : javascript());
+// Parser dipakai langsung (tanpa CodeMirror) agar editor hanya dimuat di layar latihan.
+const htmlWithNesting = htmlParser.configure({
+  wrap: configureNesting(
+    [{ tag: "script", parser: javascriptParser }, { tag: "style", parser: cssParser }],
+    [{ name: "style", parser: cssParser.configure({ top: "Styles" }) }],
+  ),
+});
+export const parserFor = (lang: Lang) => (lang === "html" ? htmlWithNesting : lang === "css" ? cssParser : javascriptParser);
 export const LANG_LABEL: Record<Lang, [string, string]> = {
   javascript: ["JavaScript", "#FCD34D"], html: ["HTML", "#F472B6"], css: ["CSS", "#C4A7F7"], json: ["JSON", "#86EFAC"],
 };

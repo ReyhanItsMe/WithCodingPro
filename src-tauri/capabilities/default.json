@@ -15,6 +15,66 @@
       "allow": [
         {
           "url": "https://github.com/ReyhanItsMe/WithCodingPro/*"
+        },
+        {
+          "url": "https://play.google.com/store/apps/details?id=com.foxdebug.acode"
+        },
+        {
+          "url": "https://f-droid.org/packages/com.foxdebug.acode/"
+        },
+        {
+          "url": "https://acode.app"
+        },
+        {
+          "url": "https://github.com/Acode-Foundation/Acode"
+        },
+        {
+          "url": "https://github.com/termux/termux-app/releases"
+        },
+        {
+          "url": "https://f-droid.org/packages/com.termux/"
+        },
+        {
+          "url": "https://wiki.termux.com"
+        },
+        {
+          "url": "https://play.google.com/store/apps/details?id=ru.zdevs.zarchiver"
+        },
+        {
+          "url": "https://zdevs.ru/en/"
+        },
+        {
+          "url": "https://f-droid.org/packages/net.gsantner.markor/"
+        },
+        {
+          "url": "https://github.com/gsantner/markor/releases"
+        },
+        {
+          "url": "https://code.visualstudio.com/download"
+        },
+        {
+          "url": "https://git-scm.com/downloads"
+        },
+        {
+          "url": "https://desktop.github.com/"
+        },
+        {
+          "url": "https://github.com/desktop/desktop/releases"
+        },
+        {
+          "url": "https://nodejs.org/en/download"
+        },
+        {
+          "url": "https://www.python.org/downloads/"
+        },
+        {
+          "url": "https://rustup.rs/"
+        },
+        {
+          "url": "https://hoppscotch.com/download"
+        },
+        {
+          "url": "https://github.com/hoppscotch/hoppscotch/releases"
         }
       ]
     }

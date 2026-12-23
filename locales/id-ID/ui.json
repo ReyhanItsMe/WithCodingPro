@@ -172,7 +172,11 @@
     "keys": "Tombol simbol",
     "cursor_left": "Geser kursor ke kiri 1 karakter",
     "cursor_right": "Geser kursor ke kanan 1 karakter",
-    "code_label": "Editor kode"
+    "code_label": "Editor kode",
+    "expect_output": "Output: {value}",
+    "error_line": "{message} (baris {line})",
+    "undo": "Urungkan",
+    "redo": "Ulangi perubahan"
   },
   "project": {
     "step": "Langkah {n} dari {total}",
@@ -212,7 +216,17 @@
     "filter_all": "Semua",
     "filter_mobile": "HP Android",
     "filter_desktop": "Desktop",
-    "filter_both": "Keduanya"
+    "filter_both": "Keduanya",
+    "device_mobile": "HP",
+    "device_desktop": "Desktop",
+    "device_both": "Keduanya",
+    "cat_editor": "Editor Kode",
+    "cat_terminal": "Terminal",
+    "cat_files": "File Manager",
+    "cat_git": "Git & VCS",
+    "cat_runtime": "Runtime",
+    "cat_api": "API Tester",
+    "cat_notes": "Catatan"
   },
   "sandbox": {
     "title": "Coba kode",

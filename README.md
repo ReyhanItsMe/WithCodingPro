@@ -2,7 +2,7 @@
 
 > **Belajar coding jadi aktif, ringan, offline-first, dan nyaman di mata — di HP maupun Desktop.**
 
-![Status](https://img.shields.io/badge/status-planning%20%26%20docs-3E3E45?style=flat-square&labelColor=0E0E10)
+![Status](https://img.shields.io/badge/status-fase%200%20(pengembangan)-3E3E45?style=flat-square&labelColor=0E0E10)
 ![Version](https://img.shields.io/badge/version-v0.1.0--draft%20(MMP)-C9C9D2?style=flat-square&labelColor=0E0E10)
 ![Rust](https://img.shields.io/badge/Rust-1.100.1-FDBA74?style=flat-square&labelColor=0E0E10&logo=rust&logoColor=FDBA74)
 ![Tauri](https://img.shields.io/badge/Tauri-v2.13.1-67E8F9?style=flat-square&labelColor=0E0E10&logo=tauri&logoColor=67E8F9)
@@ -120,6 +120,8 @@ Setiap rilis di **GitHub Releases** menyertakan artefak platform, `SHA256SUMS.tx
 
 ## Status Repositori
 
-Repositori ini saat ini berada pada tahap **dokumentasi & perancangan awal** (siap lanjut ke **Fase 0 — Fondasi**).
+Aplikasi sudah berjalan pada **Fase 0 (`v0.1.0`)** dengan track **Web Dasar**, **Frontend**, dan **Backend**. Progres saat ini disimpan di `localStorage`; penyimpanan SQLite dan updater desktop otomatis masih direncanakan. Belum ada rilis resmi di GitHub Releases.
+
+Pengembangan memerlukan **Node.js 24** (lihat `.nvmrc`): `npm ci`, `npm run dev`, `npm test`, `npm run build`.
 
 Untuk detail kontribusi, lisensi, dan keputusan arsitektur berikutnya, silakan pantau bagian *Keputusan Terbuka* di [PRD.md](./PRD.md#17-keputusan-terbuka-untuk-diskusi-selanjutnya).

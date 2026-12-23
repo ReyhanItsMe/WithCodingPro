@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { exerciseById } from "../../content";
-import { BADGES, dayKey, exerciseXp, LESSON_XP, PROJECT_XP, touchStreak, type Streak } from "./progress";
+import { BADGES, badgeXp, dayKey, exerciseXp, LESSON_XP, PROJECT_XP, touchStreak, type Streak } from "./progress";
 import type { DeviceMode } from "./types";
 
 export interface Done {
@@ -72,18 +72,28 @@ function advance(state: Data, patch: Partial<Data>): Partial<Data> {
   const streak = touchStreak(next.streak, today);
   const facts = computeBadgeFacts(next, streak.longest);
   const badges = { ...next.badges };
-  for (const badge of BADGES) if (!badges[badge.id] && badge.earned(facts)) badges[badge.id] = today;
-  return { ...patch, streak, badges };
+  let xp = next.xp;
+  for (const badge of BADGES) {
+    if (badges[badge.id] || !badge.earned(facts)) continue;
+    badges[badge.id] = today;
+    xp += badge.xp;
+  }
+  return { ...patch, xp, streak, badges };
 }
 
+/** Data versi 1 mencatat lencana tanpa menambahkan bonus XP-nya. */
+export const addMissedBadgeXp = <T extends Pick<Data, "xp" | "badges">>(data: T): T => ({ ...data, xp: data.xp + badgeXp(data.badges) });
+
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+/** Versi data tersimpan dan file cadangan. */
+const SCHEMA = 2;
 const OPTIONAL_PREFS = new Set(["animations", "sfx", "language"]);
 
 /** Memeriksa isi backup sebelum menimpa progres. */
 export function parseBackup(raw: string): Data | null {
   try {
     const file: unknown = JSON.parse(raw);
-    if (!isRecord(file) || file.app !== "WithCodingPro" || file.schema !== 1 || !isRecord(file.data)) return null;
+    if (!isRecord(file) || file.app !== "WithCodingPro" || (file.schema !== 1 && file.schema !== SCHEMA) || !isRecord(file.data)) return null;
     const data = file.data;
     for (const [key, sample] of Object.entries(initial)) {
       const value = data[key];
@@ -101,7 +111,8 @@ export function parseBackup(raw: string): Data | null {
     if (!["mobile", "desktop", "both"].includes(merged.device)) return null;
     if (Object.values(merged.projects).some((p) => !isRecord(p) || typeof p.code !== "string" || typeof p.step !== "number")) return null;
     if (Object.values(merged.exercises).some((e) => !isRecord(e))) return null;
-    return Object.fromEntries(Object.keys(initial).map((k) => [k, merged[k as keyof Data]])) as unknown as Data;
+    const restored = dataOf(merged);
+    return file.schema === 1 ? addMissedBadgeXp(restored) : restored;
   } catch {
     return null;
   }
@@ -110,7 +121,7 @@ export function parseBackup(raw: string): Data | null {
 export const dataOf = (state: Data): Data =>
   Object.fromEntries(Object.keys(initial).map((k) => [k, state[k as keyof Data]])) as unknown as Data;
 export const serialize = (state: Data): string =>
-  JSON.stringify({ app: "WithCodingPro", schema: 1, exportedAt: new Date().toISOString(), data: dataOf(state) }, null, 2);
+  JSON.stringify({ app: "WithCodingPro", schema: SCHEMA, exportedAt: new Date().toISOString(), data: dataOf(state) }, null, 2);
 
 export const useStore = create<Data & Actions>()(
   persist(
@@ -155,6 +166,9 @@ export const useStore = create<Data & Actions>()(
       },
       reset: () => set(initial),
     }),
-    { name: "withcodingpro", version: 1, storage: createJSONStorage(() => localStorage), partialize: (s) => dataOf(s) },
+    {
+      name: "withcodingpro", version: SCHEMA, storage: createJSONStorage(() => localStorage), partialize: (s) => dataOf(s),
+      migrate: (saved, version) => (version < 2 ? addMissedBadgeXp(saved as Data) : saved) as Data & Actions,
+    },
   ),
 );

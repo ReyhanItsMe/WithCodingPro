@@ -5,23 +5,13 @@ import { Rich, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
 import { openLink } from "../lib/native";
 import { playSfx } from "../lib/sfx";
-import type { ToolCategory, ToolSourceKind } from "../lib/types";
+import type { ToolSourceKind } from "../lib/types";
 
 const SOURCE_STYLE: Record<ToolSourceKind, string> = {
   playstore: "border-ok/40 text-ok bg-ok/10",
   fdroid: "border-info/40 text-info bg-info/10",
   github: "border-line text-soft bg-raised",
   official: "border-warn/40 text-warn bg-warn/10",
-};
-
-const CAT_LABEL: Record<ToolCategory, string> = {
-  editor: "Editor Kode",
-  terminal: "Terminal",
-  files: "File Manager",
-  git: "Git & VCS",
-  runtime: "Runtime",
-  api: "API Tester",
-  notes: "Catatan",
 };
 
 export function ToolsScreen() {
@@ -58,16 +48,16 @@ export function ToolsScreen() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-head text-[18px] font-semibold">{tool.name}</h2>
-                      <span className="tag bg-raised text-soft">{CAT_LABEL[tool.category]}</span>
+                      <span className="tag bg-raised text-soft">{t(`tools.cat_${tool.category}`)}</span>
                     </div>
                     <p className="tabular mt-1 text-[12.5px] text-muted">
                       {t("tools.latest", { version: tool.latestVersion, date: tool.checkedAt })}
                     </p>
                   </div>
                   <span className="inline-flex flex-none items-center gap-1.5 rounded-full border border-raised bg-editor px-2.5 py-1 text-[12px] text-soft">
-                    {tool.device === "mobile" && <><Smartphone size={13} /> HP</>}
-                    {tool.device === "desktop" && <><Laptop size={13} /> Desktop</>}
-                    {tool.device === "both" && <><Smartphone size={13} /><Laptop size={13} /> Keduanya</>}
+                    {tool.device === "mobile" && <><Smartphone size={13} /> {t("tools.device_mobile")}</>}
+                    {tool.device === "desktop" && <><Laptop size={13} /> {t("tools.device_desktop")}</>}
+                    {tool.device === "both" && <><Smartphone size={13} /><Laptop size={13} /> {t("tools.device_both")}</>}
                   </span>
                 </div>
 

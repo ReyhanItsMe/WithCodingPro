@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import type { Check, Exercise } from "./types";
 
 export interface RunResult {
@@ -89,7 +90,7 @@ export function runJs(code: string, exprs: ExprCheck[] = [], settleMs = 0): Prom
       const line = event.lineno - offset;
       const inUserCode = line > 0 && line <= code.split("\n").length;
       const message = (event.message || "SyntaxError").replace(/^Uncaught\s+/, "");
-      finish({ error: inUserCode ? `${message} (baris ${line})` : message });
+      finish({ error: inUserCode ? t("practice.error_line", { message, line }) : message });
     };
   });
 }
@@ -133,7 +134,7 @@ export async function evaluate(
     switch (check.kind) {
       case "console": {
         const ok = !broken && check.lines.join("\n") === js?.logs.join("\n");
-        return { label: `Output: ${check.lines.join(", ")}`, ok, detail: ok ? undefined : js?.logs.slice(0, 8).join(", ") || "-" };
+        return { label: t("practice.expect_output", { value: check.lines.join(", ") }), ok, detail: ok ? undefined : js?.logs.slice(0, 8).join(", ") || "-" };
       }
       case "expr": {
         const value = js?.values[exprIndex++];

@@ -2,7 +2,7 @@ import { Award, Check, Lock, Sparkles, Trophy, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Bar, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
-import { BADGES, type BadgeDef, type Rarity } from "../lib/progress";
+import { BADGES, badgeXp, type BadgeDef, type Rarity } from "../lib/progress";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
 import { computeBadgeFacts, useStore } from "../lib/store";
@@ -35,7 +35,7 @@ export function AchievementsScreen({ selectedId = "" }: { selectedId?: string })
 
   const facts = computeBadgeFacts(s, s.streak.longest);
   const unlockedCount = BADGES.filter((b) => Boolean(s.badges[b.id])).length;
-  const totalBadgeXp = BADGES.reduce((sum, b) => sum + (s.badges[b.id] ? b.xp : 0), 0);
+  const totalBadgeXp = badgeXp(s.badges);
 
   useEffect(() => {
     if (!selectedId) return;
@@ -142,7 +142,7 @@ export function AchievementsScreen({ selectedId = "" }: { selectedId?: string })
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[11.5px] font-semibold" style={{ color }}>{t(`rarity.${b.rarity}`)}</span>
-                          <span className="tabular text-[12px] text-muted">+{b.xp} XP</span>
+                          <span className="tabular text-[12px] text-muted">{t("practice.xp", { xp: b.xp })}</span>
                         </div>
                         <p className="mt-0.5 font-semibold">{t(`badge.${b.id}.name`)}</p>
                         <p className="text-[13px] leading-snug text-muted">{t(`badge.${b.id}.how`)}</p>
@@ -191,7 +191,7 @@ export function AchievementsScreen({ selectedId = "" }: { selectedId?: string })
                   {t(`rarity.${active.rarity}`)}
                 </span>
                 <span className="tabular inline-flex items-center gap-1 text-[13px] font-semibold text-soft">
-                  <Sparkles size={14} className="text-warn" /> +{active.xp} XP
+                  <Sparkles size={14} className="text-warn" /> {t("practice.xp", { xp: active.xp })}
                 </span>
               </div>
               <h2 className="mt-2 text-[22px] font-bold">{t(`badge.${active.id}.name`)}</h2>

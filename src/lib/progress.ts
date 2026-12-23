@@ -80,3 +80,6 @@ export const BADGES: BadgeDef[] = [
   { id: "streak_7", rarity: "gold", xp: BADGE_XP.gold, earned: (f) => f.longest >= 7, progress: (f) => ({ value: Math.min(7, f.longest), target: 7 }) },
   { id: "finisher", rarity: "legend", xp: BADGE_XP.legend, earned: (f) => f.allExercises, progress: (f) => ({ value: Math.min(f.totalExercises, f.exercises), target: Math.max(1, f.totalExercises) }) },
 ];
+
+export const badgeXp = (badges: Record<string, string>): number =>
+  BADGES.reduce((sum, badge) => sum + (badges[badge.id] ? badge.xp : 0), 0);
