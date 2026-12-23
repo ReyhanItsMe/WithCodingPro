@@ -192,12 +192,12 @@ export function LessonScreen({ id }: { id: string }) {
       </TopBar>
       <div ref={scroller} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
         <article className="anim-page mx-auto w-full max-w-3xl min-w-0 space-y-5 px-5 pt-6 pb-12 md:px-8">
-          {lesson.blocks.map((block, i) => <BlockView key={i} block={block} />)}
-          <section className="min-w-0 pt-4">
+          {lesson.blocks.map((block, i) => <div key={i} className="anim-reveal min-w-0"><BlockView block={block} /></div>)}
+          <section className="anim-reveal min-w-0 pt-4">
             <h2 className="mb-2 text-[19px] font-semibold">{t("lesson.trouble")}</h2>
             {lesson.troubles.map((x) => (
               <details key={x.message} className="border-b border-raised" onToggle={() => playSfx("click")}>
-                <summary className="flex min-h-14 cursor-pointer items-center py-3 font-mono text-[13.5px] leading-snug break-words text-danger">{x.message}</summary>
+                <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 py-3 font-mono text-[13.5px] leading-snug text-danger"><span className="min-w-0 break-words">{x.message}</span><ChevronRight size={17} className="chevron flex-none text-muted" /></summary>
                 <dl className="space-y-2 pb-4 text-soft">
                   {(["meaning", "cause", "fix"] as const).map((k) => (
                     <div key={k}>
@@ -209,9 +209,9 @@ export function LessonScreen({ id }: { id: string }) {
               </details>
             ))}
           </section>
-          <section className="min-w-0 pt-4">
+          <section className="anim-reveal min-w-0 pt-4">
             <h2 className="mb-3 text-[19px] font-semibold">{t("lesson.practice")}</h2>
-            <ul className="card divide-y divide-raised overflow-hidden">
+            <ul className="card anim-stagger divide-y divide-raised overflow-hidden">
               {lesson.exercises.map((x) => (
                 <li key={x.id}>
                   <a

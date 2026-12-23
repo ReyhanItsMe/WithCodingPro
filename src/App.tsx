@@ -1,5 +1,6 @@
 import { Award, BookOpen, Home, Play, Settings, User } from "lucide-react";
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Loading } from "./components/ui";
 import { t } from "./lib/i18n";
 import { go, useRoute } from "./lib/router";
 import { playSfx } from "./lib/sfx";
@@ -16,6 +17,8 @@ const FilterScreen = lazy(() => import("./screens/Filter").then((m) => ({ defaul
 const AchievementsScreen = lazy(() => import("./screens/Achievements").then((m) => ({ default: m.AchievementsScreen })));
 const ToolsScreen = lazy(() => import("./screens/Tools").then((m) => ({ default: m.ToolsScreen })));
 const ProjectsScreen = lazy(() => import("./screens/Projects").then((m) => ({ default: m.ProjectsScreen })));
+const MusicScreen = lazy(() => import("./screens/Music").then((m) => ({ default: m.MusicScreen })));
+const ProfileEditScreen = lazy(() => import("./screens/ProfileEdit").then((m) => ({ default: m.ProfileEditScreen })));
 
 const NAV = [["home", Home], ["tracks", BookOpen], ["sandbox", Play], ["profile", User], ["settings", Settings]] as const;
 
@@ -37,21 +40,24 @@ function BadgeToast() {
   const badges = useStore((s) => s.badges);
   const seen = useRef(Object.keys(badges));
   const [fresh, setFresh] = useState<string[]>([]);
+  const [leaving, setLeaving] = useState(false);
   useEffect(() => {
     const added = Object.keys(badges).filter((id) => !seen.current.includes(id));
     seen.current = Object.keys(badges);
     if (added.length === 0) return;
     playSfx("achievement");
+    setLeaving(false);
     setFresh(added);
+    const fade = setTimeout(() => setLeaving(true), 4300);
     const timer = setTimeout(() => setFresh([]), 4500);
-    return () => clearTimeout(timer);
+    return () => { clearTimeout(fade); clearTimeout(timer); };
   }, [badges]);
   return (
     <div aria-live="polite" className="fixed inset-x-4 top-16 z-20 mx-auto max-w-sm pointer-events-none">
       {fresh.length > 0 && (
         <button
           onClick={() => { setFresh([]); playSfx("nav"); go(`achievements/${fresh[0]}`); }}
-          className="anim-toast pointer-events-auto flex w-full items-center gap-3 rounded-xl border border-warn bg-surface p-4 text-left"
+          className={`${leaving ? "anim-toast-out" : "anim-toast"} pointer-events-auto flex w-full items-center gap-3 rounded-xl border border-warn bg-surface p-4 text-left`}
         >
           <Award className="anim-pop flex-none text-warn" />
           <div className="min-w-0 flex-1">
@@ -103,18 +109,19 @@ export function App() {
       case "project": return <ProjectScreen key={id} id={id} />;
       case "sandbox": return <SandboxScreen />;
       case "tools": return <ToolsScreen />;
-      case "profile": return <ProfileScreen />;
+      case "music": return <MusicScreen />;
+      case "profile": return id === "edit" ? <ProfileEditScreen /> : <ProfileScreen />;
       case "achievements": return <AchievementsScreen selectedId={id} />;
       case "settings": return <SettingsScreen />;
       default: return <NotFound />;
     }
   };
   // Layar belajar & halaman sub memakai ruang penuh di HP.
-  const focus = ["lesson", "practice", "project", "filter", "achievements", "tools", "projects"].includes(screen);
+  const focus = ["lesson", "practice", "project", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
   return (
     <div className="flex h-full flex-col md:flex-row">
       <main ref={main} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden md:order-2">
-        <Boundary key={`${screen}/${id}`}><Suspense fallback={null}>{view()}</Suspense></Boundary>
+        <Boundary key={`${screen}/${id}`}><Suspense fallback={<Loading />}>{view()}</Suspense></Boundary>
       </main>
       <nav className={`${focus ? "hidden md:flex" : "flex"} flex-none border-t border-raised bg-surface md:w-56 md:flex-col md:gap-1 md:border-t-0 md:border-r md:p-3`}>
         <p className="hidden px-3 py-4 font-head text-lg font-bold md:block">WithCodingPro</p>
@@ -123,11 +130,12 @@ export function App() {
             screen === name ||
             (name === "tracks" && ["lesson", "practice", "filter"].includes(screen)) ||
             (name === "profile" && screen === "achievements") ||
+            (name === "settings" && screen === "music") ||
             (name === "home" && ["projects", "project", "tools"].includes(screen));
           return (
             <a key={name} href={`#/${name}`} aria-current={on ? "page" : undefined} onClick={() => playSfx("nav")}
-              className={`flex min-h-15 flex-1 flex-col items-center justify-center gap-1 text-[12px] font-medium md:min-h-11 md:flex-none md:flex-row md:justify-start md:gap-3 md:rounded-lg md:px-3 md:text-[14px] ${on ? "text-ink md:bg-raised" : "text-muted"}`}>
-              <Icon size={21} strokeWidth={on ? 2.4 : 1.8} />{t(`nav.${name}`)}
+              className={`nav-item flex min-h-15 flex-1 flex-col items-center justify-center gap-1 text-[12px] font-medium md:min-h-11 md:flex-none md:flex-row md:justify-start md:gap-3 md:rounded-lg md:px-3 md:text-[14px] ${on ? "text-ink md:bg-raised" : "text-muted"}`}>
+              <Icon key={String(on)} size={21} strokeWidth={on ? 2.4 : 1.8} className={on ? "anim-pop" : ""} />{t(`nav.${name}`)}
             </a>
           );
         })}

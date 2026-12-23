@@ -6,9 +6,36 @@
     <meta name="theme-color" content="#0E0E10" />
     <link rel="icon" type="image/png" href="/icon.png" />
     <title>WithCodingPro</title>
+    <style>
+      /* Layar pembuka ditulis langsung di sini agar tampil sebelum kode aplikasi dimuat. */
+      html { background: #0e0e10; }
+      #splash {
+        position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: #0e0e10; color: #f2f2f5; font-family: "Plus Jakarta Sans", system-ui, sans-serif; text-align: center;
+      }
+      #splash img { width: min(46vw, 190px); height: auto; animation: splash-logo 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      #splash .name { margin: 26px 0 0; font: 700 28px/1.2 "Space Grotesk", system-ui, sans-serif; letter-spacing: -0.02em; animation: splash-up 520ms 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      #splash .by { margin: 6px 0 0; font-size: 14px; color: #9a9aa6; animation: splash-up 520ms 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      #splash .load { position: absolute; bottom: max(9vh, 48px); width: min(60vw, 240px); display: grid; gap: 12px; justify-items: center; }
+      #splash .track { width: 100%; height: 4px; border-radius: 4px; background: #3e3e45; overflow: hidden; }
+      #splash [data-bar] { height: 100%; background: #f2f2f5; transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+      #splash [data-status] { margin: 0; min-height: 20px; font-size: 13px; color: #c9c9d2; }
+      #splash.is-leaving { opacity: 0; transform: scale(1.04); transition: opacity 340ms ease, transform 340ms ease; pointer-events: none; }
+      @keyframes splash-logo { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: none; } }
+      @keyframes splash-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="splash">
+      <img src="/logo.png" alt="" width="651" height="242" />
+      <p class="name">WithCodingPro</p>
+      <p class="by">by Prixma Studio</p>
+      <div class="load" role="status">
+        <div class="track"><div data-bar></div></div>
+        <p data-status></p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

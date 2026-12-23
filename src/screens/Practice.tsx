@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import { NotFound } from "../App";
 import { exerciseById, lessons, projects } from "../../content";
 import { CodeEditor } from "../components/CodeEditor";
-import { CodeBlock, ModeTag, Rich, TopBar } from "../components/ui";
+import { CodeBlock, ModeTag, Rich, Spinner, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
 import { saveText } from "../lib/native";
 import { go } from "../lib/router";
@@ -18,7 +18,7 @@ function Tabs<T extends string>({ value, items, onPick, className = "" }: { valu
     <div role="tablist" className={`flex flex-none border-b border-raised bg-canvas ${className}`}>
       {items.map(([id, label]) => (
         <button key={id} role="tab" aria-selected={value === id} onClick={() => { playSfx("click"); onPick(id); }}
-          className={`min-h-11 flex-1 border-b-2 text-[14px] font-semibold ${value === id ? "border-ink text-ink" : "border-transparent text-muted"}`}>{label}</button>
+          className={`tab min-h-11 flex-1 text-[14px] font-semibold ${value === id ? "is-on text-ink" : "text-muted"}`}>{label}</button>
       ))}
     </div>
   );
@@ -52,8 +52,8 @@ function Workspace({ tab, setTab, brief, editor, result, action }: { tab: Tab; s
       <Tabs className="lg:hidden" value={tab} onPick={setTab} items={[["brief", t("practice.brief")], ["editor", t("practice.editor")], ["result", t("practice.result")]]} />
       <div className="flex min-h-0 min-w-0 flex-1 lg:grid lg:grid-cols-[minmax(320px,2fr)_3fr]">
         <div className={`min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden lg:border-r lg:border-raised ${tab === "editor" ? "hidden lg:block" : ""}`}>
-          <div className={`min-w-0 p-5 ${hide("brief")}`}>{brief}</div>
-          <div className={`min-w-0 p-5 lg:border-t lg:border-raised ${hide("result")}`} aria-live="polite">{result}</div>
+          <div className={`panel min-w-0 p-5 ${hide("brief")}`}>{brief}</div>
+          <div className={`panel min-w-0 p-5 lg:border-t lg:border-raised ${hide("result")}`} aria-live="polite">{result}</div>
         </div>
         <div className={`min-h-0 min-w-0 flex-1 flex-col ${tab === "editor" ? "flex" : "hidden lg:flex"}`}>{editor}</div>
       </div>
@@ -68,6 +68,7 @@ export function PracticeScreen({ id }: { id: string }) {
   const [tab, setTab] = useState<Tab>("brief");
   const [code, setCode] = useState(entry?.exercise.starter ?? "");
   const [round, setRound] = useState(0);
+  const [attempt, setAttempt] = useState(0);
   const [hints, setHints] = useState(0);
   const [solution, setSolution] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -89,6 +90,7 @@ export function PracticeScreen({ id }: { id: string }) {
     } else {
       playSfx("error");
     }
+    setAttempt((n) => n + 1);
     setResult({ value, code, xp });
     setBusy(false);
     setTab("result");
@@ -147,10 +149,10 @@ export function PracticeScreen({ id }: { id: string }) {
   );
 
   const output = !result ? <p className="text-soft">{t("practice.none")}</p> : (
-    <div className="min-w-0 space-y-5">
-      <div className={`rounded-xl border p-4 ${result.value.passed ? "anim-celebrate border-ok/40 bg-ok/8" : "border-danger/40 bg-danger/8"}`}>
+    <div key={round} className="min-w-0 space-y-5">
+      <div key={attempt} className={`rounded-xl border p-4 ${result.value.passed ? "anim-celebrate border-ok/40 bg-ok/8" : "anim-shake border-danger/40 bg-danger/8"}`}>
         <h2 className={`text-[21px] font-semibold ${result.value.passed ? "text-ok" : "text-danger"}`}>{t(result.value.passed ? "practice.pass" : "practice.fail")}</h2>
-        {result.value.passed && <p className="tabular text-soft">{result.xp ? t("practice.xp", { xp: result.xp }) : t("practice.again")}</p>}
+        {result.value.passed && <p className="tabular text-soft">{result.xp ? <span className="anim-pop inline-block">{t("practice.xp", { xp: result.xp })}</span> : t("practice.again")}</p>}
       </div>
       {result.value.error && <ErrorText error={result.value.error} />}
       <Checks result={result.value} />
@@ -197,7 +199,7 @@ export function PracticeScreen({ id }: { id: string }) {
             <button className="btn btn-main hidden! flex-1 lg:inline-flex!" disabled={busy} onClick={() => void check()}>{t("practice.check")}</button>
           </>
         ) : (
-          <button className="btn btn-main flex-1" disabled={busy} onClick={() => void check()}>{t(busy ? "practice.checking" : "practice.check")}</button>
+          <button className="btn btn-main flex-1" disabled={busy} onClick={() => void check()}>{busy && <Spinner />}{t(busy ? "practice.checking" : "practice.check")}</button>
         )} />
     </div>
   );
@@ -234,7 +236,7 @@ export function ProjectScreen({ id }: { id: string }) {
       <Workspace tab={tab} setTab={setTab}
         brief={<div className="min-w-0 space-y-5">
           <p className="tabular text-[13px] text-muted">{t("project.step", { n: index + 1, total: project.steps.length })}</p>
-          <h2 className="text-[21px] font-semibold">{step.title}</h2>
+          <h2 key={index} className="anim-rise text-[21px] font-semibold">{step.title}</h2>
           <p className="text-[16px] break-words"><Rich text={step.body} /></p>
           <div className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("project.sample")}</p><CodeBlock code={step.sample} lang="html" /></div>
           {index > 0 && <button className="btn btn-ghost px-0!" onClick={() => move(index - 1)}>{t("project.prev")}</button>}
@@ -290,8 +292,8 @@ export function SandboxScreen() {
       <div className="max-h-[42%] flex-none overflow-y-auto border-t border-raised p-3" aria-live="polite">
         {lang === "javascript" ? (
           <div className="space-y-3">
-            <button className="btn btn-main w-full" disabled={busy} onClick={() => void execute()}>{t(busy ? "sandbox.running" : "sandbox.run")}</button>
-            {run && (run.logs.length ? <Output lines={run.logs} /> : !run.error && !run.timedOut && <p className="text-muted">{t("sandbox.empty")}</p>)}
+            <button className="btn btn-main w-full" disabled={busy} onClick={() => void execute()}>{busy && <Spinner />}{t(busy ? "sandbox.running" : "sandbox.run")}</button>
+            {run && (run.logs.length ? <div className="anim-rise"><Output lines={run.logs} /></div> : !run.error && !run.timedOut && <p className="text-muted">{t("sandbox.empty")}</p>)}
             {run?.error && <ErrorText error={run.error} />}
             {run?.timedOut && <ErrorText error="timeout" />}
           </div>

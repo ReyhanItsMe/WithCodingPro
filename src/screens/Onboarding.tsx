@@ -28,7 +28,7 @@ function Permissions() {
   const [notif, setNotif] = useState<boolean | null>(null);
   return (
     <>
-      <ul>
+      <ul className="anim-stagger">
         <Permission icon={<Bell size={21} />} name={t("onb.notif")} why={t("onb.notif_why")}>
           <div aria-live="polite">
             {notif === null
@@ -59,10 +59,10 @@ function Intro() {
         </pre>
         <div className="border-t border-raised bg-surface px-4 py-3" aria-live="polite">
           <p className="font-sans text-[12px] text-muted">{t("onb.intro_out")}</p>
-          <p className="tabular text-[16px]">1 2 3 4 {fixed && <span className="text-ok">5</span>}</p>
+          <p className="tabular text-[16px]">1 2 3 4 {fixed && <span className="anim-pop inline-block text-ok">5</span>}</p>
         </div>
       </div>
-      <p className="mt-4 min-h-20 text-soft">{fixed && t("onb.intro_ok")}</p>
+      <p className="mt-4 min-h-20 text-soft">{fixed && <span className="anim-rise block">{t("onb.intro_ok")}</span>}</p>
     </>
   );
 }
@@ -90,13 +90,13 @@ export function Onboarding() {
     {
       title: t("onb.device_title"),
       body: info && info.ramMb > 0 ? t("onb.device_found", { os: OS[info.os] ?? info.os, bits: info.bits, ram: (info.ramMb / 1024).toFixed(1) }) : undefined,
-      view: <div className="grid gap-3">{devices.map(([id, Icon]) => (
+      view: <div className="anim-stagger grid gap-3">{devices.map(([id, Icon]) => (
         <Choice key={id} on={store.device === id} onClick={() => store.set({ device: id })} title={t(`onb.${id}`)} body={t(`onb.${id}_tip`)}><Icon size={22} className="flex-none text-soft" /></Choice>
       ))}</div>,
     },
     {
       title: t("onb.track_title"), body: t("onb.track_body"),
-      view: <div className="grid gap-3">{tracks.filter((x) => x.ready).map((track) => (
+      view: <div className="anim-stagger grid gap-3">{tracks.filter((x) => x.ready).map((track) => (
         <Choice key={track.id} on={store.tracks.includes(track.id)} onClick={() => toggle(track.id)} title={track.name}
           body={`${track.about} ${t("common.minutes", { n: lessons.filter((l) => l.track === track.id).reduce((sum, l) => sum + l.minutes, 0) })}.`} />
       ))}</div>,
@@ -122,11 +122,11 @@ export function Onboarding() {
       <header className="flex min-h-14 flex-none items-center px-2">
         {step > 0 ? <button className="icon-btn" aria-label={t("common.back")} onClick={() => setStep(step - 1)}><ArrowLeft size={21} /></button> : <span className="size-11" />}
         <div role="progressbar" aria-label={t("onb.step", { n: step + 1, total: TOTAL })} aria-valuemin={1} aria-valuemax={TOTAL} aria-valuenow={step + 1} className="flex flex-1 justify-center gap-1.5">
-          {steps.map((_, i) => <span key={i} className={`h-1 w-7 rounded-full ${i <= step ? "bg-ink" : "bg-raised"}`} />)}
+          {steps.map((_, i) => <span key={i} className={`h-1 rounded-full transition-all duration-300 ${i === step ? "w-10" : "w-5"} ${i <= step ? "bg-ink" : "bg-raised"}`} />)}
         </div>
         <span className="size-11" />
       </header>
-      <main key={step} className="min-h-0 flex-1 overflow-y-auto px-5 pt-5 pb-6">
+      <main key={step} className="anim-step min-h-0 flex-1 overflow-y-auto px-5 pt-5 pb-6">
         <h1 className="text-[26px] leading-tight font-bold">{current.title}</h1>
         {current.body && <p className="mt-2 text-soft">{current.body}</p>}
         <div className="mt-6">{current.view}</div>

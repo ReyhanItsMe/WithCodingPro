@@ -21,7 +21,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost https://api.github.com; worker-src blob:; object-src 'none'; base-uri 'none'",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost https://api.github.com music: http://music.localhost; media-src 'self' blob:; worker-src blob:; object-src 'none'; base-uri 'none'",
       "dangerousDisableAssetCspModification": [
         "style-src"
       ]
@@ -41,6 +41,13 @@
     ],
     "android": {
       "minSdkVersion": 26
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "gstreamer1.0-plugins-good"
+        ]
+      }
     }
   }
 }

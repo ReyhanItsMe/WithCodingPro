@@ -1,4 +1,4 @@
-import { Award, ChevronRight, Flame, Lightbulb, Wrench } from "lucide-react";
+import { Award, ChevronRight, Flame, Lightbulb, Music, Wrench } from "lucide-react";
 import { lessons, projectIdeas, tracks } from "../../content";
 import { Bar, CodeText } from "../components/ui";
 import { t } from "../lib/i18n";
@@ -17,7 +17,7 @@ export function HomeScreen() {
   const unlockedBadges = BADGES.filter((b) => Boolean(s.badges[b.id])).length;
 
   return (
-    <div className="anim-page mx-auto w-full max-w-3xl min-w-0 px-5 pt-6 pb-10 md:px-8">
+    <div className="anim-stagger mx-auto w-full max-w-3xl min-w-0 px-5 pt-6 pb-10 md:px-8">
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="min-w-0 truncate text-[26px] font-bold">{s.name ? t("home.hi", { name: s.name }) : t("home.hi_anon")}</h1>
         <span className="tabular flex flex-none items-center gap-1.5 text-[14px] text-soft">
@@ -105,6 +105,14 @@ export function HomeScreen() {
             <span className="block truncate text-[14.5px] font-semibold">{t("profile.badges")}</span>
             <span className="tabular block truncate text-[12px] text-muted">{unlockedBadges}/{BADGES.length}</span>
           </span>
+        </a>
+        <a href="#/music" onClick={() => playSfx("nav")} className="card col-span-2 flex items-center gap-3 p-3.5">
+          <span className="grid size-10 flex-none place-items-center rounded-lg bg-ok/15 text-ok"><Music size={19} /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[14.5px] font-semibold">{t("music.title")}</span>
+            <span className="block truncate text-[12px] text-muted">{t("music.home_sub")}</span>
+          </span>
+          <ChevronRight size={18} className="flex-none text-muted" />
         </a>
       </section>
     </div>

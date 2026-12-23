@@ -1,3 +1,5 @@
+mod music;
+
 use serde::Serialize;
 use sysinfo::System;
 
@@ -32,7 +34,13 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![device_info])
+        .plugin(music::init())
+        .register_asynchronous_uri_scheme_protocol(music::SCHEME, music::serve)
+        .invoke_handler(tauri::generate_handler![
+            device_info,
+            music::music_pick,
+            music::music_scan
+        ])
         .run(tauri::generate_context!())
         .expect("gagal menjalankan WithCodingPro");
 }

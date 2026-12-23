@@ -1,13 +1,15 @@
-import { Award, ChevronRight, Globe, Lock, Wrench } from "lucide-react";
+import { Award, ChevronRight, Globe, Lock, Music, Pencil, Wrench } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { exerciseById, tracks } from "../../content";
-import { Bar, ModeTag, Page } from "../components/ui";
+import { Bar, CountUp, ModeTag, Page, Slider } from "../components/ui";
 import { t } from "../lib/i18n";
 import { APP_VERSION, canSchedule, checkUpdate, deviceInfo, openLink, saveText, setReminder, type DeviceInfo } from "../lib/native";
+import { pickFolder, setBacksound, setEnabled, setVolume, useMusic } from "../lib/music";
+import { titleOf } from "../lib/playlist";
 import { BADGES, dayKey, levelOf, visibleStreak, type Rarity } from "../lib/progress";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
-import { parseBackup, serialize, useStore } from "../lib/store";
+import { parseBackup, PROFILE_FIELDS, serialize, useStore } from "../lib/store";
 import type { Mode } from "../lib/types";
 
 const RARITY: Record<Rarity, string> = { bronze: "#D6A16B", silver: "#C9C9D2", gold: "#FCD34D", legend: "#C4A7F7" };
@@ -18,17 +20,32 @@ export function ProfileScreen() {
   const level = levelOf(s.xp);
   const all = [...exerciseById.values()].map((e) => e.exercise);
   const unlocked = BADGES.filter((b) => Boolean(s.badges[b.id])).length;
+  const details = PROFILE_FIELDS.filter((k) => k !== "bio" && k !== "dream" && s.profile[k]);
   const facts: [string, number][] = [
     ["profile.xp", s.xp], ["profile.streak", visibleStreak(s.streak, dayKey())], ["profile.longest", s.streak.longest],
     ["profile.freeze", s.streak.freezes], ["profile.exercises", Object.keys(s.exercises).length], ["profile.minutes", Object.values(s.minutes).reduce((a, b) => a + b, 0)],
   ];
   return (
-    <Page title={s.name || t("profile.title")}>
+    <Page title={t("profile.title")}>
+      <section className="mb-7">
+        <div className="flex items-center gap-4">
+          <span aria-hidden className="anim-pop grid size-16 flex-none place-items-center rounded-full border border-line bg-raised font-head text-[26px] font-bold">{(s.name || "W").charAt(0).toUpperCase()}</span>
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-[22px] font-bold">{s.name || t("profile.no_name")}</h2>
+            {s.profile.dream && <p className="truncate text-soft">{t("profile.dream_line", { dream: s.profile.dream })}</p>}
+          </div>
+          <button className="icon-btn border border-raised" aria-label={t("profile.edit")} onClick={() => { playSfx("nav"); go("profile/edit"); }}><Pencil size={18} /></button>
+        </div>
+        {s.profile.bio && <p className="mt-4 break-words whitespace-pre-line text-soft">{s.profile.bio}</p>}
+        {details.length > 0
+          ? <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">{details.map((k) => <div key={k} className="min-w-0"><dt className="text-[13px] text-muted">{t(`profile.field.${k}`)}</dt><dd className="break-words">{k === "birthday" ? longDate(s.profile.birthday) : s.profile[k]}</dd></div>)}</dl>
+          : !s.profile.bio && !s.profile.dream && <button className="btn btn-side mt-4 w-full sm:w-auto" onClick={() => { playSfx("nav"); go("profile/edit"); }}>{t("profile.complete")}</button>}
+      </section>
       <p className="mb-2 flex justify-between gap-3"><span className="font-semibold">{t(`levels.${level.index}`)}</span><span className="tabular text-muted">{t("profile.level", { n: level.index + 1 })}</span></p>
       <Bar value={s.xp - level.floor} max={(level.next ?? s.xp) - level.floor} label={t("profile.level", { n: level.index + 1 })} />
       <p className="tabular mt-2 text-[13px] text-muted">{level.next === null ? t("profile.max") : t("profile.next", { n: level.next - s.xp })}</p>
-      <dl className="mt-7 grid grid-cols-3 gap-y-5 border-y border-raised py-5">
-        {facts.map(([key, value]) => <div key={key} className="flex flex-col-reverse"><dt className="text-[13px] text-muted">{t(key)}</dt><dd className="tabular font-head text-[21px] font-semibold">{value}</dd></div>)}
+      <dl className="anim-stagger mt-7 grid grid-cols-3 gap-y-5 border-y border-raised py-5">
+        {facts.map(([key, value]) => <div key={key} className="flex flex-col-reverse"><dt className="text-[13px] text-muted">{t(key)}</dt><dd className="tabular font-head text-[21px] font-semibold"><CountUp value={value} /></dd></div>)}
       </dl>
       <h2 className="mt-8 mb-3 text-[18px] font-semibold">{t("profile.by_mode")}</h2>
       <ul className="space-y-3">
@@ -59,8 +76,44 @@ export function ProfileScreen() {
   );
 }
 
+const longDate = (day: string) => {
+  const date = new Date(`${day}T00:00:00`);
+  return Number.isNaN(date.getTime()) ? day : date.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+};
+
+function MusicSettings() {
+  const { enabled, folder, tracks, order, current, repeat, volume, problem } = useMusic();
+  const names = new Map(tracks.map((x) => [x.id, x.name]));
+  const ready = tracks.length > 0;
+  return (
+    <Group title={t("settings.music")}>
+      <Row label={t("settings.music_on")} hint={t(ready ? "settings.music_on_hint" : "settings.music_need")}>
+        <Switch label={t("settings.music_on")} on={enabled && ready} disabled={!ready} onChange={(on) => { playSfx("toggle"); setEnabled(on); }} />
+      </Row>
+      <Row label={t("settings.music_folder")} hint={problem === "folder" ? t("music.problem_folder") : folder ? `${folder.label} (${t("music.count", { n: tracks.length })})` : t("music.folder_hint")}>
+        <button className="btn btn-side" onClick={() => { playSfx("click"); void pickFolder(); }}>{t(folder ? "music.change" : "music.pick")}</button>
+      </Row>
+      {ready && (
+        <div className="py-3">
+          <label className="mb-2 block font-medium" htmlFor="backsound">{t("settings.music_song")}</label>
+          <select id="backsound" className="field" value={repeat === "one" && current ? current : ""} onChange={(e) => { playSfx("toggle"); setBacksound(e.target.value || null); }}>
+            <option value="">{t("settings.music_all")}</option>
+            {order.filter((id) => names.has(id)).map((id) => <option key={id} value={id}>{titleOf(names.get(id) ?? "")}</option>)}
+          </select>
+        </div>
+      )}
+      <div className="py-3"><Slider showLabel label={t("settings.music_volume")} value={volume} max={100} text={`${volume}%`} onChange={setVolume} /></div>
+      <button className="flex min-h-14 w-full items-center gap-3 py-3 text-left" onClick={() => { playSfx("nav"); go("music"); }}>
+        <Music size={19} className="text-ok" />
+        <span className="flex-1"><span className="block font-medium">{t("music.title")}</span><span className="block text-[13px] text-muted">{t("music.home_sub")}</span></span>
+        <ChevronRight size={18} className="text-muted" />
+      </button>
+    </Group>
+  );
+}
+
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="mb-8"><h2 className="mb-1 text-[18px] font-semibold">{title}</h2><div className="divide-y divide-raised">{children}</div></section>
+  <section className="anim-reveal mb-8"><h2 className="mb-1 text-[18px] font-semibold">{title}</h2><div className="divide-y divide-raised">{children}</div></section>
 );
 const Row = ({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) => (
   <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3"><div className="min-w-0 flex-1"><p className="font-medium">{label}</p>{hint && <p className="text-[13px] leading-snug text-muted">{hint}</p>}</div>{children}</div>
@@ -129,6 +182,10 @@ export function SettingsScreen() {
         <Row label={t("settings.sfx")} hint={t("settings.sfx_hint")}>
           <Switch label={t("settings.sfx")} on={s.sfx} onChange={(sfx) => { s.set({ sfx }); if (sfx) playSfx("success", true); }} />
         </Row>
+        <div className="py-3">
+          <Slider showLabel label={t("settings.sfx_volume")} value={s.sfxVolume} max={100} text={`${s.sfxVolume}%`} disabled={!s.sfx}
+            onChange={(sfxVolume) => s.set({ sfxVolume })} onDone={() => playSfx("success")} />
+        </div>
         <Row label={t("settings.language")} hint={t("settings.language_hint")}>
           <select
             aria-label={t("settings.language")}
@@ -143,6 +200,8 @@ export function SettingsScreen() {
           <p className="flex items-center gap-2 text-[12.5px] text-muted"><Globe size={14} /> {t("settings.language_soon")}</p>
         </div>
       </Group>
+
+      <MusicSettings />
 
       <Group title={t("settings.editor")}>
         <Row label={t("settings.font")}>

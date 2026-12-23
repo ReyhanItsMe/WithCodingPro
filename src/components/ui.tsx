@@ -1,6 +1,6 @@
 import { ArrowLeft, Check, Copy } from "lucide-react";
 import { highlightCode } from "@lezer/highlight";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { highlighter, LANG_LABEL, parserFor } from "../lib/highlight";
 import { t } from "../lib/i18n";
 import { go } from "../lib/router";
@@ -91,4 +91,56 @@ export function Choice({ on, onClick, title, body, children }: { on: boolean; on
       <span className={`grid size-6 flex-none place-items-center rounded-full border ${on ? "anim-pop border-ink bg-ink text-canvas" : "border-line"}`}>{on && <Check size={15} strokeWidth={3} />}</span>
     </button>
   );
+}
+
+export const Spinner = () => <span aria-hidden className="spinner" />;
+
+/** Kerangka saat bagian aplikasi masih dimuat. */
+export const Loading = () => (
+  <div role="status" aria-label={t("common.loading")} className="loading mx-auto w-full max-w-3xl space-y-4 px-5 pt-7 md:px-8">
+    <span className="skeleton block h-8 w-2/5" /><span className="skeleton block h-36" /><span className="skeleton block h-5 w-4/5" /><span className="skeleton block h-5 w-3/5" />
+  </div>
+);
+
+interface SliderProps {
+  label: string;
+  value: number;
+  max: number;
+  text: string;
+  onChange: (value: number) => void;
+  onDone?: () => void;
+  step?: number;
+  showLabel?: boolean;
+  disabled?: boolean;
+}
+export function Slider({ label, value, max, text, onChange, onDone, step = 1, showLabel = false, disabled = false }: SliderProps) {
+  return (
+    <label className="block">
+      {showLabel && <span className="flex justify-between gap-3"><span className="font-medium">{label}</span><span className="tabular text-soft">{text}</span></span>}
+      <input type="range" className="slider" aria-label={label} aria-valuetext={text} min={0} max={max} step={step} value={Math.min(value, max)} disabled={disabled}
+        style={{ "--fill": `${max > 0 ? Math.min(100, (value / max) * 100) : 0}%` } as CSSProperties}
+        onChange={(e) => onChange(Number(e.target.value))} onPointerUp={onDone} onKeyUp={onDone} />
+    </label>
+  );
+}
+
+/** Angka yang bergerak ke nilai barunya. */
+export function CountUp({ value }: { value: number }) {
+  const [shown, setShown] = useState(0);
+  const from = useRef(0);
+  useEffect(() => {
+    const still = document.documentElement.dataset.animations === "off" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const start = performance.now();
+    const base = from.current;
+    let frame = 0;
+    const tick = (now: number) => {
+      const p = still ? 1 : Math.min(1, Math.max(0, now - start) / 600);
+      from.current = Math.round(base + (value - base) * (1 - (1 - p) ** 3));
+      setShown(from.current);
+      if (p < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return <>{shown}</>;
 }

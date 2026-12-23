@@ -47,7 +47,7 @@
     overscroll-behavior: none;
   }
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
-  button, input { font: inherit; color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
   button { touch-action: manipulation; }
   button:not(:disabled) { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--graphite-50); outline-offset: 2px; }
@@ -83,6 +83,25 @@
   .code-scroll code { display: inline-block; min-width: 100%; white-space: pre; }
   .field { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 8px; background: var(--graphite-900); border: 1px solid var(--graphite-600); font-size: 16px; }
   .field::placeholder { color: var(--graphite-400); }
+  textarea.field { resize: vertical; }
+  .slider { width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; touch-action: pan-y; }
+  .slider:disabled { opacity: 0.4; cursor: default; }
+  .slider::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--graphite-50) var(--fill), var(--graphite-800) var(--fill)); }
+  .slider::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--graphite-50); border: 3px solid var(--graphite-950); box-shadow: 0 0 0 1px var(--graphite-600); }
+  .play-btn { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--graphite-50); color: var(--graphite-950); }
+  .disc { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--graphite-600); background: repeating-radial-gradient(circle, var(--graphite-950) 0 3px, var(--graphite-900) 3px 5px); color: var(--ok); }
+  .song-grip { touch-action: none; cursor: grab; }
+  .song-grip:active { cursor: grabbing; }
+  .equalizer { display: flex; align-items: flex-end; gap: 2px; height: 16px; flex: none; }
+  .equalizer i { width: 3px; height: 30%; border-radius: 2px; background: var(--ok); }
+  .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; flex: none; }
+  .skeleton { border-radius: 8px; background: var(--graphite-900); }
+  .tab { position: relative; }
+  .tab::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--graphite-50); transform: scaleX(0); }
+  .tab.is-on::after { transform: scaleX(1); }
+  summary::-webkit-details-marker { display: none; }
+  summary { list-style: none; }
+  details[open] .chevron { transform: rotate(90deg); }
   .scroll-x { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
   .scroll-x::-webkit-scrollbar { display: none; }
   .tag { font: 600 11.5px/1 var(--font-body); letter-spacing: 0.03em; padding: 5px 8px; border-radius: 999px; }
@@ -222,6 +241,42 @@ html:not([data-animations="off"]) .switch-thumb {
 }
 html:not([data-animations="off"]) details[open] > dl {
   animation: wcp-fade-up 220ms ease both;
+}
+
+@keyframes wcp-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(5px); }
+}
+@keyframes wcp-step-in { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes wcp-panel-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wcp-toast-out { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes wcp-spin { to { transform: rotate(360deg); } }
+@keyframes wcp-equalizer { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+@keyframes wcp-pulse { 50% { opacity: 0.55; } }
+html:not([data-animations="off"]) .anim-shake { animation: wcp-shake 380ms ease both; }
+html:not([data-animations="off"]) .anim-step { animation: wcp-step-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+html:not([data-animations="off"]) .anim-rise { animation: wcp-fade-up 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+html:not([data-animations="off"]) .anim-toast-out { animation: wcp-toast-out 200ms ease both; }
+html:not([data-animations="off"]) .panel { animation: wcp-panel-in 200ms ease both; }
+html:not([data-animations="off"]) .spinner { animation: wcp-spin 700ms linear infinite; }
+html:not([data-animations="off"]) .disc.is-on { animation: wcp-spin 5s linear infinite; }
+html:not([data-animations="off"]) .equalizer.is-on i { animation: wcp-equalizer 900ms ease-in-out infinite; }
+html:not([data-animations="off"]) .equalizer.is-on i:nth-child(2) { animation-delay: -600ms; }
+html:not([data-animations="off"]) .equalizer.is-on i:nth-child(3) { animation-delay: -300ms; }
+html:not([data-animations="off"]) .skeleton { animation: wcp-pulse 1.3s ease-in-out infinite; }
+/* Kerangka baru tampak jika pemuatan terasa, supaya tidak berkedip. */
+html:not([data-animations="off"]) .loading { animation: wcp-panel-in 200ms 150ms ease both; }
+html:not([data-animations="off"]) .song-shift { transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+html:not([data-animations="off"]) .tab::after { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+html:not([data-animations="off"]) .tab, html:not([data-animations="off"]) .nav-item { transition: color 180ms ease, background-color 180ms ease; }
+html:not([data-animations="off"]) .chevron { transition: transform 200ms ease; }
+html:not([data-animations="off"]) .play-btn { transition: transform 150ms ease; }
+html:not([data-animations="off"]) .play-btn:active { transform: scale(0.93); }
+html:not([data-animations="off"]) dialog[open]::backdrop { animation: wcp-panel-in 200ms ease both; }
+/* Bagian materi muncul mengikuti gulir. WebView lama menampilkannya tanpa animasi. */
+@supports (animation-timeline: view()) {
+  html:not([data-animations="off"]) .anim-reveal { animation: wcp-fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70px; }
 }
 
 /* Matikan seluruh animasi & transisi ketika user menonaktifkan animasi di Pengaturan */

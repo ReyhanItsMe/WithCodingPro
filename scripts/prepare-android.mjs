@@ -1,5 +1,5 @@
-// Menyesuaikan proyek hasil `tauri android init`: warna awal gelap dan area aman layar.
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+// Menyesuaikan proyek hasil `tauri android init`: warna awal gelap, area aman layar, dan plugin musik.
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const main = new URL("../src-tauri/gen/android/app/src/main/", import.meta.url);
 
@@ -30,6 +30,8 @@ class MainActivity : TauriActivity() {
 }
 `);
 
+copyFileSync(new URL("../src-tauri/android/MusicPlugin.kt", import.meta.url), new URL("java/com/withcodingpro/app/MusicPlugin.kt", main));
+
 let patched = 0;
 const res = new URL("res/", main);
 for (const dir of readdirSync(res).filter((name) => name.startsWith("values"))) {
@@ -46,4 +48,4 @@ for (const dir of readdirSync(res).filter((name) => name.startsWith("values"))) 
   writeFileSync(file, next);
 }
 if (patched === 0) throw new Error("themes.xml tidak ditemukan; templat Tauri mungkin berubah");
-console.log(`MainActivity dan ${patched} tema disesuaikan.`);
+console.log(`MainActivity, MusicPlugin, dan ${patched} tema disesuaikan.`);

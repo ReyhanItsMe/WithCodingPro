@@ -45,6 +45,8 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
 - **Profil & Achievement (Gamifikasi)**
   - Profil lokal tanpa wajib login/akun cloud.
   - **XP & Level**, **Daily Streak** (+ *Streak Freeze* offline), dan **Badges** dengan 4 tingkat kelangkaan (*Perunggu, Perak, Emas, Legendaris*).
+- **Musik Latar Sendiri**
+  - Pilih folder lagu di perangkat; lagu dibaca langsung tanpa disalin. Ada halaman Musik dengan acak, ulangi, urutan yang bisa diseret, dan volume terpisah dari efek suara.
 - **Mudah Ditambah Bahasa (i18n Berbasis Variabel)**
   - Default **Bahasa Indonesia (`id-ID`)** dengan file kunci variabel JSON/TOML + *fallback* otomatis agar menambah bahasa baru tidak perlu membongkar kode inti.
 - **Tema *Graphite Dark Night* & Kode Berwarna**

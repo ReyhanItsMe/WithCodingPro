@@ -27,7 +27,8 @@
     "not_found": "Halaman ini tidak ditemukan.",
     "go_home": "Ke Beranda",
     "crash": "Halaman ini gagal ditampilkan. Progresmu tetap tersimpan.",
-    "reload": "Muat ulang"
+    "reload": "Muat ulang",
+    "loading": "Memuat"
   },
   "onb": {
     "step": "Langkah {n} dari {total}",
@@ -42,7 +43,7 @@
     "net_why": "Hanya dipakai saat kamu menekan Cek pembaruan.",
     "net_state": "Tanpa dialog izin",
     "file": "Penyimpanan",
-    "file_why": "Kamu memilih sendiri lokasi file saat mengekspor. Aplikasi tidak bisa membuka file lain.",
+    "file_why": "Kamu memilih sendiri lokasi ekspor dan folder lagu. Aplikasi tidak bisa membuka folder lain.",
     "file_state": "Tidak diminta",
     "never": "Kamera, mikrofon, lokasi, dan kontak tidak pernah diminta.",
     "intro_title": "Belajar dengan memperbaiki kode",
@@ -250,7 +251,33 @@
     "badges": "Lencana",
     "see_all": "Detail",
     "locked": "Belum terbuka",
-    "by_mode": "Latihan selesai"
+    "by_mode": "Latihan selesai",
+    "edit": "Ubah profil",
+    "optional": "Semua kolom boleh dikosongkan. Data ini hanya disimpan di perangkatmu.",
+    "save": "Simpan profil",
+    "complete": "Lengkapi profil",
+    "no_name": "Belum ada nama",
+    "dream_line": "Ingin menjadi {dream}",
+    "field": {
+      "name": "Nama",
+      "bio": "Deskripsi",
+      "dream": "Cita-cita",
+      "birthday": "Tanggal lahir",
+      "city": "Kota",
+      "job": "Kegiatan saat ini",
+      "school": "Sekolah, kampus, atau tempat kerja",
+      "hobby": "Hobi",
+      "contact": "Kontak atau tautan"
+    },
+    "ph": {
+      "bio": "Ceritakan sedikit tentang dirimu",
+      "dream": "Contoh: Pengembang aplikasi",
+      "city": "Contoh: Bandung",
+      "job": "Contoh: Pelajar",
+      "school": "Contoh: SMK Negeri 4",
+      "hobby": "Contoh: Musik, gim",
+      "contact": "Contoh: github.com/namamu"
+    }
   },
   "ach": {
     "title": "Pencapaian",
@@ -356,10 +383,56 @@
     "device": "Perangkat",
     "intro": "Ulangi pengenalan",
     "privacy": "Progres disimpan di perangkat ini. Tidak ada pelacakan.",
-    "saved": "Tersimpan."
+    "saved": "Tersimpan.",
+    "sfx_volume": "Volume efek suara",
+    "music": "Lagu latar",
+    "music_on": "Putar lagu latar",
+    "music_on_hint": "Mulai otomatis setiap aplikasi dibuka.",
+    "music_need": "Pilih folder berisi lagu terlebih dahulu.",
+    "music_folder": "Folder lagu",
+    "music_song": "Lagu yang diputar",
+    "music_all": "Semua lagu bergiliran",
+    "music_volume": "Volume lagu latar"
   },
   "reminder": {
     "title": "Waktunya belajar",
     "body": "Satu latihan singkat cukup untuk menjaga streak."
+  },
+  "boot": {
+    "fonts": "Menyiapkan tampilan",
+    "lessons": "Memuat materi",
+    "editor": "Menyiapkan editor",
+    "music": "Memeriksa folder lagu",
+    "ready": "Siap",
+    "failed": "Aplikasi gagal dimuat. Progresmu tetap tersimpan."
+  },
+  "music": {
+    "title": "Musik",
+    "home_sub": "Putar lagu dari perangkatmu sambil belajar",
+    "idle": "Belum ada lagu diputar",
+    "mode_all": "Berurutan",
+    "mode_shuffle": "Acak",
+    "mode_one": "Diulang sebagai lagu latar",
+    "seek": "Posisi lagu",
+    "play": "Putar",
+    "pause": "Jeda",
+    "prev": "Lagu sebelumnya",
+    "next": "Lagu berikutnya",
+    "shuffle": "Acak lagu",
+    "repeat_one": "Ulangi lagu ini",
+    "rescan": "Muat ulang folder",
+    "no_folder": "Belum ada folder",
+    "folder_hint": "Lagu dibaca langsung dari folder ini, tidak disalin.",
+    "count": "{n} lagu",
+    "scanning": "Membaca folder",
+    "pick": "Pilih folder",
+    "change": "Ganti",
+    "empty": "Tidak ada file MP3, M4A, OGG, atau WAV di folder ini.",
+    "web_repick": "Di browser, folder perlu dipilih lagi setiap halaman dibuka.",
+    "order_hint": "Seret pegangan di kiri untuk mengubah urutan.",
+    "order_shuffle": "Mode acak aktif, jadi urutan ini dilewati.",
+    "move": "Pindahkan {title}",
+    "problem_folder": "Folder tidak bisa dibuka. Pastikan foldernya masih ada, atau pilih lagi.",
+    "problem_file": "Lagu ini tidak bisa diputar. File mungkin rusak atau formatnya tidak didukung perangkat."
   }
 }

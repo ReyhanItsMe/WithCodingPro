@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.3` (Target desktop difokuskan ke Windows & Linux; status disesuaikan dengan kode) |
+| **Versi Dokumen** | `1.0.4` (Tambah musik latar, layar pembuka, dan data profil opsional) |
 | **Tanggal** | 23 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -239,6 +239,7 @@ Setiap topik/bahasa memiliki struktur konsisten:
 Agar pengguna merasa dihargai selama belajar:
 - **Profil Lokal (Tanpa Wajib Akun/Login)**:
   - Nama panggilan, avatar/bingkai lokal, bio/tujuan belajar, mode perangkat, dan track utama.
+  - Data diri opsional: deskripsi, cita-cita, tanggal lahir, kota, kegiatan, sekolah/tempat kerja, hobi, dan kontak. Tidak ada kolom wajib.
   - Statistik: Total XP, Level & Gelar (mis. *Pemula* → *Penjelajah Kode* → *Perakit Proyek* → *Pemecah Bug* → *Arsitek*), Total Jam Belajar, Jumlah Latihan Selesai per Mode (Isi/Ganti/Hapus/Fix), Jumlah Proyek Selesai, serta *Current & Longest Streak*.
 - **Achievement / Lencana (Badges)** dengan 4 tingkat kelangkaan (*Perunggu, Perak, Emas, Legendaris*):
   - *Langkah Pertama*: Selesaikan materi pertama.
@@ -267,6 +268,17 @@ Sebagai pelengkap ide awal agar WithCodingPro makin kuat dan unik:
 7. **Pengingat Istirahat Mata (20-20-20)**: Timer ringan opsional agar sesi belajar Dark Night tetap sehat untuk mata.
 8. **Content Pack Modular**: Materi inti terbundel ringan di app; modul lanjut (mis. AI lanjutan, Game Dev, atau bahasa baru) bisa diunduh terpisah dari GitHub Releases saat online.
 9. **Skema Kontribusi Materi Terbuka**: Karena source & rilis berada di GitHub, struktur JSON/Markdown yang rapi membuka peluang kontributor komunitas menyumbang materi atau terjemahan lewat Pull Request.
+
+---
+
+### 7.6 Musik Latar, Suara, & Layar Pembuka
+
+- **Folder lagu**: pengguna memilih folder di Pengaturan atau halaman Musik (mis. `0/Music`). Lagu (`mp3`, `m4a`, `ogg`, `wav`) dibaca langsung dari folder itu dan tidak pernah disalin. Android memakai pemilih folder sistem, jadi tidak perlu izin penyimpanan.
+- **Halaman Musik**: putar/jeda, lagu sebelum/berikutnya, acak, ulangi, geser posisi lagu, dan ubah urutan dengan seret.
+- **Lagu latar**: pilih satu lagu yang diulang atau seluruh daftar; dapat mulai otomatis saat aplikasi dibuka.
+- **Volume** lagu latar dan efek suara diatur terpisah dengan slider.
+- **Layar pembuka**: logo, "WithCodingPro", "by Prixma Studio", dan progres pemuatan di semua platform.
+- Folder dan urutan lagu tidak ikut `.wcpbackup` karena berbeda di setiap perangkat.
 
 ---
 

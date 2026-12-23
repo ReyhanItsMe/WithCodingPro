@@ -12,6 +12,8 @@ export type SfxKind =
   | "achievement";
 
 let ctx: AudioContext | null = null;
+/** 1 = volume 50% di Pengaturan. */
+let loudness = 1;
 
 function audioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -41,7 +43,7 @@ function tone(
   osc.frequency.setValueAtTime(freq, start);
   if (endFreq !== undefined) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), start + duration);
   gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.linearRampToValueAtTime(gainPeak, start + 0.012);
+  gain.gain.linearRampToValueAtTime(Math.max(0.0001, gainPeak * loudness), start + 0.012);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
   osc.connect(gain);
   gain.connect(ac.destination);
@@ -51,7 +53,9 @@ function tone(
 
 /** Efek suara ringan berbasis Web Audio API (100% offline, tanpa file audio). */
 export function playSfx(kind: SfxKind, force = false): void {
-  if (!force && !useStore.getState().sfx) return;
+  const { sfx, sfxVolume } = useStore.getState();
+  if ((!force && !sfx) || sfxVolume === 0) return;
+  loudness = sfxVolume / 50;
   const ac = audioContext();
   if (!ac) return;
   const t = ac.currentTime;

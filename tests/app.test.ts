@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { lessonById, lessons, projectIdeas, projects, tools, tracks } from "../content";
 import { t } from "../src/lib/i18n";
 import { compareVersions } from "../src/lib/native";
+import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
 import { BADGES, exerciseXp, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
 import { buildProgram, evaluate, type runJs } from "../src/lib/runner";
 import { computeBadgeFacts, initial, parseBackup, serialize, useStore } from "../src/lib/store";
@@ -127,6 +128,8 @@ describe("cadangan dan versi", () => {
     delete legacy.data.animations;
     delete legacy.data.sfx;
     delete legacy.data.language;
+    delete legacy.data.sfxVolume;
+    delete legacy.data.profile;
     const restored = parseBackup(JSON.stringify(legacy));
     expect(restored).toEqual(initial);
   });
@@ -135,10 +138,35 @@ describe("cadangan dan versi", () => {
     expect(parseBackup('{"app":"Lain","schema":1,"data":{}}')).toBeNull();
     expect(parseBackup(serialize({ ...initial, xp: "banyak" as never }))).toBeNull();
     expect(parseBackup(serialize({ ...initial, streak: {} as never }))).toBeNull();
+    expect(parseBackup(serialize({ ...initial, profile: { ...initial.profile, bio: 5 as never } }))).toBeNull();
   });
   it("membandingkan versi secara numerik", () => {
     expect(compareVersions("v0.10.0", "0.9.9")).toBeGreaterThan(0);
     expect(compareVersions("v0.1.0", "0.1.0")).toBe(0);
+  });
+});
+
+describe("daftar lagu", () => {
+  const track = (id: string) => ({ id, name: `${id}.mp3` });
+  it("mempertahankan urutan buatan pengguna saat folder berubah", () => {
+    expect(mergeOrder(["c", "hilang", "a"], [track("a"), track("b10"), track("b2"), track("c")])).toEqual(["c", "a", "b2", "b10"]);
+  });
+  it("memindahkan lagu ke atas dan ke bawah", () => {
+    expect(moveItem(["a", "b", "c"], 0, 2)).toEqual(["b", "c", "a"]);
+    expect(moveItem(["a", "b", "c"], 2, 0)).toEqual(["c", "a", "b"]);
+  });
+  it("mengacak tanpa pengulangan dan berputar di ujung daftar", () => {
+    const queue = shuffleFrom(["a", "b", "c", "d"], "c");
+    expect(queue[0]).toBe("c");
+    expect([...queue].sort()).toEqual(["a", "b", "c", "d"]);
+    expect(step(["a", "b"], "b", 1)).toBe("a");
+    expect(step(["a", "b"], "a", -1)).toBe("b");
+    expect(step([], null, 1)).toBeNull();
+  });
+  it("merapikan judul dan waktu", () => {
+    expect(titleOf("Lagu_Senja.v2.mp3")).toBe("Lagu Senja.v2");
+    expect(clock(125.9)).toBe("2:05");
+    expect(clock(Number.NaN)).toBe("0:00");
   });
 });
 

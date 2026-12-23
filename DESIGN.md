@@ -276,7 +276,9 @@ export const withCodingProHighlight = HighlightStyle.define([
 
 ### 7.3 Motion & Umpan Balik
 - Transisi cepat & tenang: `150ms cubic-bezier(0.2, 0.8, 0.2, 1)`.
-- Tidak ada animasi berat yang menguras baterai HP.
+- Tidak ada animasi berat yang menguras baterai HP: gerak hanya memakai `transform` dan `opacity`.
+- Perpindahan halaman, kartu yang muncul saat digulir, panel, tab, jawaban benar/salah, angka statistik, dan status memuat memakai kelas animasi di `src/styles.css`.
+- Sakelar **Animasi** di Pengaturan mematikan semuanya.
 - Wajib menghormati preferensi sistem `prefers-reduced-motion: reduce`.
 - Saat *achievement* terbuka: *toast card* elegan berbingkai warna tingkat kelangkaan (tanpa popup penuh yang mengganggu ritme coding).
 

@@ -9,9 +9,23 @@ export interface Done {
   xp: number;
   clean: boolean;
 }
+/** Data diri. Semua opsional, string kosong berarti tidak diisi. */
+export interface Profile {
+  bio: string;
+  dream: string;
+  birthday: string;
+  city: string;
+  job: string;
+  school: string;
+  hobby: string;
+  contact: string;
+}
+export const PROFILE_FIELDS = ["bio", "dream", "birthday", "city", "job", "school", "hobby", "contact"] as const satisfies readonly (keyof Profile)[];
+
 export interface Data {
   onboarded: boolean;
   name: string;
+  profile: Profile;
   device: DeviceMode;
   tracks: string[];
   goal: number;
@@ -19,6 +33,7 @@ export interface Data {
   ligatures: boolean;
   animations: boolean;
   sfx: boolean;
+  sfxVolume: number;
   language: string;
   reminder: boolean;
   xp: number;
@@ -44,8 +59,10 @@ interface Actions {
 }
 
 export const initial: Data = {
-  onboarded: false, name: "", device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false,
-  animations: true, sfx: true, language: "id-ID", reminder: false,
+  onboarded: false, name: "",
+  profile: { bio: "", dream: "", birthday: "", city: "", job: "", school: "", hobby: "", contact: "" },
+  device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false,
+  animations: true, sfx: true, sfxVolume: 50, language: "id-ID", reminder: false,
   xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 },
   lessons: {}, exercises: {}, projects: {}, bookmarks: [], badges: {}, minutes: {}, offlineLesson: false,
 };
@@ -87,7 +104,7 @@ export const addMissedBadgeXp = <T extends Pick<Data, "xp" | "badges">>(data: T)
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 /** Versi data tersimpan dan file cadangan. */
 const SCHEMA = 2;
-const OPTIONAL_PREFS = new Set(["animations", "sfx", "language"]);
+const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile"]);
 
 /** Memeriksa isi backup sebelum menimpa progres. */
 export function parseBackup(raw: string): Data | null {
@@ -106,11 +123,13 @@ export function parseBackup(raw: string): Data | null {
     }
     const merged = { ...initial, ...data } as Data;
     const { current, longest, lastDay, freezes } = merged.streak;
-    if (![merged.xp, merged.goal, merged.fontSize, current, longest, freezes].every((n) => Number.isFinite(n) && n >= 0)) return null;
+    if (![merged.xp, merged.goal, merged.fontSize, merged.sfxVolume, current, longest, freezes].every((n) => Number.isFinite(n) && n >= 0)) return null;
     if (lastDay !== null && !/^\d{4}-\d{2}-\d{2}$/.test(lastDay)) return null;
     if (!["mobile", "desktop", "both"].includes(merged.device)) return null;
     if (Object.values(merged.projects).some((p) => !isRecord(p) || typeof p.code !== "string" || typeof p.step !== "number")) return null;
     if (Object.values(merged.exercises).some((e) => !isRecord(e))) return null;
+    merged.profile = { ...initial.profile, ...merged.profile };
+    if (Object.values(merged.profile).some((v) => typeof v !== "string")) return null;
     const restored = dataOf(merged);
     return file.schema === 1 ? addMissedBadgeXp(restored) : restored;
   } catch {
