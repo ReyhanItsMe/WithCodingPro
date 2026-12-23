@@ -2,7 +2,7 @@
 
 > **Belajar coding jadi aktif, ringan, offline-first, dan nyaman di mata — di HP maupun Desktop.**
 
-![Status](https://img.shields.io/badge/status-fase%200%20(pengembangan)-3E3E45?style=flat-square&labelColor=0E0E10)
+![Status](https://img.shields.io/badge/status-fase%201%20(pengembangan)-3E3E45?style=flat-square&labelColor=0E0E10)
 ![Version](https://img.shields.io/badge/version-v0.1.0--draft%20(MMP)-C9C9D2?style=flat-square&labelColor=0E0E10)
 ![Rust](https://img.shields.io/badge/Rust-1.100.1-FDBA74?style=flat-square&labelColor=0E0E10&logo=rust&logoColor=FDBA74)
 ![Tauri](https://img.shields.io/badge/Tauri-v2.13.1-67E8F9?style=flat-square&labelColor=0E0E10&logo=tauri&logoColor=67E8F9)
@@ -63,7 +63,7 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
 | **Build Tool & Styling** | **Vite `8.4.x`** + **Tailwind CSS v4** |
 | **Tipografi** | **Google Fonts** (`Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono`) — di-bundle offline |
 | **Code Editor** | **CodeMirror 6** (ringan & ramah layar sentuh) |
-| **Database Lokal** | **SQLite** (offline storage progres, profil, & pencarian cepat) |
+| **Database Lokal** | **SQLite** (target Fase 1; `v0.1.0` masih memakai `localStorage`) |
 | **CI/CD & Rilis** | **GitHub Actions** & **GitHub Releases** (skema versi **MMP**) |
 
 ---
@@ -87,7 +87,6 @@ Build otomatis melalui **GitHub Actions** ditargetkan menghasilkan installer unt
 | **Android** | **32-bit (`armeabi-v7a`)** & **64-bit (`arm64-v8a`)** | `.apk` (terpisah per ABI) & opsi `.aab` |
 | **Windows** | `x86_64` *(opsi `ARM64`)* | `.exe` (NSIS), `.msi` |
 | **Linux** | `x86_64` *(opsi `ARM64`)* | `.AppImage`, `.deb`, `.rpm` |
-| **macOS** | Universal (`aarch64` + `x86_64`) | `.dmg`, `.app.tar.gz` |
 | **iOS** *(Tahap Lanjut)* | `aarch64-apple-ios` | `.ipa` (memerlukan signing Apple Developer) |
 
 **Spesifikasi Perangkat yang Disarankan (Mobile):**
@@ -103,7 +102,7 @@ WithCodingPro menggunakan **MMP (`MAJOR.MINOR.PATCH`)** / *Semantic Versioning* 
 - **MINOR**: penambahan fitur, track belajar, mode latihan, atau bahasa baru.
 - **PATCH**: perbaikan bug, typo materi, optimasi performa, dan patch keamanan.
 
-Setiap rilis di **GitHub Releases** menyertakan artefak platform, `SHA256SUMS.txt`, *changelog*, serta metadata pembaruan untuk desktop (`tauri-plugin-updater`) dan Android (pemilihan otomatis APK 32-bit atau 64-bit).
+Setiap rilis di **GitHub Releases** menyertakan artefak platform, `SHA256SUMS.txt`, dan *changelog*. Pembaruan dicek manual dari menu Pengaturan; updater desktop otomatis (`tauri-plugin-updater`) dan pemilihan APK otomatis sesuai arsitektur masih direncanakan.
 
 ---
 
@@ -111,7 +110,7 @@ Setiap rilis di **GitHub Releases** menyertakan artefak platform, `SHA256SUMS.tx
 
 - [x] Perencanaan produk & spesifikasi arsitektur (**[PRD.md](./PRD.md)**)
 - [x] Sistem desain **Graphite Dark Night**, tipografi Google Fonts, & *syntax highlighting* (**[DESIGN.md](./DESIGN.md)**)
-- [ ] **Fase 0 (`v0.1.0`)**: Setup Tauri v2 + Rust + React 19 + Vite 8, tema, kerangka i18n, & workflow GitHub Actions multi-platform.
+- [x] **Fase 0 (`v0.1.0`)**: Setup Tauri v2 + Rust + React 19 + Vite 8, tema, kerangka i18n, & workflow GitHub Actions (Android, Windows, Linux).
 - [ ] **Fase 1 (`v1.0.0`)**: MVP lengkap (onboarding, tracks inti, latihan *Isi/Ganti/Hapus/Fix*, troubleshooting, proyek pertama, profil & achievement, offline SQLite, cek update GitHub Release, & backup `.wcpbackup`).
 - [ ] **Fase 2 (`v1.1.0+`)**: Track AI/Fullstack/Systems/DevOps, *Parsons Problem*, kamus/cheat sheet offline, *spaced repetition*, & *Content Pack* modular.
 - [ ] **Fase 3 (`v2.0.0`)**: Impor *Language Pack* komunitas, build iOS (`.ipa`), tema tambahan (*OLED Midnight* / *Warm Night*).
@@ -120,7 +119,7 @@ Setiap rilis di **GitHub Releases** menyertakan artefak platform, `SHA256SUMS.tx
 
 ## Status Repositori
 
-Aplikasi sudah berjalan pada **Fase 0 (`v0.1.0`)** dengan track **Web Dasar**, **Frontend**, dan **Backend**. Progres saat ini disimpan di `localStorage`; penyimpanan SQLite dan updater desktop otomatis masih direncanakan. Belum ada rilis resmi di GitHub Releases.
+Fondasi **Fase 0 (`v0.1.0`)** selesai dan **Fase 1** dalam pengembangan. Aplikasi sudah berjalan dengan track **Web Dasar**, **Frontend**, dan **Backend**. Progres saat ini disimpan di `localStorage`; penyimpanan SQLite dan updater desktop otomatis masih direncanakan. Belum ada rilis resmi di GitHub Releases.
 
 Pengembangan memerlukan **Node.js 24** (lihat `.nvmrc`): `npm ci`, `npm run dev`, `npm test`, `npm run build`.
 

@@ -3,14 +3,14 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.2` (Sinkron dengan DESIGN.md — Palet Graphite Dark Night) |
+| **Versi Dokumen** | `1.0.3` (Target desktop difokuskan ke Windows & Linux; status disesuaikan dengan kode) |
 | **Tanggal** | 23 Desember 2026 |
-| **Platform Target** | Android (32-bit & 64-bit), iOS, Windows, Linux, macOS |
+| **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
 | **Bahasa Default** | Bahasa Indonesia (`id-ID`) dengan sistem i18n berbasis variabel |
 | **Skema Versi** | MMP (`MAJOR.MINOR.PATCH` / Semantic Versioning) |
 | **Repositori & CI/CD** | GitHub (`ReyhanItsMe/WithCodingPro`) + GitHub Actions + GitHub Releases |
-| **Status** | Draft — Siap Direview & Diteruskan ke Tahap Arsitektur/Prototype |
+| **Status** | Fase 0 (`v0.1.0`) berjalan; Fase 1 dalam pengembangan. Belum ada rilis resmi |
 
 ---
 
@@ -18,7 +18,7 @@
 
 **WithCodingPro** adalah aplikasi belajar pemrograman lintas perangkat (*cross-platform*) yang dirancang **ringan, cepat, offline-first, dan interaktif**. Berbeda dari aplikasi belajar coding yang hanya menyajikan teks untuk dibaca, WithCodingPro mengajak pengguna **langsung mempraktikkan kode** dengan cara mengisi bagian kosong, mengganti logika, menghapus kode berlebih/bug, memperbaiki error, hingga membangun proyek pertama secara bertahap.
 
-Aplikasi ini dibangun di atas **Rust** sebagai inti performa dan keamanan serta **Tauri v2** sebagai jembatan ke antarmuka pengguna dan sistem operasi, lalu dikompilasi dan didistribusikan secara otomatis melalui **GitHub Actions** ke berbagai format installer (`.apk` 32-bit & 64-bit, `.exe`, `.msi`, `.AppImage`, `.deb`, `.dmg`, dan opsi `.ipa`). Seluruh antarmuka memakai tema default **Dark Night** agar nyaman digunakan dalam sesi belajar panjang.
+Aplikasi ini dibangun di atas **Rust** sebagai inti performa dan keamanan serta **Tauri v2** sebagai jembatan ke antarmuka pengguna dan sistem operasi, lalu dikompilasi dan didistribusikan secara otomatis melalui **GitHub Actions** ke berbagai format installer (`.apk` 32-bit & 64-bit, `.exe`, `.msi`, `.AppImage`, `.deb`, dan `.rpm`). Seluruh antarmuka memakai tema default **Dark Night** agar nyaman digunakan dalam sesi belajar panjang.
 
 ---
 
@@ -46,7 +46,7 @@ Aplikasi ini dibangun di atas **Rust** sebagai inti performa dan keamanan serta 
 | :--- | :--- | :--- | :--- |
 | **Pemula Total (Pelajar/Mahasiswa)** | Baru mulai mengenal coding, lebih nyaman membaca Bahasa Indonesia. | HP Android (4 GB RAM, 64 GB+) | Penjelasan sederhana, latihan interaktif yang ramah layar sentuh, mode offline, dan panduan proyek pertama. |
 | **Pembelajar Mandiri (Self-Taught)** | Pindah jalur ke dunia tech (Web/App/AI) dan belajar malam hari. | HP + Laptop | Sinkronisasi alur belajar lintas perangkat, tema Dark Night, troubleshooting error, dan peta jalur (*roadmap*) jelas. |
-| **Developer Pemula yang Naik Level** | Sudah tahu dasar satu bahasa, ingin eksplor bidang lain (Backend/Rust/AI). | Desktop (Windows/Linux/macOS) | Sortir materi berdasarkan level, tantangan *debugging/refactor*, sandbox cepat, dan cheat sheet offline. |
+| **Developer Pemula yang Naik Level** | Sudah tahu dasar satu bahasa, ingin eksplor bidang lain (Backend/Rust/AI). | Desktop (Windows/Linux) | Sortir materi berdasarkan level, tantangan *debugging/refactor*, sandbox cepat, dan cheat sheet offline. |
 
 ---
 
@@ -54,10 +54,10 @@ Aplikasi ini dibangun di atas **Rust** sebagai inti performa dan keamanan serta 
 
 ### 4.1 Spesifikasi Perangkat Pengguna
 
-| Kategori | Android (Mobile) | Desktop (Windows / Linux / macOS) |
+| Kategori | Android (Mobile) | Desktop (Windows / Linux) |
 | :--- | :--- | :--- |
 | **Arsitektur Wajib** | **32-bit (`armeabi-v7a` / `armv7`)** & **64-bit (`arm64-v8a` / `aarch64`)** | `x86_64` (wajib); `ARM64` (direkomendasikan) |
-| **OS Minimum** | Android 8.0+ (API 26) *(perlu verifikasi WebView sistem terbaru)* | Windows 10/11 (WebView2), Linux (glibc 2.35+ / WebKitGTK 4.1), macOS 12+ |
+| **OS Minimum** | Android 8.0+ (API 26) *(perlu verifikasi WebView sistem terbaru)* | Windows 10/11 (WebView2), Linux (glibc 2.35+ / WebKitGTK 4.1) |
 | **RAM Minimum** | 3 GB (mode baca + latihan ringan) | 4 GB |
 | **RAM Disarankan** | **4 GB ke atas** (lancar untuk belajar & proyek pertama) | **8 GB ke atas** (nyaman bila membuka IDE/compiler eksternal) |
 | **Penyimpanan Disarankan** | **64 GB ke atas** (ruang lega untuk app, cache proyek, & tools tambahan) | **64 GB ruang bebas+** (total disk lebih besar untuk SDK/proyek) |
@@ -86,8 +86,8 @@ Sesuai kebutuhan penggunaan versi stabil terbaru yang aman untuk produksi (bukan
 | **Build Tool** | **Vite `8.4.x`** *(wajib versi patch aman ≥ `8.3.7` / `8.4.x` terkait mitigasi CVE-2026-140097)* | Cepat, unified bundler berbasis Rolldown. |
 | **Styling** | **Tailwind CSS v4** + CSS Design Tokens (`variables`) | Ringan, konsisten untuk tema Dark Night & responsivitas. |
 | **Code Editor** | **CodeMirror 6** *(wrapper React ringan)* | Jauh lebih ringan dan ramah layar sentuh dibanding Monaco Editor. |
-| **Storage Lokal** | **SQLite** (`tauri-plugin-sql` / `rusqlite`) + file JSON/TOML | Cepat untuk progres, profil, achievement, bookmark, & pencarian offline. |
-| **Updater** | `tauri-plugin-updater` (desktop) + Rust HTTP checker ke GitHub Releases API (Android) | Aman, mendukung verifikasi signature & pilihan arsitektur 32/64-bit. |
+| **Storage Lokal** | **SQLite** (`tauri-plugin-sql` / `rusqlite`) + file JSON/TOML | Cepat untuk progres, profil, achievement, bookmark, & pencarian offline. *(Target Fase 1; `v0.1.0` masih memakai `localStorage`.)* |
+| **Updater** | `tauri-plugin-updater` (desktop) + Rust HTTP checker ke GitHub Releases API (Android) | Aman, mendukung verifikasi signature & pilihan arsitektur 32/64-bit. *(Updater desktop belum terpasang; `v0.1.0` hanya cek versi manual lewat GitHub Releases API.)* |
 | **Plugin Tauri Inti** | `fs`, `dialog`, `notification`, `os`, `store`, `http`, `opener`, `clipboard-manager` | Akses native terkendali dengan izin (*capabilities*) ketat. |
 
 ### 5.1 Diagram Arsitektur Sistem
@@ -116,7 +116,7 @@ flowchart TB
     end
 
     subgraph External["Eksternal (Opsional / Online)"]
-        M["GitHub Releases (APK/EXE/MSI/AppImage/DMG + JSON + Signature)"]
+        M["GitHub Releases (APK/EXE/MSI/AppImage/DEB/RPM + JSON + Signature)"]
         N["WebView Sandbox / Worker (HTML/CSS/JS Preview)"]
         O["External Tools Guide (Termux / VS Code / Git)"]
     end
@@ -383,7 +383,6 @@ Satu *source of truth* (mis. tag Git / skrip rilis) menyinkronkan versi ke:
 | **Android (Opsional Play Store)** | `armv7` + `aarch64` | `ubuntu-latest` | `WithCodingPro-vX.Y.Z-android.aab` |
 | **Windows** | `x86_64-pc-windows-msvc` *(opsi `aarch64`)* | `windows-latest` | `.exe` (NSIS installer), `.msi` |
 | **Linux** | `x86_64-unknown-linux-gnu` *(opsi `aarch64`)* | `ubuntu-22.04` *(kompatibilitas glibc)* | `.AppImage`, `.deb`, `.rpm` |
-| **macOS** | `universal` (`aarch64` + `x86_64`) | `macos-latest` | `.dmg`, `.app.tar.gz` |
 | **iOS (Tahap Lanjut)** | `aarch64-apple-ios` | `macos-latest` | `.ipa` *(membutuhkan Apple Developer Signing)* |
 
 ### 11.2 Alur Kerja Workflow GitHub Actions
@@ -392,7 +391,7 @@ Satu *source of truth* (mis. tag Git / skrip rilis) menyinkronkan versi ke:
 flowchart TD
     Push["Push / Pull Request ke main"] --> CI["CI Check Workflow\n- cargo clippy & cargo test\n- Frontend build & typecheck\n- Validasi skema materi & kunci i18n\n- Audit keamanan dependency"]
     Tag["Push Tag vMAJOR.MINOR.PATCH"] --> Prep["Release Prep\nValidasi format MMP & sinkronisasi versi"]
-    Prep --> Desktop["Desktop Matrix (tauri-action)\nWindows (.exe/.msi) | Linux (.AppImage/.deb/.rpm) | macOS (.dmg)"]
+    Prep --> Desktop["Desktop Matrix (tauri-action)\nWindows (.exe/.msi) | Linux (.AppImage/.deb/.rpm)"]
     Prep --> Android["Android Build Job\nNDK + Java + Rust targets\n(armv7 + aarch64, --split-per-abi)"]
     Prep --> IOS["iOS Build Job (Opsional v1.x)\nSigning & Export .ipa"]
     Desktop --> Rel["GitHub Release\nUpload artefak + SHA256SUMS.txt + latest.json + changelog"]
@@ -453,7 +452,7 @@ Contoh skema 1 soal latihan interaktif (`content/id-ID/exercises/js-loop-fix-01.
 
 | Fase | Target Versi | Ruang Lingkup Utama |
 | :--- | :--- | :--- |
-| **Fase 0 — Fondasi** | `v0.1.0` | Setup repo Tauri `2.13.x` + Rust + React `19.3.x` + Vite 8, token tema *Dark Night*, kerangka i18n `id-ID`, CI & GitHub Actions Android (`armv7`/`aarch64`) + Windows/Linux/macOS. |
+| **Fase 0 — Fondasi** | `v0.1.0` | Setup repo Tauri `2.13.x` + Rust + React `19.3.x` + Vite 8, token tema *Dark Night*, kerangka i18n `id-ID`, CI & GitHub Actions Android (`armv7`/`aarch64`) + Windows/Linux. |
 | **Fase 1 — MVP Inti** | `v1.0.0` | Onboarding lengkap (izin, intro, pilih perangkat & track), sortir/filter materi, 3 track inti (*Frontend/Web*, *Backend*, *App dasar*), 4 mode latihan inti (*Isi, Ganti, Hapus, Fix*), Troubleshooting dasar, 1 Proyek Pertama per track, Profil + XP + Streak + Achievement dasar, offline SQLite, cek update GitHub Release, & *backup* `.wcpbackup`. |
 | **Fase 2 — Pengayaan** | `v1.1.0` – `v1.3.0` | Tambah track *AI/Data*, *Fullstack*, *Systems (Rust)*, *DevOps/Git*; mode *Parsons Problem*, *Predict Output*, *Code Review Mini*; Kamus/Cheat Sheet offline; Spaced Repetition; Snippet Vault; ekspor Sertifikat PNG; Content Pack modular. |
 | **Fase 3 — Ekosistem** | `v2.0.0` | Paket bahasa tambahan (`en-US`, bahasa daerah/lainnya) lewat impor pack, build iOS (`.ipa` bertanda tangan), integrasi toolchain lokal opsional yang lebih dalam, portal kontribusi materi komunitas di GitHub, dan tema opsional tambahan (*OLED Midnight* / *Warm Night*). |
@@ -481,7 +480,8 @@ Walaupun aplikasi bersifat *offline-first* tanpa pelacakan diam-diam, kualitas p
 | WebView sistem Android lama tidak mendukung CSS/JS baru | Tampilan rusak di HP jadul | Atur target transpile Vite kompatibel, hindari fitur CSS eksperimental tanpa fallback, uji di emulator API rendah & 32-bit. |
 | Perubahan API/security vulnerability pada dependency | Crash atau celah keamanan | Aktifkan Dependabot/Renovate, kunci `Cargo.lock` & lockfile JS, jalankan audit (`cargo audit` / `npm audit`) di CI. |
 | Kehilangan progres karena aplikasi offline & HP hilang | User kecewa | Sediakan pengingat & fitur ekspor 1-klik `.wcpbackup` yang mudah disimpan ke Drive/SD Card. |
-| Biaya / keterbatasan signing Apple (iOS/macOS) | Rilis macOS/iOS muncul peringatan OS | Rilis awal fokus Android/Windows/Linux; siapkan dokumentasi Gatekeeper/SmartScreen & tambahkan signing sertifikat saat Apple Developer Account siap. |
+| Installer Windows belum ditandatangani | Muncul peringatan SmartScreen saat instalasi | Siapkan dokumentasi SmartScreen & tambahkan sertifikat *code signing* bila sudah tersedia. |
+| Biaya / keterbatasan signing Apple (iOS) | Build iOS tidak bisa didistribusikan | Rilis fokus Android/Windows/Linux; iOS dikerjakan saat Apple Developer Account siap. |
 
 ---
 
@@ -490,5 +490,6 @@ Walaupun aplikasi bersifat *offline-first* tanpa pelacakan diam-diam, kualitas p
 1. **Pilihan Frontend Final**: **Diputuskan — React `19.3.1` + TypeScript** (dengan optimasi *code-splitting* agar tetap ringan di HP RAM 4 GB).
 2. **Target Prioritas MVP `v1.0.0`**: Track mana saja yang ingin ditulis materinya terlebih dahulu (mis. *Frontend/Web*, *Backend*, *Python/AI*)?
 3. **Distribusi Lisensi & Kode Sumber**: Apakah repositori `WithCodingPro` akan bersifat **Open Source** (mis. MIT / Apache-2.0) sehingga komunitas bisa menyumbang materi/bahasa, atau **Private/Closed Source**?
-4. **Penamaan Rilis & Signing**: Apakah sudah memiliki Android Keystore dan rencana nama package final (mis. `com.withcodingpro.app`)?
+4. **Penamaan Rilis & Signing**: **Diputuskan — package `com.withcodingpro.app`**, APK ditandatangani dengan keystore dari GitHub Secrets.
 5. **Prioritas iOS**: Apakah `.ipa` iOS wajib di `v1.0.0`, atau masuk ke fase setelah Android + Desktop stabil?
+6. **Platform Desktop**: **Diputuskan — Windows & Linux**. macOS tidak lagi menjadi target build.
