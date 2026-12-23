@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.7` (Materi HTML lengkap: 26 materi dalam 7 bab) |
+| **Versi Dokumen** | `1.0.8` (Materi CSS lengkap: 43 materi dalam 9 bab) |
 | **Tanggal** | 23 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -190,7 +190,7 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 - Filter multi-kriteria: **Bidang**, **Bahasa Pemrograman**, **Tingkat Kesulitan** (*Pemula / Menengah / Mahir*), **Tipe Konten** (*Pengenalan / Teori / Latihan / Troubleshooting / Proyek*), **Status** (*Belum Mulai / Sedang Dipelajari / Selesai / Di-bookmark*), **Estimasi Waktu** (< 10 mnt, 10–30 mnt, > 30 mnt), dan **Kecocokan Perangkat** (*Ramah HP / Lebih Nyaman di Desktop*).
 - Urutan (*Sort*): Rekomendasi Jalur, Urutan Kurikulum, Terbaru, Paling Singkat, atau Paling Banyak Latihan.
 - **Kategori**: halaman Materi menampilkan kategori (*HTML, CSS, JavaScript, JavaScript Lanjutan, Backend*). Setiap kategori punya halaman sendiri berisi banner, progres, dan daftar materinya.
-- **Bab**: materi satu kategori bisa dibagi dalam bab (`chapter`). HTML berisi 26 materi dalam 7 bab, dari pengenalan sampai HTML5, semantik, dan kamus tag. Tiap contoh menampilkan hasilnya, penjelasan per tag dan atribut, serta sumber bacaan.
+- **Bab**: materi satu kategori bisa dibagi dalam bab (`chapter`). HTML berisi 26 materi dalam 7 bab, dari pengenalan sampai HTML5, semantik, dan kamus tag. Tiap contoh menampilkan hasilnya, penjelasan per tag dan atribut, serta sumber bacaan. CSS berisi 43 materi dalam 9 bab, dari selector sampai variabel, media query, animasi, dan CSS modern. Contoh responsif bisa dilihat dalam beberapa lebar layar, dan contoh animasi bisa diputar ulang.
 - Pencarian instan offline (teks penuh lewat SQLite FTS5).
 
 ---

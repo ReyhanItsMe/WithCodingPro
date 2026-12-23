@@ -2,12 +2,11 @@ import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbul
 import { useRef } from "react";
 import { NotFound } from "../App";
 import { categories, lessonById, lessons, tracks } from "../../content";
-import { Preview } from "../components/Preview";
+import { Demo } from "../components/Preview";
 import { CodeBlock, ModeTag, Page, Rich, TopBar } from "../components/ui";
 import { categoryOf, countActiveFilters, findLessons, useFilterStore } from "../lib/filters";
 import { t } from "../lib/i18n";
 import { openLink } from "../lib/native";
-import { previewDoc } from "../lib/preview";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
@@ -93,9 +92,9 @@ function BlockView({ block }: { block: Block }) {
     case "code": return <CodeBlock code={block.code} lang={block.lang} />;
     case "demo": return (
       <div className="min-w-0 space-y-2">
+        {block.css && <CodeBlock code={block.css} lang="css" />}
         <CodeBlock code={block.code} lang="html" />
-        <p className="text-[13px] font-semibold text-muted">{t("lesson.result")}</p>
-        <Preview doc={previewDoc(block.code)} fit />
+        <Demo code={block.code} css={block.css} widths={block.widths} />
       </div>
     );
     case "parts": return (

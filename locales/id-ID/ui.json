@@ -148,7 +148,8 @@
     "next_hint": "Berikutnya: {title}",
     "all_hint": "Semua materi sudah dituntaskan!",
     "result": "Hasilnya",
-    "sources": "Sumber bacaan"
+    "sources": "Sumber bacaan",
+    "replay": "Putar ulang"
   },
   "mode": {
     "fill_blank": "Isi",
@@ -488,7 +489,7 @@
     },
     "css": {
       "name": "CSS",
-      "about": "Warna, jarak, dan tampilan halaman."
+      "about": "Dari aturan pertama sampai CSS modern: tata letak, variabel, media query, dan animasi."
     },
     "javascript": {
       "name": "JavaScript",

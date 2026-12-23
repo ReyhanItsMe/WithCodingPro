@@ -127,6 +127,8 @@ export async function evaluate(
   const js = lang === "javascript" ? await run(code, exprs) : undefined;
   const doc = lang === "html" ? new DOMParser().parseFromString(code, "text/html") : undefined;
   const rules = lang === "css" ? cssRules(code) : [];
+  // Komentar CSS tidak boleh dihitung sebagai jawaban.
+  const plain = lang === "css" ? code.replace(/\/\*[\s\S]*?\*\//g, " ") : code;
   const broken = Boolean(js?.error || js?.timedOut);
   let exprIndex = 0;
 
@@ -152,7 +154,7 @@ export async function evaluate(
         return { label: check.label, ok: value !== undefined && check.values.includes(value), detail: value };
       }
       case "source":
-        return { label: check.label, ok: new RegExp(check.pattern).test(code) !== Boolean(check.absent) };
+        return { label: check.label, ok: new RegExp(check.pattern, lang === "css" ? "i" : "").test(plain) !== Boolean(check.absent) };
     }
   });
   return {

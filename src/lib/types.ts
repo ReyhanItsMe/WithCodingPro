@@ -30,8 +30,8 @@ export type Block =
   | { t: "p"; text: string }
   | { t: "h"; text: string }
   | { t: "code"; lang: Lang; code: string }
-  /** HTML yang langsung ditampilkan hasilnya. */
-  | { t: "demo"; code: string }
+  /** HTML, bisa dengan CSS, yang langsung ditampilkan hasilnya. `widths` adalah pilihan lebar layar dalam piksel. */
+  | { t: "demo"; code: string; css?: string; widths?: number[] }
   /** Potongan kode dan penjelasannya. */
   | { t: "parts"; items: [string, string][] }
   | { t: "list"; items: string[]; ordered?: boolean }

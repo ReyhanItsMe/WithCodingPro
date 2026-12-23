@@ -66,10 +66,10 @@ describe("materi", () => {
     expect((await evaluate(x.checks, x.lang, x.starter, runInVm)).passed).toBe(false);
     expect(x.mark.every((n) => n <= x.starter.split("\n").length)).toBe(true);
   });
-  it("materi HTML lengkap dan contohnya tidak salah tulis", () => {
-    const html = lessonsIn(categories[0]);
-    expect(html.length).toBeGreaterThanOrEqual(24);
-    for (const l of html) {
+  it.each([[0, 24], [1, 38]])("materi kategori %i lengkap dan contohnya tidak salah tulis", (index, least) => {
+    const found = lessonsIn(categories[index]);
+    expect(found.length).toBeGreaterThanOrEqual(least);
+    for (const l of found) {
       expect(l.chapter, l.id).toBeTruthy();
       expect(l.exercises.length, l.id).toBeGreaterThan(0);
       const texts = l.blocks.flatMap((b) => ("text" in b ? [b.text] : b.t === "parts" ? b.items.map((x) => x[1]) : b.t === "list" ? b.items : b.t === "compare" ? [b.why] : []));

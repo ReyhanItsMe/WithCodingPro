@@ -1,7 +1,7 @@
-import { Info, X } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
+import { Info, RotateCcw, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { t } from "../lib/i18n";
-import { previewClick } from "../lib/preview";
+import { previewClick, previewDoc } from "../lib/preview";
 import { playSfx } from "../lib/sfx";
 
 /**
@@ -11,17 +11,41 @@ import { playSfx } from "../lib/sfx";
 const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent);
 const SANDBOX = webkit ? "allow-same-origin allow-scripts" : "allow-same-origin";
 
-export function Preview({ doc, fit = false }: { doc: string; fit?: boolean }) {
+/** Contoh di materi. Layar yang lebih lebar dari kolom baca diperkecil supaya tetap terlihat utuh. */
+export function Demo({ code, css, widths }: { code: string; css?: string; widths?: number[] }) {
+  const [width, setWidth] = useState(widths?.[0]);
+  const [run, setRun] = useState(0);
+  const moves = /animation|@starting-style/.test(css ?? "");
+  return (
+    <div className="min-w-0 space-y-2">
+      <div className="flex min-h-10 flex-wrap items-center gap-2">
+        <p className="mr-auto text-[13px] font-semibold text-muted">{t("lesson.result")}</p>
+        {widths?.map((w) => (
+          <button key={w} aria-pressed={w === width} onClick={() => { playSfx("click"); setWidth(w); }} className={`tabular min-h-10 rounded-lg border px-3 text-[13px] ${w === width ? "border-ink text-ink" : "border-line text-muted"}`}>{w}px</button>
+        ))}
+        {moves && <button onClick={() => { playSfx("click"); setRun((n) => n + 1); }} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line px-3 text-[13px] text-soft"><RotateCcw size={14} />{t("lesson.replay")}</button>}
+      </div>
+      <Preview key={run} doc={previewDoc(code, css)} fit width={width} />
+    </div>
+  );
+}
+
+export function Preview({ doc, fit = false, width }: { doc: string; fit?: boolean; width?: number }) {
+  const box = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [room, setRoom] = useState(0);
+  const scale = width && room ? Math.min(1, room / width) : 1;
   /** Tinggi mengikuti isi, supaya contoh di materi tidak perlu digulir di dalam kotak. */
   const [height, setHeight] = useState<number>();
   const [notice, setNotice] = useState<{ text: string; n: number } | null>(null);
   const count = useRef(0);
-  const attach = useCallback((frame: HTMLIFrameElement) => {
-    const inner = frame.contentDocument;
+  const attach = useCallback((target: HTMLIFrameElement) => {
+    const inner = target.contentDocument;
     if (!inner) return;
     if (fit) {
       const measure = () => setHeight(Math.min(860, Math.max(inner.querySelector("[popover]") ? 180 : 56, Math.ceil(inner.documentElement.getBoundingClientRect().height))));
       measure();
+      if (width) requestAnimationFrame(measure);
       inner.addEventListener("toggle", measure, true);
     }
     const handle = (event: Event) => {
@@ -32,10 +56,21 @@ export function Preview({ doc, fit = false }: { doc: string; fit?: boolean }) {
     };
     inner.addEventListener("click", handle);
     inner.addEventListener("submit", (event) => { event.preventDefault(); setNotice({ text: t("preview.form"), n: ++count.current }); });
-  }, [fit]);
+  }, [fit, width]);
+  useEffect(() => {
+    if (!width || !box.current) return;
+    const watch = new ResizeObserver(([entry]) => setRoom(entry.contentRect.width));
+    watch.observe(box.current);
+    return () => watch.disconnect();
+  }, [width]);
+  useEffect(() => {
+    // Lebar berubah, jadi susunan dan tinggi isinya ikut berubah.
+    const inner = frame.current?.contentDocument?.documentElement;
+    if (width && inner?.clientWidth) setHeight(Math.min(860, Math.max(56, Math.ceil(inner.getBoundingClientRect().height))));
+  }, [width]);
   return (
-    <div className="relative overflow-hidden rounded-lg border border-raised bg-ink">
-      <iframe sandbox={SANDBOX} title={t("practice.preview")} srcDoc={doc} onLoad={(e) => { setNotice(null); attach(e.currentTarget); }} style={height ? { height } : undefined} className="block h-64 w-full" />
+    <div ref={box} style={width && height ? { height: height * scale + 2 } : undefined} className="relative overflow-hidden rounded-lg border border-raised bg-ink">
+      <iframe sandbox={SANDBOX} title={t("practice.preview")} srcDoc={doc} onLoad={(e) => { setNotice(null); attach(e.currentTarget); }} ref={frame} style={{ height, ...(width ? { width, transform: `scale(${scale})`, transformOrigin: "0 0", marginInline: scale === 1 ? "auto" : undefined } : {}) }} className={`block h-64 ${width ? "max-w-none" : "w-full"}`} />
       {notice && (
         <div key={notice.n} role="status" className="anim-rise absolute inset-x-2 bottom-2 flex items-start gap-3 rounded-xl border border-line bg-surface py-2 pr-1 pl-3.5 text-ink shadow-lg">
           <Info size={18} className="mt-3 flex-none text-info" />

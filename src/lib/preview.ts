@@ -39,7 +39,7 @@ export function previewDoc(body: string, css = ""): string {
     if (el.matches("img, input[type=image]") && !/^data:image\//i.test(el.getAttribute("src") ?? "")) el.setAttribute("src", placeholder(el.getAttribute("alt") || t("preview.image")));
   });
   const base = doc.createElement("style");
-  base.textContent = "body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#0E0E10;background:#F2F2F5}img{max-width:100%;height:auto}::-webkit-scrollbar{display:none}";
+  base.textContent = "body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#0E0E10;background:#F2F2F5}img{max-width:100%;height:auto}::-webkit-scrollbar{display:none}@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}";
   const own = doc.createElement("style");
   own.textContent = css.replace(/<\/style/gi, "");
   doc.head.prepend(base);
