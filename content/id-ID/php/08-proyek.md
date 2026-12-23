@@ -1,5 +1,223 @@
-# Mulai dari sini
-## php-dasar | PHP dari nol | Sintaks, formulir, rute, dan data yang aman. | 30 | php-tutorial,php-types,php-strings,php-arrays,php-functions,php-match,php-escape,php-server,php-filter,php-versions
+# Proyek dan rangkuman
+## php-proyek | Proyek: buku tamu | Formulir, pemeriksaan, sesi, CSRF, dan berkas JSON. | 18 | forms,sessions,escape,jsonencode,flock
+Sekarang semuanya digabung. Buku tamu ini bisa menerima pesan, menolak isian yang salah, menampilkan yang terbaru, dan aman dari XSS dan CSRF. Datanya disimpan di berkas JSON, jadi tidak butuh database.
+### Susunan folder
+```text
+buku-tamu/
+├── public/
+│   └── index.php
+├── src/
+│   ├── BukuTamu.php
+│   └── bantu.php
+└── data/            dibuat otomatis
+```
+### Langkah 1: menyimpan dan membaca
+Isi `src/BukuTamu.php`:
+```php
+<?php
+declare(strict_types=1);
+
+final class BukuTamu
+{
+    public function __construct(private string $file)
+    {
+    }
+
+    /** @return list<array{nama: string, isi: string, waktu: string}> */
+    public function semua(): array
+    {
+        if (!is_file($this->file)) return [];
+
+        return array_reverse(json_decode(file_get_contents($this->file), true, flags: JSON_THROW_ON_ERROR));
+    }
+
+    public function tambah(string $nama, string $isi, DateTimeImmutable $waktu): void
+    {
+        if (!is_dir(dirname($this->file))) mkdir(dirname($this->file), 0775, true);
+
+        $buka = fopen($this->file, "c+");
+        flock($buka, LOCK_EX);
+        $pesan = json_decode(stream_get_contents($buka) ?: "[]", true, flags: JSON_THROW_ON_ERROR);
+        $pesan[] = ["nama" => $nama, "isi" => $isi, "waktu" => $waktu->format(DATE_ATOM)];
+
+        rewind($buka);
+        ftruncate($buka, 0);
+        fwrite($buka, json_encode($pesan, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        fclose($buka);
+    }
+}
+
+$buku = new BukuTamu(sys_get_temp_dir() . "/tamu/pesan.json");
+$buku->tambah("Rani", "Kopinya enak!", new DateTimeImmutable("2026-12-23 09:00"));
+$buku->tambah("Budi", "Tempatnya nyaman", new DateTimeImmutable("2026-12-23 10:00"));
+
+foreach ($buku->semua() as $p) echo "{$p['nama']}: {$p['isi']}\n";
+```
+```out
+Budi: Tempatnya nyaman
+Rani: Kopinya enak!
+```
+1. Letak berkas dikirim dari luar, jadi kelasnya bisa diuji dengan berkas sementara.
+2. `flock` menjaga supaya dua tamu yang mengirim bersamaan tidak saling menimpa.
+3. `semua()` membalik urutannya supaya yang terbaru di atas.
+Lima baris terakhir hanya untuk mencoba. Hapus dari `BukuTamu.php` setelah berhasil.
+### Langkah 2: fungsi bantu
+Isi `src/bantu.php`:
+```php
+<?php
+declare(strict_types=1);
+
+function e(string $teks): string
+{
+    return htmlspecialchars($teks, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
+}
+
+/** @return array{0: array{nama: string, isi: string}, 1: array<string, string>} */
+function periksa(array $isian): array
+{
+    $ambil = fn(string $kunci) => is_string($isian[$kunci] ?? null) ? trim($isian[$kunci]) : "";
+    $data = ["nama" => $ambil("nama"), "isi" => $ambil("isi")];
+    $galat = [];
+
+    if ($data["nama"] === "") $galat["nama"] = "Nama wajib diisi.";
+    elseif (mb_strlen($data["nama"]) > 40) $galat["nama"] = "Nama paling panjang 40 huruf.";
+
+    if (mb_strlen($data["isi"]) < 3) $galat["isi"] = "Pesan minimal 3 huruf.";
+    elseif (mb_strlen($data["isi"]) > 300) $galat["isi"] = "Pesan paling panjang 300 huruf.";
+
+    return [$data, $galat];
+}
+
+[$data, $galat] = periksa(["nama" => " Sari ", "isi" => "Halo semua"]);
+echo $data["nama"], ", galat: ", count($galat), "\n";
+
+[, $galat] = periksa(["nama" => ["aneh"], "isi" => "a"]);
+echo implode(" ", $galat), "\n";
+```
+```out
+Sari, galat: 0
+Nama wajib diisi. Pesan minimal 3 huruf.
+```
+Tes kedua mengirim **array** sebagai nama. Itu bisa dilakukan siapa saja dengan menulis `nama[]` di formulir. Tanpa `is_string`, `trim` akan gagal dan halaman menjadi error 500.
+### Langkah 3: halaman
+Isi `public/index.php`:
+```php
+<?php
+declare(strict_types=1);
+
+require __DIR__ . "/../src/BukuTamu.php";
+require __DIR__ . "/../src/bantu.php";
+
+date_default_timezone_set("Asia/Jakarta");
+session_start(["cookie_httponly" => true, "cookie_samesite" => "Lax", "use_strict_mode" => true]);
+$_SESSION["csrf"] ??= bin2hex(random_bytes(32));
+
+$buku = new BukuTamu(__DIR__ . "/../data/pesan.json");
+$data = ["nama" => "", "isi" => ""];
+$galat = [];
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $token = $_POST["csrf"] ?? "";
+    if (!is_string($token) || !hash_equals($_SESSION["csrf"], $token)) {
+        http_response_code(403);
+        exit("Sesi berakhir. Muat ulang halaman.");
+    }
+
+    [$data, $galat] = periksa($_POST);
+    if (!$galat) {
+        $buku->tambah($data["nama"], $data["isi"], new DateTimeImmutable());
+        $_SESSION["pesan"] = "Terima kasih, pesanmu tersimpan.";
+        header("Location: /", true, 303);
+        exit;
+    }
+    http_response_code(422);
+}
+
+$kilat = $_SESSION["pesan"] ?? null;
+unset($_SESSION["pesan"]);
+?>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buku tamu</title>
+  <style>
+    body { max-width: 36rem; margin: 0 auto; padding: 1.5rem; font: 1rem/1.6 system-ui, sans-serif; }
+    input, textarea { display: block; width: 100%; box-sizing: border-box; padding: .6rem; font: inherit; }
+    label { display: block; margin-top: 1rem; }
+    button { margin-top: 1rem; padding: .7rem 1.2rem; font: inherit; }
+    .galat { color: #b91c1c; }
+    article { border-top: 1px solid #ddd; padding: .75rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Buku tamu</h1>
+  <?php if ($kilat): ?><p role="status"><?= e($kilat) ?></p><?php endif; ?>
+
+  <form method="post">
+    <input type="hidden" name="csrf" value="<?= e($_SESSION["csrf"]) ?>">
+
+    <label for="nama">Nama</label>
+    <input id="nama" name="nama" maxlength="40" required value="<?= e($data["nama"]) ?>">
+    <?php if (isset($galat["nama"])): ?><p class="galat"><?= e($galat["nama"]) ?></p><?php endif; ?>
+
+    <label for="isi">Pesan</label>
+    <textarea id="isi" name="isi" rows="3" maxlength="300" required><?= e($data["isi"]) ?></textarea>
+    <?php if (isset($galat["isi"])): ?><p class="galat"><?= e($galat["isi"]) ?></p><?php endif; ?>
+
+    <button>Kirim</button>
+  </form>
+
+  <?php foreach ($buku->semua() as $p): ?>
+    <article>
+      <strong><?= e($p["nama"]) ?></strong>
+      <small><?= (new DateTimeImmutable($p["waktu"]))->format("d/m/Y H:i") ?></small>
+      <p><?= nl2br(e($p["isi"])) ?></p>
+    </article>
+  <?php endforeach; ?>
+</body>
+</html>
+```
+: $_SESSION["csrf"] ??= … :: Token dibuat sekali untuk setiap pengunjung.
+: 303 lalu exit :: Memuat ulang halaman tidak mengirim pesan dua kali.
+: 422 :: Memberi tahu browser bahwa isiannya ditolak.
+: nl2br(e(…)) :: Amankan dulu, baru ubah baris baru menjadi `<br>`. Kalau dibalik, `<br>`-nya ikut diamankan.
+### Langkah 4: menjalankan
+```bash
+php -S localhost:8000 -t public
+```
+Buka `http://localhost:8000`, lalu coba:
+- Kirim pesan biasa.
+- Kirim `<b>tebal</b>`. Harus tampil sebagai tulisan, bukan huruf tebal.
+- Kosongkan nama. Pesan kesalahan muncul dan isian lain tidak hilang.
+- Muat ulang setelah mengirim. Pesannya tidak boleh menjadi dua.
+### Mengembangkannya
+1. Tambahkan pemilik yang bisa masuk dan menghapus pesan.
+2. Batasi satu pesan per menit untuk setiap sesi.
+3. Tampilkan 10 pesan per halaman dengan `array_slice`.
+4. Pindahkan datanya ke MySQL. Caranya ada di kategori **Database dengan PHP**.
+?? php-proyek-aman | perbaiki | Urutan yang salah | 30
+Tulisan `<br>` muncul di layar. Perbaiki urutan pengamannya.
+```start
+<p><?= e(nl2br($pesan["isi"])) ?></p>
+```
+```solve
+<p><?= nl2br(e($pesan["isi"])) ?></p>
+```
+~ <?= nl2br( e( $pesan["isi"] ) ) ?> :: Diamankan dulu, baru diberi baris baru
+* Yang di dalam kurung dikerjakan lebih dulu.
+?? php-proyek-terbaru | tulis | Tiga pesan terbaru | 30
+`$semua` berisi pesan dari yang lama ke yang baru. Isi `$terbaru` dengan 3 pesan terbaru, yang paling baru di depan. Pakai `array_reverse` dan `array_slice`.
+```solve
+<?php
+
+$terbaru = array_slice(array_reverse($semua), 0, 3);
+```
+~ $terbaru = array_slice( array_reverse( $semua ), 0, 3 ); :: Dibalik lalu diambil tiga
+* Balik dulu, lalu ambil dari depan.
+## php-dasar | Rangkuman PHP | Semua yang penting dalam satu halaman, untuk mengulang. | 20 | intro,types,strings,arrays,functions,match,escape,webserver,filtervar,versions
+Pakai halaman ini untuk mengulang atau mencari contoh dengan cepat. Penjelasan lengkapnya ada di bab sebelumnya.
 **PHP** berjalan di server. Pengunjung tidak pernah melihat kodenya, hanya hasilnya. Hampir semua layanan hosting mendukungnya, dan Laravel serta WordPress dibuat dengan PHP.
 1. Browser meminta `menu.php`.
 2. Server menjalankan kode PHP di dalamnya.
@@ -273,7 +491,7 @@ Gagal: Pembagi tidak boleh 0
 ```
 Saat belajar, tampilkan semua kesalahan. Di situs sungguhan, atur `display_errors=0` dan catat ke file, karena pesan kesalahan bisa membocorkan alamat file dan isi database.
 ### Composer
-**Composer** adalah pengelola paket PHP, seperti npm. `composer require nama/paket` memasang paket, dan `require "vendor/autoload.php";` memuat semuanya. Laravel dipasang lewat Composer.
+**Composer** adalah pengelola paket PHP. `composer require nama/paket` memasang paket, dan `require "vendor/autoload.php";` memuat semuanya. Laravel dipasang lewat Composer.
 ### Kata sandi
 ```php
 <?php

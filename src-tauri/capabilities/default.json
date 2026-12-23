@@ -1050,6 +1050,378 @@
         },
         {
           "url": "https://doc.rust-lang.org/book/ch11-01-writing-tests.html"
+        },
+        {
+          "url": "https://www.php.net/manual/en/introduction.php"
+        },
+        {
+          "url": "https://www.php.net/releases/8.6/en.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/install.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/reserved.variables.server.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/configuration.file.php"
+        },
+        {
+          "url": "https://getcomposer.org/doc/01-basic-usage.md"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.basic-syntax.phptags.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.echo.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.basic-syntax.comments.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.error-handling.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.var-dump.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.variables.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.constants.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.types.type-juggling.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/ref.math.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.operators.arithmetic.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.number-format.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.random-int.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/ref.mbstring.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/ref.strings.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.explode.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.sprintf.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.str-contains.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.operators.comparison.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.operators.logical.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/control-structures.if.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/control-structures.alternative-syntax.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/control-structures.switch.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/control-structures.foreach.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/control-structures.for.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/control-structures.while.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.isset.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.array-key-exists.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.array-map.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.array-filter.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.array-reduce.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.array-find.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.array-column.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/array.sorting.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.usort.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.array-slice.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.list.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/functions.arguments.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/functions.returning-values.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.variables.scope.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/functions.anonymous.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/functions.arrow.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/functions.first_class_callable_syntax.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.include.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.require.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.constants.magic.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.variables.superglobals.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.header.php"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+        },
+        {
+          "url": "https://www.php.net/manual/en/tutorial.forms.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/reserved.variables.post.php"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data"
+        },
+        {
+          "url": "https://www.php.net/manual/en/filter.constants.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.ctype-digit.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.hash-equals.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/book.session.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.setcookie.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/features.session.security.management.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.password-hash.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/faq.passwords.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.session-regenerate-id.php"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://www.php.net/manual/en/features.file-upload.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.move-uploaded-file.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/class.finfo.php"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.preg-match.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.json-encode.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/wrappers.php.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.file-get-contents.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.file-put-contents.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.fputcsv.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.flock.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/ref.filesystem.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.json-decode.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/class.jsonexception.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/class.datetimeimmutable.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/datetime.format.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/timezones.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/class.intldateformatter.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pcre.pattern.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.preg-replace.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.decon.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.visibility.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.properties.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.static.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.property-hooks.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.cloning.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.inheritance.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.interfaces.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.abstract.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.traits.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.enumerations.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.enumerations.backed.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.error-handling.throwable.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/class.errorexception.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.set-error-handler.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.namespaces.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.autoload.php"
+        },
+        {
+          "url": "https://www.php-fig.org/psr/psr-4/"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.generators.overview.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.generators.syntax.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/book.curl.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/book.stream.php"
+        },
+        {
+          "url": "https://docs.guzzlephp.org/en/stable/"
+        },
+        {
+          "url": "https://phpunit.de/documentation.html"
+        },
+        {
+          "url": "https://docs.phpunit.de/en/13.0/writing-tests-for-phpunit.html"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.assert.php"
+        },
+        {
+          "url": "https://www.php-fig.org/per/coding-style/"
+        },
+        {
+          "url": "https://phpstan.org/user-guide/getting-started"
+        },
+        {
+          "url": "https://cs.symfony.com/"
+        },
+        {
+          "url": "https://www.php.net/manual/en/book.opcache.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/install.fpm.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/ini.core.php"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/PHP_Configuration_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://www.php.net/releases/8.4/en.php"
+        },
+        {
+          "url": "https://www.php.net/releases/8.5/en.php"
         }
       ]
     }

@@ -1,7 +1,8 @@
-import { ArrowRight, Check, Circle, Lightbulb, Wrench } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Circle, Lightbulb, Wrench } from "lucide-react";
 import { useState } from "react";
-import { lessonById, projectIdeas, tracks } from "../../content";
+import { categories, lessonById, projectIdeas, tracks } from "../../content";
 import { Bar, Rich, TopBar } from "../components/ui";
+import { categoryOf } from "../lib/filters";
 import { t } from "../lib/i18n";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
@@ -44,6 +45,8 @@ export function ProjectsScreen() {
               const missing = idea.prerequisites.filter((id) => !doneLessons[id]);
               const isReady = missing.length === 0;
               const guidedState = idea.guidedProjectId ? savedProjects[idea.guidedProjectId] : undefined;
+              const needed = idea.prerequisites.flatMap((id) => lessonById.get(id) ?? []);
+              const groups = categories.map((c) => ({ ...c, needed: needed.filter((l) => categoryOf(l) === c) })).filter((g) => g.needed.length > 0);
               const trackName = tracks.find((tr) => tr.id === idea.track)?.name ?? idea.track;
 
               return (
@@ -66,29 +69,39 @@ export function ProjectsScreen() {
                       <span className="tabular text-muted">{t("projects.prereq_count", { done: mastered.length, total: idea.prerequisites.length })}</span>
                     </div>
                     <Bar value={mastered.length} max={idea.prerequisites.length} label={idea.title} color={isReady ? "bg-ok" : "bg-warn"} />
-                    <ul className="space-y-1.5 pt-1">
-                      {idea.prerequisites.map((lessonId) => {
-                        const lesson = lessonById.get(lessonId);
-                        if (!lesson) return null;
-                        const ok = Boolean(doneLessons[lessonId]);
+                    <div className="space-y-1.5 pt-1">
+                      {groups.map((group) => {
+                        const got = group.needed.filter((l) => doneLessons[l.id]).length;
+                        const all = got === group.needed.length;
                         return (
-                          <li key={lessonId}>
-                            <button
-                              onClick={() => { playSfx("nav"); go(`lesson/${lessonId}`); }}
-                              className="flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-raised bg-editor px-3 py-2 text-left text-[13.5px]"
-                            >
-                              {ok
-                                ? <Check size={16} className="flex-none text-ok" />
-                                : <Circle size={15} className="flex-none text-warn" />}
-                              <span className={`min-w-0 flex-1 ${ok ? "text-soft" : "font-medium text-ink"}`}>{lesson.title}</span>
-                              <span className={`flex-none text-[12px] ${ok ? "text-ok" : "text-info"}`}>
-                                {ok ? t("projects.mastered") : t("projects.learn_first")}
+                          <details key={group.id} className="group overflow-hidden rounded-lg border border-raised bg-editor">
+                            <summary onClick={() => playSfx("click")} className="flex min-h-12 cursor-pointer list-none items-center gap-2.5 px-3 py-2 [&::-webkit-details-marker]:hidden">
+                              {all ? <Check size={16} className="flex-none text-ok" /> : <Circle size={15} className="flex-none text-warn" />}
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-[14px] font-semibold">{group.name}</span>
+                                <span className="line-clamp-2 text-[12.5px] text-muted group-open:hidden">{group.needed.map((l) => l.title).join(", ")}</span>
                               </span>
-                            </button>
-                          </li>
+                              <span className={`tabular flex-none text-[12.5px] ${all ? "text-ok" : "text-muted"}`}>{got}/{group.needed.length}</span>
+                              <ChevronDown size={16} className="flex-none text-muted transition-transform group-open:rotate-180" />
+                            </summary>
+                            <ul className="border-t border-raised">
+                              {group.needed.map((lesson) => {
+                                const ok = Boolean(doneLessons[lesson.id]);
+                                return (
+                                  <li key={lesson.id}>
+                                    <button onClick={() => { playSfx("nav"); go(`lesson/${lesson.id}`); }} className="flex min-h-11 w-full items-center gap-2.5 px-3 py-2 text-left text-[13.5px]">
+                                      {ok ? <Check size={16} className="flex-none text-ok" /> : <Circle size={15} className="flex-none text-warn" />}
+                                      <span className={`min-w-0 flex-1 ${ok ? "text-soft" : "font-medium text-ink"}`}>{lesson.title}</span>
+                                      <span className={`flex-none text-[12px] ${ok ? "text-ok" : "text-info"}`}>{t(ok ? "projects.mastered" : "projects.learn_first")}</span>
+                                    </button>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </details>
                         );
                       })}
-                    </ul>
+                    </div>
                   </div>
 
                   {/* Fitur yang disarankan */}

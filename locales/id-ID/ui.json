@@ -210,14 +210,14 @@
     "prev": "Langkah sebelumnya"
   },
   "projects": {
-    "title": "Ide Proyek Pertamamu",
+    "title": "Ide Proyek",
     "hero_title": "Pilih proyek sesuai kesiapanmu",
     "hero_body": "{ready} dari {total} ide sudah siap dikerjakan sekarang.",
     "ready": "Siap dibuat",
     "prereq_title": "Yang harus dikuasai",
-    "prereq_count": "{done}/{total} selesai",
+    "prereq_count": "{done}/{total} materi",
     "mastered": "Dikuasai",
-    "learn_first": "Pelajari →",
+    "learn_first": "Pelajari",
     "features_title": "Fitur yang bisa dibuat",
     "go_missing": "Pelajari: {title}",
     "start_guided": "Mulai proyek terpandu",
