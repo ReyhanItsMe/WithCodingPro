@@ -10,7 +10,7 @@ import type { Category } from "../lib/types";
 
 /** Banner 8:3. Kategori tanpa gambar memakai judul dengan gaya serupa. */
 export function Banner({ category, className = "" }: { category: Category; className?: string }) {
-  if (category.banner) return <img src={category.banner} alt="" width={1280} height={480} decoding="async" className={`block aspect-[8/3] w-full object-cover ${className}`} />;
+  if (category.banner) return <img src={category.banner} alt="" width={1280} height={480} decoding="async" loading="lazy" className={`block aspect-[8/3] w-full object-cover ${className}`} />;
   return (
     <div aria-hidden className={`banner-plain flex aspect-[8/3] w-full flex-col justify-center overflow-hidden ${className}`}>
       <span className="font-head font-bold italic">{t("category.learn")}</span>
@@ -28,7 +28,7 @@ export function CategoryCard({ category, className = "" }: { category: Category;
       <Banner category={category} />
       <div className="px-4 pt-3 pb-4">
         <p className="mb-2 flex items-baseline justify-between gap-3">
-          <span className="min-w-0 truncate font-semibold">{category.name}</span>
+          <span className="min-w-0 font-semibold leading-snug break-words">{category.name}</span>
           <span className="tabular flex-none text-[13px] text-muted">{finished === list.length ? t("category.complete") : t("home.lessons", { done: finished, total: list.length })}</span>
         </p>
         <Bar value={finished} max={list.length} label={category.name} />

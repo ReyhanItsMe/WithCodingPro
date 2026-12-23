@@ -44,5 +44,5 @@ export function findLessons(f: Filters, done: Record<string, string>, bookmarks:
   return found;
 }
 
-export const categoryOf = (lesson: Lesson): Category | undefined => categories.find((c) => c.has(lesson));
+export const categoryOf = (lesson: Lesson): Category | undefined => categories.find((c) => (lesson.category ? c.id === lesson.category : c.has?.(lesson)));
 export const lessonsIn = (category: Category): Lesson[] => lessons.filter((l) => categoryOf(l) === category);

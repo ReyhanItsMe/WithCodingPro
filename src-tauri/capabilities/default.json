@@ -585,6 +585,471 @@
         },
         {
           "url": "https://javascript.info"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/getting-started/introduction/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/customize/overview/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/getting-started/download/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/getting-started/contents/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/content/reboot/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/layout/breakpoints/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/api/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/layout/containers/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/layout/grid/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/layout/columns/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/layout/gutters/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/flex/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/helpers/stacks/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/spacing/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/colors/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/background/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/customize/color/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/content/typography/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/text/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/borders/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/shadows/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/display/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/position/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/sizing/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/overflow/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/content/images/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/helpers/ratio/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/utilities/object-fit/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/content/tables/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/buttons/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/button-group/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/card/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/helpers/stretched-link/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/list-group/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/badge/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/alerts/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/progress/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/spinners/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/placeholders/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/navbar/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/offcanvas/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/navs-tabs/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/breadcrumb/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/pagination/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/forms/form-control/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/forms/layout/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/forms/floating-labels/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/forms/select/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/forms/checks-radios/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/forms/range/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/forms/input-group/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/forms/validation/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/getting-started/javascript/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/collapse/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/accordion/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/dropdowns/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/modal/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/tooltips/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/popovers/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/toasts/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/carousel/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/components/scrollspy/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/customize/color-modes/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/customize/css-variables/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/customize/components/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/customize/sass/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/customize/optimize/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/getting-started/accessibility/"
+        },
+        {
+          "url": "https://getbootstrap.com/docs/5.3/helpers/visually-hidden/"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/styling-with-utility-classes"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/installation/using-vite"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/responsive-design"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/hover-focus-and-other-states"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/theme"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/dark-mode"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/detecting-classes-in-source-files"
+        },
+        {
+          "url": "https://react.dev/learn"
+        },
+        {
+          "url": "https://react.dev/learn/writing-markup-with-jsx"
+        },
+        {
+          "url": "https://react.dev/learn/passing-props-to-a-component"
+        },
+        {
+          "url": "https://react.dev/learn/state-a-components-memory"
+        },
+        {
+          "url": "https://react.dev/learn/rendering-lists"
+        },
+        {
+          "url": "https://react.dev/learn/updating-arrays-in-state"
+        },
+        {
+          "url": "https://react.dev/learn/synchronizing-with-effects"
+        },
+        {
+          "url": "https://vite.dev/guide/"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+        },
+        {
+          "url": "https://web.dev/articles/vitals"
+        },
+        {
+          "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+        },
+        {
+          "url": "https://nodejs.org/api/esm.html"
+        },
+        {
+          "url": "https://nodejs.org/api/fs.html"
+        },
+        {
+          "url": "https://nodejs.org/api/http.html"
+        },
+        {
+          "url": "https://nodejs.org/api/cli.html"
+        },
+        {
+          "url": "https://nodejs.org/api/test.html"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/configuring-npm/package-json"
+        },
+        {
+          "url": "https://nodejs.org/en/about/previous-releases"
+        },
+        {
+          "url": "https://www.php.net/manual/en/tutorial.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.types.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.types.string.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.types.array.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.functions.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/control-structures.match.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.htmlspecialchars.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/features.commandline.webserver.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.filter-var.php"
+        },
+        {
+          "url": "https://www.php.net/supported-versions.php"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/create-table.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/data-types.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/select.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/commit.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/explain-output.html"
+        },
+        {
+          "url": "https://www.php.net/manual/en/book.pdo.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.prepared-statements.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.transactions.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.connections.php"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/installation"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/routing"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/controllers"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/migrations"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/eloquent"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/validation"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/blade"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/testing"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/releases"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/routing.html"
+        },
+        {
+          "url": "https://expressjs.com/en/starter/static-files.html"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/error-handling.html"
+        },
+        {
+          "url": "https://expressjs.com/en/advanced/best-practice-security.html"
+        },
+        {
+          "url": "https://sidorares.github.io/node-mysql2/docs"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/http-client"
+        },
+        {
+          "url": "https://go.dev/tour/welcome/1"
+        },
+        {
+          "url": "https://pkg.go.dev/net/http"
+        },
+        {
+          "url": "https://go.dev/blog/routing-enhancements"
+        },
+        {
+          "url": "https://go.dev/doc/articles/race_detector"
+        },
+        {
+          "url": "https://go.dev/doc/effective_go"
+        },
+        {
+          "url": "https://go.dev/doc/tutorial/add-a-test"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch00-00-introduction.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch13-02-iterators.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch16-01-threads.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/cargo/"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch11-01-writing-tests.html"
         }
       ]
     }

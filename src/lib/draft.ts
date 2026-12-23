@@ -1,5 +1,7 @@
+import type { Lib } from "./types";
+
 /** Kode dari materi yang akan dibuka di layar Coba. */
-export interface Draft { javascript: string; html?: string; css?: string }
+export interface Draft { javascript: string; html?: string; css?: string; lib?: Lib }
 let draft: Draft | null = null;
 export const setDraft = (value: Draft) => { draft = value; };
 export const takeDraft = (): Draft | null => { const value = draft; draft = null; return value; };

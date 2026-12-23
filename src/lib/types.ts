@@ -1,4 +1,6 @@
-export type Lang = "javascript" | "html" | "css" | "json";
+export type Lang = "javascript" | "html" | "css" | "json" | "jsx" | "php" | "go" | "rust" | "sql" | "bash" | "text";
+/** Pustaka yang dimuat di pratinjau materi. */
+export type Lib = "bootstrap" | "tailwind";
 export type Mode = "fill_blank" | "replace_code" | "delete_code" | "fix_bug" | "scratch";
 export type DeviceMode = "mobile" | "desktop" | "both";
 
@@ -29,7 +31,7 @@ export interface Exercise {
 export type Block =
   | { t: "p"; text: string }
   | { t: "h"; text: string }
-  | { t: "code"; lang: Lang; code: string }
+  | { t: "code"; lang: Lang; code: string; /** Keluaran saat dijalankan di komputer. */ out?: string }
   /** HTML, bisa dengan CSS, yang langsung ditampilkan hasilnya. `widths` adalah pilihan lebar layar dalam piksel. */
   | { t: "demo"; code: string; css?: string; widths?: number[] }
   /** JavaScript dan keluaran konsolnya. */
@@ -60,6 +62,9 @@ export interface Lesson {
   blocks: Block[];
   troubles: Trouble[];
   exercises: Exercise[];
+  /** ID kategori. Tanpa ini, kategori dicari lewat `has`. */
+  category?: string;
+  lib?: Lib;
   /** Bab di halaman kategori. */
   chapter?: string;
   /** Bacaan asli yang dipakai menyusun materi. */
@@ -79,7 +84,8 @@ export interface Category {
   about: string;
   /** Gambar 8:3 di folder `public`. */
   banner?: string;
-  has: (lesson: Lesson) => boolean;
+  /** Untuk materi yang tidak menyebut kategorinya sendiri. */
+  has?: (lesson: Lesson) => boolean;
 }
 
 export interface Project {

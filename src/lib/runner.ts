@@ -146,14 +146,15 @@ const lineError = (raw: string | undefined, lineno: number, offset: number, code
 
 interface FrameMessage { ready?: true; height?: number; log?: string; error?: string; done?: RunResult["values"] }
 /** Menjalankan kode di iframe. Fungsi yang dikembalikan menghentikan pendengar pesan. */
-export function mountFrame(frame: HTMLIFrameElement, page: { html: string; css?: string }, code: string, exprs: ExprCheck[], on: (m: FrameMessage) => void): () => void {
+export function mountFrame(frame: HTMLIFrameElement, page: { html: string; css?: string; lib?: string }, code: string, exprs: ExprCheck[], on: (m: FrameMessage) => void): () => void {
   const listen = ({ source: from, data }: MessageEvent<FrameMessage & { fail?: string; lineno?: number }>) => {
     if (from !== frame.contentWindow || typeof data !== "object" || data === null) return;
     if (data.ready) {
       const { source, offset } = buildProgram(code, exprs, true);
       const catcher = `self.addEventListener("error", (e) => { if (e.message) parent.postMessage({ fail: e.message, lineno: e.lineno }, "*"); });`;
-      frame.contentWindow?.postMessage({ program: catcher + source }, "*");
-      failOffset = offset;
+      const lib = page.lib ? `${page.lib}\n` : "";
+      frame.contentWindow?.postMessage({ program: catcher + lib + source }, "*");
+      failOffset = offset + lib.split("\n").length - 1;
     } else if (data.fail) on({ error: lineError(data.fail, data.lineno ?? 0, failOffset, code) });
     else on(data);
   };
@@ -251,6 +252,9 @@ export async function evaluate(
   const doc = lang === "html" ? new DOMParser().parseFromString(code, "text/html") : undefined;
   const rules = lang === "css" ? cssRules(code) : [];
   // Komentar tidak boleh dihitung sebagai jawaban.
+  if (lang === "php" || lang === "go" || lang === "rust" || lang === "jsx") code = code.replace(/^\s*\/\/.*$/gm, "");
+  if (lang === "sql") code = code.replace(/--.*$/gm, "");
+  if (lang === "bash") code = code.replace(/^\s*#.*$/gm, "");
   const plain = lang === "css" ? code.replace(/\/\*[\s\S]*?\*\//g, " ") : lang === "javascript" ? code.replace(/^\s*\/\/.*$/gm, "") : code;
   const broken = Boolean(js?.error || js?.timedOut);
   let exprIndex = 0;
@@ -277,7 +281,7 @@ export async function evaluate(
         return { label: check.label, ok: value !== undefined && check.values.includes(value), detail: value };
       }
       case "source":
-        return { label: check.label, ok: new RegExp(check.pattern, lang === "css" ? "i" : "").test(plain) !== Boolean(check.absent) };
+        return { label: check.label, ok: new RegExp(check.pattern, lang === "css" || lang === "sql" ? "i" : "").test(plain) !== Boolean(check.absent) };
     }
   });
   return {

@@ -1,4 +1,6 @@
+import { starterLessons } from "./id-ID/awal";
 import { backendLessons } from "./id-ID/backend";
+import { bootstrapLessons } from "./id-ID/bootstrap";
 import { categories } from "./id-ID/categories";
 import { cssLessons } from "./id-ID/css";
 import { htmlLessons } from "./id-ID/html";
@@ -9,7 +11,7 @@ import { tracks } from "./id-ID/tracks";
 import { projects } from "./id-ID/web";
 
 export { categories, projectIdeas, projects, tools, tracks };
-export const lessons = [...htmlLessons, ...cssLessons, ...jsLessons, ...jsAdvancedLessons, ...backendLessons];
+export const lessons = [...htmlLessons, ...cssLessons, ...bootstrapLessons, ...jsLessons, ...jsAdvancedLessons, ...starterLessons, ...backendLessons];
 export const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 export const projectIdeaById = new Map(projectIdeas.map((idea) => [idea.id, idea]));
 export const exerciseById = new Map(

@@ -2,7 +2,7 @@ import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbul
 import { useRef, useState } from "react";
 import { NotFound } from "../App";
 import { categories, lessonById, lessons, tracks } from "../../content";
-import { Console, Demo, LiveFrame } from "../components/Preview";
+import { Console, Demo, LiveFrame, Near } from "../components/Preview";
 import { CodeBlock, ModeTag, Page, Rich, TopBar } from "../components/ui";
 import { categoryOf, countActiveFilters, findLessons, useFilterStore } from "../lib/filters";
 import { setDraft, type Draft } from "../lib/draft";
@@ -11,7 +11,7 @@ import { openLink } from "../lib/native";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
-import type { Block } from "../lib/types";
+import type { Block, Lib } from "../lib/types";
 import { CategoryCard } from "./Category";
 
 export function TracksScreen() {
@@ -94,32 +94,39 @@ function TryButton({ draft }: { draft: Draft }) {
   );
 }
 
-function LiveBlock({ js, html, css }: { js: string; html: string; css?: string }) {
+function LiveBlock({ js, html, css, lib }: { js: string; html: string; css?: string; lib?: Lib }) {
   const [run, setRun] = useState(0);
   return (
     <div className="min-w-0 space-y-2">
       <CodeBlock code={html} lang="html" />
-      <CodeBlock code={js} lang="javascript" />
+      {css && <CodeBlock code={css} lang="css" />}
+      {js && <CodeBlock code={js} lang="javascript" />}
       <div className="flex min-h-10 flex-wrap items-center gap-2">
         <p className="mr-auto text-[13px] font-semibold text-muted">{t("lesson.result")}</p>
         <button onClick={() => { playSfx("click"); setRun((n) => n + 1); }} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line px-3 text-[13px] text-soft"><RotateCcw size={14} />{t("lesson.replay")}</button>
-        <TryButton draft={{ javascript: js, html, css: css ?? "" }} />
+        <TryButton draft={{ javascript: js, html, css: css ?? "", lib }} />
       </div>
-      <LiveFrame key={run} js={js} html={html} css={css} />
+      {lib ? <Near><LiveFrame key={run} js={js} html={html} css={css} lib={lib} /></Near> : <LiveFrame key={run} js={js} html={html} css={css} lib={lib} />}
     </div>
   );
 }
 
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, lib }: { block: Block; lib?: Lib }) {
   switch (block.t) {
     case "p": return <p className="max-w-[68ch] text-[16px] break-words"><Rich text={block.text} /></p>;
     case "h": return <h2 className="pt-3 text-[19px] font-semibold">{block.text}</h2>;
-    case "code": return <CodeBlock code={block.code} lang={block.lang} />;
+    case "code": return !block.out ? <CodeBlock code={block.code} lang={block.lang} /> : (
+      <div className="min-w-0 space-y-2">
+        <CodeBlock code={block.code} lang={block.lang} />
+        <Console text={block.out} title={t("lesson.output")} />
+      </div>
+    );
     case "demo": return (
       <div className="min-w-0 space-y-2">
         {block.css && <CodeBlock code={block.css} lang="css" />}
         <CodeBlock code={block.code} lang="html" />
-        <Demo code={block.code} css={block.css} widths={block.widths} />
+        <Demo code={block.code} css={block.css} widths={block.widths} lib={lib} />
+        {lib === "bootstrap" && <TryButton draft={{ javascript: "", html: block.code, css: block.css ?? "", lib }} />}
       </div>
     );
     case "run": return (
@@ -129,7 +136,7 @@ function BlockView({ block }: { block: Block }) {
         <TryButton draft={{ javascript: block.code }} />
       </div>
     );
-    case "live": return <LiveBlock js={block.js} html={block.html} css={block.css} />;
+    case "live": return <LiveBlock js={block.js} html={block.html} css={block.css} lib={lib} />;
     case "parts": return (
       <dl className="min-w-0 divide-y divide-raised border-y border-raised">
         {block.items.map(([part, about]) => (
@@ -202,7 +209,7 @@ export function LessonScreen({ id }: { id: string }) {
       </TopBar>
       <div ref={scroller} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
         <article className="anim-page mx-auto w-full max-w-3xl min-w-0 space-y-5 px-5 pt-6 pb-12 md:px-8">
-          {lesson.blocks.map((block, i) => <div key={i} className="anim-reveal min-w-0"><BlockView block={block} /></div>)}
+          {lesson.blocks.map((block, i) => <div key={i} className="anim-reveal min-w-0"><BlockView block={block} lib={lesson.lib} /></div>)}
           <section className="anim-reveal min-w-0 pt-4">
             <h2 className="mb-2 text-[19px] font-semibold">{t("lesson.trouble")}</h2>
             {lesson.troubles.map((x) => (

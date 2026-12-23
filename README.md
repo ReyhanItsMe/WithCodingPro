@@ -44,8 +44,10 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
   - Kategori CSS: 43 materi dan 86 latihan, dari selector sampai variabel, media query, animasi, dan CSS modern.
   - Kategori JavaScript: 33 materi dan 68 latihan, dari variabel sampai array dan objek.
   - Kategori JavaScript Lanjutan: 54 materi dan 78 latihan, dari DOM, closure, prototype, dan asinkron sampai performa dan keamanan.
+  - Kategori Bootstrap: 38 materi dan 58 latihan, dari grid sampai mode gelap, Sass, dan satu halaman jadi.
+  - 12 kategori lain (Tailwind CSS, React, Node.js, PHP, Database, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
   - Pilihan bidang: **Frontend**, **Backend**, **Fullstack**, **Web Development**, **Mobile / App**, **AI & Data**, dan track tambahan (*Systems & CLI, DevOps & Git, Game Dev Dasar, Cybersecurity Dasar*).
-  - Halaman khusus per kategori dengan banner sendiri: HTML, CSS, JavaScript, JavaScript Lanjutan, dan Backend.
+  - Halaman khusus per kategori dengan banner sendiri, 18 kategori.
   - Filter berdasarkan bahasa, level, status, durasi, tipe konten, dan kecocokan perangkat.
 - **Profil & Achievement (Gamifikasi)**
   - Profil lokal tanpa wajib login/akun cloud.

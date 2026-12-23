@@ -12,7 +12,7 @@ export function ProjectsScreen() {
   const savedProjects = useStore((s) => s.projects);
   const [trackFilter, setTrackFilter] = useState("all");
 
-  const readyTracks = tracks.filter((tr) => tr.ready);
+  const readyTracks = tracks.filter((tr) => tr.ready && projectIdeas.some((idea) => idea.track === tr.id));
   const list = projectIdeas.filter((idea) => trackFilter === "all" || idea.track === trackFilter);
   const readyCount = projectIdeas.filter((idea) => idea.prerequisites.every((id) => Boolean(doneLessons[id]))).length;
 

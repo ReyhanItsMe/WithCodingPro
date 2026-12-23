@@ -15,9 +15,22 @@ import { highlighter } from "../lib/highlight";
 import { t } from "../lib/i18n";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
+import { isTokenLang, tokenize, type TokenLang } from "../lib/tokens";
 import type { Lang, Mode } from "../lib/types";
 
-const languageFor = (lang: Lang) => (lang === "html" ? html() : lang === "css" ? css() : javascript());
+/** Bahasa tanpa parser CodeMirror memakai pewarna yang sama dengan blok kode di materi. */
+const tokenPlugin = (lang: TokenLang) => {
+  const paint = (view: EditorView) => Decoration.set(tokenize(view.state.doc.toString(), lang).filter((x) => x.cls).map((x) => Decoration.mark({ class: x.cls }).range(x.from, x.from + x.text.length)));
+  return ViewPlugin.fromClass(
+    class {
+      decorations: DecorationSet;
+      constructor(view: EditorView) { this.decorations = paint(view); }
+      update(update: ViewUpdate) { if (update.docChanged) this.decorations = paint(update.view); }
+    },
+    { decorations: (plugin) => plugin.decorations },
+  );
+};
+const languageFor = (lang: Lang): Extension => (isTokenLang(lang) ? tokenPlugin(lang) : lang === "html" ? html() : lang === "css" ? css() : javascript({ jsx: lang === "jsx" }));
 
 const blanks = new MatchDecorator({ regexp: /___/g, decoration: Decoration.mark({ class: "blank" }) });
 const blankPlugin = ViewPlugin.fromClass(
@@ -38,7 +51,7 @@ function missionLines(lines: number[], mode: Mode): Extension {
   });
 }
 
-const KEYS = ["{", "}", "(", ")", "[", "]", ";", "=", "<", ">", "/", '"', "'", "`", "!", "&", "|", "+", "-", "*", "%", ":", ",", ".", "=>", "===", "Tab"];
+const KEYS = ["{", "}", "(", ")", "[", "]", ";", "=", "<", ">", "/", '"', "'", "`", "!", "$", "&", "|", "+", "-", "*", "%", ":", ",", ".", "=>", "===", "Tab"];
 
 interface Props {
   initial: string;

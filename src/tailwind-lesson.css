@@ -1,0 +1,4 @@
+/* Hanya kelas yang dipakai materi Tailwind. Dimuat di dalam pratinjau, bukan di aplikasi. */
+@import "tailwindcss" source(none);
+@source "../content/id-ID/awal/tailwind.md";
+@theme { --color-merek: #0f766e; }

@@ -7,12 +7,14 @@ import { LiveFrame, Preview } from "../components/Preview";
 import { CodeBlock, ModeTag, Rich, Spinner, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
 import { takeDraft, usesPage } from "../lib/draft";
+import { useLib } from "../lib/libs";
 import { saveText } from "../lib/native";
 import { go } from "../lib/router";
 import { evaluate, runJs, type Evaluation, type RunResult } from "../lib/runner";
 import { previewDoc } from "../lib/preview";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
+import type { Lib } from "../lib/types";
 
 type Tab = "brief" | "editor" | "result";
 
@@ -62,6 +64,13 @@ function Workspace({ tab, setTab, brief, editor, result, action }: { tab: Tab; s
       <footer className="flex flex-none gap-2 border-t border-raised bg-canvas p-3">{action}</footer>
     </>
   );
+}
+
+/** Bahasa lain tidak bisa dijalankan di dalam aplikasi, jadi hanya tulisannya yang diperiksa. */
+const RUNS: string[] = ["javascript", "html", "css", "json"];
+function PlainPreview({ html, lib }: { html: string; lib?: Lib }) {
+  const files = useLib(lib);
+  return files && <Preview doc={previewDoc(html, files.css)} />;
 }
 
 export function PracticeScreen({ id }: { id: string }) {
@@ -161,7 +170,8 @@ export function PracticeScreen({ id }: { id: string }) {
       <Checks result={result.value} />
       {result.value.logs.length > 0 && <div className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.output")}</p><Output lines={result.value.logs} /></div>}
       {x.lang === "javascript" && x.html && !result.value.error && <LiveFrame key={attempt} js={result.code} html={x.html} guard />}
-      {x.lang === "html" && <Preview doc={previewDoc(result.code)} />}
+      {x.lang === "html" && (lesson.lib === "bootstrap" ? <LiveFrame key={attempt} js="" html={result.code} lib="bootstrap" /> : <PlainPreview html={result.code} lib={lesson.lib} />)}
+      {!RUNS.includes(x.lang) && <p className="text-[14px] text-muted">{t("practice.source_only")}</p>}
       {x.lang === "css" && <Preview doc={previewDoc(x.html ?? "", result.code)} />}
     </div>
   );
@@ -272,15 +282,17 @@ export function ProjectScreen({ id }: { id: string }) {
 
 const START = { javascript: t("sandbox.sample_js"), html: t("sandbox.sample_html"), css: t("sandbox.sample_css") };
 export function SandboxScreen() {
-  const [lang, setLang] = useState<keyof typeof START>("javascript");
-  const [codes, setCodes] = useState(() => { const draft = takeDraft(); return draft ? { javascript: draft.javascript, html: draft.html ?? START.html, css: draft.css ?? START.css } : START; });
+  const [draft] = useState(takeDraft);
+  const lib = draft?.lib;
+  const [lang, setLang] = useState<keyof typeof START>(lib && !draft?.javascript ? "html" : "javascript");
+  const [codes, setCodes] = useState(draft ? { javascript: draft.javascript, html: draft.html ?? START.html, css: draft.css ?? START.css } : START);
   /** Kode yang menyentuh halaman dijalankan bersama HTML dan CSS di tab sebelahnya. */
   const [page, setPage] = useState<{ n: number; js: string; html: string; css: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [run, setRun] = useState<RunResult | null>(null);
   const execute = async () => {
     playSfx("click");
-    if (usesPage(codes.javascript)) {
+    if (lib || usesPage(codes.javascript)) {
       setRun(null);
       setPage((old) => ({ n: (old?.n ?? 0) + 1, js: codes.javascript, html: codes.html, css: codes.css }));
       return;
@@ -301,12 +313,12 @@ export function SandboxScreen() {
         {lang === "javascript" ? (
           <div className="space-y-3">
             <button className="btn btn-main w-full" disabled={busy} onClick={() => void execute()}>{busy && <Spinner />}{t(busy ? "sandbox.running" : "sandbox.run")}</button>
-            {page && <LiveFrame key={page.n} js={page.js} html={page.html} css={page.css} guard />}
+            {page && <LiveFrame key={page.n} js={page.js} html={page.html} css={page.css} lib={lib} guard />}
             {run && (run.logs.length ? <div className="anim-rise"><Output lines={run.logs} /></div> : !run.error && !run.timedOut && <p className="text-muted">{t("sandbox.empty")}</p>)}
             {run?.error && <ErrorText error={run.error} />}
             {run?.timedOut && <ErrorText error="timeout" />}
           </div>
-        ) : <div className="space-y-2"><Preview doc={previewDoc(codes.html, codes.css)} /><p className="text-[13px] text-muted">{t("sandbox.web_note")}</p></div>}
+        ) : lib ? <LiveFrame js={codes.javascript} html={codes.html} css={codes.css} lib={lib} guard /> : <div className="space-y-2"><Preview doc={previewDoc(codes.html, codes.css)} /><p className="text-[13px] text-muted">{t("sandbox.web_note")}</p></div>}
       </div>
     </div>
   );

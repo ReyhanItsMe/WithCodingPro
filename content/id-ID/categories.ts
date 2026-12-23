@@ -1,11 +1,26 @@
 import { t } from "../../src/lib/i18n";
-import type { Category } from "../../src/lib/types";
+import type { Category, Lesson } from "../../src/lib/types";
 
-/** Kategori di halaman Materi. Setiap materi masuk ke satu kategori pertama yang cocok. */
+const make = (id: string, has?: (l: Lesson) => boolean): Category => ({ id, name: t(`category.${id}.name`), about: t(`category.${id}.about`), banner: `banners/${id}.webp`, has });
+
+/** Kategori di halaman Materi, menurut urutan belajar. Materi masuk ke `category`-nya, atau ke kategori pertama yang cocok. */
 export const categories: Category[] = [
-  { id: "html", name: t("category.html.name"), about: t("category.html.about"), banner: "banners/html.webp", has: (l) => l.lang === "html" },
-  { id: "css", name: t("category.css.name"), about: t("category.css.about"), banner: "banners/css.webp", has: (l) => l.lang === "css" },
-  { id: "javascript", name: t("category.javascript.name"), about: t("category.javascript.about"), banner: "banners/javascript.webp", has: (l) => l.track === "frontend" && l.level === "beginner" },
-  { id: "javascript-lanjutan", name: t("category.javascript-lanjutan.name"), about: t("category.javascript-lanjutan.about"), banner: "banners/javascript-lanjutan.webp", has: (l) => l.track === "frontend" },
-  { id: "backend", name: t("category.backend.name"), about: t("category.backend.about"), has: (l) => l.track === "backend" },
+  make("html", (l) => l.lang === "html"),
+  make("css", (l) => l.lang === "css"),
+  make("bootstrap"),
+  make("tailwind"),
+  make("javascript", (l) => l.track === "frontend" && l.level === "beginner"),
+  make("javascript-lanjutan", (l) => l.track === "frontend"),
+  make("react"),
+  make("frontend"),
+  make("nodejs"),
+  make("php"),
+  make("database"),
+  make("database-php"),
+  make("backend", (l) => l.track === "backend"),
+  make("laravel"),
+  make("fullstack-php"),
+  make("fullstack-node"),
+  make("laravel-go"),
+  make("rust"),
 ];

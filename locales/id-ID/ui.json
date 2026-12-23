@@ -151,6 +151,7 @@
     "sources": "Sumber bacaan",
     "replay": "Putar ulang",
     "console": "Keluaran konsol",
+    "output": "Keluarannya",
     "try": "Coba ubah"
   },
   "mode": {
@@ -165,6 +166,7 @@
     "editor": "Editor",
     "result": "Hasil",
     "check": "Cek jawaban",
+    "source_only": "Bahasa ini tidak bisa dijalankan di dalam aplikasi, jadi yang diperiksa adalah tulisan kodenya. Coba jalankan juga di komputermu.",
     "checking": "Memeriksa",
     "reset": "Ulangi",
     "hint": "Buka petunjuk {n} dari {total}",
@@ -505,6 +507,58 @@
     "backend": {
       "name": "Backend",
       "about": "JSON, validasi input, dan alur request."
+    },
+    "bootstrap": {
+      "name": "Bootstrap",
+      "about": "Bootstrap 5.3 dari grid dan komponen sampai mode gelap, Sass, dan satu halaman jadi."
+    },
+    "tailwind": {
+      "name": "Tailwind CSS",
+      "about": "Merakit tampilan langsung di HTML dengan kelas kecil."
+    },
+    "react": {
+      "name": "React",
+      "about": "Komponen, props, state, daftar, dan formulir."
+    },
+    "frontend": {
+      "name": "Frontend",
+      "about": "Mengubah data menjadi tampilan yang selalu sesuai."
+    },
+    "nodejs": {
+      "name": "Node.js",
+      "about": "Menjalankan JavaScript di komputer dan membuat server."
+    },
+    "php": {
+      "name": "PHP",
+      "about": "Dasar bahasa, formulir, rute, dan data yang aman."
+    },
+    "database": {
+      "name": "Database",
+      "about": "SQL dan MySQL: tabel, pencarian, JOIN, dan transaksi."
+    },
+    "database-php": {
+      "name": "Database dengan PHP",
+      "about": "CRUD lengkap memakai PDO dan MySQL."
+    },
+    "laravel": {
+      "name": "Laravel",
+      "about": "Rute, controller, model, dan Blade di Laravel 13."
+    },
+    "fullstack-php": {
+      "name": "Fullstack PHP",
+      "about": "HTML, CSS, JavaScript, PHP, dan MySQL dalam satu aplikasi."
+    },
+    "fullstack-node": {
+      "name": "Fullstack Node.js",
+      "about": "HTML, CSS, JavaScript, Express, dan MySQL dalam satu aplikasi."
+    },
+    "laravel-go": {
+      "name": "Laravel dan Golang",
+      "about": "Aplikasi utama di Laravel dengan layanan cepat di Go."
+    },
+    "rust": {
+      "name": "Rust",
+      "about": "Kepemilikan, peminjaman, Result, dan thread."
     }
   },
   "track": {

@@ -2,6 +2,7 @@ import { ArrowLeft, Check, Copy } from "lucide-react";
 import { highlightCode } from "@lezer/highlight";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { highlighter, LANG_LABEL, parserFor } from "../lib/highlight";
+import { isTokenLang, tokenize } from "../lib/tokens";
 import { t } from "../lib/i18n";
 import { motionOn } from "../lib/motion";
 import { go } from "../lib/router";
@@ -21,6 +22,8 @@ export const Rich = ({ text }: { text: string }) => (
 
 export function CodeText({ code, lang }: { code: string; lang: Lang }) {
   const parts = useMemo(() => {
+    if (lang === "text") return code;
+    if (isTokenLang(lang)) return tokenize(code, lang).map((x) => (x.cls ? <span key={x.from} className={x.cls}>{x.text}</span> : x.text));
     const out: ReactNode[] = [];
     highlightCode(code, parserFor(lang).parse(code), highlighter,
       (text, cls) => out.push(cls ? <span key={out.length} className={cls}>{text}</span> : text),

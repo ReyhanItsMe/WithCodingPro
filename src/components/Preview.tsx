@@ -1,9 +1,11 @@
 import { Info, RotateCcw, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { t } from "../lib/i18n";
 import { FRAME_SANDBOX, previewClick, previewDoc } from "../lib/preview";
+import { useLib } from "../lib/libs";
 import { mountFrame } from "../lib/runner";
 import { playSfx } from "../lib/sfx";
+import type { Lib } from "../lib/types";
 
 /**
  * `allow-same-origin` hanya supaya aplikasi bisa menangkap klik di dalam pratinjau. WebKit (Linux, iOS) baru
@@ -12,8 +14,24 @@ import { playSfx } from "../lib/sfx";
 const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent);
 const SANDBOX = webkit ? "allow-same-origin allow-scripts" : "allow-same-origin";
 
+const Waiting = () => <div aria-busy className="h-24 rounded-lg border border-raised bg-surface" />;
+
+/** Menunda isi yang berat, seperti contoh Bootstrap, sampai hampir terlihat. Beberapa sekaligus membuat ponsel tersendat. */
+export function Near({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (near || !box.current) return;
+    const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setNear(true); }, { root: box.current.closest(".overflow-y-auto"), rootMargin: "500px 0px" });
+    watch.observe(box.current);
+    return () => watch.disconnect();
+  }, [near]);
+  return near ? children : <div ref={box}><Waiting /></div>;
+}
+
 /** Contoh di materi. Layar yang lebih lebar dari kolom baca diperkecil supaya tetap terlihat utuh. */
-export function Demo({ code, css, widths }: { code: string; css?: string; widths?: number[] }) {
+export function Demo({ code, css, widths, lib }: { code: string; css?: string; widths?: number[]; lib?: Lib }) {
+  const files = useLib(lib);
   const [width, setWidth] = useState(widths?.[0]);
   const [run, setRun] = useState(0);
   const moves = /animation|@starting-style/.test(css ?? "");
@@ -26,7 +44,7 @@ export function Demo({ code, css, widths }: { code: string; css?: string; widths
         ))}
         {moves && <button onClick={() => { playSfx("click"); setRun((n) => n + 1); }} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line px-3 text-[13px] text-soft"><RotateCcw size={14} />{t("lesson.replay")}</button>}
       </div>
-      <Preview key={run} doc={previewDoc(code, css)} fit width={width} />
+      {!files ? <Waiting /> : lib ? <Near><Preview key={run} doc={previewDoc(code, `${files.css}\n${css ?? ""}`)} fit width={width} /></Near> : <Preview key={run} doc={previewDoc(code, css)} fit width={width} />}
     </div>
   );
 }
@@ -84,26 +102,36 @@ export function Preview({ doc, fit = false, width }: { doc: string; fit?: boolea
 }
 
 /** Halaman yang benar-benar menjalankan JavaScript, lengkap dengan konsolnya. */
-export function LiveFrame({ js, html, css, guard = false }: { js: string; html: string; css?: string; guard?: boolean }) {
+export function LiveFrame({ js, html, css, guard = false, lib }: { js: string; html: string; css?: string; guard?: boolean; lib?: Lib }) {
+  const files = useLib(lib);
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(80);
   const [logs, setLogs] = useState<string[]>([]);
   const [error, setError] = useState<string>();
+  const started = useRef(false);
   useEffect(() => {
     let stop: (() => void) | undefined;
     let gone = false;
+    if (!files) return;
     const start = (code: string) => {
       if (gone || !frame.current) return;
-      stop = mountFrame(frame.current, { html, css }, code, [], (m) => {
+      stop = mountFrame(frame.current, { html, css: `${files.css}\n${css ?? ""}`, lib: files.js }, code, [], (m) => {
         if (m.log !== undefined) setLogs((old) => [...old, m.log as string].slice(-50));
         if (m.error) setError(m.error);
         if (m.height) setHeight(Math.min(520, Math.max(56, m.height + 2)));
       });
     };
-    if (guard) void import("../lib/guard").then(({ guardLoops }) => start(guardLoops(js)));
-    else start(js);
-    return () => { gone = true; stop?.(); };
-  }, [js, html, css, guard]);
+    const begin = () => {
+      setLogs([]);
+      setError(undefined);
+      if (guard) void import("../lib/guard").then(({ guardLoops }) => start(guardLoops(js)));
+      else start(js);
+    };
+    // Saat kodenya sedang diketik, tunggu sebentar supaya halaman tidak dimuat ulang di setiap huruf.
+    const wait = setTimeout(begin, started.current ? 400 : 0);
+    started.current = true;
+    return () => { gone = true; clearTimeout(wait); stop?.(); };
+  }, [js, html, css, guard, files]);
   return (
     <div className="min-w-0 space-y-2">
       <iframe ref={frame} sandbox={FRAME_SANDBOX} title={t("practice.preview")} style={{ height }} className="block w-full rounded-lg border border-raised bg-ink" />
@@ -113,9 +141,9 @@ export function LiveFrame({ js, html, css, guard = false }: { js: string; html: 
   );
 }
 
-export const Console = ({ text }: { text: string }) => (
+export const Console = ({ text, title = t("lesson.console") }: { text: string; title?: string }) => (
   <div className="min-w-0">
-    <p className="mb-1.5 text-[13px] font-semibold text-muted">{t("lesson.console")}</p>
+    <p className="mb-1.5 text-[13px] font-semibold text-muted">{title}</p>
     <pre className="rounded-lg border border-raised bg-editor p-3 font-mono text-[13.5px] leading-relaxed break-words whitespace-pre-wrap">{text}</pre>
   </div>
 );
