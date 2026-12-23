@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.4` (Tambah musik latar, layar pembuka, dan data profil opsional) |
+| **Versi Dokumen** | `1.0.5` (Halaman per kategori dengan banner, beranda baru, daftar putar bisa dikurangi) |
 | **Tanggal** | 23 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -189,6 +189,7 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 **Fitur Sortir & Filter Materi**:
 - Filter multi-kriteria: **Bidang**, **Bahasa Pemrograman**, **Tingkat Kesulitan** (*Pemula / Menengah / Mahir*), **Tipe Konten** (*Pengenalan / Teori / Latihan / Troubleshooting / Proyek*), **Status** (*Belum Mulai / Sedang Dipelajari / Selesai / Di-bookmark*), **Estimasi Waktu** (< 10 mnt, 10–30 mnt, > 30 mnt), dan **Kecocokan Perangkat** (*Ramah HP / Lebih Nyaman di Desktop*).
 - Urutan (*Sort*): Rekomendasi Jalur, Urutan Kurikulum, Terbaru, Paling Singkat, atau Paling Banyak Latihan.
+- **Kategori**: halaman Materi menampilkan kategori (*HTML, CSS, JavaScript, JavaScript Lanjutan, Backend*). Setiap kategori punya halaman sendiri berisi banner, progres, dan daftar materinya.
 - Pencarian instan offline (teks penuh lewat SQLite FTS5).
 
 ---
@@ -274,7 +275,7 @@ Sebagai pelengkap ide awal agar WithCodingPro makin kuat dan unik:
 ### 7.6 Musik Latar, Suara, & Layar Pembuka
 
 - **Folder lagu**: pengguna memilih folder di Pengaturan atau halaman Musik (mis. `0/Music`). Lagu (`mp3`, `m4a`, `ogg`, `wav`) dibaca langsung dari folder itu dan tidak pernah disalin. Android memakai pemilih folder sistem, jadi tidak perlu izin penyimpanan.
-- **Halaman Musik**: putar/jeda, lagu sebelum/berikutnya, acak, ulangi, geser posisi lagu, dan ubah urutan dengan seret.
+- **Halaman Musik**: putar/jeda, lagu sebelum/berikutnya, acak, ulangi, geser posisi lagu, ubah urutan dengan seret, dan geser ke kiri untuk mengeluarkan lagu dari daftar putar (file asli tidak dihapus dan bisa dikembalikan).
 - **Lagu latar**: pilih satu lagu yang diulang atau seluruh daftar; dapat mulai otomatis saat aplikasi dibuka.
 - **Volume** lagu latar dan efek suara diatur terpisah dengan slider.
 - **Layar pembuka**: logo, "WithCodingPro", "by Prixma Studio", dan progres pemuatan di semua platform.

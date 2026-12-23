@@ -1,30 +1,25 @@
 import { create } from "zustand";
+import { categories, lessons } from "../../content";
+import type { Category, Lesson } from "./types";
 
-export type TrackFilter = string;
 export type LevelFilter = "all" | "beginner" | "intermediate";
 export type StatusFilter = "all" | "todo" | "done" | "saved";
 export type DurationFilter = "all" | "short" | "medium";
 export type SortFilter = "default" | "shortest" | "title";
 
-interface FilterState {
+interface Filters {
   query: string;
-  track: TrackFilter;
   level: LevelFilter;
   status: StatusFilter;
   duration: DurationFilter;
   sort: SortFilter;
-  setFilter: (patch: Partial<Omit<FilterState, "setFilter" | "resetFilters">>) => void;
+}
+interface FilterState extends Filters {
+  setFilter: (patch: Partial<Filters>) => void;
   resetFilters: () => void;
 }
 
-const defaults = {
-  query: "",
-  track: "all" as TrackFilter,
-  level: "all" as LevelFilter,
-  status: "all" as StatusFilter,
-  duration: "all" as DurationFilter,
-  sort: "default" as SortFilter,
-};
+const defaults: Filters = { query: "", level: "all", status: "all", duration: "all", sort: "default" };
 
 export const useFilterStore = create<FilterState>()((set) => ({
   ...defaults,
@@ -32,12 +27,22 @@ export const useFilterStore = create<FilterState>()((set) => ({
   resetFilters: () => set(defaults),
 }));
 
-export function countActiveFilters(s: Pick<FilterState, "track" | "level" | "status" | "duration" | "sort">): number {
-  let count = 0;
-  if (s.track !== "all") count += 1;
-  if (s.level !== "all") count += 1;
-  if (s.status !== "all") count += 1;
-  if (s.duration !== "all") count += 1;
-  if (s.sort !== "default") count += 1;
-  return count;
+export const countActiveFilters = (s: Omit<Filters, "query">): number =>
+  [s.level !== "all", s.status !== "all", s.duration !== "all", s.sort !== "default"].filter(Boolean).length;
+
+export function findLessons(f: Filters, done: Record<string, string>, bookmarks: string[]): Lesson[] {
+  const words = f.query.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = lessons.filter((l) => {
+    const text = `${l.title} ${l.summary} ${l.lang} ${l.blocks.map((b) => ("text" in b ? b.text : "")).join(" ")} ${l.troubles.map((x) => x.message).join(" ")}`.toLowerCase();
+    return (f.level === "all" || l.level === f.level)
+      && (f.status === "all" || (f.status === "todo" ? !done[l.id] : f.status === "done" ? Boolean(done[l.id]) : bookmarks.includes(l.id)))
+      && (f.duration === "all" || (f.duration === "short" ? l.minutes <= 9 : l.minutes >= 10))
+      && words.every((w) => text.includes(w));
+  });
+  if (f.sort === "shortest") return found.sort((a, b) => a.minutes - b.minutes);
+  if (f.sort === "title") return found.sort((a, b) => a.title.localeCompare(b.title, "id"));
+  return found;
 }
+
+export const categoryOf = (lesson: Lesson): Category | undefined => categories.find((c) => c.has(lesson));
+export const lessonsIn = (category: Category): Lesson[] => lessons.filter((l) => categoryOf(l) === category);

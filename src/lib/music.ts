@@ -14,6 +14,8 @@ interface Saved {
   enabled: boolean;
   folder: Folder | null;
   order: string[];
+  /** Lagu yang dikeluarkan pengguna dari daftar putar. File aslinya tidak disentuh. */
+  hidden: string[];
   current: string | null;
   shuffle: boolean;
   /** `one` berarti satu lagu dipakai sebagai backsound dan diulang terus. */
@@ -21,22 +23,25 @@ interface Saved {
   volume: number;
 }
 interface MusicState extends Saved {
+  /** Lagu di daftar putar. */
   tracks: Track[];
+  /** Semua lagu di folder, termasuk yang dikeluarkan. */
+  found: Track[];
   playing: boolean;
   loading: boolean;
   scanning: boolean;
   problem: Problem | null;
 }
 
-const saved: Saved = { enabled: false, folder: null, order: [], current: null, shuffle: false, repeat: "all", volume: 40 };
+const saved: Saved = { enabled: false, folder: null, order: [], hidden: [], current: null, shuffle: false, repeat: "all", volume: 40 };
 
 /** Disimpan terpisah dari progres karena lokasi folder hanya berlaku di perangkat ini. */
 export const useMusic = create<MusicState>()(
-  persist((): MusicState => ({ ...saved, tracks: [], playing: false, loading: false, scanning: false, problem: null }), {
+  persist((): MusicState => ({ ...saved, tracks: [], found: [], playing: false, loading: false, scanning: false, problem: null }), {
     name: "withcodingpro-music",
     version: 1,
     storage: createJSONStorage(() => localStorage),
-    partialize: ({ enabled, folder, order, current, shuffle, repeat, volume }): Saved => ({ enabled, folder, order, current, shuffle, repeat, volume }),
+    partialize: ({ enabled, folder, order, hidden, current, shuffle, repeat, volume }): Saved => ({ enabled, folder, order, hidden, current, shuffle, repeat, volume }),
   }),
 );
 const get = useMusic.getState;
@@ -174,7 +179,9 @@ export function setBacksound(id: string | null): void {
   else set({ current: id });
 }
 
-function applyTracks(tracks: Track[]): void {
+function applyTracks(found: Track[]): void {
+  const hidden = get().hidden;
+  const tracks = found.filter((x) => !hidden.includes(x.id));
   const order = mergeOrder(get().order, tracks);
   const current = get().current;
   const kept = current !== null && order.includes(current);
@@ -182,7 +189,32 @@ function applyTracks(tracks: Track[]): void {
     pause();
     loaded = null;
   }
-  set({ tracks, order, current: kept ? current : null, repeat: kept ? get().repeat : "all", problem: null });
+  set({ found, tracks, order, current: kept ? current : null, repeat: kept ? get().repeat : "all", problem: null });
+}
+
+/** Mengeluarkan lagu dari daftar putar. Jika sedang diputar, lanjut ke lagu berikutnya. */
+export function removeTrack(id: string): void {
+  const { current, playing, tracks, order, hidden, repeat } = get();
+  const next = current === id ? step(upcoming(), id, 1) : null;
+  const active = current === id;
+  if (active) {
+    pause();
+    loaded = null;
+    audio?.removeAttribute("src");
+    audio?.load();
+  }
+  set({
+    hidden: [...hidden, id], tracks: tracks.filter((x) => x.id !== id), order: order.filter((x) => x !== id),
+    ...(active ? { current: next === id ? null : next, repeat: "all" as const } : { repeat }),
+  });
+  if (active && playing && next && next !== id) void play(next);
+}
+/** Mengembalikan satu lagu ke posisi semula, atau semuanya jika tanpa argumen. */
+export function restoreTracks(id?: string, index = 0): void {
+  const { hidden, order, found } = get();
+  if (id) set({ hidden: hidden.filter((x) => x !== id), order: [...order.slice(0, index), id, ...order.slice(index)] });
+  else set({ hidden: [] });
+  applyTracks(found);
 }
 
 export async function rescan(): Promise<void> {
@@ -193,7 +225,7 @@ export async function rescan(): Promise<void> {
     applyTracks(await invoke<Track[]>("music_scan", { folder: folder.id }));
   } catch {
     // Urutan tetap disimpan, misalnya saat kartu SD sedang dilepas.
-    set({ tracks: [], problem: "folder" });
+    set({ tracks: [], found: [], problem: "folder" });
   } finally {
     set({ scanning: false });
   }
@@ -205,7 +237,7 @@ export async function pickFolder(): Promise<boolean> {
   try {
     const folder = await invoke<Folder | null>("music_pick");
     if (!folder) return false;
-    if (folder.id !== get().folder?.id) set({ order: [] });
+    if (folder.id !== get().folder?.id) set({ order: [], hidden: [] });
     set({ folder });
     await rescan();
     return true;
@@ -226,6 +258,7 @@ function pickInBrowser(): Promise<boolean> {
       webFiles.clear();
       for (const file of files) webFiles.set(file.webkitRelativePath, file);
       const label = input.files?.[0]?.webkitRelativePath.split("/")[0] ?? "";
+      if (label !== get().folder?.id) set({ order: [], hidden: [] });
       set({ folder: { id: label, label } });
       applyTracks(files.map((f) => ({ id: f.webkitRelativePath, name: f.name })));
       resolve(true);

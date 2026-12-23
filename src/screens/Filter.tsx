@@ -1,7 +1,7 @@
-import { RotateCcw } from "lucide-react";
-import { lessons, tracks } from "../../content";
+import { ChevronRight, RotateCcw } from "lucide-react";
+import { categories } from "../../content";
 import { TopBar } from "../components/ui";
-import { countActiveFilters, useFilterStore, type DurationFilter, type LevelFilter, type SortFilter, type StatusFilter } from "../lib/filters";
+import { countActiveFilters, findLessons, useFilterStore, type DurationFilter, type LevelFilter, type SortFilter, type StatusFilter } from "../lib/filters";
 import { t } from "../lib/i18n";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
@@ -18,21 +18,10 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
 
 export function FilterScreen() {
   const { lessons: done, bookmarks } = useStore();
-  const { query, track, level, status, duration, sort, setFilter, resetFilters } = useFilterStore();
-  const readyTracks = tracks.filter((x) => x.ready);
-  const activeCount = countActiveFilters({ track, level, status, duration, sort });
-
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const matchCount = lessons.filter((l) => {
-    const text = `${l.title} ${l.summary} ${l.lang} ${l.blocks.map((b) => ("text" in b ? b.text : "")).join(" ")} ${l.troubles.map((x) => x.message).join(" ")}`.toLowerCase();
-    const matchTrack = track === "all" || l.track === track;
-    const matchLevel = level === "all" || l.level === level;
-    const matchStatus =
-      status === "all" ||
-      (status === "todo" ? !done[l.id] : status === "done" ? Boolean(done[l.id]) : bookmarks.includes(l.id));
-    const matchDuration = duration === "all" || (duration === "short" ? l.minutes <= 9 : l.minutes >= 10);
-    return matchTrack && matchLevel && matchStatus && matchDuration && words.every((w) => text.includes(w));
-  }).length;
+  const filters = useFilterStore();
+  const { level, status, duration, sort, setFilter, resetFilters } = filters;
+  const activeCount = countActiveFilters(filters);
+  const matchCount = findLessons(filters, done, bookmarks).length;
 
   return (
     <div className="flex h-full min-w-0 flex-col">
@@ -46,10 +35,9 @@ export function FilterScreen() {
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="anim-page mx-auto w-full max-w-3xl px-5 py-2 pb-10 md:px-8">
-          <FilterRow label={t("filter.track")}>
-            <button className="chip" aria-pressed={track === "all"} onClick={() => { playSfx("toggle"); setFilter({ track: "all" }); }}>{t("tracks.all")}</button>
-            {readyTracks.map((x) => (
-              <button key={x.id} className="chip" aria-pressed={track === x.id} onClick={() => { playSfx("toggle"); setFilter({ track: x.id }); }}>{x.name}</button>
+          <FilterRow label={t("category.title")}>
+            {categories.map((x) => (
+              <button key={x.id} className="chip inline-flex items-center gap-1.5 pr-3!" onClick={() => { playSfx("nav"); go(`category/${x.id}`, true); }}>{x.name}<ChevronRight size={16} className="text-muted" /></button>
             ))}
           </FilterRow>
 

@@ -1,11 +1,12 @@
 import { backendLessons } from "./id-ID/backend";
+import { categories } from "./id-ID/categories";
 import { frontendLessons } from "./id-ID/frontend";
 import { projectIdeas } from "./id-ID/projectIdeas";
 import { tools } from "./id-ID/tools";
 import { tracks } from "./id-ID/tracks";
 import { projects, webLessons } from "./id-ID/web";
 
-export { projectIdeas, projects, tools, tracks };
+export { categories, projectIdeas, projects, tools, tracks };
 export const lessons = [...webLessons, ...frontendLessons, ...backendLessons];
 export const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 export const projectIdeaById = new Map(projectIdeas.map((idea) => [idea.id, idea]));

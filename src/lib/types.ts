@@ -59,6 +59,15 @@ export interface Track {
   ready: boolean;
 }
 
+export interface Category {
+  id: string;
+  name: string;
+  about: string;
+  /** Gambar 8:3 di folder `public`. */
+  banner?: string;
+  has: (lesson: Lesson) => boolean;
+}
+
 export interface Project {
   id: string;
   track: string;

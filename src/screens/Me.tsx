@@ -1,6 +1,7 @@
 import { Award, ChevronRight, Globe, Lock, Music, Pencil, Wrench } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { exerciseById, tracks } from "../../content";
+import { Select, Sheet } from "../components/Select";
 import { Bar, CountUp, ModeTag, Page, Slider } from "../components/ui";
 import { t } from "../lib/i18n";
 import { APP_VERSION, canSchedule, checkUpdate, deviceInfo, openLink, saveText, setReminder, type DeviceInfo } from "../lib/native";
@@ -95,11 +96,9 @@ function MusicSettings() {
       </Row>
       {ready && (
         <div className="py-3">
-          <label className="mb-2 block font-medium" htmlFor="backsound">{t("settings.music_song")}</label>
-          <select id="backsound" className="field" value={repeat === "one" && current ? current : ""} onChange={(e) => { playSfx("toggle"); setBacksound(e.target.value || null); }}>
-            <option value="">{t("settings.music_all")}</option>
-            {order.filter((id) => names.has(id)).map((id) => <option key={id} value={id}>{titleOf(names.get(id) ?? "")}</option>)}
-          </select>
+          <p className="mb-2 font-medium">{t("settings.music_song")}</p>
+          <Select label={t("settings.music_song")} value={repeat === "one" && current ? current : ""} onChange={(id) => setBacksound(id || null)}
+            options={[{ value: "", label: t("settings.music_all") }, ...order.filter((id) => names.has(id)).map((id) => ({ value: id, label: titleOf(names.get(id) ?? "") }))]} />
         </div>
       )}
       <div className="py-3"><Slider showLabel label={t("settings.music_volume")} value={volume} max={100} text={`${volume}%`} onChange={setVolume} /></div>
@@ -120,8 +119,8 @@ const Row = ({ label, hint, children }: { label: string; hint?: string; children
 );
 const Switch = ({ label, on, disabled, onChange }: { label: string; on: boolean; disabled?: boolean; onChange: (on: boolean) => void }) => (
   <button role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={() => onChange(!on)} className="flex h-11 w-14 flex-none items-center disabled:opacity-40">
-    <span className={`flex h-7 w-12 items-center rounded-full border p-0.5 ${on ? "border-ok bg-ok/30" : "border-line bg-raised"}`}>
-      <span className={`switch-thumb size-5 rounded-full bg-ink ${on ? "translate-x-5" : "translate-x-0"}`} />
+    <span className={`switch-track flex h-7 w-12 items-center rounded-full border p-0.5 ${on ? "border-ok bg-ok/30" : "border-line bg-raised"}`}>
+      <span className={`switch-thumb size-5 rounded-full ${on ? "is-on" : ""}`} />
     </span>
   </button>
 );
@@ -129,14 +128,14 @@ const Switch = ({ label, on, disabled, onChange }: { label: string; on: boolean;
 export function SettingsScreen() {
   const s = useStore();
   const picker = useRef<HTMLInputElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
   const [info, setInfo] = useState<DeviceInfo | null>(null);
   const [ask, setAsk] = useState<{ text: string; yes: string; run: () => void } | null>(null);
+  const [asking, setAsking] = useState(false);
   const [note, setNote] = useState("");
   const [reminderNote, setReminderNote] = useState("");
   const [update, setUpdate] = useState<{ state: "idle" | "busy" | "latest" | "fail" } | { state: "new"; version: string; url: string }>({ state: "idle" });
   useEffect(() => { void deviceInfo().then(setInfo); }, []);
-  const confirm = (text: string, yes: string, run: () => void) => { playSfx("click"); setAsk({ text, yes, run }); dialog.current?.showModal(); };
+  const confirm = (text: string, yes: string, run: () => void) => { playSfx("click"); setAsk({ text, yes, run }); setAsking(true); };
 
   const pickBackup = async (file?: File) => {
     if (!file) return;
@@ -187,14 +186,7 @@ export function SettingsScreen() {
             onChange={(sfxVolume) => s.set({ sfxVolume })} onDone={() => playSfx("success")} />
         </div>
         <Row label={t("settings.language")} hint={t("settings.language_hint")}>
-          <select
-            aria-label={t("settings.language")}
-            value="id-ID"
-            disabled
-            className="min-h-11 rounded-lg border border-raised bg-surface px-3 text-[14px] text-muted opacity-70"
-          >
-            <option value="id-ID">Bahasa Indonesia</option>
-          </select>
+          <Select label={t("settings.language")} value="id-ID" disabled className="w-auto! text-[14px]!" options={[{ value: "id-ID", label: "Bahasa Indonesia" }]} onChange={() => undefined} />
         </Row>
         <div className="py-2">
           <p className="flex items-center gap-2 text-[12.5px] text-muted"><Globe size={14} /> {t("settings.language_soon")}</p>
@@ -239,10 +231,12 @@ export function SettingsScreen() {
         <div className="py-3"><button className="btn btn-ghost px-0!" onClick={() => { playSfx("nav"); s.set({ onboarded: false }); }}>{t("settings.intro")}</button><p className="text-[13px] text-muted">{t("settings.privacy")}</p></div>
       </Group>
 
-      <dialog ref={dialog} className="m-auto w-[min(92vw,400px)] rounded-2xl border border-raised bg-surface p-5 text-ink backdrop:bg-black/60">
-        <p className="mb-5">{ask?.text}</p>
-        <div className="flex gap-2"><button className="btn btn-side flex-1" onClick={() => { playSfx("click"); dialog.current?.close(); }}>{t("settings.no")}</button><button className="btn btn-danger flex-1" onClick={() => { playSfx("click"); dialog.current?.close(); ask?.run(); }}>{ask?.yes}</button></div>
-      </dialog>
+      <Sheet open={asking} title={ask?.yes ?? ""} onClose={() => setAsking(false)}>
+        <div className="p-5">
+          <p className="mb-5 text-soft">{ask?.text}</p>
+          <div className="flex gap-2"><button className="btn btn-side flex-1" onClick={() => { playSfx("click"); setAsking(false); }}>{t("settings.no")}</button><button className="btn btn-danger flex-1" onClick={() => { playSfx("click"); setAsking(false); ask?.run(); }}>{ask?.yes}</button></div>
+        </div>
+      </Sheet>
     </Page>
   );
 }

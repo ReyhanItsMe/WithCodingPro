@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
-import { lessonById, lessons, projectIdeas, projects, tools, tracks } from "../content";
+import { categories, lessonById, lessons, projectIdeas, projects, tools, tracks } from "../content";
+import { categoryOf, findLessons, lessonsIn } from "../src/lib/filters";
 import { t } from "../src/lib/i18n";
 import { compareVersions } from "../src/lib/native";
 import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
@@ -91,6 +92,24 @@ describe("progres", () => {
     expect(levelOf(9999).next).toBeNull();
     const facts = computeBadgeFacts(initial, 0);
     for (const b of BADGES) expect(b.progress(facts).target).toBeGreaterThan(0);
+  });
+});
+
+describe("kategori", () => {
+  it("memuat setiap materi tepat satu kali", () => {
+    expect(lessons.filter((l) => !categoryOf(l)).map((l) => l.id)).toEqual([]);
+    expect(categories.flatMap((c) => lessonsIn(c)).length).toBe(lessons.length);
+    expect(categories.filter((c) => lessonsIn(c).length === 0).map((c) => c.id)).toEqual([]);
+  });
+  it("punya banner yang ringan", () => {
+    for (const c of categories) if (c.banner) expect(readFileSync(`public/${c.banner}`).length).toBeLessThan(80_000);
+  });
+  it("menyaring materi menurut status dan kata", () => {
+    const base = { query: "", level: "all", status: "all", duration: "all", sort: "default" } as const;
+    const done = { [lessons[0].id]: "2026-12-20" };
+    expect(findLessons({ ...base, status: "done" }, done, []).map((l) => l.id)).toEqual([lessons[0].id]);
+    expect(findLessons({ ...base, status: "todo" }, done, []).length).toBe(lessons.length - 1);
+    expect(findLessons({ ...base, query: "tidakadakatainisamasekali" }, done, [])).toEqual([]);
   });
 });
 

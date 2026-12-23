@@ -5,6 +5,7 @@ import { t } from "./lib/i18n";
 import { go, useRoute } from "./lib/router";
 import { playSfx } from "./lib/sfx";
 import { useStore } from "./lib/store";
+import { CategoryScreen } from "./screens/Category";
 import { HomeScreen } from "./screens/Home";
 import { LessonScreen, TracksScreen } from "./screens/Learn";
 import { Onboarding } from "./screens/Onboarding";
@@ -102,6 +103,7 @@ export function App() {
     switch (screen) {
       case "home": return <HomeScreen />;
       case "tracks": return <TracksScreen />;
+      case "category": return <CategoryScreen key={id} id={id} />;
       case "filter": return <FilterScreen />;
       case "lesson": return <LessonScreen key={id} id={id} />;
       case "practice": return <PracticeScreen key={id} id={id} />;
@@ -117,7 +119,7 @@ export function App() {
     }
   };
   // Layar belajar & halaman sub memakai ruang penuh di HP.
-  const focus = ["lesson", "practice", "project", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
+  const focus = ["category", "lesson", "practice", "project", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
   return (
     <div className="flex h-full flex-col md:flex-row">
       <main ref={main} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden md:order-2">
@@ -128,7 +130,7 @@ export function App() {
         {NAV.map(([name, Icon]) => {
           const on =
             screen === name ||
-            (name === "tracks" && ["lesson", "practice", "filter"].includes(screen)) ||
+            (name === "tracks" && ["category", "lesson", "practice", "filter"].includes(screen)) ||
             (name === "profile" && screen === "achievements") ||
             (name === "settings" && screen === "music") ||
             (name === "home" && ["projects", "project", "tools"].includes(screen));

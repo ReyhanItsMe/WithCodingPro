@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { DateField } from "../components/Select";
 import { TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
 import { go } from "../lib/router";
@@ -29,11 +30,16 @@ export function ProfileEditScreen() {
           </label>
           {PROFILE_FIELDS.map((key) => {
             const common = { value: profile[key], maxLength: LIMIT[key], onChange: (e: { target: { value: string } }) => setProfile({ ...profile, [key]: e.target.value }) };
+            if (key === "birthday") return (
+              <div key={key}><span className="mb-1.5 block font-semibold">{t("profile.field.birthday")}</span>
+                <DateField value={profile.birthday} onChange={(birthday) => setProfile({ ...profile, birthday })} />
+              </div>
+            );
             return (
               <label key={key} className="block"><span className="mb-1.5 block font-semibold">{t(`profile.field.${key}`)}</span>
                 {key === "bio"
                   ? <textarea className="field py-3" rows={3} placeholder={t("profile.ph.bio")} {...common} />
-                  : <input className="field" type={key === "birthday" ? "date" : "text"} placeholder={key === "birthday" ? undefined : t(`profile.ph.${key}`)} {...common} />}
+                  : <input className="field" type="text" placeholder={t(`profile.ph.${key}`)} {...common} />}
               </label>
             );
           })}

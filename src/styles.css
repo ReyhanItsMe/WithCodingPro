@@ -50,6 +50,9 @@
   button, input, select, textarea { font: inherit; color: inherit; }
   button { touch-action: manipulation; }
   button:not(:disabled) { cursor: pointer; }
+  ::selection { background: rgba(96, 165, 250, 0.35); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 8px; background: var(--graphite-600) padding-box; }
   :focus-visible { outline: 2px solid var(--graphite-50); outline-offset: 2px; }
 }
 
@@ -83,7 +86,23 @@
   .code-scroll code { display: inline-block; min-width: 100%; white-space: pre; }
   .field { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 8px; background: var(--graphite-900); border: 1px solid var(--graphite-600); font-size: 16px; }
   .field::placeholder { color: var(--graphite-400); }
-  textarea.field { resize: vertical; }
+  textarea.field { resize: none; field-sizing: content; }
+  .field::-webkit-search-cancel-button { display: none; }
+  .select { display: flex; align-items: center; gap: 12px; padding: 0 16px; text-align: left; }
+  .select:disabled { opacity: 0.6; cursor: default; }
+  .select[aria-expanded="true"] { border-color: var(--graphite-50); }
+  .select[aria-expanded="true"] .select-arrow { transform: rotate(180deg); }
+  .option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 8px; text-align: left; }
+  .option:active { background: var(--graphite-800); }
+  .sheet { width: 100%; max-width: none; margin: auto 0 0; padding: 0 0 env(safe-area-inset-bottom); overflow: hidden; color: var(--graphite-50); background: var(--graphite-900); border: 1px solid var(--graphite-800); border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
+  .sheet::backdrop { background: rgba(0, 0, 0, 0.62); }
+  @media (min-width: 640px) { .sheet { width: 420px; margin: auto; border-width: 1px; border-radius: 16px; } }
+  .switch-thumb { background: var(--graphite-50); }
+  .switch-thumb.is-on { transform: translateX(20px); }
+  .song-row { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .banner-plain { container-type: inline-size; padding: 0 7%; background: radial-gradient(120% 160% at 100% 100%, var(--graphite-800), transparent 55%), var(--graphite-950); }
+  .banner-plain span { font-size: 7cqw; line-height: 1.1; }
+  .banner-plain strong { font-size: 13cqw; line-height: 1; letter-spacing: -0.03em; }
   .slider { width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; touch-action: pan-y; }
   .slider:disabled { opacity: 0.4; cursor: default; }
   .slider::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--graphite-50) var(--fill), var(--graphite-800) var(--fill)); }
@@ -237,8 +256,20 @@ html:not([data-animations="off"]) .bar-fill::after {
   animation: wcp-sheen 2.4s ease-in-out infinite;
 }
 html:not([data-animations="off"]) .switch-thumb {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 260ms cubic-bezier(0.34, 1.4, 0.64, 1), width 160ms ease;
 }
+html:not([data-animations="off"]) .switch-track { transition: background-color 220ms ease, border-color 220ms ease; }
+/* Tombol sakelar melebar sedikit saat ditekan. */
+html:not([data-animations="off"]) [role="switch"]:active:not(:disabled) .switch-thumb { width: 25px; }
+html:not([data-animations="off"]) [role="switch"]:active:not(:disabled) .switch-thumb.is-on { transform: translateX(15px); }
+html:not([data-animations="off"]) .select-arrow { transition: transform 200ms ease; }
+html:not([data-animations="off"]) .sheet[open] { animation: wcp-sheet-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+html:not([data-animations="off"]) .sheet.is-closing { animation: wcp-sheet-out 180ms ease both; }
+html:not([data-animations="off"]) .sheet.is-closing::backdrop { opacity: 0; transition: opacity 180ms ease; animation: none; }
+html:not([data-animations="off"]) .song-slide { transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+html:not([data-animations="off"]) .song-gone { transition: height 180ms 60ms ease; }
+@keyframes wcp-sheet-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes wcp-sheet-out { to { opacity: 0; transform: translateY(40px); } }
 html:not([data-animations="off"]) details[open] > dl {
   animation: wcp-fade-up 220ms ease both;
 }

@@ -68,38 +68,49 @@
     "start": "Mulai belajar"
   },
   "home": {
-    "hi": "Halo, {name}",
-    "hi_anon": "Halo",
-    "continue": "Lanjutkan",
-    "start": "Mulai dari sini",
-    "open": "Buka materi",
+    "hi": "{greet}, {name}",
     "all_done": "Semua materi di jalurmu selesai",
     "all_done_body": "Pilih jalur lain atau lihat ide proyek.",
     "today": "Hari ini",
-    "goal": "{done} dari {goal} menit",
     "streak": "Streak {n} hari",
-    "your_tracks": "Jalurmu",
     "lessons": "{done} dari {total} materi",
-    "project": "Ide proyek pertama",
-    "project_go": "Kerjakan",
     "project_continue": "Lanjutkan proyek",
-    "project_done": "Buka lagi"
+    "project_done": "Buka lagi",
+    "morning": "Selamat pagi",
+    "noon": "Selamat siang",
+    "evening": "Selamat sore",
+    "night": "Selamat malam",
+    "begin_title": "Yuk mulai dari {name}",
+    "begin_body": "Materi pertamanya {title}, sekitar {n} menit.",
+    "begin": "Mulai belajar",
+    "more_title": "Kamu belum menyelesaikan {name}",
+    "more_body": "Tinggal {left} materi lagi. Berikutnya {title}.",
+    "new_title": "Lanjut ke {name}, yuk",
+    "new_body": "Ada {left} materi di sini. Mulai dari {title}.",
+    "resume": "Lanjutkan",
+    "goal_zero": "Kamu belum belajar hari ini. Targetmu {goal} menit.",
+    "goal_some": "Sudah {done} menit, kurang {left} menit lagi.",
+    "goal_done": "Target {goal} menit hari ini sudah tercapai.",
+    "skipped": "Ada {n} latihan yang belum kamu kerjakan",
+    "skipped_body": "Dari materi yang sudah kamu baca.",
+    "more": "Lainnya",
+    "all_done_go": "Lihat ide proyek"
   },
   "tracks": {
     "title": "Materi",
     "search": "Cari materi",
-    "all": "Semua",
     "empty": "Tidak ada materi yang cocok. Coba kata lain atau hapus filter.",
     "clear": "Hapus filter",
     "saved": "Tersimpan",
     "todo": "Belum selesai",
     "upcoming": "Sedang disiapkan",
     "filter_btn": "Filter",
-    "filter_count": "Filter ({n})"
+    "filter_count": "Filter ({n})",
+    "search_clear": "Hapus pencarian",
+    "all": "Semua"
   },
   "filter": {
     "title": "Filter Materi",
-    "track": "Bidang / Jalur",
     "level": "Tingkat",
     "status": "Status belajar",
     "status_all": "Semua",
@@ -277,7 +288,12 @@
       "school": "Contoh: SMK Negeri 4",
       "hobby": "Contoh: Musik, gim",
       "contact": "Contoh: github.com/namamu"
-    }
+    },
+    "day": "Tanggal",
+    "month": "Bulan",
+    "year": "Tahun",
+    "date_none": "Kosongkan",
+    "date_partial": "Lengkapi tanggal, bulan, dan tahun, atau kosongkan semuanya."
   },
   "ach": {
     "title": "Pencapaian",
@@ -429,10 +445,22 @@
     "change": "Ganti",
     "empty": "Tidak ada file MP3, M4A, OGG, atau WAV di folder ini.",
     "web_repick": "Di browser, folder perlu dipilih lagi setiap halaman dibuka.",
-    "order_hint": "Seret pegangan di kiri untuk mengubah urutan.",
-    "order_shuffle": "Mode acak aktif, jadi urutan ini dilewati.",
+    "order_hint": "Seret pegangan untuk mengubah urutan. Geser ke kiri untuk mengeluarkan lagu dari daftar.",
+    "order_shuffle": "Mode acak aktif, jadi urutan ini dilewati. Geser ke kiri untuk mengeluarkan lagu.",
     "move": "Pindahkan {title}",
     "problem_folder": "Folder tidak bisa dibuka. Pastikan foldernya masih ada, atau pilih lagi.",
-    "problem_file": "Lagu ini tidak bisa diputar. File mungkin rusak atau formatnya tidak didukung perangkat."
+    "problem_file": "Lagu ini tidak bisa diputar. File mungkin rusak atau formatnya tidak didukung perangkat.",
+    "remove": "Keluarkan",
+    "removed": "{title} dikeluarkan",
+    "undo": "Urungkan",
+    "restore": "Kembalikan {n} lagu yang dikeluarkan"
+  },
+  "category": {
+    "title": "Kategori",
+    "learn": "Belajar",
+    "progress": "Progresmu",
+    "begin": "Mulai belajar",
+    "complete": "Selesai",
+    "exercises": "{done} dari {total} latihan"
   }
 }

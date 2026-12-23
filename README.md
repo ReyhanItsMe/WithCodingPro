@@ -41,12 +41,13 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
   - Pilihan mode belajar: **HP Saja**, **Desktop Saja**, atau **Keduanya** (lengkap dengan panduan *tools* lintas perangkat).
 - **Jalur Belajar (Tracks) & Sortir Materi**
   - Pilihan bidang: **Frontend**, **Backend**, **Fullstack**, **Web Development**, **Mobile / App**, **AI & Data**, dan track tambahan (*Systems & CLI, DevOps & Git, Game Dev Dasar, Cybersecurity Dasar*).
+  - Halaman khusus per kategori dengan banner sendiri: HTML, CSS, JavaScript, JavaScript Lanjutan, dan Backend.
   - Filter berdasarkan bahasa, level, status, durasi, tipe konten, dan kecocokan perangkat.
 - **Profil & Achievement (Gamifikasi)**
   - Profil lokal tanpa wajib login/akun cloud.
   - **XP & Level**, **Daily Streak** (+ *Streak Freeze* offline), dan **Badges** dengan 4 tingkat kelangkaan (*Perunggu, Perak, Emas, Legendaris*).
 - **Musik Latar Sendiri**
-  - Pilih folder lagu di perangkat; lagu dibaca langsung tanpa disalin. Ada halaman Musik dengan acak, ulangi, urutan yang bisa diseret, dan volume terpisah dari efek suara.
+  - Pilih folder lagu di perangkat; lagu dibaca langsung tanpa disalin. Ada halaman Musik dengan acak, ulangi, urutan yang bisa diseret, geser ke kiri untuk mengeluarkan lagu, dan volume terpisah dari efek suara.
 - **Mudah Ditambah Bahasa (i18n Berbasis Variabel)**
   - Default **Bahasa Indonesia (`id-ID`)** dengan file kunci variabel JSON/TOML + *fallback* otomatis agar menambah bahasa baru tidak perlu membongkar kode inti.
 - **Tema *Graphite Dark Night* & Kode Berwarna**

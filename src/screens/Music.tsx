@@ -1,10 +1,11 @@
-import { FolderOpen, GripVertical, Music as MusicIcon, Pause, Play, RefreshCw, Repeat, Repeat1, Shuffle, SkipBack, SkipForward } from "lucide-react";
+import { FolderOpen, GripVertical, Music as MusicIcon, Pause, Play, RefreshCw, Repeat, Repeat1, Shuffle, SkipBack, SkipForward, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Slider, Spinner, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
 import { isTauri } from "@tauri-apps/api/core";
-import { audioElement, pickFolder, play, rescan, setBacksound, setShuffle, setVolume, skip, toggle, useMusic } from "../lib/music";
+import { audioElement, pickFolder, play, removeTrack, rescan, restoreTracks, setBacksound, setShuffle, setVolume, skip, toggle, useMusic } from "../lib/music";
 import { clock, moveItem, titleOf } from "../lib/playlist";
+import { motionOn } from "../lib/motion";
 import { playSfx } from "../lib/sfx";
 
 const ROW = 60;
@@ -32,11 +33,16 @@ function Seek() {
   );
 }
 
+interface Removed { id: string; index: number; title: string }
+
 /** Seret pegangan untuk mengubah urutan. Tombol panah atas/bawah juga bisa dipakai. */
-function TrackList() {
+function TrackList({ onRemoved }: { onRemoved: (removed: Removed) => void }) {
   const { tracks, order, current, playing } = useMusic();
   const names = new Map(tracks.map((x) => [x.id, x.name]));
   const [drag, setDrag] = useState<{ from: number; to: number; shift: number } | null>(null);
+  const [swipe, setSwipe] = useState<{ id: string; x: number; live: boolean; gone: boolean } | null>(null);
+  const touch = useRef<{ id: string; index: number; x: number; y: number; width: number; mode: "wait" | "sort" | "swipe" } | null>(null);
+  const moved = useRef(false);
   const session = useRef<{ y: number; pointer: number; scroller: HTMLElement; top: number; frame: number } | null>(null);
   const list = order.filter((id) => names.has(id));
 
@@ -47,10 +53,9 @@ function TrackList() {
     const to = Math.max(0, Math.min(list.length - 1, from + Math.round(shift / ROW)));
     setDrag({ from, to, shift });
   };
-  const begin = (event: PointerEvent<HTMLButtonElement>, from: number) => {
+  const begin = (event: PointerEvent<HTMLElement>, from: number) => {
     const scroller = event.currentTarget.closest<HTMLElement>("[data-scroller]");
-    if (!scroller || event.button !== 0) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (!scroller) return;
     playSfx("toggle");
     // Gulir otomatis saat lagu diseret ke tepi layar.
     const edge = () => {
@@ -76,8 +81,55 @@ function TrackList() {
     }
     setDrag(null);
   };
+  /** Arah gerak pertama menentukan: dari pegangan ke atas/bawah = pindah, ke kiri = keluarkan. */
+  const down = (event: PointerEvent<HTMLElement>, id: string, index: number) => {
+    moved.current = false;
+    if (event.button !== 0 || !event.isPrimary || swipe?.gone) return;
+    const grip = (event.target as Element).closest(".song-grip") !== null;
+    touch.current = { id, index, x: event.clientX, y: event.clientY, width: event.currentTarget.clientWidth, mode: grip ? "sort" : "wait" };
+    if (grip) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+      begin(event, index);
+    }
+  };
+  const move = (event: PointerEvent<HTMLElement>) => {
+    const g = touch.current;
+    if (!g) return;
+    const dx = event.clientX - g.x;
+    const dy = event.clientY - g.y;
+    if (!moved.current && Math.hypot(dx, dy) > 8) {
+      moved.current = true;
+      if (dx < 0 && -dx > Math.abs(dy)) {
+        end(false);
+        g.mode = "swipe";
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } else if (g.mode === "wait") {
+        touch.current = null;
+        return;
+      }
+    }
+    if (g.mode === "swipe") setSwipe({ id: g.id, x: Math.min(0, dx), live: true, gone: false });
+    else if (g.mode === "sort" && session.current) { session.current.pointer = event.clientY; follow(g.index); }
+  };
+  const up = (commit: boolean) => {
+    const g = touch.current;
+    touch.current = null;
+    if (!g) return;
+    if (g.mode === "sort") return end(commit);
+    if (g.mode !== "swipe") return;
+    if (commit && swipe && -swipe.x > Math.min(140, g.width * 0.35)) remove(g.id, g.index);
+    else setSwipe({ id: g.id, x: 0, live: false, gone: false });
+  };
+  const remove = (id: string, index: number) => {
+    playSfx("click");
+    const finish = () => { removeTrack(id); setSwipe(null); onRemoved({ id, index, title: titleOf(names.get(id) ?? "") }); };
+    if (!motionOn()) return finish();
+    setSwipe({ id, x: -1, live: false, gone: true });
+    setTimeout(finish, 250);
+  };
   useEffect(() => () => { if (session.current) cancelAnimationFrame(session.current.frame); }, []);
   const nudge = (event: KeyboardEvent, from: number) => {
+    if (event.key === "Delete" || event.key === "Backspace") { event.preventDefault(); return remove(list[from], from); }
     const to = from + (event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0);
     if (to === from) return;
     event.preventDefault();
@@ -98,18 +150,21 @@ function TrackList() {
         const held = drag?.from === i;
         const title = titleOf(names.get(id) ?? "");
         return (
-          <li key={id} style={{ height: ROW, transform: drag ? `translateY(${offset(i)}px)` : undefined }}
-            className={`flex items-center border-b border-raised bg-surface pl-1 last:border-0 ${held ? "relative z-10 bg-raised! shadow-lg" : drag ? "song-shift" : ""}`}>
-            <button className="song-grip icon-btn" aria-label={t("music.move", { title })} onKeyDown={(e) => nudge(e, i)}
-              onPointerDown={(e) => begin(e, i)}
-              onPointerMove={(e) => { if (session.current) { session.current.pointer = e.clientY; follow(i); } }}
-              onPointerUp={() => end(true)} onPointerCancel={() => end(false)}>
-              <GripVertical size={19} />
-            </button>
-            <button className="flex h-full min-w-0 flex-1 items-center gap-3 pr-4 text-left" aria-current={active || undefined} onClick={() => (active ? toggle() : void play(id))}>
-              <span className={`min-w-0 flex-1 truncate ${active ? "font-semibold text-ok" : ""}`}>{title}</span>
-              {active && <Equalizer on={playing} />}
-            </button>
+          <li key={id} style={{ height: swipe?.id === id && swipe.gone ? 0 : ROW, transform: drag ? `translateY(${offset(i)}px)` : undefined }}
+            className={`song-row relative overflow-hidden border-b border-raised last:border-0 ${swipe?.gone ? "song-gone" : ""} ${held ? "z-10 shadow-lg" : drag ? "song-shift" : ""}`}
+            onPointerDown={(e) => down(e, id, i)} onPointerMove={move} onPointerUp={() => up(true)} onPointerCancel={() => up(false)}
+            onClickCapture={(e) => { if (moved.current) { moved.current = false; e.stopPropagation(); } }}>
+            {swipe?.id === id && <span aria-hidden className="absolute inset-0 flex items-center justify-end gap-2 bg-danger/20 pr-5 text-[14px] font-semibold text-danger"><Trash2 size={18} />{t("music.remove")}</span>}
+            <div style={{ transform: swipe?.id === id ? (swipe.gone ? "translateX(-100%)" : `translateX(${swipe.x}px)`) : undefined }}
+              className={`flex items-center pl-1 ${held ? "bg-raised" : "bg-surface"} ${swipe?.id === id && !swipe.live ? "song-slide" : ""}`}>
+              <button className="song-grip icon-btn" aria-label={t("music.move", { title })} onKeyDown={(e) => nudge(e, i)}>
+                <GripVertical size={19} />
+              </button>
+              <button style={{ height: ROW }} className="flex min-w-0 flex-1 items-center gap-3 pr-4 text-left" aria-current={active || undefined} onClick={() => (active ? toggle() : void play(id))}>
+                <span className={`min-w-0 flex-1 truncate ${active ? "font-semibold text-ok" : ""}`}>{title}</span>
+                {active && <Equalizer on={playing} />}
+              </button>
+            </div>
           </li>
         );
       })}
@@ -118,8 +173,15 @@ function TrackList() {
 }
 
 export function MusicScreen() {
-  const { folder, tracks, current, playing, loading, scanning, shuffle, repeat, volume, problem } = useMusic();
+  const { folder, tracks, found, hidden, current, playing, loading, scanning, shuffle, repeat, volume, problem } = useMusic();
   const now = tracks.find((x) => x.id === current);
+  const [removed, setRemoved] = useState<Removed | null>(null);
+  const outside = found.filter((x) => hidden.includes(x.id)).length;
+  useEffect(() => {
+    if (!removed) return;
+    const timer = setTimeout(() => setRemoved(null), 6000);
+    return () => clearTimeout(timer);
+  }, [removed]);
   const choose = () => { playSfx("click"); void pickFolder(); };
   return (
     <div className="flex h-full min-w-0 flex-col">
@@ -165,15 +227,22 @@ export function MusicScreen() {
             <button className={`btn flex-none ${folder ? "btn-side" : "btn-main"}`} onClick={choose}>{t(folder ? "music.change" : "music.pick")}</button>
           </section>
 
-          {folder && !scanning && !problem && tracks.length === 0 && <p className="text-soft">{t(isTauri() ? "music.empty" : "music.web_repick")}</p>}
+          {folder && !scanning && !problem && found.length === 0 && <p className="text-soft">{t(isTauri() ? "music.empty" : "music.web_repick")}</p>}
           {tracks.length > 0 && (
             <section>
               <p className="mb-2 text-[13px] text-muted">{t(shuffle ? "music.order_shuffle" : "music.order_hint")}</p>
-              <TrackList />
+              <TrackList onRemoved={setRemoved} />
             </section>
           )}
+          {outside > 0 && <button className="btn btn-ghost w-full" onClick={() => { playSfx("click"); setRemoved(null); restoreTracks(); }}>{t("music.restore", { n: outside })}</button>}
         </div>
       </div>
+      {removed && (
+        <div role="status" className="anim-rise mx-4 mb-4 flex flex-none items-center gap-2 rounded-xl border border-line bg-raised py-1.5 pr-1.5 pl-4 md:mx-auto md:w-96">
+          <p className="min-w-0 flex-1 truncate text-[14px]">{t("music.removed", { title: removed.title })}</p>
+          <button className="btn btn-ghost flex-none" onClick={() => { playSfx("click"); restoreTracks(removed.id, removed.index); setRemoved(null); }}>{t("music.undo")}</button>
+        </div>
+      )}
     </div>
   );
 }

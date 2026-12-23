@@ -3,6 +3,7 @@ import { highlightCode } from "@lezer/highlight";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { highlighter, LANG_LABEL, parserFor } from "../lib/highlight";
 import { t } from "../lib/i18n";
+import { motionOn } from "../lib/motion";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
 import type { Lang, Mode } from "../lib/types";
@@ -129,7 +130,7 @@ export function CountUp({ value }: { value: number }) {
   const [shown, setShown] = useState(0);
   const from = useRef(0);
   useEffect(() => {
-    const still = document.documentElement.dataset.animations === "off" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = !motionOn();
     const start = performance.now();
     const base = from.current;
     let frame = 0;

@@ -1,135 +1,86 @@
-import { ArrowRight, Bookmark, Check, ChevronRight, Home, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { ArrowRight, Bookmark, Check, ChevronRight, Home, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { useRef } from "react";
 import { NotFound } from "../App";
-import { lessonById, lessons, tracks } from "../../content";
+import { categories, lessonById, lessons, tracks } from "../../content";
 import { CodeBlock, ModeTag, Page, Rich, TopBar } from "../components/ui";
-import { countActiveFilters, useFilterStore } from "../lib/filters";
+import { categoryOf, countActiveFilters, findLessons, useFilterStore } from "../lib/filters";
 import { t } from "../lib/i18n";
-import { go, useRoute } from "../lib/router";
+import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
 import type { Block } from "../lib/types";
+import { CategoryCard } from "./Category";
 
 export function TracksScreen() {
-  const [, routeTrack] = useRoute();
   const { lessons: done, bookmarks } = useStore();
-  const { query, track, level, status, duration, sort, setFilter, resetFilters } = useFilterStore();
-
-  useEffect(() => {
-    if (routeTrack) setFilter({ track: routeTrack });
-  }, [routeTrack, setFilter]);
-
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const filteredList = lessons.filter((l) => {
-    const text = `${l.title} ${l.summary} ${l.lang} ${l.blocks.map((b) => ("text" in b ? b.text : "")).join(" ")} ${l.troubles.map((x) => x.message).join(" ")}`.toLowerCase();
-    const matchTrack = track === "all" || l.track === track;
-    const matchLevel = level === "all" || l.level === level;
-    const matchStatus =
-      status === "all" ||
-      (status === "todo" ? !done[l.id] : status === "done" ? Boolean(done[l.id]) : bookmarks.includes(l.id));
-    const matchDuration =
-      duration === "all" ||
-      (duration === "short" ? l.minutes <= 9 : l.minutes >= 10);
-    return matchTrack && matchLevel && matchStatus && matchDuration && words.every((w) => text.includes(w));
-  });
-
-  const found = [...filteredList].sort((a, b) => {
-    if (sort === "shortest") return a.minutes - b.minutes;
-    if (sort === "title") return a.title.localeCompare(b.title, "id");
-    return 0;
-  });
-
-  const activeCount = countActiveFilters({ track, level, status, duration, sort });
-  const filtered = activeCount > 0 || words.length > 0;
-  const readyTracks = tracks.filter((x) => x.ready);
+  const filters = useFilterStore();
+  const { query, status, setFilter, resetFilters } = filters;
+  const activeCount = countActiveFilters(filters);
+  const filtered = activeCount > 0 || query.trim() !== "";
+  const found = filtered ? findLessons(filters, done, bookmarks) : [];
 
   return (
     <Page title={t("tracks.title")}>
-      <label className="relative block">
-        <Search size={18} className="absolute top-3.5 left-3.5 text-muted" />
+      <div className="relative">
+        <Search size={18} className="pointer-events-none absolute top-3.5 left-3.5 text-muted" />
         <input
           type="search"
           aria-label={t("tracks.search")}
           placeholder={t("tracks.search")}
-          className="field pl-11!"
+          className="field px-11!"
           value={query}
           onChange={(e) => setFilter({ query: e.target.value })}
         />
-      </label>
-
-      {/* Baris filter cepat dibatasi maksimal 2 baris; pilihan lengkap ada di halaman Filter */}
-      <div className="mt-4 space-y-2">
-        <div className="scroll-x -mx-5 px-5 md:mx-0 md:px-0">
-          <button
-            className="chip"
-            aria-pressed={track === "all"}
-            onClick={() => { playSfx("toggle"); setFilter({ track: "all" }); }}
-          >
-            {t("tracks.all")}
-          </button>
-          {readyTracks.map((x) => (
-            <button
-              key={x.id}
-              className="chip"
-              aria-pressed={track === x.id}
-              onClick={() => { playSfx("toggle"); setFilter({ track: x.id }); }}
-            >
-              {x.name}
-            </button>
-          ))}
-        </div>
-        <div className="scroll-x -mx-5 px-5 md:mx-0 md:px-0">
-          <button
-            className={`chip inline-flex items-center gap-2 ${activeCount > 0 ? "border-info! text-info" : ""}`}
-            onClick={() => { playSfx("nav"); go("filter"); }}
-          >
-            <SlidersHorizontal size={15} />
-            {activeCount > 0 ? t("tracks.filter_count", { n: activeCount }) : t("tracks.filter_btn")}
-          </button>
-          {(["todo", "saved"] as const).map((x) => (
-            <button
-              key={x}
-              className="chip"
-              aria-pressed={status === x}
-              onClick={() => { playSfx("toggle"); setFilter({ status: status === x ? "all" : x }); }}
-            >
-              {t(`tracks.${x}`)}
-            </button>
-          ))}
-        </div>
+        {query && <button className="icon-btn absolute top-0.5 right-0.5" aria-label={t("tracks.search_clear")} onClick={() => { playSfx("click"); setFilter({ query: "" }); }}><X size={18} /></button>}
       </div>
 
-      <ul className="anim-stagger mt-4">
-        {found.map((l) => (
-          <li key={l.id} className="border-b border-raised last:border-0">
-            <a
-              href={`#/lesson/${l.id}`}
-              onClick={() => playSfx("nav")}
-              className="flex min-h-18 items-center gap-3 py-3"
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold">{l.title}</span>
-                <span className="block text-[14px] leading-snug text-soft">{l.summary}</span>
-                <span className="text-[13px] text-muted">{t(`level.${l.level}`)}, {t("common.minutes", { n: l.minutes })}</span>
-              </span>
-              {done[l.id]
-                ? <Check size={20} className="flex-none text-ok" aria-label={t("common.done")} />
-                : <ChevronRight size={18} className="flex-none text-muted" />}
-            </a>
-          </li>
-        ))}
-      </ul>
-      {found.length === 0 && <p className="mt-4 text-soft">{t("tracks.empty")}</p>}
-      {filtered && (
-        <button className="btn btn-ghost mt-2 px-0!" onClick={() => { playSfx("click"); resetFilters(); }}>
-          {t("tracks.clear")}
+      <div className="scroll-x -mx-5 mt-4 px-5 md:mx-0 md:px-0">
+        <button
+          className={`chip inline-flex items-center gap-2 ${activeCount > 0 ? "border-info! text-info" : ""}`}
+          onClick={() => { playSfx("nav"); go("filter"); }}
+        >
+          <SlidersHorizontal size={15} />
+          {activeCount > 0 ? t("tracks.filter_count", { n: activeCount }) : t("tracks.filter_btn")}
         </button>
-      )}
-      {!filtered && (
-        <section className="mt-8">
-          <h2 className="text-[18px] font-semibold">{t("tracks.upcoming")}</h2>
-          <p className="mt-1 text-[14px] text-muted">{tracks.filter((x) => !x.ready).map((x) => x.name).join(", ")}</p>
-        </section>
+        {(["todo", "saved"] as const).map((x) => (
+          <button key={x} className="chip" aria-pressed={status === x} onClick={() => { playSfx("toggle"); setFilter({ status: status === x ? "all" : x }); }}>
+            {t(`tracks.${x}`)}
+          </button>
+        ))}
+      </div>
+
+      {!filtered ? (
+        <>
+          <h2 className="mt-7 mb-3 text-[18px] font-semibold">{t("category.title")}</h2>
+          <div className="anim-stagger grid gap-4 sm:grid-cols-2">
+            {categories.map((x) => <CategoryCard key={x.id} category={x} />)}
+          </div>
+          <section className="mt-8">
+            <h2 className="text-[18px] font-semibold">{t("tracks.upcoming")}</h2>
+            <p className="mt-1 text-[14px] text-muted">{tracks.filter((x) => !x.ready).map((x) => x.name).join(", ")}</p>
+          </section>
+        </>
+      ) : (
+        <>
+          <ul className="anim-stagger mt-4">
+            {found.map((l) => (
+              <li key={l.id} className="border-b border-raised last:border-0">
+                <a href={`#/lesson/${l.id}`} onClick={() => playSfx("nav")} className="flex min-h-18 items-center gap-3 py-3">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold">{l.title}</span>
+                    <span className="block text-[14px] leading-snug text-soft">{l.summary}</span>
+                    <span className="text-[13px] text-muted">{categoryOf(l)?.name}, {t("common.minutes", { n: l.minutes })}</span>
+                  </span>
+                  {done[l.id]
+                    ? <Check size={20} className="flex-none text-ok" aria-label={t("common.done")} />
+                    : <ChevronRight size={18} className="flex-none text-muted" />}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {found.length === 0 && <p className="mt-4 text-soft">{t("tracks.empty")}</p>}
+          <button className="btn btn-ghost mt-2 px-0!" onClick={() => { playSfx("click"); resetFilters(); }}>{t("tracks.clear")}</button>
+        </>
       )}
     </Page>
   );
@@ -161,6 +112,7 @@ export function LessonScreen({ id }: { id: string }) {
   const { lessons: done, exercises, bookmarks, toggleBookmark, finishLesson } = useStore();
   const scroller = useRef<HTMLDivElement>(null);
   if (!lesson) return <NotFound />;
+  const category = categoryOf(lesson);
   const saved = bookmarks.includes(id);
   const idx = lessons.findIndex((l) => l.id === id);
   const nextLesson = idx >= 0 ? lessons[idx + 1] : undefined;
@@ -180,7 +132,7 @@ export function LessonScreen({ id }: { id: string }) {
 
   return (
     <div className="flex h-full min-w-0 flex-col">
-      <TopBar title={lesson.title} back="tracks" replace>
+      <TopBar title={lesson.title} back={category ? `category/${category.id}` : "tracks"} replace>
         <button
           className="icon-btn"
           aria-pressed={saved}
