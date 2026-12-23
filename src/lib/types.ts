@@ -22,7 +22,7 @@ export interface Exercise {
   checks: Check[];
   hints: string[];
   xp: number;
-  /** HTML pendamping untuk preview latihan CSS. */
+  /** HTML pendamping untuk latihan CSS, atau halaman tempat latihan JavaScript berjalan. */
   html?: string;
 }
 
@@ -32,6 +32,10 @@ export type Block =
   | { t: "code"; lang: Lang; code: string }
   /** HTML, bisa dengan CSS, yang langsung ditampilkan hasilnya. `widths` adalah pilihan lebar layar dalam piksel. */
   | { t: "demo"; code: string; css?: string; widths?: number[] }
+  /** JavaScript dan keluaran konsolnya. */
+  | { t: "run"; code: string; out: string }
+  /** JavaScript yang berjalan di halaman contoh. */
+  | { t: "live"; js: string; html: string; css?: string }
   /** Potongan kode dan penjelasannya. */
   | { t: "parts"; items: [string, string][] }
   | { t: "list"; items: string[]; ordered?: boolean }

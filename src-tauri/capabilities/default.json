@@ -270,6 +270,321 @@
         },
         {
           "url": "https://jigsaw.w3.org/css-validator/"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        },
+        {
+          "url": "https://javascript.info/script-async-defer"
+        },
+        {
+          "url": "https://javascript.info/structure"
+        },
+        {
+          "url": "https://javascript.info/coding-style"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+        },
+        {
+          "url": "https://javascript.info/variables"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+        },
+        {
+          "url": "https://javascript.info/var"
+        },
+        {
+          "url": "https://javascript.info/types"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Numbers_and_strings"
+        },
+        {
+          "url": "https://javascript.info/number"
+        },
+        {
+          "url": "https://javascript.info/string"
+        },
+        {
+          "url": "https://javascript.info/type-conversions"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+        },
+        {
+          "url": "https://javascript.info/logical-operators"
+        },
+        {
+          "url": "https://javascript.info/nullish-coalescing-operator"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections"
+        },
+        {
+          "url": "https://javascript.info/array-methods"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+        },
+        {
+          "url": "https://javascript.info/object-copy"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+        },
+        {
+          "url": "https://javascript.info/json"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Representing_dates_times"
+        },
+        {
+          "url": "https://javascript.info/date"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+        },
+        {
+          "url": "https://javascript.info/dom-nodes"
+        },
+        {
+          "url": "https://javascript.info/searching-elements-dom"
+        },
+        {
+          "url": "https://javascript.info/modifying-document"
+        },
+        {
+          "url": "https://javascript.info/dom-attributes-and-properties"
+        },
+        {
+          "url": "https://javascript.info/introduction-browser-events"
+        },
+        {
+          "url": "https://javascript.info/bubbling-and-capturing"
+        },
+        {
+          "url": "https://javascript.info/event-delegation"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/FormData"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+        },
+        {
+          "url": "https://javascript.info/size-and-scroll"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+        },
+        {
+          "url": "https://javascript.info/closure"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+        },
+        {
+          "url": "https://javascript.info/bind"
+        },
+        {
+          "url": "https://javascript.info/call-apply-decorators"
+        },
+        {
+          "url": "https://javascript.info/currying-partials"
+        },
+        {
+          "url": "https://javascript.info/recursion"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Type_coercion"
+        },
+        {
+          "url": "https://javascript.info/object-toprimitive"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+        },
+        {
+          "url": "https://javascript.info/weakmap-weakset"
+        },
+        {
+          "url": "https://javascript.info/property-descriptors"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes"
+        },
+        {
+          "url": "https://javascript.info/class-inheritance"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements"
+        },
+        {
+          "url": "https://javascript.info/mixins"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols"
+        },
+        {
+          "url": "https://javascript.info/generators"
+        },
+        {
+          "url": "https://javascript.info/symbol"
+        },
+        {
+          "url": "https://javascript.info/event-loop"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        },
+        {
+          "url": "https://javascript.info/promise-api"
+        },
+        {
+          "url": "https://javascript.info/async-await"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+        },
+        {
+          "url": "https://javascript.info/async-iterators-generators"
+        },
+        {
+          "url": "https://javascript.info/try-catch"
+        },
+        {
+          "url": "https://javascript.info/custom-errors"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import"
+        },
+        {
+          "url": "https://javascript.info/proxy"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions"
+        },
+        {
+          "url": "https://javascript.info/regular-expressions"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+        },
+        {
+          "url": "https://web.dev/articles/optimize-long-tasks"
+        },
+        {
+          "url": "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+        },
+        {
+          "url": "https://javascript.info/testing-mocha"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Prototype_pollution"
+        },
+        {
+          "url": "https://github.com/tc39/proposals/blob/main/finished-proposals.md"
+        },
+        {
+          "url": "https://web.dev/baseline/2026"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference"
+        },
+        {
+          "url": "https://javascript.info"
         }
       ]
     }

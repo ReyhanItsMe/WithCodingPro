@@ -3,9 +3,10 @@ import { useState, type ReactNode } from "react";
 import { NotFound } from "../App";
 import { exerciseById, lessons, projects } from "../../content";
 import { CodeEditor } from "../components/CodeEditor";
-import { Preview } from "../components/Preview";
+import { LiveFrame, Preview } from "../components/Preview";
 import { CodeBlock, ModeTag, Rich, Spinner, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
+import { takeDraft, usesPage } from "../lib/draft";
 import { saveText } from "../lib/native";
 import { go } from "../lib/router";
 import { evaluate, runJs, type Evaluation, type RunResult } from "../lib/runner";
@@ -83,7 +84,7 @@ export function PracticeScreen({ id }: { id: string }) {
 
   const check = async () => {
     setBusy(true);
-    const value = await evaluate(x.checks, x.lang, code);
+    const value = await evaluate(x.checks, x.lang, code, x.lang === "javascript" ? x.html : undefined);
     const xp = value.passed ? finishExercise(id, hints, solution) : 0;
     if (value.passed) {
       if (!next) finishLesson(lesson.id);
@@ -115,6 +116,7 @@ export function PracticeScreen({ id }: { id: string }) {
     <div className="min-w-0 space-y-5">
       <div className="flex items-center gap-3"><ModeTag mode={x.mode} /><span className="tabular text-[13px] text-muted">{t("common.xp", { n: x.xp })}</span></div>
       <p className="text-[17px] break-words"><Rich text={x.brief} /></p>
+      {x.lang === "javascript" && x.html && <div className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.page")}</p><CodeBlock code={x.html} lang="html" /></div>}
       <div className="min-w-0 lg:hidden"><CodeBlock code={x.starter} lang={x.lang} /></div>
       {hints > 0 && (
         <ol className="space-y-2">
@@ -158,6 +160,7 @@ export function PracticeScreen({ id }: { id: string }) {
       {result.value.error && <ErrorText error={result.value.error} />}
       <Checks result={result.value} />
       {result.value.logs.length > 0 && <div className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.output")}</p><Output lines={result.value.logs} /></div>}
+      {x.lang === "javascript" && x.html && !result.value.error && <LiveFrame key={attempt} js={result.code} html={x.html} guard />}
       {x.lang === "html" && <Preview doc={previewDoc(result.code)} />}
       {x.lang === "css" && <Preview doc={previewDoc(x.html ?? "", result.code)} />}
     </div>
@@ -270,11 +273,19 @@ export function ProjectScreen({ id }: { id: string }) {
 const START = { javascript: t("sandbox.sample_js"), html: t("sandbox.sample_html"), css: t("sandbox.sample_css") };
 export function SandboxScreen() {
   const [lang, setLang] = useState<keyof typeof START>("javascript");
-  const [codes, setCodes] = useState(START);
+  const [codes, setCodes] = useState(() => { const draft = takeDraft(); return draft ? { javascript: draft.javascript, html: draft.html ?? START.html, css: draft.css ?? START.css } : START; });
+  /** Kode yang menyentuh halaman dijalankan bersama HTML dan CSS di tab sebelahnya. */
+  const [page, setPage] = useState<{ n: number; js: string; html: string; css: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [run, setRun] = useState<RunResult | null>(null);
   const execute = async () => {
     playSfx("click");
+    if (usesPage(codes.javascript)) {
+      setRun(null);
+      setPage((old) => ({ n: (old?.n ?? 0) + 1, js: codes.javascript, html: codes.html, css: codes.css }));
+      return;
+    }
+    setPage(null);
     setBusy(true);
     const out = await runJs(codes.javascript, [], 1000);
     setRun(out);
@@ -290,6 +301,7 @@ export function SandboxScreen() {
         {lang === "javascript" ? (
           <div className="space-y-3">
             <button className="btn btn-main w-full" disabled={busy} onClick={() => void execute()}>{busy && <Spinner />}{t(busy ? "sandbox.running" : "sandbox.run")}</button>
+            {page && <LiveFrame key={page.n} js={page.js} html={page.html} css={page.css} guard />}
             {run && (run.logs.length ? <div className="anim-rise"><Output lines={run.logs} /></div> : !run.error && !run.timedOut && <p className="text-muted">{t("sandbox.empty")}</p>)}
             {run?.error && <ErrorText error={run.error} />}
             {run?.timedOut && <ErrorText error="timeout" />}

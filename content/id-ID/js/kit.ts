@@ -1,0 +1,98 @@
+import type { Block, Check, Exercise, Lesson, Mode, Trouble } from "../../../src/lib/types";
+import outputs from "./outputs.json";
+import { SOURCES } from "./sources";
+
+/** Kunci keluaran contoh di `outputs.json`. Berubah setiap kali kodenya berubah. */
+export function outputKey(code: string): string {
+  let hash = 5381;
+  for (let i = 0; i < code.length; i++) hash = ((hash * 33) ^ code.charCodeAt(i)) >>> 0;
+  return hash.toString(36);
+}
+
+const MODES: Record<string, Mode> = { isi: "fill_blank", ganti: "replace_code", hapus: "delete_code", perbaiki: "fix_bug", tulis: "scratch" };
+const loose = (text: string) => text.trim().split(/\s+/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s*");
+const split = (text: string, by: string) => text.split(by).map((x) => x.trim());
+
+/** Baris yang ditandai: isian kosong, atau baris yang tidak ada lagi di penyelesaian. */
+function marks(mode: Mode, starter: string, solution: string): number[] {
+  if (mode === "scratch") return [];
+  const kept = new Set(solution.split("\n").map((x) => x.trim()));
+  return starter.split("\n").flatMap((line, i) => (line.includes("___") || (line.trim() && !kept.has(line.trim())) ? [i + 1] : []));
+}
+
+/**
+ * Membaca materi JavaScript dari Markdown sederhana. Bentuk barisnya:
+ * `# bab`, `## id | judul | ringkasan | menit | sumber`, `### subjudul`, `: potongan :: penjelasan`,
+ * `- butir`, `1. langkah`, `> catatan`, `! pesan | arti | sebab | perbaikan`.
+ * Pagar kode: `js`, `html`, `css`, `run` (dengan keluaran), `live` (html, js, css dipisah `---`), `banding` (salah, benar, alasan).
+ * Latihan: `?? id | cara | judul | xp`, pagar `page`, `start`, `solve`, lalu `$ keluaran`, `= kode ==> nilai :: label`,
+ * `~ tulisan :: label`, `!~ tulisan :: label`, dan `* petunjuk`.
+ */
+export function readLessons(text: string, level: Lesson["level"]): Lesson[] {
+  const lessons: Lesson[] = [];
+  const lines = text.split("\n");
+  let chapter = "";
+  let lesson: Lesson | undefined;
+  let exercise: Exercise | undefined;
+  const block = (b: Block) => lesson?.blocks.push(b);
+  const check = (c: Check) => exercise?.checks.push(c);
+  /** Butir yang berurutan digabung menjadi satu daftar. */
+  const last = <T extends Block["t"]>(t: T, fresh: Extract<Block, { t: T }>, same = (_: Extract<Block, { t: T }>) => true) => {
+    const end = lesson?.blocks.at(-1);
+    if (end?.t === t && same(end as Extract<Block, { t: T }>)) return end as Extract<Block, { t: T }>;
+    block(fresh);
+    return fresh;
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim()) continue;
+    const mark = line.split(" ", 1)[0];
+    const rest = line.slice(mark.length + 1);
+    if (line.startsWith("```")) {
+      const from = i + 1;
+      while (lines[++i] !== "```") if (i >= lines.length) throw new Error(`Pagar tidak ditutup: ${line} di ${lesson?.id}`);
+      const body = lines.slice(from, i).join("\n");
+      const [a, b = "", c] = body.split(/\n---\n/);
+      const kind = line.slice(3);
+      if (exercise) {
+        if (kind === "page") exercise.html = body;
+        else if (kind === "start") exercise.starter = body;
+        else { exercise.solution = body; exercise.mark = marks(exercise.mode, exercise.starter, body); }
+      } else if (kind === "run") block({ t: "run", code: body, out: (outputs as Record<string, string>)[outputKey(body)] ?? "" });
+      else if (kind === "live") block({ t: "live", html: a, js: b, css: c });
+      else if (kind === "banding") block({ t: "compare", lang: "javascript", bad: a, good: b, why: c ?? "" });
+      else block({ t: "code", lang: kind === "js" ? "javascript" : (kind as "html" | "css" | "json"), code: body });
+    } else if (mark === "#") chapter = rest;
+    else if (mark === "##") {
+      const [id, title, summary, minutes, sources] = split(rest, " | ");
+      exercise = undefined;
+      lesson = { id, title, summary, minutes: Number(minutes), track: "frontend", lang: "javascript", level, chapter, blocks: [], troubles: [], exercises: [], sources: split(sources, ",").map((key) => SOURCES[key as keyof typeof SOURCES]) };
+      lessons.push(lesson);
+    } else if (mark === "??") {
+      const [id, mode, title, xp] = split(rest, " | ");
+      exercise = { id, mode: MODES[mode], lang: "javascript", title, brief: "", starter: "// Tulis kodemu di bawah ini\n", solution: "", mark: [], checks: [], hints: [], xp: Number(xp) };
+      lesson?.exercises.push(exercise);
+    } else if (exercise) {
+      const [body, label = ""] = split(rest, " :: ");
+      if (mark === "$") {
+        const old = exercise.checks.find((c) => c.kind === "console");
+        if (old?.kind === "console") old.lines.push(rest);
+        else check({ kind: "console", lines: [rest] });
+      } else if (mark === "=") {
+        const [expr, value] = split(body, " ==> ");
+        check({ kind: "expr", expr, equals: JSON.parse(value), label: label || `${expr} menghasilkan ${value}` });
+      } else if (mark === "~" || mark === "!~") check({ kind: "source", pattern: loose(body), label, absent: mark === "!~" });
+      else if (mark === "*") exercise.hints.push(rest);
+      else exercise.brief += (exercise.brief && " ") + line;
+    } else if (mark === "###") block({ t: "h", text: rest });
+    else if (mark === ":") last("parts", { t: "parts", items: [] }).items.push(split(rest, " :: ") as [string, string]);
+    else if (mark === "-") last("list", { t: "list", items: [] }, (x) => !x.ordered).items.push(rest);
+    else if (/^\d+\.$/.test(mark)) last("list", { t: "list", items: [], ordered: true }, (x) => Boolean(x.ordered)).items.push(rest);
+    else if (mark === ">") block({ t: "note", text: rest });
+    else if (mark === "!") {
+      const [message, meaning, cause, fix] = split(rest, " | ");
+      lesson?.troubles.push({ message, meaning, cause, fix } satisfies Trouble);
+    } else block({ t: "p", text: line });
+  }
+  return lessons;
+}

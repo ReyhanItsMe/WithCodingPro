@@ -42,6 +42,8 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
 - **Jalur Belajar (Tracks) & Sortir Materi**
   - Kategori HTML: 26 materi dan 61 latihan, dari nol sampai HTML5 dan semantik.
   - Kategori CSS: 43 materi dan 86 latihan, dari selector sampai variabel, media query, animasi, dan CSS modern.
+  - Kategori JavaScript: 33 materi dan 68 latihan, dari variabel sampai array dan objek.
+  - Kategori JavaScript Lanjutan: 54 materi dan 78 latihan, dari DOM, closure, prototype, dan asinkron sampai performa dan keamanan.
   - Pilihan bidang: **Frontend**, **Backend**, **Fullstack**, **Web Development**, **Mobile / App**, **AI & Data**, dan track tambahan (*Systems & CLI, DevOps & Git, Game Dev Dasar, Cybersecurity Dasar*).
   - Halaman khusus per kategori dengan banner sendiri: HTML, CSS, JavaScript, JavaScript Lanjutan, dan Backend.
   - Filter berdasarkan bahasa, level, status, durasi, tipe konten, dan kecocokan perangkat.

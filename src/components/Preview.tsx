@@ -1,7 +1,8 @@
 import { Info, RotateCcw, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { t } from "../lib/i18n";
-import { previewClick, previewDoc } from "../lib/preview";
+import { FRAME_SANDBOX, previewClick, previewDoc } from "../lib/preview";
+import { mountFrame } from "../lib/runner";
 import { playSfx } from "../lib/sfx";
 
 /**
@@ -81,3 +82,40 @@ export function Preview({ doc, fit = false, width }: { doc: string; fit?: boolea
     </div>
   );
 }
+
+/** Halaman yang benar-benar menjalankan JavaScript, lengkap dengan konsolnya. */
+export function LiveFrame({ js, html, css, guard = false }: { js: string; html: string; css?: string; guard?: boolean }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [height, setHeight] = useState(80);
+  const [logs, setLogs] = useState<string[]>([]);
+  const [error, setError] = useState<string>();
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    let gone = false;
+    const start = (code: string) => {
+      if (gone || !frame.current) return;
+      stop = mountFrame(frame.current, { html, css }, code, [], (m) => {
+        if (m.log !== undefined) setLogs((old) => [...old, m.log as string].slice(-50));
+        if (m.error) setError(m.error);
+        if (m.height) setHeight(Math.min(520, Math.max(56, m.height + 2)));
+      });
+    };
+    if (guard) void import("../lib/guard").then(({ guardLoops }) => start(guardLoops(js)));
+    else start(js);
+    return () => { gone = true; stop?.(); };
+  }, [js, html, css, guard]);
+  return (
+    <div className="min-w-0 space-y-2">
+      <iframe ref={frame} sandbox={FRAME_SANDBOX} title={t("practice.preview")} style={{ height }} className="block w-full rounded-lg border border-raised bg-ink" />
+      {logs.length > 0 && <Console text={logs.join("\n")} />}
+      {error && <p role="alert" className="rounded-lg bg-danger/14 p-3 font-mono text-[13.5px] break-words text-danger">{error}</p>}
+    </div>
+  );
+}
+
+export const Console = ({ text }: { text: string }) => (
+  <div className="min-w-0">
+    <p className="mb-1.5 text-[13px] font-semibold text-muted">{t("lesson.console")}</p>
+    <pre className="rounded-lg border border-raised bg-editor p-3 font-mono text-[13.5px] leading-relaxed break-words whitespace-pre-wrap">{text}</pre>
+  </div>
+);

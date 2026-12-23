@@ -6,6 +6,8 @@ const EMBEDS = "iframe, frame, object, embed, portal, video, audio";
 /** Tujuan asli disimpan di sini, sedangkan `href` diganti supaya klik tidak pernah berpindah halaman. */
 const LINK = "data-wcp-href";
 
+const BASE_CSS = "body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#0E0E10;background:#F2F2F5}img{max-width:100%;height:auto}::-webkit-scrollbar{display:none}@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}";
+
 const escape = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 function placeholder(alt: string): string {
@@ -39,7 +41,7 @@ export function previewDoc(body: string, css = ""): string {
     if (el.matches("img, input[type=image]") && !/^data:image\//i.test(el.getAttribute("src") ?? "")) el.setAttribute("src", placeholder(el.getAttribute("alt") || t("preview.image")));
   });
   const base = doc.createElement("style");
-  base.textContent = "body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#0E0E10;background:#F2F2F5}img{max-width:100%;height:auto}::-webkit-scrollbar{display:none}@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}";
+  base.textContent = BASE_CSS;
   const own = doc.createElement("style");
   own.textContent = css.replace(/<\/style/gi, "");
   doc.head.prepend(base);
@@ -80,4 +82,13 @@ export function previewClick(event: Event): string | null {
     return t("preview.form");
   }
   return null;
+}
+
+/** Tanpa `allow-same-origin`: kode di dalamnya tidak bisa menyentuh aplikasi atau datanya. */
+export const FRAME_SANDBOX = "allow-scripts allow-forms";
+/** Halaman untuk contoh dan latihan JavaScript. Skripnya hanya boleh dari aplikasi ini atau blob buatan `dom-runner.js`. */
+export function frameDoc(html: string, css = ""): string {
+  const runner = new URL("dom-runner.js", location.href.split("#")[0]).href;
+  const csp = `default-src 'none'; script-src ${runner} blob:; style-src 'unsafe-inline'; img-src data:; form-action 'none'`;
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="viewport" content="width=device-width"><style>${BASE_CSS}</style><style>${css.replace(/<\/style/gi, "")}</style><script defer src="${runner}"></script></head><body>${html}</body></html>`;
 }

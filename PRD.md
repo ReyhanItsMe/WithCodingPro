@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.8` (Materi CSS lengkap: 43 materi dalam 9 bab) |
+| **Versi Dokumen** | `1.0.9` (Materi JavaScript dan JavaScript Lanjutan: 87 materi dalam 24 bab) |
 | **Tanggal** | 23 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -191,6 +191,8 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 - Urutan (*Sort*): Rekomendasi Jalur, Urutan Kurikulum, Terbaru, Paling Singkat, atau Paling Banyak Latihan.
 - **Kategori**: halaman Materi menampilkan kategori (*HTML, CSS, JavaScript, JavaScript Lanjutan, Backend*). Setiap kategori punya halaman sendiri berisi banner, progres, dan daftar materinya.
 - **Bab**: materi satu kategori bisa dibagi dalam bab (`chapter`). HTML berisi 26 materi dalam 7 bab, dari pengenalan sampai HTML5, semantik, dan kamus tag. Tiap contoh menampilkan hasilnya, penjelasan per tag dan atribut, serta sumber bacaan. CSS berisi 43 materi dalam 9 bab, dari selector sampai variabel, media query, animasi, dan CSS modern. Contoh responsif bisa dilihat dalam beberapa lebar layar, dan contoh animasi bisa diputar ulang.
+- **Materi JavaScript**: JavaScript dasar berisi 33 materi dan 68 latihan dalam 10 bab. JavaScript Lanjutan berisi 54 materi dan 78 latihan dalam 14 bab, dari DOM, closure, prototype, dan asinkron sampai performa, keamanan, dan proyek. Materinya ditulis dalam Markdown sederhana (`content/id-ID/js` dan `content/id-ID/jslanjut`), dan keluaran setiap contoh dicocokkan dengan hasil sebenarnya oleh tes.
+- **Contoh hidup**: contoh DOM berjalan di `iframe` terisolasi tanpa akses ke aplikasi. Tombol **Coba ubah** membuka contoh di Sandbox, dan perulangan tanpa akhir dihentikan otomatis.
 - Pencarian instan offline (teks penuh lewat SQLite FTS5).
 
 ---

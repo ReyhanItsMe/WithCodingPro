@@ -149,7 +149,9 @@
     "all_hint": "Semua materi sudah dituntaskan!",
     "result": "Hasilnya",
     "sources": "Sumber bacaan",
-    "replay": "Putar ulang"
+    "replay": "Putar ulang",
+    "console": "Keluaran konsol",
+    "try": "Coba ubah"
   },
   "mode": {
     "fill_blank": "Isi",
@@ -190,7 +192,8 @@
     "expect_output": "Output: {value}",
     "error_line": "{message} (baris {line})",
     "undo": "Urungkan",
-    "redo": "Ulangi perubahan"
+    "redo": "Ulangi perubahan",
+    "page": "Halaman yang dipakai"
   },
   "project": {
     "step": "Langkah {n} dari {total}",
@@ -493,11 +496,11 @@
     },
     "javascript": {
       "name": "JavaScript",
-      "about": "Variabel, kondisi, perulangan, dan fungsi."
+      "about": "Dari nol: variabel, tipe data, kondisi, perulangan, fungsi, array, dan objek."
     },
     "javascript-lanjutan": {
       "name": "JavaScript Lanjutan",
-      "about": "Mengolah kumpulan data dengan array."
+      "about": "DOM, event, closure, prototype, asinkron, performa, dan merancang aplikasi."
     },
     "backend": {
       "name": "Backend",

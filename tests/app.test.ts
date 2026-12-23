@@ -1,10 +1,15 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import vm from "node:vm";
+// @ts-expect-error jsdom tidak membawa tipe.
+import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
+import { outputKey } from "../content/id-ID/js/kit";
 import { categories, lessonById, lessons, projectIdeas, projects, tools, tracks } from "../content";
 import { categoryOf, findLessons, lessonsIn } from "../src/lib/filters";
 import { honorState, HONORS, perfectRun } from "../src/lib/honor";
 import { t } from "../src/lib/i18n";
+import { usesPage } from "../src/lib/draft";
+import { guardLoops } from "../src/lib/guard";
 import { linkNotice, previewDoc } from "../src/lib/preview";
 import { compareVersions } from "../src/lib/native";
 import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
@@ -12,23 +17,31 @@ import { BADGES, dayKey, exerciseXp, LEVELS, levelOf, touchStreak, visibleStreak
 import { buildProgram, evaluate, type runJs } from "../src/lib/runner";
 import { computeBadgeFacts, initial, parseBackup, serialize, useStore } from "../src/lib/store";
 
-/** Menjalankan program worker yang sama persis di dalam node:vm. */
-const runInVm: typeof runJs = async (code, exprs) => {
+/** Menjalankan program yang sama persis: di node:vm sebagai pengganti worker, atau di jsdom sebagai pengganti iframe. */
+const runInVm: typeof runJs = async (code, exprs, settle = 0, html) => {
   const result: Awaited<ReturnType<typeof runJs>> = { logs: [], values: [] };
-  const self = { postMessage: (m: { log?: string; error?: string; done?: typeof result.values }) => {
-    if (m.log !== undefined) result.logs.push(m.log);
-    if (m.error) result.error = m.error;
-    if (m.done) result.values = m.done;
-  } };
-  const context = vm.createContext({ self });
-  // Di worker, `console` adalah properti global `self`.
-  const { source } = buildProgram(code, exprs);
-  try {
-    vm.runInContext(source.replace("self.console =", "globalThis.console = self.console ="), context, { timeout: 1000 });
-  } catch (error) {
-    result.error = String(error);
-  }
-  return result;
+  return new Promise((resolve) => {
+    const postMessage = (m: { log?: string; error?: string; done?: typeof result.values }) => {
+      if (m.log !== undefined) result.logs.push(m.log);
+      if (m.error) result.error = m.error;
+      if (m.done) { result.values = m.done; setTimeout(() => resolve(result), result.error ? 0 : settle); }
+    };
+    const extras = { setTimeout, clearTimeout, setInterval, clearInterval, queueMicrotask, structuredClone, Response, Headers, performance, TextEncoder, TextDecoder };
+    try {
+      if (html === undefined) {
+        const context = vm.createContext({ ...extras, AbortController, AbortSignal, URL, URLSearchParams, Intl, atob, btoa, postMessage });
+        context.self = context;
+        vm.runInContext(buildProgram(code, exprs).source, context, { timeout: 1000 });
+      } else {
+        const { window: page } = new JSDOM(`<!doctype html><body>${html}</body>`, { runScripts: "outside-only", pretendToBeVisual: true });
+        Object.assign(page, { structuredClone, Response, __post: postMessage, IntersectionObserver: class { observe() {} disconnect() {} } });
+        page.eval(buildProgram(guardLoops(code), exprs, true).source.replace(/const __post = .*;/, ""));
+      }
+    } catch (error) {
+      result.error = String(error);
+      resolve(result);
+    }
+  });
 };
 
 const exercises = lessons.flatMap((l) => l.exercises);
@@ -61,12 +74,12 @@ describe("materi", () => {
     expect([...tools, ...lessons].flatMap((x) => x.sources?.map((s) => s.url) ?? []).filter((url) => !allowed.includes(url))).toEqual([]);
   });
   it.each(exercises.map((x) => [x.id, x] as const))("%s: solusi lulus, kode awal gagal", async (_, x) => {
-    const solved = await evaluate(x.checks, x.lang, x.solution, runInVm);
+    const solved = await evaluate(x.checks, x.lang, x.solution, x.lang === "javascript" ? x.html : undefined, runInVm);
     expect(solved, JSON.stringify(solved)).toMatchObject({ passed: true });
-    expect((await evaluate(x.checks, x.lang, x.starter, runInVm)).passed).toBe(false);
+    expect((await evaluate(x.checks, x.lang, x.starter, x.lang === "javascript" ? x.html : undefined, runInVm)).passed).toBe(false);
     expect(x.mark.every((n) => n <= x.starter.split("\n").length)).toBe(true);
   });
-  it.each([[0, 24], [1, 38]])("materi kategori %i lengkap dan contohnya tidak salah tulis", (index, least) => {
+  it.each([[0, 24], [1, 38], [2, 28], [3, 45]])("materi kategori %i lengkap dan contohnya tidak salah tulis", (index, least) => {
     const found = lessonsIn(categories[index]);
     expect(found.length).toBeGreaterThanOrEqual(least);
     for (const l of found) {
@@ -86,6 +99,25 @@ describe("materi", () => {
         for (const label of doc.querySelectorAll("label[for]")) expect(ids, l.id).toContain(label.getAttribute("for"));
       }
     }
+  });
+  it("keluaran contoh JavaScript cocok dengan hasil sebenarnya", { timeout: 120_000 }, async () => {
+    const all: Record<string, string> = {};
+    const wrong: string[] = [];
+    await Promise.all(lessons.flatMap((l) => l.blocks.map(async (b) => {
+      if (b.t !== "run" && b.t !== "live") return;
+      const code = b.t === "run" ? b.code : b.js;
+      const got = await runInVm(code, [], /setTimeout|setInterval|async|await|Promise|fetch|queueMicrotask/.test(code) ? 900 : 0, b.t === "live" ? b.html : undefined);
+      if (b.t === "live") { if (got.error) wrong.push(`${l.id}: ${got.error}`); return; }
+      const out = [...got.logs, ...(got.error ? [got.error] : [])].join("\n");
+      all[outputKey(code)] = out;
+      if (out !== b.out) wrong.push(`${l.id}: ${out}`);
+    })));
+    // UPDATE_OUTPUTS=1 menulis ulang keluaran setelah contoh diubah.
+    if (process.env.UPDATE_OUTPUTS) writeFileSync("content/id-ID/js/outputs.json", `${JSON.stringify(all, Object.keys(all).sort(), 1)}\n`);
+    else expect(wrong).toEqual([]);
+  });
+  it("contoh hidup JavaScript dikenali sebagai kode halaman di Sandbox", () => {
+    expect(lessons.flatMap((l) => l.blocks.filter((b) => b.t === "live" && !usesPage(b.js)).map(() => l.id))).toEqual([]);
   });
   it("contoh proyek lulus di setiap langkah", async () => {
     const steps = projects[0].steps;

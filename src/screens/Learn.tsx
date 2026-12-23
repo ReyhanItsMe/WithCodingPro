@@ -1,10 +1,11 @@
-import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbulb, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
-import { useRef } from "react";
+import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbulb, Pencil, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { useRef, useState } from "react";
 import { NotFound } from "../App";
 import { categories, lessonById, lessons, tracks } from "../../content";
-import { Demo } from "../components/Preview";
+import { Console, Demo, LiveFrame } from "../components/Preview";
 import { CodeBlock, ModeTag, Page, Rich, TopBar } from "../components/ui";
 import { categoryOf, countActiveFilters, findLessons, useFilterStore } from "../lib/filters";
+import { setDraft, type Draft } from "../lib/draft";
 import { t } from "../lib/i18n";
 import { openLink } from "../lib/native";
 import { go } from "../lib/router";
@@ -85,6 +86,30 @@ export function TracksScreen() {
   );
 }
 
+function TryButton({ draft }: { draft: Draft }) {
+  return (
+    <button onClick={() => { playSfx("nav"); setDraft(draft); go("sandbox"); }} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line px-3 text-[13px] text-soft">
+      <Pencil size={14} />{t("lesson.try")}
+    </button>
+  );
+}
+
+function LiveBlock({ js, html, css }: { js: string; html: string; css?: string }) {
+  const [run, setRun] = useState(0);
+  return (
+    <div className="min-w-0 space-y-2">
+      <CodeBlock code={html} lang="html" />
+      <CodeBlock code={js} lang="javascript" />
+      <div className="flex min-h-10 flex-wrap items-center gap-2">
+        <p className="mr-auto text-[13px] font-semibold text-muted">{t("lesson.result")}</p>
+        <button onClick={() => { playSfx("click"); setRun((n) => n + 1); }} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line px-3 text-[13px] text-soft"><RotateCcw size={14} />{t("lesson.replay")}</button>
+        <TryButton draft={{ javascript: js, html, css: css ?? "" }} />
+      </div>
+      <LiveFrame key={run} js={js} html={html} css={css} />
+    </div>
+  );
+}
+
 function BlockView({ block }: { block: Block }) {
   switch (block.t) {
     case "p": return <p className="max-w-[68ch] text-[16px] break-words"><Rich text={block.text} /></p>;
@@ -97,6 +122,14 @@ function BlockView({ block }: { block: Block }) {
         <Demo code={block.code} css={block.css} widths={block.widths} />
       </div>
     );
+    case "run": return (
+      <div className="min-w-0 space-y-2">
+        <CodeBlock code={block.code} lang="javascript" />
+        {block.out && <Console text={block.out} />}
+        <TryButton draft={{ javascript: block.code }} />
+      </div>
+    );
+    case "live": return <LiveBlock js={block.js} html={block.html} css={block.css} />;
     case "parts": return (
       <dl className="min-w-0 divide-y divide-raised border-y border-raised">
         {block.items.map(([part, about]) => (
