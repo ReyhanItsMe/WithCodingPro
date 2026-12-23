@@ -58,13 +58,34 @@ describe("materi", () => {
   it("semua tautan tools diizinkan oleh capability Tauri", () => {
     const file = JSON.parse(readFileSync("src-tauri/capabilities/default.json", "utf8")) as { permissions: (string | { identifier: string; allow: { url: string }[] })[] };
     const allowed = file.permissions.flatMap((p) => (typeof p === "object" && p.identifier === "opener:allow-open-url" ? p.allow.map((x) => x.url) : []));
-    expect(tools.flatMap((x) => x.sources.map((s) => s.url)).filter((url) => !allowed.includes(url))).toEqual([]);
+    expect([...tools, ...lessons].flatMap((x) => x.sources?.map((s) => s.url) ?? []).filter((url) => !allowed.includes(url))).toEqual([]);
   });
   it.each(exercises.map((x) => [x.id, x] as const))("%s: solusi lulus, kode awal gagal", async (_, x) => {
     const solved = await evaluate(x.checks, x.lang, x.solution, runInVm);
     expect(solved, JSON.stringify(solved)).toMatchObject({ passed: true });
     expect((await evaluate(x.checks, x.lang, x.starter, runInVm)).passed).toBe(false);
     expect(x.mark.every((n) => n <= x.starter.split("\n").length)).toBe(true);
+  });
+  it("materi HTML lengkap dan contohnya tidak salah tulis", () => {
+    const html = lessonsIn(categories[0]);
+    expect(html.length).toBeGreaterThanOrEqual(24);
+    for (const l of html) {
+      expect(l.chapter, l.id).toBeTruthy();
+      expect(l.exercises.length, l.id).toBeGreaterThan(0);
+      const texts = l.blocks.flatMap((b) => ("text" in b ? [b.text] : b.t === "parts" ? b.items.map((x) => x[1]) : b.t === "list" ? b.items : b.t === "compare" ? [b.why] : []));
+      for (const text of texts) expect((text.match(/`/g) ?? []).length % 2, text).toBe(0);
+      for (const b of l.blocks) if (b.t === "parts" || b.t === "list") {
+        const keys = b.items.map((x) => (typeof x === "string" ? x : x[0]));
+        expect(new Set(keys).size, `${l.id}: ${keys.join(" ")}`).toBe(keys.length);
+      }
+      for (const b of l.blocks) if (b.t === "demo") {
+        const doc = new DOMParser().parseFromString(b.code, "text/html");
+        const ids = [...doc.querySelectorAll("[id]")].map((x) => x.id);
+        expect(new Set(ids).size, l.id).toBe(ids.length);
+        expect(doc.querySelectorAll("img:not([alt])").length, l.id).toBe(0);
+        for (const label of doc.querySelectorAll("label[for]")) expect(ids, l.id).toContain(label.getAttribute("for"));
+      }
+    }
   });
   it("contoh proyek lulus di setiap langkah", async () => {
     const steps = projects[0].steps;

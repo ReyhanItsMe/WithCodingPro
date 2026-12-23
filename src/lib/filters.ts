@@ -33,7 +33,7 @@ export const countActiveFilters = (s: Omit<Filters, "query">): number =>
 export function findLessons(f: Filters, done: Record<string, string>, bookmarks: string[]): Lesson[] {
   const words = f.query.toLowerCase().split(/\s+/).filter(Boolean);
   const found = lessons.filter((l) => {
-    const text = `${l.title} ${l.summary} ${l.lang} ${l.blocks.map((b) => ("text" in b ? b.text : "")).join(" ")} ${l.troubles.map((x) => x.message).join(" ")}`.toLowerCase();
+    const text = `${l.title} ${l.summary} ${l.lang} ${l.blocks.map((b) => ("text" in b ? b.text : "items" in b ? b.items.flat().join(" ") : "")).join(" ")} ${l.troubles.map((x) => x.message).join(" ")}`.toLowerCase();
     return (f.level === "all" || l.level === f.level)
       && (f.status === "all" || (f.status === "todo" ? !done[l.id] : f.status === "done" ? Boolean(done[l.id]) : bookmarks.includes(l.id)))
       && (f.duration === "all" || (f.duration === "short" ? l.minutes <= 9 : l.minutes >= 10))

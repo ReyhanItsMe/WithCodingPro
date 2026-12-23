@@ -326,3 +326,6 @@ html[data-animations="off"] *::after {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Tanpa ligatur: pemula harus melihat `</` dan `=>` persis seperti yang diketik. */
+code, pre, .font-mono, .inline-code, .cm-editor .cm-content { font-variant-ligatures: none; }

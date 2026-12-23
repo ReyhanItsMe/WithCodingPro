@@ -146,7 +146,9 @@
     "save": "Simpan materi",
     "unsave": "Hapus dari tersimpan",
     "next_hint": "Berikutnya: {title}",
-    "all_hint": "Semua materi sudah dituntaskan!"
+    "all_hint": "Semua materi sudah dituntaskan!",
+    "result": "Hasilnya",
+    "sources": "Sumber bacaan"
   },
   "mode": {
     "fill_blank": "Isi",
@@ -482,7 +484,7 @@
     "exercises": "{done} dari {total} latihan",
     "html": {
       "name": "HTML",
-      "about": "Kerangka halaman: judul, paragraf, tautan, dan gambar."
+      "about": "Dari nol sampai HTML5 dan semantik, dijelaskan per tag dan atribut."
     },
     "css": {
       "name": "CSS",

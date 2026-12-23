@@ -43,6 +43,7 @@ export function CategoryScreen({ id }: { id: string }) {
   if (!category) return <NotFound />;
   const list = lessonsIn(category);
   const finished = list.filter((l) => done[l.id]).length;
+  const groups = [...new Set(list.map((l) => l.chapter ?? ""))].map((name) => [name, list.filter((l) => (l.chapter ?? "") === name)] as const);
   const next = list.find((l) => !done[l.id]);
   return (
     <div className="flex h-full min-w-0 flex-col">
@@ -58,8 +59,12 @@ export function CategoryScreen({ id }: { id: string }) {
             </div>
             {next && <a href={`#/lesson/${next.id}`} onClick={() => playSfx("nav")} className="btn btn-main mt-5 w-full sm:w-auto">{t(finished ? "home.resume" : "category.begin")}</a>}
             <h2 className="mt-8 mb-1 text-[18px] font-semibold">{t("tracks.title")}</h2>
+            {groups.map(([name, items]) => (
+            <section key={name}>
+            {name && <h3 className="mt-6 flex items-baseline justify-between gap-3 border-b border-line pb-2 font-sans text-[15px] font-semibold tracking-normal"><span>{name}</span><span className="tabular flex-none text-[13px] font-normal text-muted">{items.filter((l) => done[l.id]).length}/{items.length}</span></h3>}
             <ol className="anim-stagger">
-              {list.map((l, i) => {
+              {items.map((l) => {
+                const i = list.indexOf(l);
                 const solved = l.exercises.filter((x) => exercises[x.id]).length;
                 return (
                   <li key={l.id} className="border-b border-raised last:border-0">
@@ -78,6 +83,8 @@ export function CategoryScreen({ id }: { id: string }) {
                 );
               })}
             </ol>
+            </section>
+            ))}
           </div>
         </div>
       </div>

@@ -75,6 +75,66 @@
         },
         {
           "url": "https://github.com/hoppscotch/hoppscotch/releases"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML"
+        },
+        {
+          "url": "https://web.dev/learn/html/semantic-html"
+        },
+        {
+          "url": "https://web.dev/learn/html/headings-and-sections"
+        },
+        {
+          "url": "https://html.spec.whatwg.org/dev/sections.html"
+        },
+        {
+          "url": "https://html.spec.whatwg.org/dev/obsolete.html"
+        },
+        {
+          "url": "https://www.w3.org/TR/html5-diff/"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H101"
+        },
+        {
+          "url": "https://www.w3schools.com/html/html5_semantic_elements.asp"
+        },
+        {
+          "url": "https://www.w3docs.com/learn-html/semantic-elements-in-html5"
+        },
+        {
+          "url": "https://www.sitepoint.com/html/semantic-elements/"
+        },
+        {
+          "url": "https://docs.scrimba.com/html/semantic-html"
+        },
+        {
+          "url": "https://www.codermantra.com/html-semantic-elements/"
+        },
+        {
+          "url": "https://code.visualstudio.com/docs/setup/linux"
+        },
+        {
+          "url": "https://validator.w3.org/"
         }
       ]
     }

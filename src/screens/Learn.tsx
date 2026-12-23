@@ -1,10 +1,13 @@
-import { ArrowRight, Bookmark, Check, ChevronRight, Home, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbulb, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { useRef } from "react";
 import { NotFound } from "../App";
 import { categories, lessonById, lessons, tracks } from "../../content";
+import { Preview } from "../components/Preview";
 import { CodeBlock, ModeTag, Page, Rich, TopBar } from "../components/ui";
 import { categoryOf, countActiveFilters, findLessons, useFilterStore } from "../lib/filters";
 import { t } from "../lib/i18n";
+import { openLink } from "../lib/native";
+import { previewDoc } from "../lib/preview";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
@@ -88,6 +91,32 @@ function BlockView({ block }: { block: Block }) {
     case "p": return <p className="max-w-[68ch] text-[16px] break-words"><Rich text={block.text} /></p>;
     case "h": return <h2 className="pt-3 text-[19px] font-semibold">{block.text}</h2>;
     case "code": return <CodeBlock code={block.code} lang={block.lang} />;
+    case "demo": return (
+      <div className="min-w-0 space-y-2">
+        <CodeBlock code={block.code} lang="html" />
+        <p className="text-[13px] font-semibold text-muted">{t("lesson.result")}</p>
+        <Preview doc={previewDoc(block.code)} fit />
+      </div>
+    );
+    case "parts": return (
+      <dl className="min-w-0 divide-y divide-raised border-y border-raised">
+        {block.items.map(([part, about]) => (
+          <div key={part} className="grid min-w-0 gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-5">
+            <dt className="min-w-0 font-mono text-[13.5px] leading-relaxed break-words text-info">{part}</dt>
+            <dd className="min-w-0 text-[15px] leading-relaxed break-words text-soft"><Rich text={about} /></dd>
+          </div>
+        ))}
+      </dl>
+    );
+    case "list": {
+      const List = block.ordered ? "ol" : "ul";
+      return <List className={`max-w-[68ch] space-y-2 pl-6 text-[16px] marker:text-muted ${block.ordered ? "list-decimal" : "list-disc"}`}>{block.items.map((x) => <li key={x} className="pl-1 break-words"><Rich text={x} /></li>)}</List>;
+    }
+    case "note": return (
+      <p className="flex max-w-[68ch] items-start gap-3 rounded-xl border border-raised bg-surface p-3.5 text-[15px]">
+        <Lightbulb size={18} className="mt-0.5 flex-none text-warn" /><span className="min-w-0 break-words"><Rich text={block.text} /></span>
+      </p>
+    );
     case "compare": return (
       <div className="grid min-w-0 grid-cols-1 gap-3 [&>*]:min-w-0">
         <div>
@@ -178,6 +207,17 @@ export function LessonScreen({ id }: { id: string }) {
               ))}
             </ul>
           </section>
+
+          {lesson.sources && (
+            <section className="anim-reveal min-w-0">
+              <h2 className="mb-1 text-[15px] font-semibold">{t("lesson.sources")}</h2>
+              <ul>
+                {lesson.sources.map((x) => (
+                  <li key={x.url}><button className="inline-flex min-h-10 items-center gap-2 text-left text-[14px] text-info" onClick={() => { playSfx("click"); openLink(x.url); }}>{x.label}<ExternalLink size={14} className="flex-none" /></button></li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {done[id] ? (
             <div className="card anim-celebrate space-y-4 border-ok/40 p-4">

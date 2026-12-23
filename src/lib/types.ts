@@ -30,6 +30,12 @@ export type Block =
   | { t: "p"; text: string }
   | { t: "h"; text: string }
   | { t: "code"; lang: Lang; code: string }
+  /** HTML yang langsung ditampilkan hasilnya. */
+  | { t: "demo"; code: string }
+  /** Potongan kode dan penjelasannya. */
+  | { t: "parts"; items: [string, string][] }
+  | { t: "list"; items: string[]; ordered?: boolean }
+  | { t: "note"; text: string }
   | { t: "compare"; lang: Lang; bad: string; good: string; why: string };
 
 export interface Trouble {
@@ -50,6 +56,10 @@ export interface Lesson {
   blocks: Block[];
   troubles: Trouble[];
   exercises: Exercise[];
+  /** Bab di halaman kategori. */
+  chapter?: string;
+  /** Bacaan asli yang dipakai menyusun materi. */
+  sources?: { label: string; url: string }[];
 }
 
 export interface Track {

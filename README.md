@@ -40,6 +40,7 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
   - Pengenalan singkat WithCodingPro + deteksi kesiapan perangkat.
   - Pilihan mode belajar: **HP Saja**, **Desktop Saja**, atau **Keduanya** (lengkap dengan panduan *tools* lintas perangkat).
 - **Jalur Belajar (Tracks) & Sortir Materi**
+  - Kategori HTML: 26 materi dan 61 latihan, dari nol sampai HTML5 dan semantik.
   - Pilihan bidang: **Frontend**, **Backend**, **Fullstack**, **Web Development**, **Mobile / App**, **AI & Data**, dan track tambahan (*Systems & CLI, DevOps & Git, Game Dev Dasar, Cybersecurity Dasar*).
   - Halaman khusus per kategori dengan banner sendiri: HTML, CSS, JavaScript, JavaScript Lanjutan, dan Backend.
   - Filter berdasarkan bahasa, level, status, durasi, tipe konten, dan kecocokan perangkat.
