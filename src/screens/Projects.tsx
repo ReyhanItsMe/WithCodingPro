@@ -1,0 +1,140 @@
+import { ArrowRight, Check, Circle, Lightbulb, Wrench } from "lucide-react";
+import { useState } from "react";
+import { lessonById, projectIdeas, tracks } from "../../content";
+import { Bar, Rich, TopBar } from "../components/ui";
+import { t } from "../lib/i18n";
+import { go } from "../lib/router";
+import { playSfx } from "../lib/sfx";
+import { useStore } from "../lib/store";
+
+export function ProjectsScreen() {
+  const doneLessons = useStore((s) => s.lessons);
+  const savedProjects = useStore((s) => s.projects);
+  const [trackFilter, setTrackFilter] = useState("all");
+
+  const readyTracks = tracks.filter((tr) => tr.ready);
+  const list = projectIdeas.filter((idea) => trackFilter === "all" || idea.track === trackFilter);
+  const readyCount = projectIdeas.filter((idea) => idea.prerequisites.every((id) => Boolean(doneLessons[id]))).length;
+
+  return (
+    <div className="flex h-full min-w-0 flex-col">
+      <TopBar title={t("projects.title")} back="home" replace />
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="anim-page mx-auto w-full max-w-3xl space-y-5 px-5 pt-6 pb-12 md:px-8">
+          <section className="card flex items-start gap-3.5 p-4">
+            <span className="anim-float grid size-11 flex-none place-items-center rounded-xl border border-warn/40 bg-warn/12 text-warn">
+              <Lightbulb size={22} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold">{t("projects.hero_title")}</p>
+              <p className="mt-0.5 text-[14px] text-soft">{t("projects.hero_body", { ready: readyCount, total: projectIdeas.length })}</p>
+            </div>
+          </section>
+
+          <div className="scroll-x -mx-5 px-5 md:mx-0 md:px-0">
+            <button className="chip" aria-pressed={trackFilter === "all"} onClick={() => { playSfx("toggle"); setTrackFilter("all"); }}>{t("tracks.all")}</button>
+            {readyTracks.map((tr) => (
+              <button key={tr.id} className="chip" aria-pressed={trackFilter === tr.id} onClick={() => { playSfx("toggle"); setTrackFilter(tr.id); }}>{tr.name}</button>
+            ))}
+          </div>
+
+          <ul className="anim-stagger space-y-4">
+            {list.map((idea) => {
+              const mastered = idea.prerequisites.filter((id) => Boolean(doneLessons[id]));
+              const missing = idea.prerequisites.filter((id) => !doneLessons[id]);
+              const isReady = missing.length === 0;
+              const guidedState = idea.guidedProjectId ? savedProjects[idea.guidedProjectId] : undefined;
+              const trackName = tracks.find((tr) => tr.id === idea.track)?.name ?? idea.track;
+
+              return (
+                <li key={idea.id} className="card space-y-4 p-4" style={isReady ? { borderColor: "rgba(74,222,128,0.45)" } : undefined}>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="tag bg-raised text-soft">{trackName}</span>
+                      <span className="tag bg-editor text-muted">{t(`level.${idea.level}`)}</span>
+                      <span className="tabular text-[12px] text-muted">{idea.estimatedHours}</span>
+                      {isReady && <span className="tag ml-auto bg-ok/15 text-ok">{t("projects.ready")}</span>}
+                    </div>
+                    <h2 className="mt-2 font-head text-[19px] font-semibold">{idea.title}</h2>
+                    <p className="mt-1 text-[14.5px] text-soft">{idea.summary}</p>
+                  </div>
+
+                  {/* Kesiapan prasyarat */}
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-[13px]">
+                      <span className="font-semibold text-soft">{t("projects.prereq_title")}</span>
+                      <span className="tabular text-muted">{t("projects.prereq_count", { done: mastered.length, total: idea.prerequisites.length })}</span>
+                    </div>
+                    <Bar value={mastered.length} max={idea.prerequisites.length} label={idea.title} color={isReady ? "bg-ok" : "bg-warn"} />
+                    <ul className="space-y-1.5 pt-1">
+                      {idea.prerequisites.map((lessonId) => {
+                        const lesson = lessonById.get(lessonId);
+                        if (!lesson) return null;
+                        const ok = Boolean(doneLessons[lessonId]);
+                        return (
+                          <li key={lessonId}>
+                            <button
+                              onClick={() => { playSfx("nav"); go(`lesson/${lessonId}`); }}
+                              className="flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-raised bg-editor px-3 py-2 text-left text-[13.5px]"
+                            >
+                              {ok
+                                ? <Check size={16} className="flex-none text-ok" />
+                                : <Circle size={15} className="flex-none text-warn" />}
+                              <span className={`min-w-0 flex-1 ${ok ? "text-soft" : "font-medium text-ink"}`}>{lesson.title}</span>
+                              <span className={`flex-none text-[12px] ${ok ? "text-ok" : "text-info"}`}>
+                                {ok ? t("projects.mastered") : t("projects.learn_first")}
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  {/* Fitur yang disarankan */}
+                  <div>
+                    <p className="mb-1.5 text-[13px] font-semibold text-muted">{t("projects.features_title")}</p>
+                    <ul className="list-disc space-y-1 pl-5 text-[13.5px] text-soft">
+                      {idea.features.map((feat) => (
+                        <li key={feat}><Rich text={feat} /></li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Tombol aksi cerdas */}
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {!isReady ? (
+                      <button
+                        className="btn btn-main w-full sm:w-auto"
+                        onClick={() => { playSfx("nav"); go(`lesson/${missing[0]}`); }}
+                      >
+                        <span className="truncate">{t("projects.go_missing", { title: lessonById.get(missing[0])?.title ?? "" })}</span>
+                        <ArrowRight size={16} className="flex-none" />
+                      </button>
+                    ) : idea.guidedProjectId ? (
+                      <button
+                        className="btn btn-main w-full sm:w-auto"
+                        onClick={() => { playSfx("nav"); go(`project/${idea.guidedProjectId}`); }}
+                      >
+                        <span>{t(guidedState?.done ? "home.project_done" : guidedState ? "home.project_continue" : "projects.start_guided")}</span>
+                        <ArrowRight size={16} className="flex-none" />
+                      </button>
+                    ) : (
+                      <button
+                        className="btn btn-side w-full sm:w-auto"
+                        onClick={() => { playSfx("nav"); go("tools"); }}
+                      >
+                        <Wrench size={16} className="flex-none" />
+                        <span>{t("projects.open_tools")}</span>
+                      </button>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}

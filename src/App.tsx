@@ -2,6 +2,7 @@ import { Award, BookOpen, Home, Play, Settings, User } from "lucide-react";
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { t } from "./lib/i18n";
 import { go, useRoute } from "./lib/router";
+import { playSfx } from "./lib/sfx";
 import { useStore } from "./lib/store";
 import { HomeScreen } from "./screens/Home";
 import { LessonScreen, TracksScreen } from "./screens/Learn";
@@ -11,6 +12,10 @@ import { ProfileScreen, SettingsScreen } from "./screens/Me";
 const PracticeScreen = lazy(() => import("./screens/Practice").then((m) => ({ default: m.PracticeScreen })));
 const ProjectScreen = lazy(() => import("./screens/Practice").then((m) => ({ default: m.ProjectScreen })));
 const SandboxScreen = lazy(() => import("./screens/Practice").then((m) => ({ default: m.SandboxScreen })));
+const FilterScreen = lazy(() => import("./screens/Filter").then((m) => ({ default: m.FilterScreen })));
+const AchievementsScreen = lazy(() => import("./screens/Achievements").then((m) => ({ default: m.AchievementsScreen })));
+const ToolsScreen = lazy(() => import("./screens/Tools").then((m) => ({ default: m.ToolsScreen })));
+const ProjectsScreen = lazy(() => import("./screens/Projects").then((m) => ({ default: m.ProjectsScreen })));
 
 const NAV = [["home", Home], ["tracks", BookOpen], ["sandbox", Play], ["profile", User], ["settings", Settings]] as const;
 
@@ -36,17 +41,24 @@ function BadgeToast() {
     const added = Object.keys(badges).filter((id) => !seen.current.includes(id));
     seen.current = Object.keys(badges);
     if (added.length === 0) return;
+    playSfx("achievement");
     setFresh(added);
-    const timer = setTimeout(() => setFresh([]), 4000);
+    const timer = setTimeout(() => setFresh([]), 4500);
     return () => clearTimeout(timer);
   }, [badges]);
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-4 top-16 z-20 mx-auto max-w-sm">
+    <div aria-live="polite" className="fixed inset-x-4 top-16 z-20 mx-auto max-w-sm pointer-events-none">
       {fresh.length > 0 && (
-        <div className="flex items-center gap-3 rounded-xl border border-warn bg-surface p-4">
-          <Award className="flex-none text-warn" />
-          <div><p className="text-[13px] text-muted">{t("badge_new")}</p><p className="font-semibold">{fresh.map((id) => t(`badge.${id}.name`)).join(", ")}</p></div>
-        </div>
+        <button
+          onClick={() => { setFresh([]); playSfx("nav"); go(`achievements/${fresh[0]}`); }}
+          className="anim-toast pointer-events-auto flex w-full items-center gap-3 rounded-xl border border-warn bg-surface p-4 text-left"
+        >
+          <Award className="anim-pop flex-none text-warn" />
+          <div className="min-w-0 flex-1">
+            <p className="text-[13px] text-muted">{t("badge_new")}</p>
+            <p className="truncate font-semibold">{fresh.map((id) => t(`badge.${id}.name`)).join(", ")}</p>
+          </div>
+        </button>
       )}
     </div>
   );
@@ -69,7 +81,13 @@ function useStudyTimer(active: boolean) {
 export function App() {
   const [screen = "home", id = ""] = useRoute();
   const onboarded = useStore((s) => s.onboarded);
+  const animations = useStore((s) => s.animations);
   const main = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.animations = animations ? "on" : "off";
+  }, [animations]);
+
   useStudyTimer(onboarded && ["lesson", "practice", "project", "sandbox"].includes(screen));
   useEffect(() => { main.current?.scrollTo(0, 0); }, [screen, id]);
 
@@ -78,28 +96,36 @@ export function App() {
     switch (screen) {
       case "home": return <HomeScreen />;
       case "tracks": return <TracksScreen />;
+      case "filter": return <FilterScreen />;
       case "lesson": return <LessonScreen key={id} id={id} />;
       case "practice": return <PracticeScreen key={id} id={id} />;
+      case "projects": return <ProjectsScreen />;
       case "project": return <ProjectScreen key={id} id={id} />;
       case "sandbox": return <SandboxScreen />;
+      case "tools": return <ToolsScreen />;
       case "profile": return <ProfileScreen />;
+      case "achievements": return <AchievementsScreen selectedId={id} />;
       case "settings": return <SettingsScreen />;
       default: return <NotFound />;
     }
   };
-  // Layar belajar memakai ruang penuh di HP.
-  const focus = ["lesson", "practice", "project"].includes(screen);
+  // Layar belajar & halaman sub memakai ruang penuh di HP.
+  const focus = ["lesson", "practice", "project", "filter", "achievements", "tools", "projects"].includes(screen);
   return (
     <div className="flex h-full flex-col md:flex-row">
-      <main ref={main} className="min-h-0 min-w-0 flex-1 overflow-y-auto md:order-2">
+      <main ref={main} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden md:order-2">
         <Boundary key={`${screen}/${id}`}><Suspense fallback={null}>{view()}</Suspense></Boundary>
       </main>
       <nav className={`${focus ? "hidden md:flex" : "flex"} flex-none border-t border-raised bg-surface md:w-56 md:flex-col md:gap-1 md:border-t-0 md:border-r md:p-3`}>
         <p className="hidden px-3 py-4 font-head text-lg font-bold md:block">WithCodingPro</p>
         {NAV.map(([name, Icon]) => {
-          const on = screen === name || (name === "tracks" && focus);
+          const on =
+            screen === name ||
+            (name === "tracks" && ["lesson", "practice", "filter"].includes(screen)) ||
+            (name === "profile" && screen === "achievements") ||
+            (name === "home" && ["projects", "project", "tools"].includes(screen));
           return (
-            <a key={name} href={`#/${name}`} aria-current={on ? "page" : undefined}
+            <a key={name} href={`#/${name}`} aria-current={on ? "page" : undefined} onClick={() => playSfx("nav")}
               className={`flex min-h-15 flex-1 flex-col items-center justify-center gap-1 text-[12px] font-medium md:min-h-11 md:flex-none md:flex-row md:justify-start md:gap-3 md:rounded-lg md:px-3 md:text-[14px] ${on ? "text-ink md:bg-raised" : "text-muted"}`}>
               <Icon size={21} strokeWidth={on ? 2.4 : 1.8} />{t(`nav.${name}`)}
             </a>

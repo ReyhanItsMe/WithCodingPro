@@ -78,6 +78,9 @@
     font: 500 0.88em/1.4 var(--font-code); background: var(--graphite-900); border: 1px solid var(--graphite-800);
     border-radius: 6px; padding: 1px 5px; color: #7cc4fa; overflow-wrap: anywhere; font-variant-ligatures: none;
   }
+  .code-card { width: 100%; max-width: 100%; min-width: 0; overflow: hidden; border-radius: 12px; border: 1px solid var(--graphite-800); background: var(--bg-editor); }
+  .code-scroll { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .code-scroll code { display: inline-block; min-width: 100%; white-space: pre; }
   .field { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 8px; background: var(--graphite-900); border: 1px solid var(--graphite-600); font-size: 16px; }
   .field::placeholder { color: var(--graphite-400); }
   .scroll-x { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
@@ -99,7 +102,7 @@
 .tk-comment { color: #9a9aa6; font-style: italic; }
 .tk-special { color: #fb7185; }
 
-.code-host { height: 100%; min-height: 0; }
+.code-host { height: 100%; min-height: 0; min-width: 0; }
 .code-host .cm-editor { height: 100%; background: var(--bg-editor); color: var(--graphite-50); }
 .code-host .cm-editor.cm-focused { outline: none; }
 .code-host .cm-scroller { font-family: var(--font-code); line-height: 1.65; }
@@ -115,6 +118,119 @@
 .mark-replace_code { background: rgba(252, 211, 77, 0.13); }
 .mark-fill_blank { background: rgba(96, 165, 250, 0.1); }
 .blank { border: 1px dashed var(--info); border-radius: 4px; background: rgba(96, 165, 250, 0.2); }
+
+/* === Sistem Animasi (Bisa Dimatikan untuk HP Low-End) === */
+@keyframes wcp-page-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes wcp-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wcp-pop {
+  0% { opacity: 0; transform: scale(0.86); }
+  65% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes wcp-toast-in {
+  0% { opacity: 0; transform: translateY(-16px) scale(0.95); }
+  70% { opacity: 1; transform: translateY(2px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes wcp-celebrate {
+  0% { transform: scale(0.92); opacity: 0; }
+  55% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes wcp-glow-ring {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.35); }
+  100% { box-shadow: 0 0 0 14px rgba(74, 222, 128, 0); }
+}
+@keyframes wcp-sheen {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes wcp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes wcp-modal-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+html:not([data-animations="off"]) .anim-page {
+  animation: wcp-page-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html:not([data-animations="off"]) .anim-stagger > * {
+  animation: wcp-fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html:not([data-animations="off"]) .anim-stagger > *:nth-child(1) { animation-delay: 20ms; }
+html:not([data-animations="off"]) .anim-stagger > *:nth-child(2) { animation-delay: 55ms; }
+html:not([data-animations="off"]) .anim-stagger > *:nth-child(3) { animation-delay: 90ms; }
+html:not([data-animations="off"]) .anim-stagger > *:nth-child(4) { animation-delay: 125ms; }
+html:not([data-animations="off"]) .anim-stagger > *:nth-child(5) { animation-delay: 160ms; }
+html:not([data-animations="off"]) .anim-stagger > *:nth-child(6) { animation-delay: 195ms; }
+html:not([data-animations="off"]) .anim-stagger > *:nth-child(n+7) { animation-delay: 225ms; }
+
+html:not([data-animations="off"]) .anim-pop {
+  animation: wcp-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html:not([data-animations="off"]) .anim-toast {
+  animation: wcp-toast-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html:not([data-animations="off"]) .anim-celebrate {
+  animation: wcp-celebrate 420ms cubic-bezier(0.22, 1, 0.36, 1) both, wcp-glow-ring 900ms ease-out 1;
+}
+html:not([data-animations="off"]) .anim-float {
+  animation: wcp-float 2.8s ease-in-out infinite;
+}
+html:not([data-animations="off"]) dialog[open] {
+  animation: wcp-modal-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html:not([data-animations="off"]) .btn,
+html:not([data-animations="off"]) .chip,
+html:not([data-animations="off"]) .icon-btn,
+html:not([data-animations="off"]) .card {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+html:not([data-animations="off"]) .btn:active:not(:disabled),
+html:not([data-animations="off"]) .chip:active,
+html:not([data-animations="off"]) .icon-btn:active {
+  transform: scale(0.96);
+}
+html:not([data-animations="off"]) a.card:active,
+html:not([data-animations="off"]) button.card:active {
+  transform: scale(0.985);
+}
+html:not([data-animations="off"]) .bar-fill {
+  position: relative;
+  overflow: hidden;
+  transition: width 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html:not([data-animations="off"]) .bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: wcp-sheen 2.4s ease-in-out infinite;
+}
+html:not([data-animations="off"]) .switch-thumb {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html:not([data-animations="off"]) details[open] > dl {
+  animation: wcp-fade-up 220ms ease both;
+}
+
+/* Matikan seluruh animasi & transisi ketika user menonaktifkan animasi di Pengaturan */
+html[data-animations="off"] *,
+html[data-animations="off"] *::before,
+html[data-animations="off"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

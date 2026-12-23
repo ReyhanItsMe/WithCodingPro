@@ -68,3 +68,41 @@ export interface Project {
   starter: string;
   steps: { title: string; body: string; sample: string; checks: Check[] }[];
 }
+
+export type ToolCategory = "editor" | "terminal" | "files" | "git" | "runtime" | "api" | "notes";
+export type ToolSourceKind = "playstore" | "fdroid" | "github" | "official";
+
+export interface ToolSource {
+  kind: ToolSourceKind;
+  label: string;
+  url: string;
+}
+
+export interface ToolItem {
+  id: string;
+  name: string;
+  category: ToolCategory;
+  device: DeviceMode;
+  latestVersion: string;
+  checkedAt: string;
+  summary: string;
+  why: string;
+  note?: string;
+  sources: ToolSource[];
+}
+
+export interface ProjectIdea {
+  id: string;
+  track: string;
+  level: "beginner" | "intermediate";
+  title: string;
+  summary: string;
+  device: DeviceMode;
+  estimatedHours: string;
+  /** ID materi yang harus dikuasai terlebih dahulu. */
+  prerequisites: string[];
+  features: string[];
+  /** Jika terhubung ke proyek terpandu yang bisa langsung dibuat di app. */
+  guidedProjectId?: string;
+}
+

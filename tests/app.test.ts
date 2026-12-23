@@ -1,12 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
-import { lessons, projects, tracks } from "../content";
+import { lessonById, lessons, projectIdeas, projects, tools, tracks } from "../content";
 import { t } from "../src/lib/i18n";
 import { compareVersions } from "../src/lib/native";
 import { BADGES, exerciseXp, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
 import { buildProgram, evaluate, type runJs } from "../src/lib/runner";
-import { initial, parseBackup, serialize } from "../src/lib/store";
+import { computeBadgeFacts, initial, parseBackup, serialize } from "../src/lib/store";
 
 /** Menjalankan program worker yang sama persis di dalam node:vm. */
 const runInVm: typeof runJs = async (code, exprs) => {
@@ -30,11 +30,26 @@ const runInVm: typeof runJs = async (code, exprs) => {
 const exercises = lessons.flatMap((l) => l.exercises);
 describe("materi", () => {
   it("punya id unik dan track yang tersedia", () => {
-    const ids = [...lessons, ...exercises, ...projects].map((x) => x.id);
+    const ids = [...lessons, ...exercises, ...projects, ...projectIdeas, ...tools].map((x) => x.id);
     expect(new Set(ids).size).toBe(ids.length);
     const ready = tracks.filter((x) => x.ready).map((x) => x.id);
     expect(lessons.every((l) => ready.includes(l.track))).toBe(true);
     expect(ready.every((id) => lessons.some((l) => l.track === id))).toBe(true);
+  });
+  it("semua prasyarat ide proyek merujuk ke materi yang ada", () => {
+    expect(projectIdeas.length).toBeGreaterThan(0);
+    for (const idea of projectIdeas) {
+      expect(idea.prerequisites.length).toBeGreaterThan(0);
+      for (const id of idea.prerequisites) expect(lessonById.has(id)).toBe(true);
+      if (idea.guidedProjectId) expect(projects.some((p) => p.id === idea.guidedProjectId)).toBe(true);
+    }
+  });
+  it("semua tools punya sumber resmi https", () => {
+    expect(tools.length).toBeGreaterThan(0);
+    for (const tool of tools) {
+      expect(tool.sources.length).toBeGreaterThan(0);
+      for (const src of tool.sources) expect(src.url.startsWith("https://")).toBe(true);
+    }
   });
   it.each(exercises.map((x) => [x.id, x] as const))("%s: solusi lulus, kode awal gagal", async (_, x) => {
     const solved = await evaluate(x.checks, x.lang, x.solution, runInVm);
@@ -61,20 +76,30 @@ describe("progres", () => {
     expect(touchStreak(base, "2026-12-23").current).toBe(1);
     expect(visibleStreak(base, "2026-12-23")).toBe(0);
   });
-  it("menghitung XP dan level", () => {
+  it("menghitung XP, level, dan progres lencana", () => {
     expect(exerciseXp(25, 0, false)).toBe(25);
     expect(exerciseXp(25, 2, false)).toBe(15);
     expect(exerciseXp(25, 0, true)).toBe(5);
     expect(levelOf(99).index).toBe(0);
     expect(levelOf(100).index).toBe(1);
     expect(levelOf(9999).next).toBeNull();
+    const facts = computeBadgeFacts(initial, 0);
+    for (const b of BADGES) expect(b.progress(facts).target).toBeGreaterThan(0);
   });
 });
 
 describe("cadangan dan versi", () => {
   it("bolak-balik tanpa kehilangan data", () => {
-    const data = { ...initial, name: "Rani", xp: 40 };
+    const data = { ...initial, name: "Rani", xp: 40, animations: false, sfx: false };
     expect(parseBackup(serialize(data))).toEqual(data);
+  });
+  it("menerima cadangan lama tanpa kolom preferensi baru", () => {
+    const legacy = JSON.parse(serialize(initial)) as { data: Record<string, unknown> };
+    delete legacy.data.animations;
+    delete legacy.data.sfx;
+    delete legacy.data.language;
+    const restored = parseBackup(JSON.stringify(legacy));
+    expect(restored).toEqual(initial);
   });
   it("menolak file rusak atau asing", () => {
     expect(parseBackup("bukan json")).toBeNull();

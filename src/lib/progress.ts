@@ -50,6 +50,8 @@ export function exerciseXp(base: number, hintsUsed: number, sawSolution: boolean
 }
 
 export type Rarity = "bronze" | "silver" | "gold" | "legend";
+export const BADGE_XP: Record<Rarity, number> = { bronze: 20, silver: 40, gold: 80, legend: 150 };
+
 export interface BadgeFacts {
   lessons: number;
   exercises: number;
@@ -59,14 +61,22 @@ export interface BadgeFacts {
   offline: boolean;
   noHelp: number;
   allExercises: boolean;
+  totalExercises: number;
 }
-export const BADGES: { id: string; rarity: Rarity; earned: (f: BadgeFacts) => boolean }[] = [
-  { id: "first_lesson", rarity: "bronze", earned: (f) => f.lessons >= 1 },
-  { id: "first_exercise", rarity: "bronze", earned: (f) => f.exercises >= 1 },
-  { id: "offline", rarity: "bronze", earned: (f) => f.offline },
-  { id: "all_modes", rarity: "silver", earned: (f) => f.modes >= 5 },
-  { id: "no_help", rarity: "silver", earned: (f) => f.noHelp >= 10 },
-  { id: "builder", rarity: "gold", earned: (f) => f.projects >= 1 },
-  { id: "streak_7", rarity: "gold", earned: (f) => f.longest >= 7 },
-  { id: "finisher", rarity: "legend", earned: (f) => f.allExercises },
+export interface BadgeDef {
+  id: string;
+  rarity: Rarity;
+  xp: number;
+  earned: (f: BadgeFacts) => boolean;
+  progress: (f: BadgeFacts) => { value: number; target: number };
+}
+export const BADGES: BadgeDef[] = [
+  { id: "first_lesson", rarity: "bronze", xp: BADGE_XP.bronze, earned: (f) => f.lessons >= 1, progress: (f) => ({ value: Math.min(1, f.lessons), target: 1 }) },
+  { id: "first_exercise", rarity: "bronze", xp: BADGE_XP.bronze, earned: (f) => f.exercises >= 1, progress: (f) => ({ value: Math.min(1, f.exercises), target: 1 }) },
+  { id: "offline", rarity: "bronze", xp: BADGE_XP.bronze, earned: (f) => f.offline, progress: (f) => ({ value: f.offline ? 1 : 0, target: 1 }) },
+  { id: "all_modes", rarity: "silver", xp: BADGE_XP.silver, earned: (f) => f.modes >= 5, progress: (f) => ({ value: Math.min(5, f.modes), target: 5 }) },
+  { id: "no_help", rarity: "silver", xp: BADGE_XP.silver, earned: (f) => f.noHelp >= 10, progress: (f) => ({ value: Math.min(10, f.noHelp), target: 10 }) },
+  { id: "builder", rarity: "gold", xp: BADGE_XP.gold, earned: (f) => f.projects >= 1, progress: (f) => ({ value: Math.min(1, f.projects), target: 1 }) },
+  { id: "streak_7", rarity: "gold", xp: BADGE_XP.gold, earned: (f) => f.longest >= 7, progress: (f) => ({ value: Math.min(7, f.longest), target: 7 }) },
+  { id: "finisher", rarity: "legend", xp: BADGE_XP.legend, earned: (f) => f.allExercises, progress: (f) => ({ value: Math.min(f.totalExercises, f.exercises), target: Math.max(1, f.totalExercises) }) },
 ];

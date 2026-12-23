@@ -17,6 +17,9 @@ export interface Data {
   goal: number;
   fontSize: number;
   ligatures: boolean;
+  animations: boolean;
+  sfx: boolean;
+  language: string;
   reminder: boolean;
   xp: number;
   streak: Streak;
@@ -41,33 +44,40 @@ interface Actions {
 }
 
 export const initial: Data = {
-  onboarded: false, name: "", device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false, reminder: false,
+  onboarded: false, name: "", device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false,
+  animations: true, sfx: true, language: "id-ID", reminder: false,
   xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 },
   lessons: {}, exercises: {}, projects: {}, bookmarks: [], badges: {}, minutes: {}, offlineLesson: false,
 };
+
+export function computeBadgeFacts(next: Pick<Data, "lessons" | "exercises" | "projects" | "offlineLesson">, longest: number) {
+  const done = Object.entries(next.exercises);
+  return {
+    lessons: Object.keys(next.lessons).length,
+    exercises: done.length,
+    modes: new Set(done.map(([id]) => exerciseById.get(id)?.exercise.mode).filter(Boolean)).size,
+    projects: Object.values(next.projects).filter((p) => p.done).length,
+    longest,
+    offline: next.offlineLesson,
+    noHelp: done.filter(([, d]) => d.clean).length,
+    allExercises: [...exerciseById.keys()].every((id) => next.exercises[id]),
+    totalExercises: exerciseById.size,
+  };
+}
 
 /** Menggabungkan progres baru dengan streak hari ini dan lencana yang baru terbuka. */
 function advance(state: Data, patch: Partial<Data>): Partial<Data> {
   const next = { ...state, ...patch };
   const today = dayKey();
   const streak = touchStreak(next.streak, today);
-  const done = Object.entries(next.exercises);
-  const facts = {
-    lessons: Object.keys(next.lessons).length,
-    exercises: done.length,
-    modes: new Set(done.map(([id]) => exerciseById.get(id)?.exercise.mode).filter(Boolean)).size,
-    projects: Object.values(next.projects).filter((p) => p.done).length,
-    longest: streak.longest,
-    offline: next.offlineLesson,
-    noHelp: done.filter(([, d]) => d.clean).length,
-    allExercises: [...exerciseById.keys()].every((id) => next.exercises[id]),
-  };
+  const facts = computeBadgeFacts(next, streak.longest);
   const badges = { ...next.badges };
   for (const badge of BADGES) if (!badges[badge.id] && badge.earned(facts)) badges[badge.id] = today;
   return { ...patch, streak, badges };
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const OPTIONAL_PREFS = new Set(["animations", "sfx", "language"]);
 
 /** Memeriksa isi backup sebelum menimpa progres. */
 export function parseBackup(raw: string): Data | null {
@@ -77,18 +87,21 @@ export function parseBackup(raw: string): Data | null {
     const data = file.data;
     for (const [key, sample] of Object.entries(initial)) {
       const value = data[key];
-      if (value === undefined) return null;
+      if (value === undefined) {
+        if (OPTIONAL_PREFS.has(key)) continue;
+        return null;
+      }
       if (Array.isArray(sample) ? !Array.isArray(value) || value.some((v) => typeof v !== "string") : typeof value !== typeof sample) return null;
       if (isRecord(sample) && !isRecord(value)) return null;
     }
-    const d = data as unknown as Data;
-    const { current, longest, lastDay, freezes } = d.streak;
-    if (![d.xp, d.goal, d.fontSize, current, longest, freezes].every((n) => Number.isFinite(n) && n >= 0)) return null;
+    const merged = { ...initial, ...data } as Data;
+    const { current, longest, lastDay, freezes } = merged.streak;
+    if (![merged.xp, merged.goal, merged.fontSize, current, longest, freezes].every((n) => Number.isFinite(n) && n >= 0)) return null;
     if (lastDay !== null && !/^\d{4}-\d{2}-\d{2}$/.test(lastDay)) return null;
-    if (!["mobile", "desktop", "both"].includes(d.device)) return null;
-    if (Object.values(d.projects).some((p) => !isRecord(p) || typeof p.code !== "string" || typeof p.step !== "number")) return null;
-    if (Object.values(d.exercises).some((e) => !isRecord(e))) return null;
-    return Object.fromEntries(Object.keys(initial).map((k) => [k, data[k]])) as unknown as Data;
+    if (!["mobile", "desktop", "both"].includes(merged.device)) return null;
+    if (Object.values(merged.projects).some((p) => !isRecord(p) || typeof p.code !== "string" || typeof p.step !== "number")) return null;
+    if (Object.values(merged.exercises).some((e) => !isRecord(e))) return null;
+    return Object.fromEntries(Object.keys(initial).map((k) => [k, merged[k as keyof Data]])) as unknown as Data;
   } catch {
     return null;
   }

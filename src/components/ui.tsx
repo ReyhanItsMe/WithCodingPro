@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { highlighter, LANG_LABEL, parserFor } from "../lib/highlight";
 import { t } from "../lib/i18n";
 import { go } from "../lib/router";
+import { playSfx } from "../lib/sfx";
 import type { Lang, Mode } from "../lib/types";
 
 const MODE_STYLE: Record<Mode, string> = {
@@ -31,30 +32,32 @@ export function CodeText({ code, lang }: { code: string; lang: Lang }) {
 export function CodeBlock({ code, lang, onTry }: { code: string; lang: Lang; onTry?: () => void }) {
   const [copied, setCopied] = useState(false);
   const [label, color] = LANG_LABEL[lang];
-  const copy = () =>
+  const copy = () => {
+    playSfx("click");
     void navigator.clipboard.writeText(code).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     }, () => undefined);
+  };
   return (
-    <figure className="overflow-hidden rounded-xl border border-raised bg-editor">
-      <figcaption className="flex items-center gap-2 border-b border-raised bg-surface pl-4 text-[13px] text-soft">
-        <span className="size-2 rounded-full" style={{ background: color }} />
-        <span className="flex-1">{label}</span>
-        {onTry && <button className="min-h-11 px-3 font-semibold" onClick={onTry}>{t("common.try")}</button>}
+    <figure className="code-card">
+      <figcaption className="flex min-w-0 items-center gap-2 border-b border-raised bg-surface pl-4 text-[13px] text-soft">
+        <span className="size-2 flex-none rounded-full" style={{ background: color }} />
+        <span className="min-w-0 flex-1 truncate">{label}</span>
+        {onTry && <button className="min-h-11 flex-none px-3 font-semibold" onClick={() => { playSfx("click"); onTry(); }}>{t("common.try")}</button>}
         <button className="icon-btn" onClick={copy} aria-label={copied ? t("common.copied") : t("common.copy")}>
-          {copied ? <Check size={17} className="text-ok" /> : <Copy size={17} />}
+          {copied ? <Check size={17} className="anim-pop text-ok" /> : <Copy size={17} />}
         </button>
       </figcaption>
-      <pre className="overflow-x-auto p-4 font-mono text-[14px] leading-[1.65]"><code><CodeText code={code} lang={lang} /></code></pre>
+      <pre className="code-scroll p-4 font-mono text-[14px] leading-[1.65]"><code><CodeText code={code} lang={lang} /></code></pre>
     </figure>
   );
 }
 
-export function TopBar({ title, back, children }: { title: string; back: string; children?: ReactNode }) {
+export function TopBar({ title, back, replace = false, children }: { title: string; back: string; replace?: boolean; children?: ReactNode }) {
   return (
-    <header className="flex min-h-14 flex-none items-center gap-1 border-b border-raised px-1">
-      <button className="icon-btn" aria-label={t("common.back")} onClick={() => go(back)}><ArrowLeft size={21} /></button>
+    <header className="flex min-h-14 flex-none items-center gap-1 border-b border-raised bg-canvas px-1">
+      <button className="icon-btn" aria-label={t("common.back")} onClick={() => { playSfx("nav"); go(back, replace); }}><ArrowLeft size={21} /></button>
       <h1 className="min-w-0 flex-1 truncate font-sans text-[16px] font-semibold tracking-normal">{title}</h1>
       {children}
     </header>
@@ -62,30 +65,30 @@ export function TopBar({ title, back, children }: { title: string; back: string;
 }
 
 export const Page = ({ title, children }: { title: string; children: ReactNode }) => (
-  <div className="mx-auto w-full max-w-3xl px-5 pt-7 pb-10 md:px-8">
+  <div className="anim-page mx-auto w-full max-w-3xl min-w-0 px-5 pt-7 pb-10 md:px-8">
     <h1 className="mb-5 text-[26px] leading-tight font-bold">{title}</h1>
     {children}
   </div>
 );
 
-export function Bar({ value, max, label }: { value: number; max: number; label: string }) {
+export function Bar({ value, max, label, color = "bg-ok" }: { value: number; max: number; label: string; color?: string }) {
   const percent = max > 0 ? Math.min(100, (value / max) * 100) : 0;
   return (
     <div role="progressbar" aria-label={label} aria-valuenow={Math.round(percent)} aria-valuemin={0} aria-valuemax={100} className="h-1.5 overflow-hidden rounded-full bg-raised">
-      <div className="h-full rounded-full bg-ok" style={{ width: `${percent}%` }} />
+      <div className={`bar-fill h-full rounded-full ${color}`} style={{ width: `${percent}%` }} />
     </div>
   );
 }
 
 export function Choice({ on, onClick, title, body, children }: { on: boolean; onClick: () => void; title: string; body?: string; children?: ReactNode }) {
   return (
-    <button aria-pressed={on} onClick={onClick} className={`card flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left ${on ? "border-ink!" : ""}`}>
+    <button aria-pressed={on} onClick={() => { playSfx("toggle"); onClick(); }} className={`card flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left ${on ? "border-ink!" : ""}`}>
       {children}
       <span className="min-w-0 flex-1">
         <span className="block font-semibold">{title}</span>
         {body && <span className="block text-[13px] leading-snug text-muted">{body}</span>}
       </span>
-      <span className={`grid size-6 flex-none place-items-center rounded-full border ${on ? "border-ink bg-ink text-canvas" : "border-line"}`}>{on && <Check size={15} strokeWidth={3} />}</span>
+      <span className={`grid size-6 flex-none place-items-center rounded-full border ${on ? "anim-pop border-ink bg-ink text-canvas" : "border-line"}`}>{on && <Check size={15} strokeWidth={3} />}</span>
     </button>
   );
 }

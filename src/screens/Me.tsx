@@ -1,10 +1,12 @@
-import { Award, Lock } from "lucide-react";
+import { Award, ChevronRight, Globe, Lock, Wrench } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { exerciseById, tracks } from "../../content";
 import { Bar, ModeTag, Page } from "../components/ui";
 import { t } from "../lib/i18n";
 import { APP_VERSION, canSchedule, checkUpdate, deviceInfo, openLink, saveText, setReminder, type DeviceInfo } from "../lib/native";
 import { BADGES, dayKey, levelOf, visibleStreak, type Rarity } from "../lib/progress";
+import { go } from "../lib/router";
+import { playSfx } from "../lib/sfx";
 import { parseBackup, serialize, useStore } from "../lib/store";
 import type { Mode } from "../lib/types";
 
@@ -15,6 +17,7 @@ export function ProfileScreen() {
   const s = useStore();
   const level = levelOf(s.xp);
   const all = [...exerciseById.values()].map((e) => e.exercise);
+  const unlocked = BADGES.filter((b) => Boolean(s.badges[b.id])).length;
   const facts: [string, number][] = [
     ["profile.xp", s.xp], ["profile.streak", visibleStreak(s.streak, dayKey())], ["profile.longest", s.streak.longest],
     ["profile.freeze", s.streak.freezes], ["profile.exercises", Object.keys(s.exercises).length], ["profile.minutes", Object.values(s.minutes).reduce((a, b) => a + b, 0)],
@@ -31,15 +34,23 @@ export function ProfileScreen() {
       <ul className="space-y-3">
         {MODES.map((mode) => { const list = all.filter((x) => x.mode === mode); return <li key={mode} className="flex items-center justify-between"><ModeTag mode={mode} /><span className="tabular text-soft">{list.filter((x) => s.exercises[x.id]).length}/{list.length}</span></li>; })}
       </ul>
-      <h2 className="mt-9 mb-1 text-[18px] font-semibold">{t("profile.badges")}</h2>
-      <ul>
+      <div className="mt-9 mb-1 flex items-center justify-between gap-3">
+        <h2 className="text-[18px] font-semibold">{t("profile.badges")} <span className="tabular text-[14px] font-normal text-muted">({unlocked}/{BADGES.length})</span></h2>
+        <button className="inline-flex min-h-10 items-center gap-1 text-[13.5px] font-semibold text-info" onClick={() => { playSfx("nav"); go("achievements"); }}>
+          {t("profile.see_all")} <ChevronRight size={16} />
+        </button>
+      </div>
+      <ul className="anim-stagger">
         {BADGES.map((b) => {
           const got = s.badges[b.id];
           return (
-            <li key={b.id} className="flex items-center gap-4 border-b border-raised py-3.5 last:border-0">
-              {got ? <Award size={26} style={{ color: RARITY[b.rarity] }} /> : <Lock size={22} className="mx-0.5 text-muted" aria-label={t("profile.locked")} />}
-              <span className="flex-1"><span className={`block font-semibold ${got ? "" : "text-soft"}`}>{t(`badge.${b.id}.name`)}</span><span className="block text-[13px] text-muted">{t(`badge.${b.id}.how`)}</span></span>
-              <span className="text-[13px]" style={{ color: RARITY[b.rarity] }}>{t(`rarity.${b.rarity}`)}</span>
+            <li key={b.id} className="border-b border-raised last:border-0">
+              <button className="flex w-full items-center gap-4 py-3.5 text-left" onClick={() => { playSfx("nav"); go(`achievements/${b.id}`); }}>
+                {got ? <Award size={26} style={{ color: RARITY[b.rarity] }} /> : <Lock size={22} className="mx-0.5 text-muted" aria-label={t("profile.locked")} />}
+                <span className="flex-1"><span className={`block font-semibold ${got ? "" : "text-soft"}`}>{t(`badge.${b.id}.name`)}</span><span className="block text-[13px] text-muted">{t(`badge.${b.id}.how`)}</span></span>
+                <span className="text-[13px]" style={{ color: RARITY[b.rarity] }}>{t(`rarity.${b.rarity}`)}</span>
+                <ChevronRight size={16} className="flex-none text-muted" />
+              </button>
             </li>
           );
         })}
@@ -56,7 +67,9 @@ const Row = ({ label, hint, children }: { label: string; hint?: string; children
 );
 const Switch = ({ label, on, disabled, onChange }: { label: string; on: boolean; disabled?: boolean; onChange: (on: boolean) => void }) => (
   <button role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={() => onChange(!on)} className="flex h-11 w-14 flex-none items-center disabled:opacity-40">
-    <span className={`flex h-7 w-12 items-center rounded-full border p-0.5 ${on ? "justify-end border-ok bg-ok/30" : "justify-start border-line bg-raised"}`}><span className="size-5 rounded-full bg-ink" /></span>
+    <span className={`flex h-7 w-12 items-center rounded-full border p-0.5 ${on ? "border-ok bg-ok/30" : "border-line bg-raised"}`}>
+      <span className={`switch-thumb size-5 rounded-full bg-ink ${on ? "translate-x-5" : "translate-x-0"}`} />
+    </span>
   </button>
 );
 
@@ -70,7 +83,7 @@ export function SettingsScreen() {
   const [reminderNote, setReminderNote] = useState("");
   const [update, setUpdate] = useState<{ state: "idle" | "busy" | "latest" | "fail" } | { state: "new"; version: string; url: string }>({ state: "idle" });
   useEffect(() => { void deviceInfo().then(setInfo); }, []);
-  const confirm = (text: string, yes: string, run: () => void) => { setAsk({ text, yes, run }); dialog.current?.showModal(); };
+  const confirm = (text: string, yes: string, run: () => void) => { playSfx("click"); setAsk({ text, yes, run }); dialog.current?.showModal(); };
 
   const pickBackup = async (file?: File) => {
     if (!file) return;
@@ -79,11 +92,13 @@ export function SettingsScreen() {
     confirm(t("settings.import_confirm"), t("settings.yes_import"), () => setNote(t(s.restore(raw) ? "settings.import_ok" : "settings.import_bad")));
   };
   const remind = async (on: boolean) => {
+    playSfx("toggle");
     const ok = await setReminder(on);
     if (ok) s.set({ reminder: on });
     setReminderNote(ok ? "" : t("settings.reminder_denied"));
   };
   const look = async () => {
+    playSfx("click");
     setUpdate({ state: "busy" });
     try {
       const found = await checkUpdate();
@@ -94,32 +109,65 @@ export function SettingsScreen() {
   };
   const toggleTrack = (id: string) => {
     const next = s.tracks.includes(id) ? s.tracks.filter((x) => x !== id) : [...s.tracks, id];
-    if (next.length) s.set({ tracks: next });
+    if (next.length) {
+      playSfx("toggle");
+      s.set({ tracks: next });
+    }
   };
   return (
     <Page title={t("settings.title")}>
       <Group title={t("settings.learning")}>
-        <div className="py-3"><p className="mb-2 font-medium">{t("settings.goal")}</p><div className="grid grid-cols-4 gap-2">{[5, 15, 30, 60].map((n) => <button key={n} className="chip px-1!" aria-pressed={s.goal === n} aria-label={t("common.minutes", { n })} onClick={() => s.set({ goal: n })}>{n}</button>)}</div></div>
+        <div className="py-3"><p className="mb-2 font-medium">{t("settings.goal")}</p><div className="grid grid-cols-4 gap-2">{[5, 15, 30, 60].map((n) => <button key={n} className="chip px-1!" aria-pressed={s.goal === n} aria-label={t("common.minutes", { n })} onClick={() => { playSfx("toggle"); s.set({ goal: n }); }}>{n}</button>)}</div></div>
         <div className="py-3"><p className="mb-2 font-medium">{t("settings.tracks")}</p><div className="flex flex-wrap gap-2">{tracks.filter((x) => x.ready).map((x) => <button key={x.id} className="chip" aria-pressed={s.tracks.includes(x.id)} onClick={() => toggleTrack(x.id)}>{x.name}</button>)}</div></div>
         <Row label={t("settings.reminder")} hint={canSchedule() ? reminderNote : t("settings.reminder_na")}><Switch label={t("settings.reminder")} on={s.reminder} disabled={!canSchedule()} onChange={(on) => void remind(on)} /></Row>
       </Group>
+
+      <Group title={t("settings.display")}>
+        <Row label={t("settings.animations")} hint={t("settings.animations_hint")}>
+          <Switch label={t("settings.animations")} on={s.animations} onChange={(animations) => { s.set({ animations }); playSfx("toggle"); }} />
+        </Row>
+        <Row label={t("settings.sfx")} hint={t("settings.sfx_hint")}>
+          <Switch label={t("settings.sfx")} on={s.sfx} onChange={(sfx) => { s.set({ sfx }); if (sfx) playSfx("success", true); }} />
+        </Row>
+        <Row label={t("settings.language")} hint={t("settings.language_hint")}>
+          <select
+            aria-label={t("settings.language")}
+            value="id-ID"
+            disabled
+            className="min-h-11 rounded-lg border border-raised bg-surface px-3 text-[14px] text-muted opacity-70"
+          >
+            <option value="id-ID">Bahasa Indonesia</option>
+          </select>
+        </Row>
+        <div className="py-2">
+          <p className="flex items-center gap-2 text-[12.5px] text-muted"><Globe size={14} /> {t("settings.language_soon")}</p>
+        </div>
+      </Group>
+
       <Group title={t("settings.editor")}>
         <Row label={t("settings.font")}>
-          <div className="flex items-center gap-1"><button className="icon-btn bg-raised" aria-label="-" disabled={s.fontSize <= 12} onClick={() => s.set({ fontSize: s.fontSize - 1 })}>−</button><span className="tabular w-11 text-center">{s.fontSize}</span><button className="icon-btn bg-raised" aria-label="+" disabled={s.fontSize >= 20} onClick={() => s.set({ fontSize: s.fontSize + 1 })}>+</button></div>
+          <div className="flex items-center gap-1"><button className="icon-btn bg-raised" aria-label="-" disabled={s.fontSize <= 12} onClick={() => { playSfx("click"); s.set({ fontSize: s.fontSize - 1 }); }}>−</button><span className="tabular w-11 text-center">{s.fontSize}</span><button className="icon-btn bg-raised" aria-label="+" disabled={s.fontSize >= 20} onClick={() => { playSfx("click"); s.set({ fontSize: s.fontSize + 1 }); }}>+</button></div>
         </Row>
-        <Row label={t("settings.ligatures")} hint={t("settings.ligatures_hint")}><Switch label={t("settings.ligatures")} on={s.ligatures} onChange={(ligatures) => s.set({ ligatures })} /></Row>
+        <Row label={t("settings.ligatures")} hint={t("settings.ligatures_hint")}><Switch label={t("settings.ligatures")} on={s.ligatures} onChange={(ligatures) => { playSfx("toggle"); s.set({ ligatures }); }} /></Row>
       </Group>
+
       <Group title={t("settings.data")}>
         <div className="grid gap-2 py-3 sm:grid-cols-2">
-          <button className="btn btn-side" onClick={() => void saveText(`withcodingpro-${dayKey()}.wcpbackup`, serialize(s)).then((ok) => setNote(ok ? t("settings.saved") : ""), () => setNote(t("project.save_failed")))}>{t("settings.export")}</button>
-          <button className="btn btn-side" onClick={() => picker.current?.click()}>{t("settings.import")}</button>
+          <button className="btn btn-side" onClick={() => { playSfx("click"); void saveText(`withcodingpro-${dayKey()}.wcpbackup`, serialize(s)).then((ok) => setNote(ok ? t("settings.saved") : ""), () => setNote(t("project.save_failed"))); }}>{t("settings.export")}</button>
+          <button className="btn btn-side" onClick={() => { playSfx("click"); picker.current?.click(); }}>{t("settings.import")}</button>
           <input ref={picker} type="file" className="hidden" onChange={(e) => { void pickBackup(e.target.files?.[0]); e.target.value = ""; }} />
           <p className="text-[13px] text-muted sm:col-span-2">{t("settings.export_hint")}</p>
           <p aria-live="polite" className="text-[14px] text-soft empty:hidden sm:col-span-2">{note}</p>
         </div>
         <div className="py-3"><button className="btn btn-danger w-full sm:w-auto" onClick={() => confirm(t("settings.reset_confirm"), t("settings.yes_reset"), () => { void setReminder(false); s.reset(); })}>{t("settings.reset")}</button></div>
       </Group>
+
       <Group title={t("settings.about")}>
+        <button className="flex min-h-14 w-full items-center gap-3 py-3 text-left" onClick={() => { playSfx("nav"); go("tools"); }}>
+          <Wrench size={19} className="text-info" />
+          <span className="flex-1"><span className="block font-medium">{t("tools.title")}</span><span className="block text-[13px] text-muted">{t("tools.short_sub")}</span></span>
+          <ChevronRight size={18} className="text-muted" />
+        </button>
         <Row label={t("settings.version")}><span className="tabular text-soft">{APP_VERSION}</span></Row>
         {info && <Row label={t("settings.device")}><span className="tabular text-soft">{info.os}, {info.arch}, {info.bits}-bit</span></Row>}
         <div className="space-y-2 py-3">
@@ -129,11 +177,12 @@ export function SettingsScreen() {
             {update.state === "new" && <><p>{t("settings.available", { version: update.version })}</p><button className="btn btn-main mt-2" onClick={() => openLink(update.url)}>{t("settings.download")}</button></>}
           </div>
         </div>
-        <div className="py-3"><button className="btn btn-ghost px-0!" onClick={() => s.set({ onboarded: false })}>{t("settings.intro")}</button><p className="text-[13px] text-muted">{t("settings.privacy")}</p></div>
+        <div className="py-3"><button className="btn btn-ghost px-0!" onClick={() => { playSfx("nav"); s.set({ onboarded: false }); }}>{t("settings.intro")}</button><p className="text-[13px] text-muted">{t("settings.privacy")}</p></div>
       </Group>
+
       <dialog ref={dialog} className="m-auto w-[min(92vw,400px)] rounded-2xl border border-raised bg-surface p-5 text-ink backdrop:bg-black/60">
         <p className="mb-5">{ask?.text}</p>
-        <div className="flex gap-2"><button className="btn btn-side flex-1" onClick={() => dialog.current?.close()}>{t("settings.no")}</button><button className="btn btn-danger flex-1" onClick={() => { dialog.current?.close(); ask?.run(); }}>{ask?.yes}</button></div>
+        <div className="flex gap-2"><button className="btn btn-side flex-1" onClick={() => { playSfx("click"); dialog.current?.close(); }}>{t("settings.no")}</button><button className="btn btn-danger flex-1" onClick={() => { playSfx("click"); dialog.current?.close(); ask?.run(); }}>{ask?.yes}</button></div>
       </dialog>
     </Page>
   );
