@@ -19,6 +19,9 @@ const AchievementsScreen = lazy(() => import("./screens/Achievements").then((m) 
 const ToolsScreen = lazy(() => import("./screens/Tools").then((m) => ({ default: m.ToolsScreen })));
 const ProjectsScreen = lazy(() => import("./screens/Projects").then((m) => ({ default: m.ProjectsScreen })));
 const MusicScreen = lazy(() => import("./screens/Music").then((m) => ({ default: m.MusicScreen })));
+const StreakScreen = lazy(() => import("./screens/Streak").then((m) => ({ default: m.StreakScreen })));
+const LevelsScreen = lazy(() => import("./screens/Levels").then((m) => ({ default: m.LevelsScreen })));
+const SavedScreen = lazy(() => import("./screens/Saved").then((m) => ({ default: m.SavedScreen })));
 const ProfileEditScreen = lazy(() => import("./screens/ProfileEdit").then((m) => ({ default: m.ProfileEditScreen })));
 
 const NAV = [["home", Home], ["tracks", BookOpen], ["sandbox", Play], ["profile", User], ["settings", Settings]] as const;
@@ -114,12 +117,15 @@ export function App() {
       case "music": return <MusicScreen />;
       case "profile": return id === "edit" ? <ProfileEditScreen /> : <ProfileScreen />;
       case "achievements": return <AchievementsScreen selectedId={id} />;
+      case "streak": return <StreakScreen />;
+      case "levels": return <LevelsScreen />;
+      case "saved": return <SavedScreen />;
       case "settings": return <SettingsScreen />;
       default: return <NotFound />;
     }
   };
   // Layar belajar & halaman sub memakai ruang penuh di HP.
-  const focus = ["category", "lesson", "practice", "project", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
+  const focus = ["category", "streak", "levels", "saved", "lesson", "practice", "project", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
   return (
     <div className="flex h-full flex-col md:flex-row">
       <main ref={main} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden md:order-2">
@@ -130,10 +136,10 @@ export function App() {
         {NAV.map(([name, Icon]) => {
           const on =
             screen === name ||
-            (name === "tracks" && ["category", "lesson", "practice", "filter"].includes(screen)) ||
-            (name === "profile" && screen === "achievements") ||
+            (name === "tracks" && ["category", "lesson", "practice", "filter", "saved"].includes(screen)) ||
+            (name === "profile" && ["achievements", "levels"].includes(screen)) ||
             (name === "settings" && screen === "music") ||
-            (name === "home" && ["projects", "project", "tools"].includes(screen));
+            (name === "home" && ["projects", "project", "tools", "streak"].includes(screen));
           return (
             <a key={name} href={`#/${name}`} aria-current={on ? "page" : undefined} onClick={() => playSfx("nav")}
               className={`nav-item flex min-h-15 flex-1 flex-col items-center justify-center gap-1 text-[12px] font-medium md:min-h-11 md:flex-none md:flex-row md:justify-start md:gap-3 md:rounded-lg md:px-3 md:text-[14px] ${on ? "text-ink md:bg-raised" : "text-muted"}`}>

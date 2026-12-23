@@ -162,8 +162,3 @@ export async function evaluate(
     error: js?.timedOut ? "timeout" : js?.error,
   };
 }
-
-/** Dokumen untuk iframe tanpa izin skrip. */
-export function previewDoc(body: string, css = ""): string {
-  return `<!doctype html><meta name="viewport" content="width=device-width"><style>body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#0E0E10;background:#F2F2F5}</style><style>${css.replace(/<\/style/gi, "")}</style>${body}`;
-}

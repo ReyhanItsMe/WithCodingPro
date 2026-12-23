@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.5` (Halaman per kategori dengan banner, beranda baru, daftar putar bisa dikurangi) |
+| **Versi Dokumen** | `1.0.6` (Halaman streak, gelar, level, dan materi tersimpan; pratinjau HTML terkunci) |
 | **Tanggal** | 23 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -242,6 +242,9 @@ Agar pengguna merasa dihargai selama belajar:
   - Nama panggilan, avatar/bingkai lokal, bio/tujuan belajar, mode perangkat, dan track utama.
   - Data diri opsional: deskripsi, cita-cita, tanggal lahir, kota, kegiatan, sekolah/tempat kerja, hobi, dan kontak. Tidak ada kolom wajib.
   - Statistik: Total XP, Level & Gelar (mis. *Pemula* → *Penjelajah Kode* → *Perakit Proyek* → *Pemecah Bug* → *Arsitek*), Total Jam Belajar, Jumlah Latihan Selesai per Mode (Isi/Ganti/Hapus/Fix), Jumlah Proyek Selesai, serta *Current & Longest Streak*.
+- **Streak & Gelar**: halaman streak berisi maskot, kalender belajar, dan gelar (3, 7, 14, 30, 100 hari) untuk yang tidak pernah absen dan menuntaskan setiap materi yang dibaca.
+- **Level**: 20 level dengan jarak XP yang terus bertambah (`25n² + 75n`); jumlahnya ditambah seiring materi.
+- **Tersimpan**: halaman khusus untuk materi yang ditandai.
 - **Achievement / Lencana (Badges)** dengan 4 tingkat kelangkaan (*Perunggu, Perak, Emas, Legendaris*):
   - *Langkah Pertama*: Selesaikan materi pertama.
   - *Tangan Dingin*: Selesaikan masing-masing 10 latihan *Isi*, *Ganti*, *Hapus*, dan *Perbaiki*.
@@ -424,6 +427,7 @@ flowchart TD
 - **Privacy-First & Zero Telemetry Default**: Tidak mengumpulkan data pribadi, riwayat kode, atau lokasi ke server eksternal.
 - **Tauri Capabilities Minimalis**: Batasi izin `fs`, `http` (whitelist domain `api.github.com` & `github.com`), dan `shell` seketat mungkin.
 - **Sandbox Eksekusi Kode**: Kode HTML/CSS/JS latihan dijalankan di context terisolasi dengan pembatasan akses IPC Tauri dan *timeout* otomatis.
+- **Pratinjau HTML**: kode pengguna dibersihkan dulu (`src/lib/preview.ts`). Tautan, formulir, dan halaman tertanam tidak pernah berpindah halaman; aplikasi menampilkan penjelasannya sendiri.
 - **Verifikasi Update & Checksum**: Semua rilis wajib menyertakan `SHA256SUMS.txt` dan signature updater (desktop) agar aman dari manipulasi file.
 - **Penyimpanan Lokal Tahan Rusak**: Penulisan transaksi atomik pada SQLite + peringatan/pengingat *backup* berkala.
 

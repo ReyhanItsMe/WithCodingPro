@@ -19,7 +19,7 @@ export function ProjectsScreen() {
   return (
     <div className="flex h-full min-w-0 flex-col">
       <TopBar title={t("projects.title")} back="home" replace />
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="anim-page mx-auto w-full max-w-3xl space-y-5 px-5 pt-6 pb-12 md:px-8">
           <section className="card flex items-start gap-3.5 p-4">
             <span className="anim-float grid size-11 flex-none place-items-center rounded-xl border border-warn/40 bg-warn/12 text-warn">

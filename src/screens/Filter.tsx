@@ -33,7 +33,7 @@ export function FilterScreen() {
         )}
       </TopBar>
 
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="anim-page mx-auto w-full max-w-3xl px-5 py-2 pb-10 md:px-8">
           <FilterRow label={t("category.title")}>
             {categories.map((x) => (

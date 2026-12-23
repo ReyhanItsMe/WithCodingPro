@@ -3,10 +3,12 @@ import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 import { categories, lessonById, lessons, projectIdeas, projects, tools, tracks } from "../content";
 import { categoryOf, findLessons, lessonsIn } from "../src/lib/filters";
+import { honorState, HONORS, perfectRun } from "../src/lib/honor";
 import { t } from "../src/lib/i18n";
+import { linkNotice, previewDoc } from "../src/lib/preview";
 import { compareVersions } from "../src/lib/native";
 import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
-import { BADGES, exerciseXp, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
+import { BADGES, dayKey, exerciseXp, LEVELS, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
 import { buildProgram, evaluate, type runJs } from "../src/lib/runner";
 import { computeBadgeFacts, initial, parseBackup, serialize, useStore } from "../src/lib/store";
 
@@ -89,7 +91,9 @@ describe("progres", () => {
     expect(exerciseXp(25, 0, true)).toBe(5);
     expect(levelOf(99).index).toBe(0);
     expect(levelOf(100).index).toBe(1);
-    expect(levelOf(9999).next).toBeNull();
+    expect(levelOf(99_999).next).toBeNull();
+    expect(LEVELS.slice(0, 5)).toEqual([0, 100, 250, 450, 700]);
+    expect(LEVELS.filter((_, i) => t(`levels.${i}`) === `levels.${i}`)).toEqual([]);
     const facts = computeBadgeFacts(initial, 0);
     for (const b of BADGES) expect(b.progress(facts).target).toBeGreaterThan(0);
   });
@@ -110,6 +114,43 @@ describe("kategori", () => {
     expect(findLessons({ ...base, status: "done" }, done, []).map((l) => l.id)).toEqual([lessons[0].id]);
     expect(findLessons({ ...base, status: "todo" }, done, []).length).toBe(lessons.length - 1);
     expect(findLessons({ ...base, query: "tidakadakatainisamasekali" }, done, [])).toEqual([]);
+  });
+});
+
+describe("pratinjau HTML", () => {
+  const parse = (code: string) => new DOMParser().parseFromString(previewDoc(code), "text/html");
+  it("tidak menyisakan jalan untuk memuat halaman lain", () => {
+    const doc = parse(`<base href="https://x.id"><meta http-equiv="refresh" content="0;url=/"><script>1</script><iframe src="/"></iframe><object data="/"></object>
+      <a href="/kontak" target="_top" onclick="x()">a</a><svg><a xlink:href="/x"><text>b</text></a></svg><form action="/"><button formaction="/">k</button></form><img src="/kucing.png" alt="Kucing <b>">`);
+    expect(doc.querySelectorAll("base, meta[http-equiv=refresh], script, iframe, object").length).toBe(0);
+    expect([...doc.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["javascript:void 0", "javascript:void 0"]);
+    expect(doc.querySelectorAll("[onclick], [target], [action], [formaction]").length).toBe(0);
+    expect(doc.querySelector("img")?.getAttribute("src")).toMatch(/^data:image\/svg/);
+  });
+  it("menjelaskan setiap jenis tautan", () => {
+    expect(linkNotice("https://contoh.id/a?b")).toContain("contoh.id");
+    expect(linkNotice("/kontak")).toContain("/kontak");
+    expect(linkNotice("#atas")).toBeNull();
+    for (const href of ["", "mailto:a@b.c", "javascript:alert(1)", "//x.id"]) expect(linkNotice(href)).toBeTruthy();
+  });
+});
+
+describe("gelar", () => {
+  const now = new Date(2026, 11, 23);
+  const last = (n: number, from = 0) => Array.from({ length: n }, (_, i) => dayKey(new Date(2026, 11, 23 - from - i)));
+  it("menghitung hari tanpa absen", () => {
+    expect(perfectRun(new Set(last(4)), now)).toBe(4);
+    expect(perfectRun(new Set(last(4, 1)), now)).toBe(4);
+    expect(perfectRun(new Set([...last(2), ...last(5, 3)]), now)).toBe(2);
+    expect(perfectRun(new Set(), now)).toBe(0);
+  });
+  it("hanya diberikan jika materi yang dibaca tuntas", () => {
+    const lesson = lessons[0];
+    const read = { ...initial, days: last(7), lessons: { [lesson.id]: "2026-12-23" } };
+    expect(honorState(read, now).current).toBeNull();
+    const all = Object.fromEntries(lesson.exercises.map((x) => [x.id, { day: "2026-12-23", xp: 1, clean: true }]));
+    expect(honorState({ ...read, exercises: all }, now).current?.id).toBe("steady");
+    expect(HONORS.filter((h) => t(`honor.${h.id}`) === `honor.${h.id}`)).toEqual([]);
   });
 });
 
@@ -149,6 +190,7 @@ describe("cadangan dan versi", () => {
     delete legacy.data.language;
     delete legacy.data.sfxVolume;
     delete legacy.data.profile;
+    delete legacy.data.days;
     const restored = parseBackup(JSON.stringify(legacy));
     expect(restored).toEqual(initial);
   });

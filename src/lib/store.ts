@@ -38,6 +38,8 @@ export interface Data {
   reminder: boolean;
   xp: number;
   streak: Streak;
+  /** Hari yang berisi kegiatan belajar, untuk kalender dan gelar. */
+  days: string[];
   lessons: Record<string, string>;
   exercises: Record<string, Done>;
   projects: Record<string, { code: string; step: number; done: boolean }>;
@@ -63,7 +65,7 @@ export const initial: Data = {
   profile: { bio: "", dream: "", birthday: "", city: "", job: "", school: "", hobby: "", contact: "" },
   device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false,
   animations: true, sfx: true, sfxVolume: 50, language: "id-ID", reminder: false,
-  xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 },
+  xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 }, days: [],
   lessons: {}, exercises: {}, projects: {}, bookmarks: [], badges: {}, minutes: {}, offlineLesson: false,
 };
 
@@ -95,7 +97,8 @@ function advance(state: Data, patch: Partial<Data>): Partial<Data> {
     badges[badge.id] = today;
     xp += badge.xp;
   }
-  return { ...patch, xp, streak, badges };
+  const days = next.days.includes(today) ? next.days : [...next.days, today];
+  return { ...patch, xp, streak, badges, days };
 }
 
 /** Data versi 1 mencatat lencana tanpa menambahkan bonus XP-nya. */
@@ -104,7 +107,7 @@ export const addMissedBadgeXp = <T extends Pick<Data, "xp" | "badges">>(data: T)
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 /** Versi data tersimpan dan file cadangan. */
 const SCHEMA = 2;
-const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile"]);
+const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days"]);
 
 /** Memeriksa isi backup sebelum menimpa progres. */
 export function parseBackup(raw: string): Data | null {

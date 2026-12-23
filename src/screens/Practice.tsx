@@ -3,11 +3,13 @@ import { useState, type ReactNode } from "react";
 import { NotFound } from "../App";
 import { exerciseById, lessons, projects } from "../../content";
 import { CodeEditor } from "../components/CodeEditor";
+import { Preview } from "../components/Preview";
 import { CodeBlock, ModeTag, Rich, Spinner, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
 import { saveText } from "../lib/native";
 import { go } from "../lib/router";
-import { evaluate, previewDoc, runJs, type Evaluation, type RunResult } from "../lib/runner";
+import { evaluate, runJs, type Evaluation, type RunResult } from "../lib/runner";
+import { previewDoc } from "../lib/preview";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
 
@@ -25,7 +27,6 @@ function Tabs<T extends string>({ value, items, onPick, className = "" }: { valu
 }
 
 const Output = ({ lines }: { lines: string[] }) => <pre className="code-scroll rounded-lg border border-raised bg-editor p-3 font-mono text-[13.5px] whitespace-pre-wrap">{lines.join("\n")}</pre>;
-const Preview = ({ doc }: { doc: string }) => <iframe sandbox="" title={t("practice.preview")} srcDoc={doc} className="h-64 w-full rounded-lg border border-raised bg-ink" />;
 const ErrorText = ({ error }: { error: string }) => <p className="rounded-lg bg-danger/14 p-3 font-mono text-[13.5px] break-words text-danger">{error === "timeout" ? t("practice.timeout") : error}</p>;
 
 function Checks({ result }: { result: Evaluation }) {
@@ -266,11 +267,7 @@ export function ProjectScreen({ id }: { id: string }) {
   );
 }
 
-const START = {
-  javascript: 'const nama = "Rani";\nconsole.log("Halo, " + nama);\n',
-  html: "<h1>Halo</h1>\n<p>Ini halaman pertamaku.</p>\n",
-  css: "h1 {\n  color: rebeccapurple;\n}\n",
-};
+const START = { javascript: t("sandbox.sample_js"), html: t("sandbox.sample_html"), css: t("sandbox.sample_css") };
 export function SandboxScreen() {
   const [lang, setLang] = useState<keyof typeof START>("javascript");
   const [codes, setCodes] = useState(START);
@@ -289,7 +286,7 @@ export function SandboxScreen() {
       <h1 className="sr-only">{t("sandbox.title")}</h1>
       <Tabs value={lang} onPick={setLang} items={[["javascript", "JS"], ["html", "HTML"], ["css", "CSS"]]} />
       <CodeEditor key={lang} initial={codes[lang]} lang={lang} onChange={(value) => setCodes((c) => ({ ...c, [lang]: value }))} />
-      <div className="max-h-[42%] flex-none overflow-y-auto border-t border-raised p-3" aria-live="polite">
+      <div className="max-h-[42%] flex-none overflow-x-hidden overflow-y-auto border-t border-raised p-3" aria-live="polite">
         {lang === "javascript" ? (
           <div className="space-y-3">
             <button className="btn btn-main w-full" disabled={busy} onClick={() => void execute()}>{busy && <Spinner />}{t(busy ? "sandbox.running" : "sandbox.run")}</button>

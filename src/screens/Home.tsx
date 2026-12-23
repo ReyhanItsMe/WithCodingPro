@@ -1,8 +1,8 @@
-import { Award, ChevronRight, Flame, Lightbulb, Music, PencilLine, Wrench } from "lucide-react";
+import { Award, Bookmark, ChevronRight, Flame, Lightbulb, Music, PencilLine, Wrench } from "lucide-react";
 import { categories, lessons, projectIdeas } from "../../content";
 import { Bar } from "../components/ui";
 import { categoryOf, lessonsIn } from "../lib/filters";
-import { t } from "../lib/i18n";
+import { locale, t } from "../lib/i18n";
 import { BADGES, dayKey, visibleStreak } from "../lib/progress";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
@@ -19,11 +19,11 @@ function Week({ minutes, goal }: { minutes: Record<string, number>; goal: number
       {days.map((date, i) => {
         const value = minutes[dayKey(date)] ?? 0;
         return (
-          <li key={i} className="text-center" aria-label={`${date.toLocaleDateString("id-ID", { weekday: "long" })}: ${t("common.minutes", { n: value })}`}>
+          <li key={i} className="text-center" aria-label={`${date.toLocaleDateString(locale, { weekday: "long" })}: ${t("common.minutes", { n: value })}`}>
             <span className="flex h-12 items-end overflow-hidden rounded-md bg-raised/60">
               <span className={`week-fill block w-full rounded-md ${value >= goal ? "bg-ok" : "bg-ok/50"}`} style={{ height: `${value ? Math.max(12, Math.min(100, (value / goal) * 100)) : 0}%` }} />
             </span>
-            <span aria-hidden className={`mt-1 block text-[12px] ${i === 6 ? "font-semibold text-ink" : "text-muted"}`}>{date.toLocaleDateString("id-ID", { weekday: "short" })}</span>
+            <span aria-hidden className={`mt-1 block text-[12px] ${i === 6 ? "font-semibold text-ink" : "text-muted"}`}>{date.toLocaleDateString(locale, { weekday: "short" })}</span>
           </li>
         );
       })}
@@ -46,6 +46,7 @@ export function HomeScreen() {
   const greet = greeting(new Date().getHours());
   const links = [
     ["projects", Lightbulb, t("projects.title"), t("projects.hero_body", { ready, total: projectIdeas.length }), "bg-warn/15 text-warn"],
+    ["saved", Bookmark, t("saved.title"), s.bookmarks.length ? t("saved.count", { n: s.bookmarks.length }) : t("saved.none"), "bg-info/15 text-info"],
     ["achievements", Award, t("profile.badges"), `${badges}/${BADGES.length}`, "bg-warn/15 text-warn"],
     ["tools", Wrench, t("tools.title"), t("tools.short_sub"), "bg-info/15 text-info"],
     ["music", Music, t("music.title"), t("music.home_sub"), "bg-ok/15 text-ok"],
@@ -55,10 +56,10 @@ export function HomeScreen() {
     <div className="anim-stagger mx-auto w-full max-w-3xl min-w-0 px-5 pt-6 pb-10 md:px-8">
       <div className="mb-5 flex items-center justify-between gap-4">
         <h1 className="min-w-0 text-[24px] leading-tight font-bold break-words">{s.name ? t("home.hi", { greet, name: s.name }) : greet}</h1>
-        <span className="tabular flex flex-none items-center gap-1.5 text-[14px] text-soft">
+        <a href="#/streak" onClick={() => playSfx("nav")} className="chip tabular flex flex-none items-center gap-1.5 px-3.5!">
           <Flame size={18} className="anim-float text-warn" />
           {t("home.streak", { n: visibleStreak(s.streak, today) })}
-        </span>
+        </a>
       </div>
 
       {next && category ? (

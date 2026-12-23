@@ -42,11 +42,8 @@ export function TracksScreen() {
           <SlidersHorizontal size={15} />
           {activeCount > 0 ? t("tracks.filter_count", { n: activeCount }) : t("tracks.filter_btn")}
         </button>
-        {(["todo", "saved"] as const).map((x) => (
-          <button key={x} className="chip" aria-pressed={status === x} onClick={() => { playSfx("toggle"); setFilter({ status: status === x ? "all" : x }); }}>
-            {t(`tracks.${x}`)}
-          </button>
-        ))}
+        <button className="chip" aria-pressed={status === "todo"} onClick={() => { playSfx("toggle"); setFilter({ status: status === "todo" ? "all" : "todo" }); }}>{t("tracks.todo")}</button>
+        <button className="chip inline-flex items-center gap-2" onClick={() => { playSfx("nav"); go("saved"); }}><Bookmark size={15} />{t("saved.title")}{bookmarks.length > 0 && <span className="tabular text-muted">{bookmarks.length}</span>}</button>
       </div>
 
       {!filtered ? (

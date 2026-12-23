@@ -21,7 +21,7 @@ export function ToolsScreen() {
   return (
     <div className="flex h-full min-w-0 flex-col">
       <TopBar title={t("tools.title")} back="home" replace />
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="anim-page mx-auto w-full max-w-3xl space-y-5 px-5 pt-6 pb-12 md:px-8">
           <div className="flex items-start gap-3">
             <span className="grid size-11 flex-none place-items-center rounded-xl border border-raised bg-surface text-info">

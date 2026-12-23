@@ -36,7 +36,8 @@ export function visibleStreak(streak: Streak, today: string): number {
   return dayNumber(today) - dayNumber(streak.lastDay) - 1 <= streak.freezes ? streak.current : 0;
 }
 
-export const LEVELS = [0, 100, 250, 450, 700];
+/** Jarak antarlevel bertambah 50 XP setiap naik. Tambah jumlahnya bersama nama di `levels.*` saat materi bertambah. */
+export const LEVELS = Array.from({ length: 20 }, (_, n) => 25 * n * n + 75 * n);
 export function levelOf(xp: number): { index: number; floor: number; next: number | null } {
   const index = LEVELS.findLastIndex((min) => xp >= min);
   return { index, floor: LEVELS[index], next: LEVELS[index + 1] ?? null };

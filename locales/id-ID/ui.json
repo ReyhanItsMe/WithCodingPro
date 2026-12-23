@@ -101,7 +101,6 @@
     "search": "Cari materi",
     "empty": "Tidak ada materi yang cocok. Coba kata lain atau hapus filter.",
     "clear": "Hapus filter",
-    "saved": "Tersimpan",
     "todo": "Belum selesai",
     "upcoming": "Sedang disiapkan",
     "filter_btn": "Filter",
@@ -246,7 +245,10 @@
     "running": "Berjalan",
     "empty": "Belum ada output.",
     "web_note": "JavaScript di dalam HTML tidak dijalankan. Pakai tab JS.",
-    "clear": "Kosongkan"
+    "clear": "Kosongkan",
+    "sample_js": "const nama = \"Rani\";\nconsole.log(\"Halo, \" + nama);\n",
+    "sample_html": "<h1>Halo</h1>\n<p>Ini halaman pertamaku.</p>\n",
+    "sample_css": "h1 {\n  color: rebeccapurple;\n}\n"
   },
   "profile": {
     "title": "Profil",
@@ -289,11 +291,11 @@
       "hobby": "Contoh: Musik, gim",
       "contact": "Contoh: github.com/namamu"
     },
-    "day": "Tanggal",
+    "day": "Hari",
     "month": "Bulan",
     "year": "Tahun",
-    "date_none": "Kosongkan",
-    "date_partial": "Lengkapi tanggal, bulan, dan tahun, atau kosongkan semuanya."
+    "date_none": "Tidak diisi",
+    "date_partial": "Lengkapi hari, bulan, dan tahun supaya tersimpan."
   },
   "ach": {
     "title": "Pencapaian",
@@ -313,7 +315,22 @@
     "1": "Penjelajah Kode",
     "2": "Perakit Proyek",
     "3": "Pemecah Bug",
-    "4": "Arsitek"
+    "4": "Arsitek",
+    "5": "Perancang Antarmuka",
+    "6": "Penyusun Logika",
+    "7": "Peracik Fungsi",
+    "8": "Penakluk Array",
+    "9": "Pengolah Data",
+    "10": "Penjaga Kualitas",
+    "11": "Ahli Debug",
+    "12": "Perancang Sistem",
+    "13": "Pembangun Aplikasi",
+    "14": "Insinyur Web",
+    "15": "Pemimpin Proyek",
+    "16": "Mentor Kode",
+    "17": "Master Kode",
+    "18": "Grandmaster",
+    "19": "Legenda Kode"
   },
   "rarity": {
     "bronze": "Perunggu",
@@ -408,7 +425,8 @@
     "music_folder": "Folder lagu",
     "music_song": "Lagu yang diputar",
     "music_all": "Semua lagu bergiliran",
-    "music_volume": "Volume lagu latar"
+    "music_volume": "Volume lagu latar",
+    "language_name": "Bahasa Indonesia"
   },
   "reminder": {
     "title": "Waktunya belajar",
@@ -461,6 +479,133 @@
     "progress": "Progresmu",
     "begin": "Mulai belajar",
     "complete": "Selesai",
-    "exercises": "{done} dari {total} latihan"
+    "exercises": "{done} dari {total} latihan",
+    "html": {
+      "name": "HTML",
+      "about": "Kerangka halaman: judul, paragraf, tautan, dan gambar."
+    },
+    "css": {
+      "name": "CSS",
+      "about": "Warna, jarak, dan tampilan halaman."
+    },
+    "javascript": {
+      "name": "JavaScript",
+      "about": "Variabel, kondisi, perulangan, dan fungsi."
+    },
+    "javascript-lanjutan": {
+      "name": "JavaScript Lanjutan",
+      "about": "Mengolah kumpulan data dengan array."
+    },
+    "backend": {
+      "name": "Backend",
+      "about": "JSON, validasi input, dan alur request."
+    }
+  },
+  "track": {
+    "web": {
+      "name": "Web Dasar",
+      "about": "HTML dan CSS: struktur serta tampilan halaman."
+    },
+    "frontend": {
+      "name": "Frontend",
+      "about": "JavaScript dari variabel sampai mengolah data."
+    },
+    "backend": {
+      "name": "Backend",
+      "about": "JSON, validasi input, dan alur request."
+    },
+    "app": {
+      "name": "Aplikasi Mobile",
+      "about": "Dasar UI mobile dan aplikasi offline."
+    },
+    "fullstack": {
+      "name": "Fullstack",
+      "about": "Gabungan UI, API, dan database."
+    },
+    "ai": {
+      "name": "AI & Data",
+      "about": "Python, data, dan dasar machine learning."
+    },
+    "systems": {
+      "name": "Systems & CLI",
+      "about": "Rust, memori, dan tooling terminal."
+    },
+    "devops": {
+      "name": "DevOps & Git",
+      "about": "Git, shell, dan otomatisasi rilis."
+    },
+    "gamedev": {
+      "name": "Game Dev",
+      "about": "Loop permainan dan canvas."
+    },
+    "security": {
+      "name": "Cybersecurity",
+      "about": "Validasi input dan celah umum."
+    }
+  },
+  "preview": {
+    "image": "Gambar",
+    "embed": "Halaman, video, atau suara dari luar tidak diputar di pratinjau.",
+    "link_empty": "Link ini belum punya tujuan. Isi atribut href.",
+    "link_app": "Di situs asli, link ini membuka aplikasi email atau telepon.",
+    "link_external": "Kamu tidak bisa membuka link luar ({host}) dari pratinjau.",
+    "link_blocked": "Jenis link ini tidak bisa dibuka dari pratinjau.",
+    "link_page": "Link berfungsi. Di situs asli, link ini membuka {href}. Halaman itu tidak ada di pratinjau.",
+    "link_missing": "Tidak ada elemen dengan id \"{id}\" di halaman ini.",
+    "form": "Formulir di pratinjau tidak dikirim ke mana pun."
+  },
+  "streak": {
+    "title": "Streak",
+    "unit": "hari beruntun",
+    "days": "{n} hari",
+    "longest": "Rekor terpanjang",
+    "freeze": "Freeze",
+    "freeze_left": "{n} tersisa",
+    "freeze_hint": "Freeze menjaga streak saat kamu absen satu hari. Kamu dapat satu setiap 7 hari beruntun, maksimal dua.",
+    "fresh": "Selesaikan satu materi hari ini, dan streak pertamamu dimulai!",
+    "pending": "Ayo, satu latihan lagi supaya streak {n} harimu tidak putus!",
+    "safe": "Mantap, hari ini sudah aman. Sampai ketemu besok!",
+    "broken": "Tidak apa-apa, mulai lagi. Rekormu {longest} hari, kamu pasti bisa lewat!",
+    "go": "Belajar sekarang",
+    "prev_month": "Bulan sebelumnya",
+    "next_month": "Bulan berikutnya",
+    "day_on": "{day}, belajar"
+  },
+  "honor": {
+    "title": "Gelar",
+    "have": "Gelarmu sekarang: {name}.",
+    "none": "Belajar tanpa absen dan tuntaskan setiap materi untuk mendapat gelar.",
+    "need_days": "Tidak pernah absen",
+    "need_days_body": "{n} dari {total} hari, tanpa freeze",
+    "need_done": "Materi selalu tuntas",
+    "need_done_body": "{n} dari {total} materi yang kamu baca, latihannya sudah selesai",
+    "need_done_none": "Belum ada materi yang dibaca",
+    "spark": "Si Rajin",
+    "steady": "Si Konsisten",
+    "disciplined": "Si Disiplin",
+    "unstoppable": "Pantang Absen",
+    "legend": "Legenda Streak"
+  },
+  "saved": {
+    "title": "Tersimpan",
+    "count": "{n} materi",
+    "none": "Belum ada",
+    "empty": "Belum ada materi tersimpan",
+    "empty_body": "Ketuk ikon penanda di halaman materi untuk menyimpannya di sini.",
+    "browse": "Lihat materi",
+    "remove": "Hapus {title} dari tersimpan"
+  },
+  "level_page": {
+    "title": "Level",
+    "all": "{n} level",
+    "reach": "Materi yang ada sekarang bisa memberi {xp} XP, cukup sampai level {n}. Level berikutnya bisa dikejar saat materi baru ditambahkan.",
+    "here": "Kamu di sini",
+    "how": "Cara mendapat XP",
+    "lesson": "Menyelesaikan materi",
+    "exercise": "Menyelesaikan latihan",
+    "exercise_xp": "sesuai soal",
+    "project": "Menyelesaikan proyek",
+    "badge": "Membuka lencana",
+    "badge_xp": "+20 sampai +150"
   }
 }

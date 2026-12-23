@@ -51,8 +51,8 @@
   button { touch-action: manipulation; }
   button:not(:disabled) { cursor: pointer; }
   ::selection { background: rgba(96, 165, 250, 0.35); }
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 8px; background: var(--graphite-600) padding-box; }
+  * { scrollbar-width: none; }
+  ::-webkit-scrollbar { display: none; }
   :focus-visible { outline: 2px solid var(--graphite-50); outline-offset: 2px; }
 }
 
@@ -89,6 +89,8 @@
   textarea.field { resize: none; field-sizing: content; }
   .field::-webkit-search-cancel-button { display: none; }
   .select { display: flex; align-items: center; gap: 12px; padding: 0 16px; text-align: left; }
+  .date-parts .select { gap: 4px; padding: 0 10px 0 12px; font-size: 15px; }
+  @media (max-width: 374px) { .date-parts .select-arrow { display: none; } }
   .select:disabled { opacity: 0.6; cursor: default; }
   .select[aria-expanded="true"] { border-color: var(--graphite-50); }
   .select[aria-expanded="true"] .select-arrow { transform: rotate(180deg); }
@@ -100,6 +102,7 @@
   .switch-thumb { background: var(--graphite-50); }
   .switch-thumb.is-on { transform: translateX(20px); }
   .song-row { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .mascot-stage { background: radial-gradient(90% 100% at 76% 55%, #8b8b98, var(--graphite-800) 62%, var(--graphite-900)); }
   .banner-plain { container-type: inline-size; padding: 0 7%; background: radial-gradient(120% 160% at 100% 100%, var(--graphite-800), transparent 55%), var(--graphite-950); }
   .banner-plain span { font-size: 7cqw; line-height: 1.1; }
   .banner-plain strong { font-size: 13cqw; line-height: 1; letter-spacing: -0.03em; }
@@ -268,6 +271,8 @@ html:not([data-animations="off"]) .sheet.is-closing { animation: wcp-sheet-out 1
 html:not([data-animations="off"]) .sheet.is-closing::backdrop { opacity: 0; transition: opacity 180ms ease; animation: none; }
 html:not([data-animations="off"]) .song-slide { transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); }
 html:not([data-animations="off"]) .song-gone { transition: height 180ms 60ms ease; }
+html:not([data-animations="off"]) .mascot { animation: wcp-mascot 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes wcp-mascot { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @keyframes wcp-sheet-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @keyframes wcp-sheet-out { to { opacity: 0; transform: translateY(40px); } }
 html:not([data-animations="off"]) details[open] > dl {

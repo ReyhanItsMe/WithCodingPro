@@ -126,7 +126,7 @@ export function Onboarding() {
         </div>
         <span className="size-11" />
       </header>
-      <main key={step} className="anim-step min-h-0 flex-1 overflow-y-auto px-5 pt-5 pb-6">
+      <main key={step} className="anim-step min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-5 pt-5 pb-6">
         <h1 className="text-[26px] leading-tight font-bold">{current.title}</h1>
         {current.body && <p className="mt-2 text-soft">{current.body}</p>}
         <div className="mt-6">{current.view}</div>

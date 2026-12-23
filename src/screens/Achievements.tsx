@@ -65,7 +65,7 @@ export function AchievementsScreen({ selectedId = "" }: { selectedId?: string })
   return (
     <div className="flex h-full min-w-0 flex-col">
       <TopBar title={t("ach.title")} back="profile" replace />
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="anim-page mx-auto w-full max-w-3xl space-y-6 px-5 pt-6 pb-12 md:px-8">
           {/* Ringkasan pencapaian */}
           <section className="card space-y-4 p-5">

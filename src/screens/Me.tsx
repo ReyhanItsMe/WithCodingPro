@@ -1,9 +1,10 @@
-import { Award, ChevronRight, Globe, Lock, Music, Pencil, Wrench } from "lucide-react";
+import { Award, Bookmark, ChevronRight, Crown, Flame, Globe, Lock, Music, Pencil, Wrench } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { exerciseById, tracks } from "../../content";
 import { Select, Sheet } from "../components/Select";
 import { Bar, CountUp, ModeTag, Page, Slider } from "../components/ui";
-import { t } from "../lib/i18n";
+import { honorState } from "../lib/honor";
+import { locale, t } from "../lib/i18n";
 import { APP_VERSION, canSchedule, checkUpdate, deviceInfo, openLink, saveText, setReminder, type DeviceInfo } from "../lib/native";
 import { pickFolder, setBacksound, setEnabled, setVolume, useMusic } from "../lib/music";
 import { titleOf } from "../lib/playlist";
@@ -19,6 +20,7 @@ const MODES: Mode[] = ["fill_blank", "replace_code", "delete_code", "fix_bug", "
 export function ProfileScreen() {
   const s = useStore();
   const level = levelOf(s.xp);
+  const honor = honorState(s).current;
   const all = [...exerciseById.values()].map((e) => e.exercise);
   const unlocked = BADGES.filter((b) => Boolean(s.badges[b.id])).length;
   const details = PROFILE_FIELDS.filter((k) => k !== "bio" && k !== "dream" && s.profile[k]);
@@ -33,6 +35,7 @@ export function ProfileScreen() {
           <span aria-hidden className="anim-pop grid size-16 flex-none place-items-center rounded-full border border-line bg-raised font-head text-[26px] font-bold">{(s.name || "W").charAt(0).toUpperCase()}</span>
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-[22px] font-bold">{s.name || t("profile.no_name")}</h2>
+            {honor && <a href="#/streak" onClick={() => playSfx("nav")} className="mt-1 inline-flex items-center gap-1.5 text-[14px] font-semibold text-warn"><Crown size={16} />{t(`honor.${honor.id}`)}</a>}
             {s.profile.dream && <p className="truncate text-soft">{t("profile.dream_line", { dream: s.profile.dream })}</p>}
           </div>
           <button className="icon-btn border border-raised" aria-label={t("profile.edit")} onClick={() => { playSfx("nav"); go("profile/edit"); }}><Pencil size={18} /></button>
@@ -42,9 +45,18 @@ export function ProfileScreen() {
           ? <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">{details.map((k) => <div key={k} className="min-w-0"><dt className="text-[13px] text-muted">{t(`profile.field.${k}`)}</dt><dd className="break-words">{k === "birthday" ? longDate(s.profile.birthday) : s.profile[k]}</dd></div>)}</dl>
           : !s.profile.bio && !s.profile.dream && <button className="btn btn-side mt-4 w-full sm:w-auto" onClick={() => { playSfx("nav"); go("profile/edit"); }}>{t("profile.complete")}</button>}
       </section>
-      <p className="mb-2 flex justify-between gap-3"><span className="font-semibold">{t(`levels.${level.index}`)}</span><span className="tabular text-muted">{t("profile.level", { n: level.index + 1 })}</span></p>
-      <Bar value={s.xp - level.floor} max={(level.next ?? s.xp) - level.floor} label={t("profile.level", { n: level.index + 1 })} />
-      <p className="tabular mt-2 text-[13px] text-muted">{level.next === null ? t("profile.max") : t("profile.next", { n: level.next - s.xp })}</p>
+      <a href="#/levels" onClick={() => playSfx("nav")} className="card block p-4">
+        <span className="mb-2 flex items-center justify-between gap-3"><span className="font-semibold">{t(`levels.${level.index}`)}</span><span className="tabular flex items-center gap-1 text-muted">{t("profile.level", { n: level.index + 1 })}<ChevronRight size={17} /></span></span>
+        <Bar value={s.xp - level.floor} max={(level.next ?? s.xp) - level.floor || 1} label={t("profile.level", { n: level.index + 1 })} />
+        <span className="tabular mt-2 block text-[13px] text-muted">{level.next === null ? t("profile.max") : t("profile.next", { n: level.next - s.xp })}</span>
+      </a>
+      <ul className="mt-3">
+        {([["streak", Flame, t("streak.title"), t("home.streak", { n: visibleStreak(s.streak, dayKey()) }), "text-warn"], ["saved", Bookmark, t("saved.title"), s.bookmarks.length ? t("saved.count", { n: s.bookmarks.length }) : t("saved.none"), "text-info"]] as const).map(([path, Icon, title, body, tone]) => (
+          <li key={path} className="border-b border-raised last:border-0">
+            <a href={`#/${path}`} onClick={() => playSfx("nav")} className="flex min-h-14 items-center gap-3.5 py-2"><Icon size={20} className={`flex-none ${tone}`} /><span className="flex-1 font-semibold">{title}</span><span className="tabular text-[13px] text-muted">{body}</span><ChevronRight size={17} className="flex-none text-muted" /></a>
+          </li>
+        ))}
+      </ul>
       <dl className="anim-stagger mt-7 grid grid-cols-3 gap-y-5 border-y border-raised py-5">
         {facts.map(([key, value]) => <div key={key} className="flex flex-col-reverse"><dt className="text-[13px] text-muted">{t(key)}</dt><dd className="tabular font-head text-[21px] font-semibold"><CountUp value={value} /></dd></div>)}
       </dl>
@@ -79,7 +91,7 @@ export function ProfileScreen() {
 
 const longDate = (day: string) => {
   const date = new Date(`${day}T00:00:00`);
-  return Number.isNaN(date.getTime()) ? day : date.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  return Number.isNaN(date.getTime()) ? day : date.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
 };
 
 function MusicSettings() {
@@ -186,7 +198,7 @@ export function SettingsScreen() {
             onChange={(sfxVolume) => s.set({ sfxVolume })} onDone={() => playSfx("success")} />
         </div>
         <Row label={t("settings.language")} hint={t("settings.language_hint")}>
-          <Select label={t("settings.language")} value="id-ID" disabled className="w-auto! text-[14px]!" options={[{ value: "id-ID", label: "Bahasa Indonesia" }]} onChange={() => undefined} />
+          <Select label={t("settings.language")} value="id-ID" disabled className="w-auto! text-[14px]!" options={[{ value: "id-ID", label: t("settings.language_name") }]} onChange={() => undefined} />
         </Row>
         <div className="py-2">
           <p className="flex items-center gap-2 text-[12.5px] text-muted"><Globe size={14} /> {t("settings.language_soon")}</p>

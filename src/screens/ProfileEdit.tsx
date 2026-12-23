@@ -22,7 +22,7 @@ export function ProfileEditScreen() {
   return (
     <form className="flex h-full min-w-0 flex-col" onSubmit={save}>
       <TopBar title={t("profile.edit")} back="profile" replace />
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="anim-stagger mx-auto w-full max-w-3xl space-y-5 px-5 pt-6 pb-10 md:px-8">
           <p className="text-[14px] text-soft">{t("profile.optional")}</p>
           <label className="block"><span className="mb-1.5 block font-semibold">{t("profile.field.name")}</span>
