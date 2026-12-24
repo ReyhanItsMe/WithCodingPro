@@ -1,5 +1,5 @@
-# Mulai dari sini
-## jv-dasar | Java dari nol | Dasar bahasa, OOP, koleksi, lalu API dengan Spring Boot. | 50 | jv-mulai,jv-dasar,jv-kelas,jv-record,jv-warisan,jv-antarmuka,jv-koleksi,jv-stream,jv-galat,jv-pola,jv-512,sp-mulai,sp-rest,sp-syarat,sp-valid,sp-galat
+# Ringkasan
+## jv-dasar | Ringkasan dan latihan campuran | Semua yang penting di satu halaman, untuk mengulang. | 50 | jv-mulai,jv-dasar,jv-kelas,jv-record,jv-antarmuka,jv-koleksi,jv-stream,jv-galat,jv-sp-quick,jv-sp-rest
 **Java** dipakai di server bank, toko online, dan banyak sistem perusahaan. Setiap nilai punya jenis yang jelas, dan kesalahan jenis ditemukan **sebelum** program berjalan.
 Program Java diubah menjadi *bytecode*, lalu dijalankan oleh **JVM**. Karena itu program yang sama bisa berjalan di Windows, Linux, dan macOS.
 ### Memasang
@@ -34,7 +34,7 @@ void main() {
 ```out
 Halo, Kedai Rani!
 ```
-Bentuk singkat cocok untuk belajar. Di proyek dan di tutorial lain kamu akan lebih sering menemui bentuk lengkapnya, jadi materi ini memakai yang lengkap.
+Bentuk singkat cocok untuk belajar. Di proyek dan di tutorial lain kamu akan lebih sering menemui bentuk lengkapnya, jadi halaman ini memakai yang lengkap.
 ### Variabel dan jenis data
 ```java
 public class Main {
@@ -462,7 +462,7 @@ HTTP/1.1 201
 HTTP/1.1 404
 HTTP/1.1 400
 ```
-Keluaran di atas diringkas, tanpa header lain. Data masih disimpan di memori, jadi hilang saat server dimatikan. Langkah berikutnya biasanya **Spring Data JPA** dengan database.
+Keluaran di atas diringkas, tanpa header lain. Data masih disimpan di memori, jadi hilang saat server dimatikan. Bab **Data dengan Spring** menggantinya dengan database.
 ### Jebakan yang sering terjadi
 ```banding java
 if (nama == "admin") { }

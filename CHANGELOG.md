@@ -5,6 +5,7 @@ Setiap versi punya bagian `## versi (tanggal)`. Isinya tampil di popup pembaruan
 ## Berikutnya
 
 ### Materi baru
+- **Java** kini lengkap: 81 pelajaran dan 85 latihan dengan Java 25, dari program pertama sampai Maven, JUnit, database, dan Spring Boot 4. Proyek akhirnya API perpustakaan desa. Progres pelajaran lama tetap ada.
 - **Express.js** kini lengkap: 74 pelajaran dan 77 latihan untuk Express 5, dari rute pertama sampai login, keamanan, tes, TypeScript, dan rilis. Proyek akhirnya API pemesanan kedai. Progres pelajaran lama tetap ada.
 - **Fullstack PHP** kini lengkap: 46 pelajaran dan 62 latihan tanpa Laravel. Kamu membuat Warung, aplikasi pemesanan makanan, dari kerangka sendiri sampai tayang di server.
 - **CLI dan Command Prompt** kini lengkap: 64 pelajaran dan 67 latihan, dari perintah pertama sampai menulis skrip. Bash, PowerShell, cmd, WSL, dan Termux semuanya dibahas.
@@ -13,7 +14,7 @@ Setiap versi punya bagian `## versi (tanggal)`. Isinya tampil di popup pembaruan
 ### Fitur baru
 - Halaman **Statistik**: waktu belajar per minggu, bulan, dan tahun dengan diagram batang, ditambah kemajuan materi dan kategori.
 - Level bertambah menjadi 50 dan butuh lebih banyak XP. XP kamu tetap, tetapi angka levelnya bisa turun.
-- Lencana bertambah menjadi 73.
+- Lencana bertambah menjadi 74.
 - Kolom pencarian di Materi mengecil menjadi ikon saat digulir, dan streak di Beranda tetap terlihat di kanan atas.
 
 ### Perbaikan

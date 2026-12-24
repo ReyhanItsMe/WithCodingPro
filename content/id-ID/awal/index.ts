@@ -9,7 +9,6 @@ const laravel = (label: string, page: string) => S(`Laravel 13: ${label}`, `http
 const node = (label: string, page: string) => S(`Node.js: ${label}`, `https://nodejs.org/api/${page}.html`);
 const express = (label: string, path: string) => S(`Express: ${label}`, `https://expressjs.com/en/${path}`);
 const next = (label: string, page: string) => S(`Next.js: ${label}`, `https://nextjs.org/docs/app/getting-started/${page}`);
-const java = (label: string, page: string) => S(`dev.java: ${label}`, `https://dev.java/learn/${page}/`);
 const cpp = (label: string, page: string) => S(`LearnCpp: ${label}`, `https://www.learncpp.com/cpp-tutorial/${page}/`);
 const book = (label: string, page: string) => S(`The Rust Book: ${label}`, `https://doc.rust-lang.org/book/${page}.html`);
 const owasp = (label: string, page: string) => S(`OWASP: ${label}`, `https://cheatsheetseries.owasp.org/cheatsheets/${page}_Cheat_Sheet.html`);
@@ -60,22 +59,6 @@ const SOURCES = {
   "nx-meta": next("Metadata", "metadata-and-og-images"),
   "nx-rilis": next("Deploying", "deploying"),
   "nx-aman": S("Next.js: Data security", "https://nextjs.org/docs/app/guides/data-security"),
-  "jv-mulai": java("Getting started", "getting-started"),
-  "jv-dasar": java("Language basics", "language-basics"),
-  "jv-kelas": java("Classes and objects", "classes-objects"),
-  "jv-record": java("Records", "records"),
-  "jv-warisan": java("Inheritance", "inheritance"),
-  "jv-antarmuka": java("Interfaces", "interfaces"),
-  "jv-koleksi": java("Collections framework", "api/collections-framework"),
-  "jv-stream": java("Stream API", "api/streams"),
-  "jv-galat": java("Exceptions", "exceptions"),
-  "jv-pola": java("Pattern matching", "using-pattern-matching"),
-  "jv-512": S("JEP 512: Compact source files", "https://openjdk.org/jeps/512"),
-  "sp-mulai": S("Spring: Quickstart", "https://spring.io/quickstart"),
-  "sp-rest": S("Spring: Building a RESTful web service", "https://spring.io/guides/gs/rest-service"),
-  "sp-syarat": S("Spring Boot: System requirements", "https://docs.spring.io/spring-boot/system-requirements.html"),
-  "sp-valid": S("Spring: Validation", "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html"),
-  "sp-galat": S("Spring: Exceptions", "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-exceptionhandler.html"),
   "cp-struktur": cpp("Structure of a program", "statements-and-the-structure-of-a-program"),
   "cp-vector": cpp("std::vector", "introduction-to-stdvector-and-list-constructors"),
   "cp-ref": cpp("References", "lvalue-references"),
@@ -93,7 +76,7 @@ const SOURCES = {
 
 /** Nama file sama dengan id kategori. Setiap file berisi satu materi pembuka yang lengkap. */
 const FILES: Record<string, [Track["id"], Lang, Lib?]> = {
-  "apa-itu-coding": ["web", "text"], nextjs: ["fullstack", "tsx"], java: ["backend", "java"], cpp: ["systems", "cpp"],
+  "apa-itu-coding": ["web", "text"], nextjs: ["fullstack", "tsx"], cpp: ["systems", "cpp"],
   laravel: ["fullstack", "php"], "fullstack-node": ["fullstack", "javascript"], "laravel-go": ["fullstack", "go"], rust: ["systems", "rust"],
   cloudflare: ["devops", "javascript"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "vibe-engineering": ["ai", "javascript"],
 };

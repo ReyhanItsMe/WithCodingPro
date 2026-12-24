@@ -649,6 +649,10 @@
       "name": "Penjaga Rute",
       "how": "Baca semua materi Express.js"
     },
+    "cat_java": {
+      "name": "Peracik Java",
+      "how": "Baca semua materi Java"
+    },
     "cat_git": {
       "name": "Penjaga Riwayat",
       "how": "Baca semua materi Git dan GitHub"
@@ -898,7 +902,7 @@
     },
     "java": {
       "name": "Java",
-      "about": "Dasar bahasa, OOP, koleksi, dan API pertama dengan Spring Boot 4."
+      "about": "Java 25 dari program pertama sampai API Spring Boot 4 yang teruji dan siap dirilis."
     },
     "cpp": {
       "name": "C++",
