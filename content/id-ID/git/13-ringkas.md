@@ -1,5 +1,5 @@
-# Mulai dari sini
-## gt-dasar | Git dan GitHub dari nol | Menyimpan riwayat kode, bekerja di cabang, dan berbagi. | 28 | git-book,git-docs,git-switch,git-restore,git-ignore,gh-flow,gh-ssh,gh-secret
+# Latihan menyeluruh
+## gt-dasar | Rangkuman: Git dan GitHub | Semua yang penting di satu halaman, untuk mengulang. | 28 | git-book,git-docs,git-switch,git-restore,git-ignore,gh-flow,gh-ssh,gh-secret
 **Git** mencatat setiap perubahan kodemu, sehingga kamu bisa kembali ke keadaan mana pun. **GitHub** adalah tempat menyimpan catatan itu di internet, supaya aman dan bisa dikerjakan bersama.
 Git berjalan di komputermu dan tidak butuh internet. GitHub hanya salah satu tempat menaruhnya, selain GitLab dan lainnya.
 ### Memasang

@@ -641,6 +641,10 @@
       "name": "Pengembang Fullstack",
       "how": "Baca semua materi Fullstack PHP"
     },
+    "cat_git": {
+      "name": "Penjaga Riwayat",
+      "how": "Baca semua materi Git dan GitHub"
+    },
     "level_10": {
       "name": "Dua Digit",
       "how": "Capai level 10"

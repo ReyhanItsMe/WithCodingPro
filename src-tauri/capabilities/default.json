@@ -3648,6 +3648,357 @@
         },
         {
           "url": "https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers"
+        },
+        {
+          "url": "https://blog.github.com/changelog/2026-10-06-stacked-pull-requests-generally-available/"
+        },
+        {
+          "url": "https://blog.github.com/open-source/git/highlights-from-git-2-56/"
+        },
+        {
+          "url": "https://cli.github.com/manual/"
+        },
+        {
+          "url": "https://code.visualstudio.com/docs/sourcecontrol/overview"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line"
+        },
+        {
+          "url": "https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/concepts/security/secrets"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs"
+        },
+        {
+          "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent"
+        },
+        {
+          "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection"
+        },
+        {
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+        },
+        {
+          "url": "https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits"
+        },
+        {
+          "url": "https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key"
+        },
+        {
+          "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication"
+        },
+        {
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+        },
+        {
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates"
+        },
+        {
+          "url": "https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart"
+        },
+        {
+          "url": "https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces"
+        },
+        {
+          "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository"
+        },
+        {
+          "url": "https://docs.github.com/en/desktop"
+        },
+        {
+          "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project"
+        },
+        {
+          "url": "https://docs.github.com/en/get-started/git-basics/about-remote-repositories"
+        },
+        {
+          "url": "https://docs.github.com/en/get-started/git-basics/configuring-git-to-handle-line-endings"
+        },
+        {
+          "url": "https://docs.github.com/en/get-started/git-basics/ignoring-files"
+        },
+        {
+          "url": "https://docs.github.com/en/get-started/git-basics/managing-remote-repositories"
+        },
+        {
+          "url": "https://docs.github.com/en/get-started/start-your-journey/what-is-github"
+        },
+        {
+          "url": "https://docs.github.com/en/get-started/using-github/hello-world"
+        },
+        {
+          "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
+        },
+        {
+          "url": "https://docs.github.com/en/github-cli/github-cli/quickstart"
+        },
+        {
+          "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
+        },
+        {
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues"
+        },
+        {
+          "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+        },
+        {
+          "url": "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages"
+        },
+        {
+          "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+        },
+        {
+          "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+        },
+        {
+          "url": "https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork"
+        },
+        {
+          "url": "https://docs.github.com/en/pull-requests/reference/forks"
+        },
+        {
+          "url": "https://docs.github.com/en/pull-requests/reference/merge-conflicts"
+        },
+        {
+          "url": "https://docs.github.com/en/pull-requests/reference/pull-request-merges"
+        },
+        {
+          "url": "https://docs.github.com/en/pull-requests/reference/pull-request-reviews"
+        },
+        {
+          "url": "https://docs.github.com/en/pull-requests/reference/pull-requests"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Getting-Started-Installing-Git"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Git-Aliases"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-References"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Internals-Maintenance-and-Data-Recovery"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Tools-Debugging-with-Git"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning"
+        },
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Tools-Submodules"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-add"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-bisect"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-blame"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-branch"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-cat-file"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-cherry-pick"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-clean"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-clone"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-commit"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-config"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-diff"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-fetch"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-grep"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-history"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-init"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-log"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-merge"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-mv"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-pull"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-push"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-rebase"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-reflog"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-remote"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-reset"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-revert"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-rm"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-show"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-sparse-checkout"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-stash"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-status"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-submodule"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-tag"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-worktree"
+        },
+        {
+          "url": "https://git-scm.com/docs/gitattributes"
+        },
+        {
+          "url": "https://git-scm.com/docs/githooks"
+        },
+        {
+          "url": "https://git-scm.com/docs/gitrevisions"
+        },
+        {
+          "url": "https://git-scm.com/install/"
+        },
+        {
+          "url": "https://github.com/git/git/blob/master/Documentation/RelNotes/2.98.0.adoc"
+        },
+        {
+          "url": "https://github.com/gitleaks/gitleaks"
+        },
+        {
+          "url": "https://github.com/newren/git-filter-repo"
+        },
+        {
+          "url": "https://semver.org/"
+        },
+        {
+          "url": "https://www.conventionalcommits.org/en/v1.0.0/"
         }
       ]
     }

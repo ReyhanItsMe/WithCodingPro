@@ -22,14 +22,7 @@ const SOURCES = {
   "ex-routing": express("Routing", "guide/routing.html"), "ex-static": express("Serving static files", "starter/static-files.html"), "ex-errors": express("Error handling", "guide/error-handling.html"), "ex-security": express("Production best practices: security", "advanced/best-practice-security.html"), mysql2: S("MySQL2 documentation", "https://sidorares.github.io/node-mysql2/docs"),
   "go-tour": S("A Tour of Go", "https://go.dev/tour/welcome/1"), "go-http": S("Go: net/http", "https://pkg.go.dev/net/http"), "go-routing": S("Go: Routing enhancements for Go 1.22", "https://go.dev/blog/routing-enhancements"), "go-context": S("Go: Data race detector", "https://go.dev/doc/articles/race_detector"), "go-effective": S("Effective Go", "https://go.dev/doc/effective_go"), "go-test": S("Go: Add a test", "https://go.dev/doc/tutorial/add-a-test"),
   "rs-book": book("Introduction", "ch00-00-introduction"), "rs-vars": book("Variables and mutability", "ch03-01-variables-and-mutability"), "rs-own": book("What is ownership?", "ch04-01-what-is-ownership"), "rs-borrow": book("References and borrowing", "ch04-02-references-and-borrowing"), "rs-struct": book("Structs", "ch05-01-defining-structs"), "rs-enum": book("Enums", "ch06-01-defining-an-enum"), "rs-error": book("Recoverable errors with Result", "ch09-02-recoverable-errors-with-result"), "rs-iter": book("Iterators", "ch13-02-iterators"), "rs-thread": book("Threads", "ch16-01-threads"), "rs-cargo": S("The Cargo Book", "https://doc.rust-lang.org/cargo/"), "rs-test": book("How to write tests", "ch11-01-writing-tests"),
-  "git-book": S("Pro Git", "https://git-scm.com/book/en/v2"),
-  "git-docs": S("Git: Reference", "https://git-scm.com/docs"),
-  "git-switch": S("Git: git switch", "https://git-scm.com/docs/git-switch"),
-  "git-restore": S("Git: git restore", "https://git-scm.com/docs/git-restore"),
-  "git-ignore": S("Git: gitignore", "https://git-scm.com/docs/gitignore"),
   "gh-flow": S("GitHub: GitHub flow", "https://docs.github.com/en/get-started/using-github/github-flow"),
-  "gh-ssh": S("GitHub: Connecting with SSH", "https://docs.github.com/en/authentication/connecting-to-github-with-ssh"),
-  "gh-secret": S("GitHub: Removing sensitive data", "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"),
   "cl-ubuntu": S("Ubuntu: Command line for beginners", "https://ubuntu.com/tutorials/command-line-for-beginners"),
   "cl-ps": S("Microsoft: PowerShell 101", "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started"),
   "cl-cmd": S("Microsoft: Windows commands", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands"),
@@ -116,7 +109,7 @@ const SOURCES = {
 const FILES: Record<string, [Track["id"], Lang, Lib?]> = {
   "apa-itu-coding": ["web", "text"], express: ["backend", "javascript", "node"], nextjs: ["fullstack", "tsx"], java: ["backend", "java"], cpp: ["systems", "cpp"],
   laravel: ["fullstack", "php"], "fullstack-node": ["fullstack", "javascript"], "laravel-go": ["fullstack", "go"], rust: ["systems", "rust"],
-  cli: ["systems", "bash"], git: ["devops", "bash"], cloudflare: ["devops", "javascript"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "vibe-engineering": ["ai", "javascript"],
+  cli: ["systems", "bash"], cloudflare: ["devops", "javascript"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "vibe-engineering": ["ai", "javascript"],
 };
 const texts = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
 export const starterLessons = Object.entries(FILES).flatMap(([category, [track, lang, lib]]) =>

@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.20` (Fullstack PHP lengkap, statistik, dan 50 level) |
+| **Versi Dokumen** | `1.0.21` (Git dan GitHub lengkap) |
 | **Tanggal** | 24 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -207,7 +207,8 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 - **Materi Node.js**: 84 materi dan 100 latihan dalam 13 bab untuk Node.js 26 dan Express 5, dari proyek pertama sampai stream, HTTP, database, keamanan, pengujian, TypeScript, kinerja, dan rilis, serta proyek API kedai. Aplikasi membawa tiruan modul Node.js (file di memori, server tanpa jaringan, `node:test`) bersama Express dan Zod yang asli, jadi 108 contoh dan latihannya berjalan di dalam aplikasi. Modul yang tidak bisa ditiru, seperti `node:sqlite` dan `node:worker_threads`, contohnya dijalankan dengan Node.js 26 asli.
 - **Materi Frontend**: 34 materi dan 69 latihan dalam 6 bab dengan HTML, CSS, dan JavaScript saja: komponen antarmuka, formulir, data dan alamat, kualitas, serta empat proyek. Framework belum dibahas di kategori ini.
 - **Materi Fullstack PHP**: 46 materi dan 62 latihan dalam 11 bab tanpa Laravel. Semua bab membangun satu aplikasi, Warung: router dan wadah sendiri, menu, akun dan peran, keranjang, dapur, webhook pembayaran, laporan, PHPUnit, sampai VPS dan GitHub Actions. Aplikasi jadinya dijalankan utuh dengan PHP 8.5 dan MySQL 9.7.
-- **Materi pembuka**: Laravel, Fullstack Node.js, Laravel dan Golang, Express.js, Next.js, Java, C++, Rust, CLI, Git, Cloudflare, AI Chatbot, Agentic AI, dan Vibe Engineering masing-masing berisi satu materi lengkap (61 latihan). Bab lanjutannya belum ditulis.
+- **Materi Git dan GitHub**: 70 materi dan 91 latihan dalam 12 bab, dari commit pertama sampai cabang, pull request, rebase, Actions, Pages, tanda tangan, bisect, dan keadaan darurat. Keluaran contoh perintah Git dijalankan dengan Git 2.98 asli.
+- **Materi pembuka**: Laravel, Fullstack Node.js, Laravel dan Golang, Express.js, Next.js, Java, C++, Rust, CLI, Cloudflare, AI Chatbot, Agentic AI, dan Vibe Engineering masing-masing berisi satu materi lengkap (56 latihan). Bab lanjutannya belum ditulis.
 - **Bahasa yang tidak bisa dijalankan di aplikasi**: latihan PHP, SQL, Go, Rust, Java, C++, dan terminal hanya memeriksa tulisan kodenya, dan layar hasil menyebutkannya. JSX, TSX, dan kode Node.js berjalan langsung, kecuali potongan kode yang tidak berdiri sendiri.
 - **Contoh hidup**: contoh DOM berjalan di `iframe` terisolasi tanpa akses ke aplikasi. Tombol **Coba ubah** membuka contoh di Sandbox, dan perulangan tanpa akhir dihentikan otomatis.
 - Pencarian instan offline (teks penuh lewat SQLite FTS5).
@@ -266,7 +267,7 @@ Agar pengguna merasa dihargai selama belajar:
 - **Level**: 50 level dengan jarak XP yang terus bertambah (`10n² + 490n`): level 2 di 500 XP, level 50 di 48.020 XP.
 - **Statistik**: menit belajar aktif per hari dalam diagram batang hijau (minggu, bulan, tahun) dengan bintang di batang tertinggi, ditambah materi dibaca dan kategori selesai. Kalender dan diagram tidak bisa mundur melewati hari pertama memakai aplikasi (`joined`).
 - **Tersimpan**: halaman khusus untuk materi yang ditandai.
-- **Achievement / Lencana (Badges)**: 70 lencana dengan 4 tingkat kelangkaan (*Perunggu, Perak, Emas, Legendaris*):
+- **Achievement / Lencana (Badges)**: 71 lencana dengan 4 tingkat kelangkaan (*Perunggu, Perak, Emas, Legendaris*):
   - *Langkah Pertama*: Selesaikan materi pertama.
   - *Tangan Dingin*: Selesaikan masing-masing 10 latihan *Isi*, *Ganti*, *Hapus*, dan *Perbaiki*.
   - *Dokter Bug*: Selesaikan 15 kasus Troubleshooting tanpa melihat solusi penuh.

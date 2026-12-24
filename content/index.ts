@@ -5,6 +5,7 @@ import { categories, INTRO } from "./id-ID/categories";
 import { cssLessons } from "./id-ID/css";
 import { databaseLessons } from "./id-ID/database";
 import { databasePhpLessons } from "./id-ID/database-php";
+import { gitLessons } from "./id-ID/git";
 import { fullstackPhpLessons } from "./id-ID/fullstack-php";
 import { htmlLessons } from "./id-ID/html";
 import { jsAdvancedLessons, jsLessons } from "./id-ID/js";
@@ -21,7 +22,7 @@ import { projects } from "./id-ID/web";
 export { categories, projects, tools, tracks };
 /** Perkenalan selalu di depan. */
 const intro = starterLessons.filter((l) => l.category === INTRO);
-export const lessons = [...intro, ...htmlLessons, ...cssLessons, ...bootstrapLessons, ...tailwindLessons, ...jsLessons, ...jsAdvancedLessons, ...phpLessons, ...databaseLessons, ...databasePhpLessons, ...reactLessons, ...frontendLessons, ...nodeLessons, ...starterLessons.filter((l) => l.category !== INTRO), ...backendLessons, ...fullstackPhpLessons];
+export const lessons = [...intro, ...htmlLessons, ...cssLessons, ...bootstrapLessons, ...tailwindLessons, ...jsLessons, ...jsAdvancedLessons, ...phpLessons, ...databaseLessons, ...databasePhpLessons, ...reactLessons, ...frontendLessons, ...nodeLessons, ...starterLessons.filter((l) => l.category !== INTRO), ...backendLessons, ...fullstackPhpLessons, ...gitLessons];
 export const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 /** Prasyarat diurutkan menurut urutan belajar, tanpa yang berulang. Id yang tidak dikenal tetap ikut supaya tertangkap tes. */
 export const projectIdeas = ideas.map((idea) => ({

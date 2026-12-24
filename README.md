@@ -53,9 +53,10 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
   - Kategori Node.js: 84 materi dan 100 latihan untuk Node.js 26, dari `package.json` sampai Express, SQLite, keamanan, pengujian, dan rilis. Server dan Express berjalan langsung di aplikasi, tanpa internet.
   - Kategori Backend: 74 materi dan 77 latihan, dari permintaan pertama sampai merancang API, PostgreSQL, hak akses, keamanan, antrean, webhook, pengujian, dan menjalankan server di produksi.
   - Kategori Fullstack PHP: 46 materi dan 62 latihan tanpa Laravel. Satu aplikasi pemesanan makanan dibangun dari kerangka sendiri sampai pembayaran, pengujian, dan tayang di server.
+  - Kategori Git dan GitHub: 70 materi dan 91 latihan, dari commit pertama sampai cabang, pull request, Actions, Pages, keamanan, dan keadaan darurat.
   - Kategori Frontend: 34 materi dan 69 latihan yang menyatukan HTML, CSS, dan JavaScript tanpa framework, dari dialog dan tabel sampai empat proyek lengkap.
   - Kategori Apa Itu Coding?: dua bacaan singkat tanpa soal. Semua materi lain terbuka setelah ini selesai.
-  - 14 kategori lain (Express.js, Next.js, Java, C++, CLI, Git, Cloudflare, AI Chatbot, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
+  - 13 kategori lain (Express.js, Next.js, Java, C++, CLI, Cloudflare, AI Chatbot, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
   - Pilihan bidang: **Frontend**, **Backend**, **Fullstack**, **Web Development**, **Mobile / App**, **AI & Data**, dan track tambahan (*Systems & CLI, DevOps & Git, Game Dev Dasar, Cybersecurity Dasar*).
   - Halaman khusus per kategori dengan banner sendiri, 29 kategori.
   - Filter berdasarkan bahasa, level, status, durasi, tipe konten, dan kecocokan perangkat.
