@@ -1,6 +1,6 @@
 import type { Lang } from "./types";
 
-export type TokenLang = Extract<Lang, "php" | "go" | "rust" | "sql" | "bash" | "yaml" | "ini" | "nginx" | "dockerfile">;
+export type TokenLang = Extract<Lang, "php" | "go" | "rust" | "java" | "cpp" | "sql" | "bash" | "yaml" | "ini" | "nginx" | "dockerfile">;
 type Kind = "comment" | "string" | "number" | "keyword" | "type" | "function" | "variable" | "operator" | "text";
 
 const words = (list: string, flags = "") => new RegExp(`(?:${list.trim().split(/\s+/).join("|")})\\b`, `y${flags}`);
@@ -26,6 +26,12 @@ const RULES: Record<TokenLang, [Kind, RegExp][]> = {
   rust: [["comment", SLASH], ["type", /'[a-z_]+\b(?!')/y], ["string", STRING], ["keyword", /#!?\[[^\]]*\]/y],
     ["keyword", words("as async await break const continue crate else enum extern fn for if impl in let loop match mod move mut pub ref return self static struct super trait type unsafe use where while")],
     ["number", words("true false")], ["type", words("u8 u16 u32 u64 usize i8 i16 i32 i64 isize f32 f64 bool char str Self")], ["function", CALL], ["function", /[a-z_]+!/y], ["type", TYPE], ["number", NUMBER], ["text", WORD], ["operator", OPERATOR]],
+  java: [["comment", SLASH], ["string", /"""|"(?:\\.|[^"\\])*"?|'(?:\\.|[^'\\])*'?/y], ["keyword", /@[A-Za-z]\w*/y],
+    ["keyword", words("abstract break case catch class continue default do else enum extends final finally for if implements import instanceof interface new package permits private protected public record return sealed static super switch this throw throws try var while yield")],
+    ["number", words("true false null")], ["type", words("int long double float boolean char byte short void")], ["function", CALL], ["type", TYPE], ["number", NUMBER], ["text", WORD], ["operator", OPERATOR]],
+  cpp: [["comment", SLASH], ["keyword", /#\s*(?:include|define|pragma|ifdef|ifndef|if|endif|else)\b/y], ["string", STRING],
+    ["keyword", words("auto break case catch class const constexpr continue default delete do else enum explicit for friend if inline namespace new noexcept nullptr operator override private protected public return sizeof static struct switch template this throw try typename using virtual while")],
+    ["number", words("true false")], ["type", words("int long double float bool char void unsigned short size_t string vector map unordered_map set array optional unique_ptr shared_ptr string_view")], ["function", CALL], ["type", TYPE], ["number", NUMBER], ["text", WORD], ["operator", OPERATOR]],
   sql: [["comment", /--.*|#.*|\/\*.*?(?:\*\/|$)/y], ["string", STRING], ["string", /`[^`]*`?/y],
     ["keyword", words("select from where and or not insert into values update set delete create table database drop alter add column index unique primary foreign key references on join left right inner outer group by having order asc desc limit offset as is in like between distinct exists begin commit rollback start transaction use show explain default auto_increment check constraint cascade restrict union all case when then else end if with", "i")],
     ["number", words("null true false current_timestamp", "i")], ["type", words("int bigint varchar char text decimal boolean date datetime timestamp unsigned enum json", "i")], ["function", CALL], ["number", NUMBER], ["text", WORD], ["operator", OPERATOR]],

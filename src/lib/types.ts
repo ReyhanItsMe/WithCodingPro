@@ -1,4 +1,4 @@
-export type Lang = "javascript" | "html" | "css" | "json" | "jsx" | "tsx" | "php" | "go" | "rust" | "sql" | "bash" | "yaml" | "ini" | "nginx" | "dockerfile" | "text";
+export type Lang = "javascript" | "html" | "css" | "json" | "jsx" | "tsx" | "php" | "go" | "rust" | "java" | "cpp" | "sql" | "bash" | "yaml" | "ini" | "nginx" | "dockerfile" | "text";
 /** Pustaka yang dimuat di pratinjau materi. */
 export type Lib = "bootstrap" | "tailwind" | "react" | "react-tailwind" | "node";
 export type Mode = "fill_blank" | "replace_code" | "delete_code" | "fix_bug" | "scratch";

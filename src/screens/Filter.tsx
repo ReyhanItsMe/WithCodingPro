@@ -1,6 +1,6 @@
 import { ChevronRight, RotateCcw } from "lucide-react";
-import { categories } from "../../content";
 import { TopBar } from "../components/ui";
+import { orderedCategories } from "../lib/access";
 import { countActiveFilters, findLessons, useFilterStore, type DurationFilter, type LevelFilter, type SortFilter, type StatusFilter } from "../lib/filters";
 import { t } from "../lib/i18n";
 import { go } from "../lib/router";
@@ -17,7 +17,8 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
 }
 
 export function FilterScreen() {
-  const { lessons: done, bookmarks } = useStore();
+  const progress = useStore();
+  const { lessons: done, bookmarks } = progress;
   const filters = useFilterStore();
   const { level, status, duration, sort, setFilter, resetFilters } = filters;
   const activeCount = countActiveFilters(filters);
@@ -36,7 +37,7 @@ export function FilterScreen() {
       <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="anim-page mx-auto w-full max-w-3xl px-5 py-2 pb-10 md:px-8">
           <FilterRow label={t("category.title")}>
-            {categories.map((x) => (
+            {orderedCategories(progress).map((x) => (
               <button key={x.id} className="chip inline-flex items-center gap-1.5 pr-3!" onClick={() => { playSfx("nav"); go(`category/${x.id}`, true); }}>{x.name}<ChevronRight size={16} className="text-muted" /></button>
             ))}
           </FilterRow>

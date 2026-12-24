@@ -277,7 +277,7 @@ export async function evaluate(
   const doc = lang === "html" ? new DOMParser().parseFromString(code, "text/html") : undefined;
   const rules = lang === "css" ? cssRules(code) : [];
   // Komentar tidak boleh dihitung sebagai jawaban.
-  if (lang === "php" || lang === "go" || lang === "rust" || isReact(lang)) code = code.replace(/^\s*\/\/.*$/gm, "");
+  if (lang === "php" || lang === "go" || lang === "rust" || lang === "java" || lang === "cpp" || isReact(lang)) code = code.replace(/^\s*\/\/.*$/gm, "");
   if (lang === "sql") code = code.replace(/--.*$/gm, "");
   if (lang === "bash") code = code.replace(/^\s*#.*$/gm, "");
   const plain = lang === "css" ? code.replace(/\/\*[\s\S]*?\*\//g, " ") : lang === "javascript" ? code.replace(/^\s*\/\/.*$/gm, "") : code;

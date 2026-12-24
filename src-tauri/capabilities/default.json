@@ -3171,6 +3171,135 @@
         },
         {
           "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Computer_Programming"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started"
+        },
+        {
+          "url": "https://expressjs.com/en/starter/installing.html"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/writing-middleware.html"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/using-middleware.html"
+        },
+        {
+          "url": "https://expressjs.com/en/5x/api.html"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/caching"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/revalidating"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/route-handlers"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/error-handling"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/metadata-and-og-images"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/guides/data-security"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/deploying"
+        },
+        {
+          "url": "https://dev.java/learn/getting-started/"
+        },
+        {
+          "url": "https://dev.java/learn/language-basics/"
+        },
+        {
+          "url": "https://dev.java/learn/classes-objects/"
+        },
+        {
+          "url": "https://dev.java/learn/records/"
+        },
+        {
+          "url": "https://dev.java/learn/inheritance/"
+        },
+        {
+          "url": "https://dev.java/learn/interfaces/"
+        },
+        {
+          "url": "https://dev.java/learn/api/collections-framework/"
+        },
+        {
+          "url": "https://dev.java/learn/api/streams/"
+        },
+        {
+          "url": "https://dev.java/learn/exceptions/"
+        },
+        {
+          "url": "https://dev.java/learn/using-pattern-matching/"
+        },
+        {
+          "url": "https://openjdk.org/jeps/512"
+        },
+        {
+          "url": "https://spring.io/quickstart"
+        },
+        {
+          "url": "https://spring.io/guides/gs/rest-service"
+        },
+        {
+          "url": "https://docs.spring.io/spring-boot/system-requirements.html"
+        },
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html"
+        },
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-exceptionhandler.html"
+        },
+        {
+          "url": "https://www.learncpp.com/cpp-tutorial/statements-and-the-structure-of-a-program/"
+        },
+        {
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-stdvector-and-list-constructors/"
+        },
+        {
+          "url": "https://www.learncpp.com/cpp-tutorial/lvalue-references/"
+        },
+        {
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-classes/"
+        },
+        {
+          "url": "https://www.learncpp.com/cpp-tutorial/virtual-functions/"
+        },
+        {
+          "url": "https://www.learncpp.com/cpp-tutorial/stdunique_ptr/"
+        },
+        {
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-standard-library-algorithms/"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/cpp/cpp/welcome-back-to-cpp-modern-cpp"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/cpp/standard-library/cpp-standard-library-reference"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/cpp/standard-library/stl-containers"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/cpp/cpp/smart-pointers-modern-cpp"
+        },
+        {
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+        },
+        {
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
         }
       ]
     }

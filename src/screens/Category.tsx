@@ -1,5 +1,6 @@
 import { Check, ChevronRight, Lock } from "lucide-react";
 import { categories } from "../../content";
+import { PinButton } from "../components/Pinned";
 import { NotFound } from "../App";
 import { Bar, TopBar } from "../components/ui";
 import { lessonsIn } from "../lib/filters";
@@ -54,7 +55,7 @@ export function CategoryScreen({ id }: { id: string }) {
   const next = open ? nextIn(s, category) : undefined;
   return (
     <div className="flex h-full min-w-0 flex-col">
-      <TopBar title={category.name} back="tracks" replace />
+      <TopBar title={category.name} back="tracks" replace><PinButton id={category.id} /></TopBar>
       <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
         <div className="anim-page mx-auto w-full max-w-3xl pb-12 md:px-8 md:pt-6">
           <Banner category={category} className="md:rounded-xl" />
@@ -89,7 +90,7 @@ export function CategoryScreen({ id }: { id: string }) {
                       <span className="min-w-0 flex-1">
                         <span className={`block font-semibold ${locked ? "text-soft" : ""}`}>{l.title}</span>
                         <span className="block text-[14px] leading-snug text-soft">{l.summary}</span>
-                        <span className="tabular mt-0.5 block text-[13px] text-muted">{t("common.minutes", { n: l.minutes })}, {t("category.exercises", { done: solved, total: l.exercises.length })}{skipped && `, ${t("test.badge")}`}</span>
+                        <span className="tabular mt-0.5 block text-[13px] text-muted">{t("common.minutes", { n: l.minutes })}{l.exercises.length > 0 && `, ${t("category.exercises", { done: solved, total: l.exercises.length })}`}{skipped && `, ${t("test.badge")}`}</span>
                       </span>
                       {locked ? <Lock size={17} className="flex-none text-muted" aria-label={t("gate.locked")} /> : <ChevronRight size={18} className="flex-none text-muted" />}
                     </a>

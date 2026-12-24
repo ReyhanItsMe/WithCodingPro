@@ -94,7 +94,9 @@
     "skipped": "Ada {n} latihan yang belum kamu kerjakan",
     "skipped_body": "Dari materi yang sudah kamu baca.",
     "more": "Lainnya",
-    "all_done_go": "Lihat ide proyek"
+    "all_done_go": "Lihat ide proyek",
+    "intro_title": "Mulai dari perkenalan singkat",
+    "intro_body": "{title} Sekitar {n} menit, tanpa soal. Materi lain terbuka setelah ini."
   },
   "tracks": {
     "title": "Materi",
@@ -152,7 +154,9 @@
     "replay": "Putar ulang",
     "console": "Keluaran konsol",
     "output": "Keluarannya",
-    "try": "Coba ubah"
+    "try": "Coba ubah",
+    "intro_known": "Sudah tahu isinya?",
+    "intro_finish": "Selesai"
   },
   "mode": {
     "fill_blank": "Isi",
@@ -584,6 +588,26 @@
     "vibe-engineering": {
       "name": "Vibe Engineering",
       "about": "Membangun bersama AI dengan rencana, tes, dan tinjauan."
+    },
+    "apa-itu-coding": {
+      "name": "Apa Itu Coding?",
+      "about": "Kenalan dengan coding dan cara memakai WithCodingPro. Singkat dan tanpa soal."
+    },
+    "express": {
+      "name": "Express.js",
+      "about": "Membangun API dengan Express 5: rute, middleware, validasi, dan galat."
+    },
+    "nextjs": {
+      "name": "Next.js",
+      "about": "React di server dan browser dengan App Router, data, cache, dan formulir."
+    },
+    "java": {
+      "name": "Java",
+      "about": "Dasar bahasa, OOP, koleksi, dan API pertama dengan Spring Boot 4."
+    },
+    "cpp": {
+      "name": "C++",
+      "about": "Dasar bahasa, OOP, memori yang aman, dan STL."
     }
   },
   "track": {
@@ -709,7 +733,10 @@
     "chapter_test": "Lewati bab ini dengan tes",
     "inside": "Yang akan kamu pelajari",
     "one_exercise": "Kerjakan satu latihan untuk membuka materi berikutnya.",
-    "opened": "Terbuka: {title}"
+    "opened": "Terbuka: {title}",
+    "intro_title": "Baca perkenalannya dulu",
+    "intro_body": "Semua materi terkunci sampai perkenalan singkat ini selesai, termasuk yang pernah kamu baca. Tidak ada soalnya, dan progresmu tetap aman.",
+    "intro_open": "Buka perkenalan"
   },
   "test": {
     "title": "Tes {name}",
@@ -744,5 +771,11 @@
     "nothing": "Kamu sudah menguasai semua materi {name}.",
     "not_yet": "Tes ini belum bisa dibuka. Selesaikan dulu materi sebelumnya.",
     "intro_part": "Sudah menguasai bab “{name}”?"
+  },
+  "pin": {
+    "title": "Disematkan",
+    "add": "Sematkan {title}",
+    "remove": "Lepas sematan {title}",
+    "all": "Lihat semua sematan ({n})"
   }
 }

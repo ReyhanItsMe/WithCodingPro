@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.17` (Materi terkunci dan tes lompat) |
+| **Versi Dokumen** | `1.0.18` (Perkenalan wajib, sematan, dan empat kategori baru) |
 | **Tanggal** | 23 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -189,8 +189,10 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 **Fitur Sortir & Filter Materi**:
 - Filter multi-kriteria: **Bidang**, **Bahasa Pemrograman**, **Tingkat Kesulitan** (*Pemula / Menengah / Mahir*), **Tipe Konten** (*Pengenalan / Teori / Latihan / Troubleshooting / Proyek*), **Status** (*Belum Mulai / Sedang Dipelajari / Selesai / Di-bookmark*), **Estimasi Waktu** (< 10 mnt, 10–30 mnt, > 30 mnt), dan **Kecocokan Perangkat** (*Ramah HP / Lebih Nyaman di Desktop*).
 - Urutan (*Sort*): Rekomendasi Jalur, Urutan Kurikulum, Terbaru, Paling Singkat, atau Paling Banyak Latihan.
-- **Kategori**: halaman Materi menampilkan kategori (24 kategori, dari HTML sampai Vibe Engineering). Setiap kategori punya halaman sendiri berisi banner, progres, dan daftar materinya.
-- **Materi terkunci**: di dalam kategori, satu latihan benar membuka materi berikutnya. Syarat antarkategori ditulis di `content/id-ID/categories.ts` (`NEEDS`) dan hanya dipakai untuk kategori yang benar-benar butuh dasar. HTML, PHP, Database, Rust, CLI, Git, Cloudflare, AI Chatbot, dan Vibe Engineering terbuka dari awal. Judul, ringkasan, dan daftar isi materi terkunci tetap bisa dilihat. Materi yang pernah terbuka tidak dikunci lagi.
+- **Kategori**: halaman Materi menampilkan kategori (29 kategori, dari perkenalan sampai Vibe Engineering). Setiap kategori punya halaman sendiri berisi banner, progres, dan daftar materinya.
+- **Perkenalan**: kategori `apa-itu-coding` berisi dua bacaan tanpa soal. Semua kategori lain terkunci sampai keduanya ditandai selesai, termasuk untuk pengguna lama. Progres lama tetap disimpan dan berlaku lagi sesudahnya. Kategori ini paling atas selama belum selesai, lalu pindah ke paling bawah.
+- **Sematan**: materi dan kategori bisa disematkan (`pinned`) dan tampil di atas Beranda serta halaman Materi. Tersimpan (`bookmarks`) tetap terpisah, untuk dibaca lagi nanti.
+- **Materi terkunci**: di dalam kategori, satu latihan benar membuka materi berikutnya. Syarat antarkategori ditulis di `content/id-ID/categories.ts` (`NEEDS`) dan hanya dipakai untuk kategori yang benar-benar butuh dasar. HTML, PHP, Database, Java, C++, Rust, CLI, Git, Cloudflare, AI Chatbot, dan Vibe Engineering terbuka dari awal. Judul, ringkasan, dan daftar isi materi terkunci tetap bisa dilihat. Materi yang pernah terbuka tidak dikunci lagi.
 - **Tes lompat**: 5 sampai 8 soal acak dari latihan yang ada, lulus dengan 75% benar, dua kali cek per soal, tanpa petunjuk. Kalau gagal, bagian yang benar tetap dianggap dikuasai, dan tes ulang hanya menanyakan sisanya dengan soal lain. Setiap bab juga punya tes sendiri. Materi yang dilewati ditandai "Lulus tes" dan bernilai 2 XP. Aturannya ada di `src/lib/access.ts`.
 - **Bab**: materi satu kategori bisa dibagi dalam bab (`chapter`). HTML berisi 26 materi dalam 7 bab, dari pengenalan sampai HTML5, semantik, dan kamus tag. Tiap contoh menampilkan hasilnya, penjelasan per tag dan atribut, serta sumber bacaan. CSS berisi 43 materi dalam 9 bab, dari selector sampai variabel, media query, animasi, dan CSS modern. Contoh responsif bisa dilihat dalam beberapa lebar layar, dan contoh animasi bisa diputar ulang.
 - **Materi JavaScript**: JavaScript dasar berisi 33 materi dan 68 latihan dalam 10 bab. JavaScript Lanjutan berisi 54 materi dan 78 latihan dalam 14 bab, dari DOM, closure, prototype, dan asinkron sampai performa, keamanan, dan proyek. Materinya ditulis dalam Markdown sederhana (`content/id-ID/js` dan `content/id-ID/jslanjut`), dan keluaran setiap contoh dicocokkan dengan hasil sebenarnya oleh tes.
@@ -203,8 +205,8 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 - **Materi Tailwind CSS**: 70 materi dan 74 latihan dalam 10 bab untuk Tailwind 4.3, dari kelas pertama sampai tema sendiri, komponen, pemakaian di React dan Laravel, serta proyek dasbor. Kompiler Tailwind asli ikut di dalam aplikasi, jadi contoh, latihan, dan Sandbox menerima kelas serta `@theme` apa pun tanpa internet. Kelas yang salah ketik diberi tahu.
 - **Materi Node.js**: 84 materi dan 100 latihan dalam 13 bab untuk Node.js 26 dan Express 5, dari proyek pertama sampai stream, HTTP, database, keamanan, pengujian, TypeScript, kinerja, dan rilis, serta proyek API kedai. Aplikasi membawa tiruan modul Node.js (file di memori, server tanpa jaringan, `node:test`) bersama Express dan Zod yang asli, jadi 108 contoh dan latihannya berjalan di dalam aplikasi. Modul yang tidak bisa ditiru, seperti `node:sqlite` dan `node:worker_threads`, contohnya dijalankan dengan Node.js 26 asli.
 - **Materi Frontend**: 34 materi dan 69 latihan dalam 6 bab dengan HTML, CSS, dan JavaScript saja: komponen antarmuka, formulir, data dan alamat, kualitas, serta empat proyek. Framework belum dibahas di kategori ini.
-- **Materi pembuka**: Laravel, Fullstack PHP, Fullstack Node.js, Laravel dan Golang, Rust, CLI, Git, Cloudflare, AI Chatbot, Agentic AI, dan Vibe Engineering masing-masing berisi satu materi lengkap (46 latihan). Bab lanjutannya belum ditulis.
-- **Bahasa yang tidak bisa dijalankan di aplikasi**: latihan PHP, SQL, Go, Rust, dan terminal hanya memeriksa tulisan kodenya, dan layar hasil menyebutkannya. JSX, TSX, dan kode Node.js berjalan langsung, kecuali potongan kode yang tidak berdiri sendiri.
+- **Materi pembuka**: Laravel, Fullstack PHP, Fullstack Node.js, Laravel dan Golang, Express.js, Next.js, Java, C++, Rust, CLI, Git, Cloudflare, AI Chatbot, Agentic AI, dan Vibe Engineering masing-masing berisi satu materi lengkap (64 latihan). Bab lanjutannya belum ditulis.
+- **Bahasa yang tidak bisa dijalankan di aplikasi**: latihan PHP, SQL, Go, Rust, Java, C++, dan terminal hanya memeriksa tulisan kodenya, dan layar hasil menyebutkannya. JSX, TSX, dan kode Node.js berjalan langsung, kecuali potongan kode yang tidak berdiri sendiri.
 - **Contoh hidup**: contoh DOM berjalan di `iframe` terisolasi tanpa akses ke aplikasi. Tombol **Coba ubah** membuka contoh di Sandbox, dan perulangan tanpa akhir dihentikan otomatis.
 - Pencarian instan offline (teks penuh lewat SQLite FTS5).
 

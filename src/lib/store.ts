@@ -45,6 +45,8 @@ export interface Data {
   exercises: Record<string, Done>;
   projects: Record<string, { code: string; step: number; done: boolean }>;
   bookmarks: string[];
+  /** Id materi dan kategori yang disematkan, yang terbaru di depan. */
+  pinned: string[];
   /** Materi yang dilewati lewat tes, dengan tanggalnya. */
   skipped: Record<string, string>;
   /** Materi dan kategori yang pernah terbuka, supaya tidak terkunci lagi. */
@@ -65,6 +67,7 @@ interface Actions {
   saveProject: (id: string, patch: { code?: string; step?: number }) => void;
   finishProject: (id: string) => void;
   toggleBookmark: (id: string) => void;
+  togglePin: (id: string) => void;
   addMinute: () => void;
   restore: (raw: string) => boolean;
   reset: () => void;
@@ -76,7 +79,7 @@ export const initial: Data = {
   device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false,
   animations: true, sfx: true, sfxVolume: 50, language: "id-ID", reminder: false,
   xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 }, days: [],
-  lessons: {}, exercises: {}, projects: {}, bookmarks: [], skipped: {}, opened: [], asked: [], badges: {}, minutes: {}, offlineLesson: false,
+  lessons: {}, exercises: {}, projects: {}, bookmarks: [], pinned: [], skipped: {}, opened: [], asked: [], badges: {}, minutes: {}, offlineLesson: false,
 };
 
 export function computeBadgeFacts(next: Pick<Data, "lessons" | "exercises" | "projects" | "offlineLesson">, longest: number) {
@@ -118,7 +121,7 @@ export const addMissedBadgeXp = <T extends Pick<Data, "xp" | "badges">>(data: T)
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 /** Versi data tersimpan dan file cadangan. */
 const SCHEMA = 3;
-const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days", "skipped", "opened", "asked"]);
+const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days", "skipped", "opened", "asked", "pinned"]);
 
 /** Memeriksa isi backup sebelum menimpa progres. */
 export function parseBackup(raw: string): Data | null {
@@ -202,6 +205,7 @@ export const useStore = create<Data & Actions>()(
       },
       toggleBookmark: (id) =>
         set((s) => ({ bookmarks: s.bookmarks.includes(id) ? s.bookmarks.filter((b) => b !== id) : [...s.bookmarks, id] })),
+      togglePin: (id) => set((s) => ({ pinned: s.pinned.includes(id) ? s.pinned.filter((x) => x !== id) : [id, ...s.pinned] })),
       addMinute: () => set((s) => ({ minutes: { ...s.minutes, [dayKey()]: (s.minutes[dayKey()] ?? 0) + 1 } })),
       restore: (raw) => {
         const data = parseBackup(raw);

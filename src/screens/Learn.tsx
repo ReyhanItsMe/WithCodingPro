@@ -1,7 +1,8 @@
 import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbulb, Lock, Pencil, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { NotFound } from "../App";
-import { categories, lessonById, lessons, tracks } from "../../content";
+import { lessonById, lessons, tracks } from "../../content";
+import { PinButton, Pinned } from "../components/Pinned";
 import { Console, Demo, LiveFrame, Near } from "../components/Preview";
 import { CodeBlock, ModeTag, Page, Rich, TopBar } from "../components/ui";
 import { categoryOf, countActiveFilters, findLessons, useFilterStore } from "../lib/filters";
@@ -13,7 +14,7 @@ import { usesReact } from "../lib/libs";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
 import type { Block, Lib } from "../lib/types";
-import { lessonOpen, nextAfter, passed } from "../lib/access";
+import { introDone, isIntro, lessonOpen, nextAfter, nextFor, orderedCategories, passed } from "../lib/access";
 import { CategoryCard } from "./Category";
 import { LockedLesson } from "./Gate";
 
@@ -24,7 +25,8 @@ export function TracksScreen() {
   const { query, status, setFilter, resetFilters } = filters;
   const activeCount = countActiveFilters(filters);
   const filtered = activeCount > 0 || query.trim() !== "";
-  const found = filtered ? findLessons(filters, done, bookmarks) : [];
+  const matches = filtered ? findLessons(filters, done, bookmarks) : [];
+  const found = filters.sort === "default" && introDone(store) ? [...matches.filter((l) => !isIntro(categoryOf(l))), ...matches.filter((l) => isIntro(categoryOf(l)))] : matches;
 
   return (
     <Page title={t("tracks.title")}>
@@ -55,9 +57,10 @@ export function TracksScreen() {
 
       {!filtered ? (
         <>
+          <Pinned />
           <h2 className="mt-7 mb-3 text-[18px] font-semibold">{t("category.title")}</h2>
           <div className="anim-stagger grid gap-4 sm:grid-cols-2">
-            {categories.map((x) => <CategoryCard key={x.id} category={x} />)}
+            {orderedCategories(store).map((x) => <CategoryCard key={x.id} category={x} />)}
           </div>
           <section className="mt-8">
             <h2 className="text-[18px] font-semibold">{t("tracks.upcoming")}</h2>
@@ -187,7 +190,10 @@ export function LessonScreen({ id }: { id: string }) {
   if (!open) return <LockedLesson lesson={lesson} />;
   const category = categoryOf(lesson);
   const saved = bookmarks.includes(id);
-  const nextLesson = nextAfter(store, lessons, lesson);
+  const intro = isIntro(category);
+  const after = nextAfter(store, lessons, lesson);
+  // Sesudah perkenalan, langkah berikutnya mengikuti jalur pilihan pengguna.
+  const nextLesson = intro && !(after && isIntro(categoryOf(after))) ? nextFor(store, lessons, store.tracks) : after;
   /** Sudah dibaca, tetapi belum ada latihan yang benar. */
   const todo = passed(store, lesson) ? undefined : lesson.exercises[0];
 
@@ -204,9 +210,18 @@ export function LessonScreen({ id }: { id: string }) {
     go("home", true);
   };
 
+  const finish = () => {
+    finishLesson(id);
+    playSfx("complete");
+    const first = lesson.exercises.find((x) => !exercises[x.id]);
+    if (first) go(`practice/${first.id}`);
+    else if (intro && after && isIntro(categoryOf(after)) && !done[after.id]) go(`lesson/${after.id}`, true);
+  };
+
   return (
     <div className="flex h-full min-w-0 flex-col">
       <TopBar title={lesson.title} back={category ? `category/${category.id}` : "tracks"} replace>
+        <PinButton id={id} />
         <button
           className="icon-btn"
           aria-pressed={saved}
@@ -218,6 +233,12 @@ export function LessonScreen({ id }: { id: string }) {
       </TopBar>
       <div ref={scroller} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
         <article className="anim-page mx-auto w-full max-w-3xl min-w-0 space-y-5 px-5 pt-6 pb-12 md:px-8">
+          {intro && !done[id] && (
+            <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-raised pb-3 text-[14.5px] text-soft">
+              {t("lesson.intro_known")}
+              <button className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-info" onClick={finish}><Check size={17} />{t("lesson.intro_finish")}</button>
+            </p>
+          )}
           {lesson.blocks.map((block, i) => <div key={i} className="anim-reveal min-w-0"><BlockView block={block} lib={lesson.lib} /></div>)}
           {lesson.troubles.length > 0 && <section className="anim-reveal min-w-0 pt-4">
             <h2 className="mb-2 text-[19px] font-semibold">{t("lesson.trouble")}</h2>
@@ -235,7 +256,7 @@ export function LessonScreen({ id }: { id: string }) {
               </details>
             ))}
           </section>}
-          <section className="anim-reveal min-w-0 pt-4">
+          {lesson.exercises.length > 0 && <section className="anim-reveal min-w-0 pt-4">
             <h2 className="mb-3 text-[19px] font-semibold">{t("lesson.practice")}</h2>
             <ul className="card anim-stagger divide-y divide-raised overflow-hidden">
               {lesson.exercises.map((x) => (
@@ -254,7 +275,7 @@ export function LessonScreen({ id }: { id: string }) {
                 </li>
               ))}
             </ul>
-          </section>
+          </section>}
 
           {lesson.sources && (
             <section className="anim-reveal min-w-0">
@@ -292,17 +313,7 @@ export function LessonScreen({ id }: { id: string }) {
               </div>
             </div>
           ) : (
-            <button
-              className="btn btn-main w-full sm:w-auto"
-              onClick={() => {
-                finishLesson(id);
-                playSfx("complete");
-                const first = lesson.exercises.find((x) => !exercises[x.id]);
-                if (first) go(`practice/${first.id}`);
-              }}
-            >
-              {t("lesson.finish")}
-            </button>
+            <button className="btn btn-main w-full sm:w-auto" onClick={finish}>{t(intro ? "lesson.intro_finish" : "lesson.finish")}</button>
           )}
         </article>
       </div>

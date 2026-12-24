@@ -1,6 +1,6 @@
 import { ArrowRight, Lock } from "lucide-react";
 import { TopBar } from "../components/ui";
-import { categoryOpen, chaptersOf, hasChapterTest, hasTest, missingNeeds, nextIn } from "../lib/access";
+import { categoryOpen, chaptersOf, hasChapterTest, hasTest, introDone, missingNeeds, nextIn } from "../lib/access";
 import { categoryOf, lessonsIn } from "../lib/filters";
 import { t } from "../lib/i18n";
 import { playSfx } from "../lib/sfx";
@@ -11,13 +11,14 @@ import type { Category, Lesson } from "../lib/types";
 export function CategoryGate({ category }: { category: Category }) {
   const s = useStore();
   const missing = missingNeeds(s, category);
+  const intro = !introDone(s);
   return (
     <section className="card space-y-4 p-4">
       <div className="flex items-start gap-3">
         <span className="grid size-10 flex-none place-items-center rounded-lg bg-warn/15 text-warn"><Lock size={19} /></span>
         <div className="min-w-0">
-          <h2 className="text-[18px] leading-snug font-semibold">{t("gate.title", { names: missing.map((n) => n.name).join(t("gate.and")) })}</h2>
-          <p className="mt-1 text-[14.5px] text-soft">{t("gate.body", { name: category.name })}</p>
+          <h2 className="text-[18px] leading-snug font-semibold">{t(intro ? "gate.intro_title" : "gate.title", { names: missing.map((n) => n.name).join(t("gate.and")) })}</h2>
+          <p className="mt-1 text-[14.5px] text-soft">{t(intro ? "gate.intro_body" : "gate.body", { name: category.name })}</p>
         </div>
       </div>
       {missing.map((need, i) => {
@@ -30,7 +31,7 @@ export function CategoryGate({ category }: { category: Category }) {
           <div key={need.id} className="space-y-2 border-t border-raised pt-4">
             {missing.length > 1 && <p className="font-semibold">{need.name}</p>}
             <div className="grid gap-2 sm:grid-cols-2">
-              {next && from && <a href={`#/lesson/${next.id}`} onClick={() => playSfx("nav")} className="btn btn-main">{t(started ? "gate.resume" : "gate.start", { name: from.name })}</a>}
+              {next && from && <a href={`#/lesson/${next.id}`} onClick={() => playSfx("nav")} className="btn btn-main">{intro ? t("gate.intro_open") : t(started ? "gate.resume" : "gate.start", { name: from.name })}</a>}
               {hasTest(need) && <a href={`#/test/${need.id}`} onClick={() => playSfx("nav")} className="btn btn-side">{t("gate.know", { name: need.name })}</a>}
             </div>
           </div>

@@ -4,7 +4,7 @@ import { categories } from "../../content";
 import { NotFound } from "../App";
 import { CodeEditor } from "../components/CodeEditor";
 import { ModeTag, Rich, Spinner, TopBar } from "../components/ui";
-import { buildTest, categoryOpen, chaptersOf, gradeTest, hasChapterTest, hasTest, needRight, needsOf, nextIn, testUnits, type Grade, type Question, type SkipTest } from "../lib/access";
+import { buildTest, categoryOpen, chaptersOf, gradeTest, hasChapterTest, hasTest, introDone, needRight, needsOf, nextIn, testUnits, type Grade, type Question, type SkipTest } from "../lib/access";
 import { categoryOf } from "../lib/filters";
 import { t } from "../lib/i18n";
 import { SKIP_XP } from "../lib/progress";
@@ -74,7 +74,7 @@ export function SkipTestScreen({ id, chapter }: { id: string; chapter?: string }
   if (!category || (chapter !== undefined && !part)) return <NotFound />;
   const name = part ? part[0] : category.name;
   const units = testUnits(s, category, part?.[0]);
-  const allowed = part ? hasChapterTest(s, category, part[1]) : hasTest(category);
+  const allowed = introDone(s) && (part ? hasChapterTest(s, category, part[1]) : hasTest(category));
 
   const start = () => { playSfx("click"); setAnswers([]); setOutcome(null); setTest(buildTest(units, s.asked)); };
   const answer = (ok: boolean) => {

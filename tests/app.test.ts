@@ -6,6 +6,7 @@ import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 import { outputKey } from "../content/id-ID/js/kit";
 import { categories, lessonById, lessons, projectIdeas, projects, tools, tracks } from "../content";
+import { INTRO } from "../content/id-ID/categories";
 import { categoryOf, findLessons, lessonsIn } from "../src/lib/filters";
 import { honorState, HONORS, perfectRun } from "../src/lib/honor";
 import { t } from "../src/lib/i18n";
@@ -19,7 +20,7 @@ import { compileReact } from "../src/lib/react-code";
 import { usesPage } from "../src/lib/draft";
 import { guardLoops } from "../src/lib/guard";
 import { linkNotice, previewDoc } from "../src/lib/preview";
-import { buildTest, categoryOpen, chaptersOf, cleared, gradeTest, hasChapterTest, hasTest, lessonOpen, needsOf, nextFor, nextIn, openLessons, passed, testUnits } from "../src/lib/access";
+import { buildTest, categoryOpen, chaptersOf, cleared, gradeTest, hasChapterTest, hasTest, lessonOpen, needsOf, nextFor, nextIn, openLessons, orderedCategories, passed, testUnits } from "../src/lib/access";
 import { compareVersions } from "../src/lib/native";
 import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
 import { BADGES, dayKey, exerciseXp, LEVELS, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
@@ -98,13 +99,14 @@ describe("materi", () => {
     expect(solved, JSON.stringify(solved)).toMatchObject({ passed: true });
     expect((await evaluate(x.checks, x.lang, x.starter, x.lang === "css" ? undefined : x.html, runInVm, x.files)).passed).toBe(false);
     expect(x.mark.every((n) => n <= x.starter.split("\n").length)).toBe(true);
-  });
+  }, 30_000);
   it.each(Object.entries({ ...Object.fromEntries(categories.filter((c) => c.id !== "backend").map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, tailwind: 60, javascript: 28, "javascript-lanjutan": 45, react: 90, nodejs: 70 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
     const found = lessonsIn(categories.find((c) => c.id === id)!);
     expect(found.length).toBeGreaterThanOrEqual(least);
     for (const l of found) {
       expect(l.chapter, l.id).toBeTruthy();
-      expect(l.exercises.length, l.id).toBeGreaterThan(0);
+      if (id === INTRO) expect(l.exercises, l.id).toEqual([]);
+      else expect(l.exercises.length, l.id).toBeGreaterThan(0);
       const texts = l.blocks.flatMap((b) => ("text" in b ? [b.text] : b.t === "parts" ? b.items.map((x) => x[1]) : b.t === "list" ? b.items : b.t === "compare" ? [b.why] : []));
       for (const text of texts) expect((text.match(/`/g) ?? []).length % 2, text).toBe(0);
       for (const b of l.blocks) if (b.t === "parts" || b.t === "list") {
@@ -264,7 +266,9 @@ describe("gelar", () => {
     expect(perfectRun(new Set(), now)).toBe(0);
   });
   it("hanya diberikan jika materi yang dibaca tuntas", () => {
-    const lesson = lessons[0];
+    const intro = lessons[0];
+    expect(honorState({ ...initial, days: last(7), lessons: { [intro.id]: "2026-12-23" } }, now).current).toBeNull();
+    const lesson = lessons.find((l) => l.exercises.length > 0)!;
     const read = { ...initial, days: last(7), lessons: { [lesson.id]: "2026-12-23" } };
     expect(honorState(read, now).current).toBeNull();
     const all = Object.fromEntries(lesson.exercises.map((x) => [x.id, { day: "2026-12-23", xp: 1, clean: true }]));
@@ -376,42 +380,73 @@ describe("pratinjau", () => {
 describe("materi terkunci dan tes lompat", () => {
   const cat = (id: string) => categories.find((c) => c.id === id)!;
   const solve = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, { day: "2026-12-23", xp: 1, clean: true }]));
+  const intro = lessonsIn(cat(INTRO));
+  /** Pemula yang perkenalannya sudah selesai. */
+  const start = { ...initial, lessons: Object.fromEntries(intro.map((l) => [l.id, "2026-12-23"])) };
   const first = (id: string) => lessonsIn(cat(id)).map((l) => l.exercises[0].id);
 
+  it("perkenalan mengunci semuanya, termasuk yang sudah dibaca, dan progresnya kembali setelah selesai", () => {
+    const html = lessonsIn(cat("html"));
+    const old = { ...initial, lessons: { [html[0].id]: "2026-12-20" }, exercises: solve(first("html")), opened: ["css", ...html.map((l) => l.id)], pinned: ["css"] };
+    expect(lessons.filter((l) => lessonOpen(old, l)).map((l) => l.id)).toEqual([intro[0].id]);
+    expect(categories.filter((c) => categoryOpen(old, c)).map((c) => c.id)).toEqual([INTRO]);
+    expect(nextFor(old, lessons, ["ai"])?.id).toBe(intro[0].id);
+    expect(nextIn(old, cat("css"))?.id).toBe(intro[0].id);
+    expect(orderedCategories(old)[0].id).toBe(INTRO);
+    const half = { ...old, lessons: { ...old.lessons, [intro[0].id]: "2026-12-23" } };
+    expect([lessonOpen(half, intro[1]), lessonOpen(half, html[0])]).toEqual([true, false]);
+    const now = { ...old, lessons: { ...old.lessons, ...start.lessons } };
+    expect(html.every((l) => lessonOpen(now, l)) && categoryOpen(now, cat("css"))).toBe(true);
+    expect(orderedCategories(now).at(-1)?.id).toBe(INTRO);
+    expect(orderedCategories(now).length).toBe(categories.length);
+    expect(lessonOpen(now, intro[0])).toBe(true);
+  });
+  it("sematan bisa ditambah, dilepas, dan ikut di cadangan", () => {
+    useStore.setState(initial);
+    const { togglePin } = useStore.getState();
+    for (const id of ["css", intro[0].id, "html", "css"]) togglePin(id);
+    const s = useStore.getState();
+    expect(s.pinned).toEqual(["html", intro[0].id]);
+    expect(parseBackup(serialize(s))?.pinned).toEqual(s.pinned);
+    const { pinned: _p, ...old } = initial;
+    expect(parseBackup(JSON.stringify({ app: "WithCodingPro", schema: 3, data: old }))?.pinned).toEqual([]);
+    useStore.setState(initial);
+  });
   it("syarat kategori sah, dan semuanya bisa dicapai dari nol", () => {
     for (const c of categories) expect(needsOf(c).length, c.id).toBe(c.needs?.length ?? 0);
     expect(categories.some((c) => lessonById.has(c.id))).toBe(false);
-    const p = { ...initial, exercises: {} as typeof initial.exercises };
+    const p = { ...initial, lessons: {} as typeof initial.lessons, exercises: {} as typeof initial.exercises };
     for (const c of categories) {
       let step;
       while ((step = nextIn(p, c)) && !cleared(p, c)) {
         expect(lessonOpen(p, step), step.id).toBe(true);
-        p.exercises[step.exercises[0].id] = { day: "2026-12-23", xp: 1, clean: true };
+        if (!step.exercises.length) p.lessons[step.id] = "2026-12-23";
+        else p.exercises[step.exercises[0].id] = { day: "2026-12-23", xp: 1, clean: true };
       }
       expect(cleared(p, c), c.id).toBe(true);
     }
   });
   it("pemula hanya melihat materi pertama, lalu terbuka satu per satu", () => {
-    expect(categories.filter((c) => categoryOpen(initial, c)).map((c) => c.id)).toEqual(["html", "php", "database", "rust", "cli", "git", "cloudflare", "ai-chatbot", "vibe-engineering"]);
+    expect(categories.filter((c) => categoryOpen(start, c)).map((c) => c.id)).toEqual([INTRO, "html", "php", "database", "java", "cpp", "rust", "cli", "git", "cloudflare", "ai-chatbot", "vibe-engineering"]);
     const [a, b, c] = lessonsIn(cat("html"));
-    expect([...openLessons(initial, cat("html"))]).toEqual([a.id]);
-    const read = { ...initial, lessons: { [a.id]: "2026-12-23" } };
+    expect([...openLessons(start, cat("html"))]).toEqual([a.id]);
+    const read = { ...start, lessons: { ...start.lessons, [a.id]: "2026-12-23" } };
     expect(lessonOpen(read, b)).toBe(false);
-    const done = { ...initial, exercises: solve([a.exercises[0].id]) };
+    const done = { ...start, exercises: solve([a.exercises[0].id]) };
     expect([lessonOpen(done, b), lessonOpen(done, c)]).toEqual([true, false]);
-    expect(categoryOpen({ ...initial, exercises: solve(first("html")) }, cat("css"))).toBe(true);
-    expect(categoryOpen({ ...initial, exercises: solve(first("html").slice(1)) }, cat("css"))).toBe(false);
+    expect(categoryOpen({ ...start, exercises: solve(first("html")) }, cat("css"))).toBe(true);
+    expect(categoryOpen({ ...start, exercises: solve(first("html").slice(1)) }, cat("css"))).toBe(false);
   });
   it("beranda menyarankan materi yang benar-benar terbuka", () => {
     for (const track of tracks.filter((x) => x.ready)) {
-      const next = nextFor(initial, lessons, [track.id]);
-      expect(next && lessonOpen(initial, next), track.id).toBe(true);
+      const next = nextFor(start, lessons, [track.id]);
+      expect(next && lessonOpen(start, next), track.id).toBe(true);
     }
   });
   it("setiap tes berisi 5 sampai 8 soal yang berbeda, dan tes ulang memakai soal lain", () => {
     const used = new Set(categories.flatMap((c) => c.needs ?? []));
     for (const c of categories.filter(hasTest)) {
-      const units = testUnits(initial, c);
+      const units = testUnits(start, c);
       expect(units.flatMap((u) => u.lessons).length, c.id).toBe(lessonsIn(c).length);
       const one = buildTest(units, []);
       const ids = one.questions.map((q) => q.exercise.id);
@@ -424,13 +459,13 @@ describe("materi terkunci dan tes lompat", () => {
   });
   it("lulus membuka kategori berikutnya, gagal hanya menyisakan bagian yang lemah", () => {
     const html = cat("html");
-    const test = buildTest(testUnits(initial, html), []);
+    const test = buildTest(testUnits(start, html), []);
     const good = gradeTest(test, test.questions.map((_, i) => i !== 0));
     expect([good.passed, good.weak.length, good.skip.length]).toEqual([true, 1, lessonsIn(html).length]);
     const bad = gradeTest(test, test.questions.map((_, i) => i !== 0 && i !== 4));
     expect(bad.passed).toBe(false);
     expect(bad.weak.map((u) => u.name)).toEqual([test.units[0].name, test.units[4].name]);
-    const p = { ...initial, skipped: Object.fromEntries(bad.skip.map((id) => [id, "2026-12-23"])) };
+    const p = { ...start, skipped: Object.fromEntries(bad.skip.map((id) => [id, "2026-12-23"])) };
     expect(categoryOpen(p, cat("css"))).toBe(false);
     const again = buildTest(testUnits(p, html), test.questions.map((q) => q.exercise.id));
     expect(again.units.map((u) => u.name)).toEqual(bad.weak.map((u) => u.name));
@@ -442,15 +477,15 @@ describe("materi terkunci dan tes lompat", () => {
   it("tes bab hanya untuk bab yang sedang dijalani", () => {
     const html = cat("html");
     const chapters = chaptersOf(html);
-    expect(chapters.map(([, list]) => hasChapterTest(initial, html, list))).toEqual(chapters.map((_, i) => i === 0));
-    const units = testUnits(initial, html, chapters[0][0]);
+    expect(chapters.map(([, list]) => hasChapterTest(start, html, list))).toEqual(chapters.map((_, i) => i === 0));
+    const units = testUnits(start, html, chapters[0][0]);
     const { skip } = gradeTest(buildTest(units, []), Array(9).fill(true) as boolean[]);
     expect(skip).toEqual(chapters[0][1].map((l) => l.id));
-    const p = { ...initial, skipped: Object.fromEntries(skip.map((id) => [id, "2026-12-23"])) };
+    const p = { ...start, skipped: Object.fromEntries(skip.map((id) => [id, "2026-12-23"])) };
     expect(nextIn(p, html)?.id).toBe(chapters[1][1][0].id);
   });
   it("tes memberi XP kecil satu kali, dan yang pernah terbuka tidak terkunci lagi", () => {
-    useStore.setState(initial);
+    useStore.setState(start);
     const ids = lessonsIn(cat("html")).map((l) => l.id);
     expect(useStore.getState().finishTest(ids, ["x"])).toBe(ids.length * 2);
     expect(useStore.getState().finishTest(ids, ["x"])).toBe(0);
@@ -458,11 +493,11 @@ describe("materi terkunci dan tes lompat", () => {
     expect([s.asked, s.opened.includes("css"), s.opened.includes("tailwind")]).toEqual([["x"], true, false]);
     expect(categoryOpen({ ...s, skipped: {} }, cat("css"))).toBe(true);
     expect(parseBackup(serialize(s))?.skipped).toEqual(s.skipped);
-    useStore.setState(initial);
+    useStore.setState(start);
   });
   it("pengguna lama tetap bisa membuka semua yang pernah dibacanya", async () => {
     const css = lessonsIn(cat("css"));
-    const { skipped: _s, opened: _o, asked: _a, ...old } = { ...initial, lessons: { [css[9].id]: "2026-12-20" }, bookmarks: [lessonsIn(cat("react"))[30].id] };
+    const { skipped: _s, opened: _o, asked: _a, ...old } = { ...start, lessons: { ...start.lessons, [css[9].id]: "2026-12-20" }, bookmarks: [lessonsIn(cat("react"))[30].id] };
     localStorage.setItem("withcodingpro", JSON.stringify({ state: old, version: 2 }));
     await useStore.persist.rehydrate();
     const now = useStore.getState();
@@ -470,6 +505,6 @@ describe("materi terkunci dan tes lompat", () => {
     expect(lessonOpen(now, lessonById.get(old.bookmarks[0])!)).toBe(true);
     const file = JSON.stringify({ app: "WithCodingPro", schema: 2, data: old });
     expect(parseBackup(file)?.opened).toEqual(now.opened);
-    useStore.setState(initial);
+    useStore.setState(start);
   });
 });

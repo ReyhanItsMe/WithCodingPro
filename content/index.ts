@@ -1,7 +1,7 @@
 import { starterLessons } from "./id-ID/awal";
 import { backendLessons } from "./id-ID/backend";
 import { bootstrapLessons } from "./id-ID/bootstrap";
-import { categories } from "./id-ID/categories";
+import { categories, INTRO } from "./id-ID/categories";
 import { cssLessons } from "./id-ID/css";
 import { databaseLessons } from "./id-ID/database";
 import { databasePhpLessons } from "./id-ID/database-php";
@@ -18,7 +18,9 @@ import { tracks } from "./id-ID/tracks";
 import { projects } from "./id-ID/web";
 
 export { categories, projects, tools, tracks };
-export const lessons = [...htmlLessons, ...cssLessons, ...bootstrapLessons, ...tailwindLessons, ...jsLessons, ...jsAdvancedLessons, ...phpLessons, ...databaseLessons, ...databasePhpLessons, ...reactLessons, ...frontendLessons, ...nodeLessons, ...starterLessons, ...backendLessons];
+/** Perkenalan selalu di depan. */
+const intro = starterLessons.filter((l) => l.category === INTRO);
+export const lessons = [...intro, ...htmlLessons, ...cssLessons, ...bootstrapLessons, ...tailwindLessons, ...jsLessons, ...jsAdvancedLessons, ...phpLessons, ...databaseLessons, ...databasePhpLessons, ...reactLessons, ...frontendLessons, ...nodeLessons, ...starterLessons.filter((l) => l.category !== INTRO), ...backendLessons];
 export const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 /** Prasyarat diurutkan menurut urutan belajar, tanpa yang berulang. Id yang tidak dikenal tetap ikut supaya tertangkap tes. */
 export const projectIdeas = ideas.map((idea) => ({

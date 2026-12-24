@@ -1,12 +1,13 @@
 import { Award, Bookmark, ChevronRight, Flame, Lightbulb, Music, PencilLine, Wrench } from "lucide-react";
-import { categories, lessons, projectIdeas } from "../../content";
+import { lessons, projectIdeas } from "../../content";
+import { Pinned } from "../components/Pinned";
 import { Bar } from "../components/ui";
 import { categoryOf, lessonsIn } from "../lib/filters";
 import { locale, t } from "../lib/i18n";
 import { BADGES, dayKey, visibleStreak } from "../lib/progress";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
-import { known, nextFor } from "../lib/access";
+import { introDone, known, nextFor, orderedCategories } from "../lib/access";
 import { Banner, CategoryCard } from "./Category";
 
 const greeting = (hour: number) => t(`home.${hour >= 4 && hour < 11 ? "morning" : hour >= 11 && hour < 15 ? "noon" : hour >= 15 && hour < 18 ? "evening" : "night"}`);
@@ -40,8 +41,9 @@ export function HomeScreen() {
   const category = next && categoryOf(next);
   const inside = category ? lessonsIn(category) : [];
   const left = inside.filter((l) => !known(s, l.id)).length;
-  const story = Object.keys(s.lessons).length === 0 ? "begin" : left < inside.length ? "more" : "new";
-  const skipped = lessons.filter((l) => s.lessons[l.id]).flatMap((l) => l.exercises).filter((x) => !s.exercises[x.id]);
+  const intro = !introDone(s);
+  const story = intro ? "intro" : Object.keys(s.lessons).length === 0 ? "begin" : left < inside.length ? "more" : "new";
+  const skipped = intro ? [] : lessons.filter((l) => s.lessons[l.id]).flatMap((l) => l.exercises).filter((x) => !s.exercises[x.id]);
   const ready = projectIdeas.filter((idea) => idea.prerequisites.every((id) => known(s, id))).length;
   const badges = BADGES.filter((b) => Boolean(s.badges[b.id])).length;
   const greet = greeting(new Date().getHours());
@@ -70,7 +72,7 @@ export function HomeScreen() {
             <h2 className="text-[21px] leading-snug font-semibold">{t(`home.${story}_title`, { name: category.name })}</h2>
             <p className="mt-1 text-soft">{t(`home.${story}_body`, { title: next.title, left, n: next.minutes })}</p>
             {story === "more" && <div className="mt-4"><Bar value={inside.length - left} max={inside.length} label={category.name} /></div>}
-            <span className="btn btn-main mt-5 w-full sm:w-auto">{t(story === "begin" ? "home.begin" : "home.resume")}</span>
+            <span className="btn btn-main mt-5 w-full sm:w-auto">{t(story === "begin" || intro ? "home.begin" : "home.resume")}</span>
           </div>
         </a>
       ) : (
@@ -80,6 +82,8 @@ export function HomeScreen() {
           <span className="btn btn-main mt-5 w-full sm:w-auto">{t("home.all_done_go")}</span>
         </a>
       )}
+
+      <Pinned max={4} />
 
       {skipped.length > 0 && (
         <a href={`#/practice/${skipped[0].id}`} onClick={() => playSfx("nav")} className="mt-3 flex min-h-16 items-center gap-3.5 px-1 py-2">
@@ -101,7 +105,7 @@ export function HomeScreen() {
       <section className="mt-9">
         <h2 className="mb-3 text-[18px] font-semibold">{t("category.title")}</h2>
         <div className="scroll-x snap-x -mx-5 scroll-px-5 gap-3! px-5 md:-mx-8 md:scroll-px-8 md:px-8">
-          {categories.map((x) => <CategoryCard key={x.id} category={x} className="w-[74%] max-w-72 flex-none snap-start" />)}
+          {orderedCategories(s).map((x) => <CategoryCard key={x.id} category={x} className="w-[74%] max-w-72 flex-none snap-start" />)}
         </div>
       </section>
 

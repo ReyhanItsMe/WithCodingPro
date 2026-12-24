@@ -35,7 +35,8 @@ export interface HonorState {
 }
 export function honorState(s: Source, now = new Date()): HonorState {
   const run = perfectRun(activeDays(s), now);
-  const opened = lessons.filter((l) => s.lessons[l.id]);
+  // Perkenalan tidak punya latihan, jadi tidak ikut dihitung.
+  const opened = lessons.filter((l) => s.lessons[l.id] && l.exercises.length > 0);
   const finished = opened.filter((l) => l.exercises.every((x) => s.exercises[x.id])).length;
   const tidy = opened.length > 0 && finished === opened.length;
   const reached = HONORS.filter((h) => run >= h.days);

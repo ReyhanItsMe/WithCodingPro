@@ -1,5 +1,6 @@
 /** Aturan materi terkunci dan tes lompat. Fungsi murni supaya mudah diuji. */
 import { categories } from "../../content";
+import { INTRO } from "../../content/id-ID/categories";
 import { categoryOf, lessonsIn } from "./filters";
 import type { Category, Exercise, Lesson } from "./types";
 
@@ -19,12 +20,20 @@ export const passed = (p: Progress, l: Lesson): boolean =>
   Boolean(p.skipped[l.id]) || (l.exercises.length === 0 ? Boolean(p.lessons[l.id]) : l.exercises.some((x) => p.exercises[x.id]));
 /** Sudah dibaca, atau dilewati lewat tes. */
 export const known = (p: Pick<Progress, "lessons" | "skipped">, id: string): boolean => Boolean(p.lessons[id] ?? p.skipped[id]);
+/** Perkenalan harus selesai dibaca dulu. Progres lama tidak hilang, hanya menunggu di balik kunci. */
+export const isIntro = (c?: Category): boolean => c?.id === INTRO;
+const introOf = () => categories.filter(isIntro);
+export const introDone = (p: Progress): boolean => introOf().every((c) => cleared(p, c));
+/** Perkenalan ada di paling atas sampai selesai, lalu pindah ke paling bawah. */
+export const orderedCategories = (p: Progress): Category[] => (introDone(p) ? [...categories.filter((c) => !isIntro(c)), ...introOf()] : categories);
+
 const touched = (p: Progress, l: Lesson): boolean => Boolean(p.lessons[l.id]) || passed(p, l) || p.opened.includes(l.id);
 
 export const cleared = (p: Progress, c: Category): boolean => lessonsIn(c).every((l) => passed(p, l));
-export const missingNeeds = (p: Progress, c: Category): Category[] => needsOf(c).filter((n) => !cleared(p, n));
+export const missingNeeds = (p: Progress, c: Category): Category[] =>
+  !isIntro(c) && !introDone(p) ? introOf() : needsOf(c).filter((n) => !cleared(p, n));
 export const categoryOpen = (p: Progress, c: Category): boolean =>
-  p.opened.includes(c.id) || missingNeeds(p, c).length === 0 || lessonsIn(c).some((l) => touched(p, l));
+  isIntro(c) || (introDone(p) && (p.opened.includes(c.id) || missingNeeds(p, c).length === 0 || lessonsIn(c).some((l) => touched(p, l))));
 
 /** Id semua materi yang terbuka di kategori ini. */
 export function openLessons(p: Progress, c: Category): Set<string> {
@@ -46,6 +55,7 @@ export function nextIn(p: Progress, c: Category): Lesson | undefined {
 }
 /** Materi yang disarankan untuk jalur pilihan pengguna. */
 export function nextFor(p: Progress, lessons: Lesson[], tracks: string[]): Lesson | undefined {
+  if (!introDone(p)) return nextIn(p, introOf()[0]);
   const goal = lessons.find((l) => tracks.includes(l.track) && !known(p, l.id));
   const c = goal && categoryOf(goal);
   if (!goal || !c) return goal;
