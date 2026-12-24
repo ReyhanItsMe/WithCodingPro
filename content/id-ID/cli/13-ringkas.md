@@ -1,5 +1,5 @@
-# Mulai dari sini
-## cl-dasar | Terminal di Linux, Windows, dan Termux | Perintah harian di tiga sistem, dari pindah folder sampai skrip. | 28 | cl-ubuntu,cl-ps,cl-cmd,cl-winget,cl-wsl,cl-termux,cl-termux-pkg
+# Proyek
+## cl-dasar | Rangkuman: terminal di tiga sistem | Bash, PowerShell, dan cmd di satu halaman, untuk mengulang. | 28 | cl-ubuntu,cl-ps,cl-cmd,cl-winget,cl-wsl,cl-termux,cl-termux-pkg
 **Terminal** menjalankan perintah yang kamu ketik. Program yang membaca perintah itu bernama **shell**.
 Hampir semua alat pemrograman dipakai lewat terminal: Git, Node.js, PHP, sampai server. Sekali terbiasa, banyak pekerjaan menjadi lebih cepat daripada mengeklik.
 ### Shell di setiap sistem

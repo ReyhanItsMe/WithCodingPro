@@ -11,7 +11,7 @@ export function outputKey(code: string): string {
 
 const MODES: Record<string, Mode> = { isi: "fill_blank", ganti: "replace_code", hapus: "delete_code", perbaiki: "fix_bug", tulis: "scratch" };
 /** Awal editor kosong untuk setiap bahasa. */
-const EMPTY: Partial<Record<Lang, string>> = { html: "<!-- Tulis kodemu di bawah ini -->\n", php: "<?php\n\n", sql: "-- Tulis perintahmu di bawah ini\n", bash: "# Tulis perintahmu di bawah ini\n" };
+const EMPTY: Partial<Record<Lang, string>> = { html: "<!-- Tulis kodemu di bawah ini -->\n", php: "<?php\n\n", sql: "-- Tulis perintahmu di bawah ini\n", bash: "# Tulis perintahmu di bawah ini\n", powershell: "# Tulis perintahmu di bawah ini\n", cmd: "REM Tulis perintahmu di bawah ini\n" };
 /** Halaman contoh React, sama seperti `index.html` buatan Vite. */
 const ROOT = '<div id="root"></div>';
 const LANGS: Record<string, Lang> = { js: "javascript", ts: "tsx" };

@@ -1,6 +1,6 @@
 import type { Lang } from "./types";
 
-export type TokenLang = Extract<Lang, "php" | "go" | "rust" | "java" | "cpp" | "sql" | "bash" | "yaml" | "ini" | "nginx" | "dockerfile">;
+export type TokenLang = Extract<Lang, "php" | "go" | "rust" | "java" | "cpp" | "sql" | "bash" | "powershell" | "cmd" | "yaml" | "ini" | "nginx" | "dockerfile">;
 type Kind = "comment" | "string" | "number" | "keyword" | "type" | "function" | "variable" | "operator" | "text";
 
 const words = (list: string, flags = "") => new RegExp(`(?:${list.trim().split(/\s+/).join("|")})\\b`, `y${flags}`);
@@ -37,6 +37,12 @@ const RULES: Record<TokenLang, [Kind, RegExp][]> = {
     ["number", words("null true false current_timestamp", "i")], ["type", words("int bigint varchar char text decimal boolean date datetime timestamp unsigned enum json", "i")], ["function", CALL], ["number", NUMBER], ["text", WORD], ["operator", OPERATOR]],
   bash: [["comment", /#.*/y], ["string", STRING], ["variable", /\$\w+/y], ["type", /--?[\w-]+/y],
     ["function", words("npm npx node php composer go cargo rustc rustup mysql git cd mkdir curl docker")], ["number", /\d[\d.]*\b/y], ["text", /[\p{L}\p{N}_./:@^~*-]+/uy], ["operator", OPERATOR]],
+  powershell: [["comment", /<#.*?(?:#>|$)|#.*/y], ["string", /"(?:`.|[^"`])*"?|'[^']*'?/y], ["variable", /\$(?:\w+(?::\w+)?|\{[^}]*\})/y],
+    ["keyword", words("begin break catch continue do else elseif end finally foreach for function if in param process return switch throw try until while", "i")],
+    ["function", /[A-Za-z]+-[A-Za-z]+/y], ["type", /-[A-Za-z]\w*|\[[\w.]+\]/y], ["number", /\d[\d.]*(?:[KMG]B)?\b/iy], ["text", /[\p{L}\p{N}_./:\\@~*-]+/uy], ["operator", OPERATOR]],
+  cmd: [["comment", /(?:rem\b|::).*/iy], ["string", /"[^"]*"?/y], ["variable", /%%?~?\w+%?|%\*|%~\w+/y], ["type", /\/[A-Za-z][\w:]*|--?[\w-]+/y],
+    ["keyword", words("if else for in do not exist goto call exit echo set setlocal endlocal defined errorlevel equ neq gtr lss pause", "i")],
+    ["function", words("dir cd md mkdir rd rmdir copy move ren del type findstr tree where cls start robocopy tasklist taskkill ipconfig ping netstat curl git npm node", "i")], ["number", /\d[\d.]*\b/y], ["text", /[\p{L}\p{N}_.:\\@~*-]+/uy], ["operator", OPERATOR]],
   yaml: [["comment", HASH], ["string", STRING], ["keyword", /[\w.-]+(?=:(?:\s|$))/y], ["variable", /\$\{\{.*?\}\}/y], ["number", /\d[\d.]*\b/y], ["text", PLAIN], ["operator", OPERATOR]],
   ini: [["comment", HASH], ["type", /\[[^\]]*\]/y], ["keyword", /[A-Za-z]+(?==)/y], ["string", STRING], ["text", PLAIN], ["operator", OPERATOR]],
   nginx: [["comment", HASH], ["string", STRING], ["variable", /\$\w+/y], ["keyword", /[a-z_]+(?=[ ][^;{]*[;{])/y], ["text", PLAIN], ["operator", OPERATOR]],

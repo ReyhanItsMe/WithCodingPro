@@ -6,12 +6,13 @@ Setiap versi punya bagian `## versi (tanggal)`. Isinya tampil di popup pembaruan
 
 ### Materi baru
 - **Fullstack PHP** kini lengkap: 46 pelajaran dan 62 latihan tanpa Laravel. Kamu membuat Warung, aplikasi pemesanan makanan, dari kerangka sendiri sampai tayang di server.
+- **CLI dan Command Prompt** kini lengkap: 64 pelajaran dan 67 latihan, dari perintah pertama sampai menulis skrip. Bash, PowerShell, cmd, WSL, dan Termux semuanya dibahas.
 - **Git dan GitHub** kini lengkap: 70 pelajaran dan 91 latihan, dari commit pertama sampai pull request, tes otomatis, menayangkan situs, dan menyelamatkan pekerjaan yang terasa hilang. Progres pelajaran lama tetap ada.
 
 ### Fitur baru
 - Halaman **Statistik**: waktu belajar per minggu, bulan, dan tahun dengan diagram batang, ditambah kemajuan materi dan kategori.
 - Level bertambah menjadi 50 dan butuh lebih banyak XP. XP kamu tetap, tetapi angka levelnya bisa turun.
-- Lencana bertambah menjadi 71.
+- Lencana bertambah menjadi 72.
 - Kolom pencarian di Materi mengecil menjadi ikon saat digulir, dan streak di Beranda tetap terlihat di kanan atas.
 
 ### Perbaikan

@@ -29,5 +29,5 @@ const tsxParser = javascriptParser.configure({ dialect: "jsx ts" });
 export const parserFor = (lang: Lang) => (lang === "jsx" ? jsxParser : lang === "tsx" ? tsxParser : lang === "html" ? htmlWithNesting : lang === "css" ? cssParser : javascriptParser);
 export const LANG_LABEL: Record<Lang, [string, string]> = {
   javascript: ["JavaScript", "#FCD34D"], html: ["HTML", "#F472B6"], css: ["CSS", "#C4A7F7"], json: ["JSON", "#86EFAC"],
-  jsx: ["JSX", "#67E8F9"], tsx: ["TSX", "#93C5FD"], php: ["PHP", "#A5B4FC"], go: ["Go", "#7DD3FC"], rust: ["Rust", "#FDBA74"], java: ["Java", "#FCA5A5"], cpp: ["C++", "#93C5FD"], sql: ["SQL", "#93C5FD"], bash: ["Terminal", "#C9C9D2"], yaml: ["YAML", "#FCA5A5"], ini: ["Pengaturan", "#C9C9D2"], nginx: ["Nginx", "#86EFAC"], dockerfile: ["Dockerfile", "#7DD3FC"], text: ["Teks", "#C9C9D2"],
+  jsx: ["JSX", "#67E8F9"], tsx: ["TSX", "#93C5FD"], php: ["PHP", "#A5B4FC"], go: ["Go", "#7DD3FC"], rust: ["Rust", "#FDBA74"], java: ["Java", "#FCA5A5"], cpp: ["C++", "#93C5FD"], sql: ["SQL", "#93C5FD"], bash: ["Terminal", "#C9C9D2"], powershell: ["PowerShell", "#93C5FD"], cmd: ["Command Prompt", "#C9C9D2"], yaml: ["YAML", "#FCA5A5"], ini: ["Pengaturan", "#C9C9D2"], nginx: ["Nginx", "#86EFAC"], dockerfile: ["Dockerfile", "#7DD3FC"], text: ["Teks", "#C9C9D2"],
 };

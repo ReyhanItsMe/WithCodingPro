@@ -23,13 +23,6 @@ const SOURCES = {
   "go-tour": S("A Tour of Go", "https://go.dev/tour/welcome/1"), "go-http": S("Go: net/http", "https://pkg.go.dev/net/http"), "go-routing": S("Go: Routing enhancements for Go 1.22", "https://go.dev/blog/routing-enhancements"), "go-context": S("Go: Data race detector", "https://go.dev/doc/articles/race_detector"), "go-effective": S("Effective Go", "https://go.dev/doc/effective_go"), "go-test": S("Go: Add a test", "https://go.dev/doc/tutorial/add-a-test"),
   "rs-book": book("Introduction", "ch00-00-introduction"), "rs-vars": book("Variables and mutability", "ch03-01-variables-and-mutability"), "rs-own": book("What is ownership?", "ch04-01-what-is-ownership"), "rs-borrow": book("References and borrowing", "ch04-02-references-and-borrowing"), "rs-struct": book("Structs", "ch05-01-defining-structs"), "rs-enum": book("Enums", "ch06-01-defining-an-enum"), "rs-error": book("Recoverable errors with Result", "ch09-02-recoverable-errors-with-result"), "rs-iter": book("Iterators", "ch13-02-iterators"), "rs-thread": book("Threads", "ch16-01-threads"), "rs-cargo": S("The Cargo Book", "https://doc.rust-lang.org/cargo/"), "rs-test": book("How to write tests", "ch11-01-writing-tests"),
   "gh-flow": S("GitHub: GitHub flow", "https://docs.github.com/en/get-started/using-github/github-flow"),
-  "cl-ubuntu": S("Ubuntu: Command line for beginners", "https://ubuntu.com/tutorials/command-line-for-beginners"),
-  "cl-ps": S("Microsoft: PowerShell 101", "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started"),
-  "cl-cmd": S("Microsoft: Windows commands", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands"),
-  "cl-winget": S("Microsoft: WinGet", "https://learn.microsoft.com/en-us/windows/package-manager/winget/"),
-  "cl-wsl": S("Microsoft: Install WSL", "https://learn.microsoft.com/en-us/windows/wsl/install"),
-  "cl-termux": S("Termux", "https://github.com/termux/termux-app"),
-  "cl-termux-pkg": S("Termux: Package management", "https://wiki.termux.dev/wiki/Package_Management"),
   "ai-ollama": S("Ollama: Chat API", "https://docs.ollama.com/api/chat"),
   "ai-openai": S("OpenAI: Text generation", "https://developers.openai.com/api/docs/guides/text"),
   "ai-gemini": S("Google Gemini: Text generation", "https://aistudio.google.com/docs/text-generation"),
@@ -109,7 +102,7 @@ const SOURCES = {
 const FILES: Record<string, [Track["id"], Lang, Lib?]> = {
   "apa-itu-coding": ["web", "text"], express: ["backend", "javascript", "node"], nextjs: ["fullstack", "tsx"], java: ["backend", "java"], cpp: ["systems", "cpp"],
   laravel: ["fullstack", "php"], "fullstack-node": ["fullstack", "javascript"], "laravel-go": ["fullstack", "go"], rust: ["systems", "rust"],
-  cli: ["systems", "bash"], cloudflare: ["devops", "javascript"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "vibe-engineering": ["ai", "javascript"],
+  cloudflare: ["devops", "javascript"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "vibe-engineering": ["ai", "javascript"],
 };
 const texts = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
 export const starterLessons = Object.entries(FILES).flatMap(([category, [track, lang, lib]]) =>

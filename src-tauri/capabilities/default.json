@@ -3999,6 +3999,240 @@
         },
         {
           "url": "https://www.conventionalcommits.org/en/v1.0.0/"
+        },
+        {
+          "url": "https://bind9.readthedocs.io/en/latest/manpages.html"
+        },
+        {
+          "url": "https://curl.se/docs/manpage.html"
+        },
+        {
+          "url": "https://docs.brew.sh/"
+        },
+        {
+          "url": "https://download.samba.org/pub/rsync/rsync.1"
+        },
+        {
+          "url": "https://github.com/BurntSushi/ripgrep"
+        },
+        {
+          "url": "https://github.com/ajeetdsouza/zoxide"
+        },
+        {
+          "url": "https://github.com/junegunn/fzf"
+        },
+        {
+          "url": "https://github.com/sharkdp/bat"
+        },
+        {
+          "url": "https://github.com/sharkdp/fd"
+        },
+        {
+          "url": "https://github.com/tmux/tmux/wiki/Getting-Started"
+        },
+        {
+          "url": "https://google.github.io/styleguide/shellguide.html"
+        },
+        {
+          "url": "https://jqlang.org/manual/"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_editions"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-restmethod"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/03-discovering-objects"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/04-pipelines"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/06-flow-control"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/for"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/if"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/advanced-settings/sudo/"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/edit/"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/terminal/"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/basic-commands"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/filesystems"
+        },
+        {
+          "url": "https://man.openbsd.org/ssh"
+        },
+        {
+          "url": "https://man.openbsd.org/ssh-keygen"
+        },
+        {
+          "url": "https://man.openbsd.org/ssh_config"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/bash.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/chown.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/cp.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/cut.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/du.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/find.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/free.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/gawk.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/grep.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/kill.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/less.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/ln.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/ls.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/make.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/man.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/mkdir.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/mv.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/ps.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/rm.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/sed.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/sort.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/tail.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/tar.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/xargs.1.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man7/glob.7.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man7/regex.7.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man7/signal.7.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man8/sudo.8.html"
+        },
+        {
+          "url": "https://mywiki.wooledge.org/BashFAQ/105"
+        },
+        {
+          "url": "https://mywiki.wooledge.org/BashPitfalls"
+        },
+        {
+          "url": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html"
+        },
+        {
+          "url": "https://ubuntu.com/server/docs/how-to/software/package-management/"
+        },
+        {
+          "url": "https://vimhelp.org/usr_02.txt.html"
+        },
+        {
+          "url": "https://wiki.termux.dev/wiki/Internal_and_external_storage"
+        },
+        {
+          "url": "https://wiki.termux.dev/wiki/Remote_Access"
+        },
+        {
+          "url": "https://www.nano-editor.org/dist/latest/nano.html"
+        },
+        {
+          "url": "https://www.shellcheck.net/"
+        },
+        {
+          "url": "https://www.shellcheck.net/wiki/SC2086"
         }
       ]
     }

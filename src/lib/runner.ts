@@ -279,7 +279,8 @@ export async function evaluate(
   // Komentar tidak boleh dihitung sebagai jawaban.
   if (lang === "php" || lang === "go" || lang === "rust" || lang === "java" || lang === "cpp" || isReact(lang)) code = code.replace(/^\s*\/\/.*$/gm, "");
   if (lang === "sql") code = code.replace(/--.*$/gm, "");
-  if (lang === "bash") code = code.replace(/^\s*#.*$/gm, "");
+  if (lang === "bash" || lang === "powershell") code = code.replace(/^\s*#.*$/gm, "");
+  if (lang === "cmd") code = code.replace(/^\s*(?:rem\b|::).*$/gim, "");
   const plain = lang === "css" ? code.replace(/\/\*[\s\S]*?\*\//g, " ") : lang === "javascript" ? code.replace(/^\s*\/\/.*$/gm, "") : code;
   // CSS jawaban disusun dengan kompiler Tailwind asli, lalu hasilnya yang diperiksa.
   const made = new Map<string, string>();

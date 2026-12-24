@@ -97,7 +97,7 @@ const steps = (name: string, count: (f: BadgeFacts) => number, list: [number, Ra
 /** Kategori yang punya lencana sendiri. */
 export const CATEGORY_BADGES: [string, Rarity][] = [
   ["html", "silver"], ["css", "silver"], ["bootstrap", "silver"], ["tailwind", "gold"], ["javascript", "silver"], ["javascript-lanjutan", "gold"], ["react", "gold"], ["frontend", "gold"],
-  ["nodejs", "gold"], ["php", "silver"], ["database", "silver"], ["database-php", "silver"], ["backend", "gold"], ["fullstack-php", "legend"], ["git", "gold"],
+  ["nodejs", "gold"], ["php", "silver"], ["database", "silver"], ["database-php", "silver"], ["backend", "gold"], ["fullstack-php", "legend"], ["git", "gold"], ["cli", "gold"],
 ];
 export const BADGES: BadgeDef[] = [
   badge("first_lesson", "bronze", (f) => f.lessons, 1),

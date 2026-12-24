@@ -641,6 +641,10 @@
       "name": "Pengembang Fullstack",
       "how": "Baca semua materi Fullstack PHP"
     },
+    "cat_cli": {
+      "name": "Penghuni Terminal",
+      "how": "Baca semua materi CLI dan Command Prompt"
+    },
     "cat_git": {
       "name": "Penjaga Riwayat",
       "how": "Baca semua materi Git dan GitHub"
