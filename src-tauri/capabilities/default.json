@@ -4233,6 +4233,126 @@
         },
         {
           "url": "https://www.shellcheck.net/wiki/SC2086"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site"
+        },
+        {
+          "url": "https://ejs.co/"
+        },
+        {
+          "url": "https://express-rate-limit.mintlify.app/overview"
+        },
+        {
+          "url": "https://expressjs.com/en/5x/api/application/"
+        },
+        {
+          "url": "https://expressjs.com/en/5x/api/express/"
+        },
+        {
+          "url": "https://expressjs.com/en/5x/api/request/"
+        },
+        {
+          "url": "https://expressjs.com/en/5x/api/response/"
+        },
+        {
+          "url": "https://expressjs.com/en/5x/api/router/"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/behind-proxies/"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/database-integration/"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/debugging/"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/overriding-express-api/"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/using-middleware/"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/using-template-engines/"
+        },
+        {
+          "url": "https://expressjs.com/en/resources/middleware/"
+        },
+        {
+          "url": "https://expressjs.com/en/resources/middleware/body-parser/"
+        },
+        {
+          "url": "https://expressjs.com/en/resources/middleware/compression/"
+        },
+        {
+          "url": "https://expressjs.com/en/resources/middleware/cookie-parser/"
+        },
+        {
+          "url": "https://expressjs.com/en/resources/middleware/cors/"
+        },
+        {
+          "url": "https://expressjs.com/en/resources/middleware/morgan/"
+        },
+        {
+          "url": "https://expressjs.com/en/resources/middleware/multer/"
+        },
+        {
+          "url": "https://expressjs.com/en/resources/middleware/session/"
+        },
+        {
+          "url": "https://expressjs.com/en/starter/faq/"
+        },
+        {
+          "url": "https://expressjs.com/en/starter/installing/"
+        },
+        {
+          "url": "https://expressjs.com/en/support/"
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/express"
+        },
+        {
+          "url": "https://github.com/forwardemail/supertest"
+        },
+        {
+          "url": "https://github.com/jshttp/http-errors"
+        },
+        {
+          "url": "https://github.com/pillarjs/path-to-regexp"
+        },
+        {
+          "url": "https://github.com/pinojs/pino-http"
+        },
+        {
+          "url": "https://github.com/scottie1984/swagger-ui-express"
+        },
+        {
+          "url": "https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/"
+        },
+        {
+          "url": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/"
+        },
+        {
+          "url": "https://socket.io/docs/v4/server-initialization/"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8288.html"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9457.html"
+        },
+        {
+          "url": "https://zod.dev/api"
+        },
+        {
+          "url": "https://zod.dev/error-customization"
+        },
+        {
+          "url": "https://zod.dev/error-formatting"
+        },
+        {
+          "url": "https://zod.dev/json-schema"
         }
       ]
     }

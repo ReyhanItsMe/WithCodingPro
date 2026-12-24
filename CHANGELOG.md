@@ -5,6 +5,7 @@ Setiap versi punya bagian `## versi (tanggal)`. Isinya tampil di popup pembaruan
 ## Berikutnya
 
 ### Materi baru
+- **Express.js** kini lengkap: 74 pelajaran dan 77 latihan untuk Express 5, dari rute pertama sampai login, keamanan, tes, TypeScript, dan rilis. Proyek akhirnya API pemesanan kedai. Progres pelajaran lama tetap ada.
 - **Fullstack PHP** kini lengkap: 46 pelajaran dan 62 latihan tanpa Laravel. Kamu membuat Warung, aplikasi pemesanan makanan, dari kerangka sendiri sampai tayang di server.
 - **CLI dan Command Prompt** kini lengkap: 64 pelajaran dan 67 latihan, dari perintah pertama sampai menulis skrip. Bash, PowerShell, cmd, WSL, dan Termux semuanya dibahas.
 - **Git dan GitHub** kini lengkap: 70 pelajaran dan 91 latihan, dari commit pertama sampai pull request, tes otomatis, menayangkan situs, dan menyelamatkan pekerjaan yang terasa hilang. Progres pelajaran lama tetap ada.
@@ -12,10 +13,11 @@ Setiap versi punya bagian `## versi (tanggal)`. Isinya tampil di popup pembaruan
 ### Fitur baru
 - Halaman **Statistik**: waktu belajar per minggu, bulan, dan tahun dengan diagram batang, ditambah kemajuan materi dan kategori.
 - Level bertambah menjadi 50 dan butuh lebih banyak XP. XP kamu tetap, tetapi angka levelnya bisa turun.
-- Lencana bertambah menjadi 72.
+- Lencana bertambah menjadi 73.
 - Kolom pencarian di Materi mengecil menjadi ikon saat digulir, dan streak di Beranda tetap terlihat di kanan atas.
 
 ### Perbaikan
+- Contoh Node.js dan Express: parameter alamat yang ditulis berulang kini terbaca sebagai array, sama seperti di Node.js asli.
 - Kembali dari kategori tidak lagi melompat ke atas halaman Materi.
 - Kalender streak hanya bisa dibuka dari bulan pertamamu memakai aplikasi sampai bulan ini.
 

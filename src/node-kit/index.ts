@@ -148,12 +148,20 @@ async function* on(from: EventEmitter, name: string, o: { signal?: AbortSignal }
 }
 Object.assign(events, { on });
 
+/** Seperti Node.js: nama yang berulang menjadi array, dan hasilnya tanpa prototype. */
+function parseQuery(text: string) {
+  const found: Record<string, string | string[]> = Object.create(null);
+  for (const [name, value] of new URLSearchParams(text)) found[name] = name in found ? [found[name], value].flat() : value;
+  return found;
+}
+const writeQuery = (from: Record<string, unknown>) => new URLSearchParams(Object.entries(from).flatMap(([name, value]) => [value].flat().map((one) => [name, String(one)]))).toString();
+
 const quiet = () => ({ hasSubscribers: false, publish() {} });
 const MODULES: Record<string, unknown> = {
   assert, "assert/strict": assert, buffer: { Buffer, Blob, constants: { MAX_LENGTH: 2 ** 53 - 1 } }, crypto, events, fs, "fs/promises": { ...promises, default: promises }, os, path, "path/posix": path, stream, "stream/promises": streams.promises, "stream/consumers": consumers, test: testModule,
   timers: { setTimeout, setInterval, clearTimeout, clearInterval, promises: timers }, "timers/promises": timers, url, util, perf_hooks: { performance }, readline: { createInterface }, "readline/promises": { createInterface }, async_hooks: { AsyncResource }, string_decoder: {},
   http: { ...http, Agent: class {}, globalAgent: {}, maxHeaderSize: 16384 }, https: {}, net: { isIP: (x: string) => (/^\d+(\.\d+){3}$/.test(x) ? 4 : x.includes(":") ? 6 : 0) }, tty: { isatty: () => false }, zlib: {}, diagnostics_channel: { channel: quiet, tracingChannel: () => ({ ...quiet(), start: quiet(), end: quiet(), asyncStart: quiet(), asyncEnd: quiet(), error: quiet() }) },
-  querystring: { parse: (x: string) => Object.fromEntries(new URLSearchParams(x)), stringify: (x: Record<string, string>) => new URLSearchParams(x).toString() }, process: undefined, console: undefined, module: { createRequire: () => load, builtinModules: [] },
+  querystring: { parse: parseQuery, decode: parseQuery, stringify: writeQuery, encode: writeQuery }, process: undefined, console: undefined, module: { createRequire: () => load, builtinModules: [] },
 };
 const OFF = ["https", "zlib", "async_hooks", "diagnostics_channel"];
 const own: Record<string, (exports: object, module: { exports: unknown }) => void> = {};

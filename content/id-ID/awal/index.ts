@@ -48,13 +48,6 @@ const SOURCES = {
   "in-mdn-program": mdn("Computer programming", "Glossary/Computer_Programming"),
   "in-mdn-web": mdn("How the web works", "Learn_web_development/Getting_started/Web_standards/How_the_web_works"),
   "in-mdn-mulai": mdn("Getting started modules", "Learn_web_development/Getting_started"),
-  "ej-pasang": express("Installing", "starter/installing.html"),
-  "ej-rute": express("Routing", "guide/routing.html"),
-  "ej-mw": express("Writing middleware", "guide/writing-middleware.html"),
-  "ej-pakai": express("Using middleware", "guide/using-middleware.html"),
-  "ej-galat": express("Error handling", "guide/error-handling.html"),
-  "ej-aman": express("Security best practices", "advanced/best-practice-security.html"),
-  "ej-api": express("API 5.x", "5x/api.html"),
   "nx-pasang": next("Installation", "installation"),
   "nx-halaman": next("Layouts and pages", "layouts-and-pages"),
   "nx-sc": next("Server and client components", "server-and-client-components"),
@@ -100,7 +93,7 @@ const SOURCES = {
 
 /** Nama file sama dengan id kategori. Setiap file berisi satu materi pembuka yang lengkap. */
 const FILES: Record<string, [Track["id"], Lang, Lib?]> = {
-  "apa-itu-coding": ["web", "text"], express: ["backend", "javascript", "node"], nextjs: ["fullstack", "tsx"], java: ["backend", "java"], cpp: ["systems", "cpp"],
+  "apa-itu-coding": ["web", "text"], nextjs: ["fullstack", "tsx"], java: ["backend", "java"], cpp: ["systems", "cpp"],
   laravel: ["fullstack", "php"], "fullstack-node": ["fullstack", "javascript"], "laravel-go": ["fullstack", "go"], rust: ["systems", "rust"],
   cloudflare: ["devops", "javascript"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "vibe-engineering": ["ai", "javascript"],
 };

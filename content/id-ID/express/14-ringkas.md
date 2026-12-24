@@ -1,7 +1,7 @@
-# Mulai dari sini
-## ej-dasar | Express dari nol sampai API jadi | Rute, middleware, validasi, masuk, dan galat. | 45 | ej-pasang,ej-rute,ej-mw,ej-pakai,ej-galat,ej-aman,ej-api
+# Ringkasan
+## ej-dasar | Ringkasan dan latihan campuran | Semua yang penting di satu halaman, untuk mengulang. | 45 | ex-pasang,ex-routing,ex-mw,ex-pakai,ex-galat,ex-aman
 **Express** adalah kerangka server paling populer di Node.js. Isinya sedikit dan mudah dipahami: permintaan datang, melewati beberapa fungsi, lalu dijawab.
-Di materi ini kamu membangun API Kedai Rani, sepotong demi sepotong. Express yang asli ikut di dalam aplikasi, jadi hampir semua contoh bisa diubah dan dijalankan tanpa internet.
+Halaman ini mengulang bagian terpenting sambil membangun API Kedai Rani. Express yang asli ikut di dalam aplikasi, jadi hampir semua contoh bisa diubah dan dijalankan tanpa internet.
 ### Memasang
 ```bash
 mkdir kedai
@@ -136,7 +136,7 @@ console.log(periksaMenu({ nama: " Kopi ", harga: 18000, admin: true }));
 console.log(periksaMenu({ nama: "K", harga: "gratis" }));
 console.log(periksaMenu(undefined));
 ```
-Perhatikan bahwa `admin: true` tidak ikut. Ambil isian yang kamu kenal saja, jangan menyimpan `req.body` mentah-mentah. Kalau aturannya banyak, pakai pustaka seperti **Zod**.
+Perhatikan bahwa `admin: true` tidak ikut. Ambil isian yang kamu kenal saja, jangan menyimpan `req.body` mentah-mentah. Kalau aturannya banyak, pakai pustaka seperti Zod.
 ### Satu tempat untuk semua galat
 ```node
 import express from "express";
@@ -296,7 +296,7 @@ Tanpa `return`, kode di bawahnya tetap berjalan dan mencoba menjawab dua kali. S
 ! Cannot set headers after they are sent to the client | Kamu menjawab dua kali. | Ada `return` yang kurang sebelum jawaban pertama. | Tulis `return res.status(...)...`.
 ! Cannot destructure property 'nama' of 'req.body' as it is undefined. | Isi kirimannya belum dibaca. | `express.json()` belum dipasang, atau header `Content-Type`-nya salah. | Pasang `app.use(express.json())` di atas rute.
 ! Error: listen EADDRINUSE: address already in use :::3000 | Port 3000 sedang dipakai. | Server lama masih menyala. | Hentikan dengan Ctrl+C, atau pakai port lain.
-! TypeError: Missing parameter name | Pola alamatnya bergaya Express 4. | Memakai `*` tanpa nama. | Beri nama, misalnya `/{*sisa}`.
+! TypeError: Missing parameter name at index 1: * | Pola alamatnya bergaya Express 4. | Memakai `*` tanpa nama. | Beri nama, misalnya `/{*sisa}`.
 ?? ej-dasar-pertama | tulis | Info kedai | 25
 Buat aplikasi Express di port 3000. GET `/api/info` menjawab JSON `{ "nama": "Kedai Rani", "buka": true }`.
 ```solve

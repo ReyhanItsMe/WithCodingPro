@@ -645,6 +645,10 @@
       "name": "Penghuni Terminal",
       "how": "Baca semua materi CLI dan Command Prompt"
     },
+    "cat_express": {
+      "name": "Penjaga Rute",
+      "how": "Baca semua materi Express.js"
+    },
     "cat_git": {
       "name": "Penjaga Riwayat",
       "how": "Baca semua materi Git dan GitHub"
@@ -886,7 +890,7 @@
     },
     "express": {
       "name": "Express.js",
-      "about": "Membangun API dengan Express 5: rute, middleware, validasi, dan galat."
+      "about": "Membangun API dengan Express 5, dari rute pertama sampai login, tes, dan rilis."
     },
     "nextjs": {
       "name": "Next.js",
