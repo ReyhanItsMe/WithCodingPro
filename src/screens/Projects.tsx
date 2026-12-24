@@ -2,6 +2,7 @@ import { ArrowRight, Check, ChevronDown, Circle, Lightbulb, Wrench } from "lucid
 import { useState } from "react";
 import { categories, lessonById, projectIdeas, tracks } from "../../content";
 import { Bar, Rich, TopBar } from "../components/ui";
+import { known } from "../lib/access";
 import { categoryOf } from "../lib/filters";
 import { t } from "../lib/i18n";
 import { go } from "../lib/router";
@@ -9,13 +10,15 @@ import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
 
 export function ProjectsScreen() {
-  const doneLessons = useStore((s) => s.lessons);
+  const lessons = useStore((s) => s.lessons);
+  const skipped = useStore((s) => s.skipped);
+  const has = (id: string) => known({ lessons, skipped }, id);
   const savedProjects = useStore((s) => s.projects);
   const [trackFilter, setTrackFilter] = useState("all");
 
   const readyTracks = tracks.filter((tr) => tr.ready && projectIdeas.some((idea) => idea.track === tr.id));
   const list = projectIdeas.filter((idea) => trackFilter === "all" || idea.track === trackFilter);
-  const readyCount = projectIdeas.filter((idea) => idea.prerequisites.every((id) => Boolean(doneLessons[id]))).length;
+  const readyCount = projectIdeas.filter((idea) => idea.prerequisites.every(has)).length;
 
   return (
     <div className="flex h-full min-w-0 flex-col">
@@ -41,8 +44,8 @@ export function ProjectsScreen() {
 
           <ul className="anim-stagger space-y-4">
             {list.map((idea) => {
-              const mastered = idea.prerequisites.filter((id) => Boolean(doneLessons[id]));
-              const missing = idea.prerequisites.filter((id) => !doneLessons[id]);
+              const mastered = idea.prerequisites.filter(has);
+              const missing = idea.prerequisites.filter((id) => !has(id));
               const isReady = missing.length === 0;
               const guidedState = idea.guidedProjectId ? savedProjects[idea.guidedProjectId] : undefined;
               const needed = idea.prerequisites.flatMap((id) => lessonById.get(id) ?? []);
@@ -71,7 +74,7 @@ export function ProjectsScreen() {
                     <Bar value={mastered.length} max={idea.prerequisites.length} label={idea.title} color={isReady ? "bg-ok" : "bg-warn"} />
                     <div className="space-y-1.5 pt-1">
                       {groups.map((group) => {
-                        const got = group.needed.filter((l) => doneLessons[l.id]).length;
+                        const got = group.needed.filter((l) => has(l.id)).length;
                         const all = got === group.needed.length;
                         return (
                           <details key={group.id} className="group overflow-hidden rounded-lg border border-raised bg-editor">
@@ -86,7 +89,7 @@ export function ProjectsScreen() {
                             </summary>
                             <ul className="border-t border-raised">
                               {group.needed.map((lesson) => {
-                                const ok = Boolean(doneLessons[lesson.id]);
+                                const ok = has(lesson.id);
                                 return (
                                   <li key={lesson.id}>
                                     <button onClick={() => { playSfx("nav"); go(`lesson/${lesson.id}`); }} className="flex min-h-11 w-full items-center gap-2.5 px-3 py-2 text-left text-[13.5px]">

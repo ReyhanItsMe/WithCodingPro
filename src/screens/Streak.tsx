@@ -2,6 +2,7 @@ import { Check, ChevronLeft, ChevronRight, Circle, Crown, Flame, Snowflake } fro
 import { useState } from "react";
 import { lessons } from "../../content";
 import { CountUp, TopBar } from "../components/ui";
+import { nextFor } from "../lib/access";
 import { activeDays, HONORS, honorState } from "../lib/honor";
 import { locale, t } from "../lib/i18n";
 import { dayKey, visibleStreak } from "../lib/progress";
@@ -54,7 +55,7 @@ export function StreakScreen() {
   const honor = honorState(s);
   const safe = s.streak.lastDay === today;
   const mood = safe ? "safe" : streak > 0 ? "pending" : s.streak.longest > 0 ? "broken" : "fresh";
-  const lesson = lessons.find((l) => s.tracks.includes(l.track) && !s.lessons[l.id]);
+  const lesson = nextFor(s, lessons, s.tracks);
   const exercise = lessons.filter((l) => s.lessons[l.id]).flatMap((l) => l.exercises).find((x) => !s.exercises[x.id]);
   const target = exercise ? `practice/${exercise.id}` : lesson ? `lesson/${lesson.id}` : "tracks";
 

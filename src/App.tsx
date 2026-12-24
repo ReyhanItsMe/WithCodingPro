@@ -14,6 +14,7 @@ import { ProfileScreen, SettingsScreen } from "./screens/Me";
 const PracticeScreen = lazy(() => import("./screens/Practice").then((m) => ({ default: m.PracticeScreen })));
 const ProjectScreen = lazy(() => import("./screens/Practice").then((m) => ({ default: m.ProjectScreen })));
 const SandboxScreen = lazy(() => import("./screens/Practice").then((m) => ({ default: m.SandboxScreen })));
+const SkipTestScreen = lazy(() => import("./screens/SkipTest").then((m) => ({ default: m.SkipTestScreen })));
 const FilterScreen = lazy(() => import("./screens/Filter").then((m) => ({ default: m.FilterScreen })));
 const AchievementsScreen = lazy(() => import("./screens/Achievements").then((m) => ({ default: m.AchievementsScreen })));
 const ToolsScreen = lazy(() => import("./screens/Tools").then((m) => ({ default: m.ToolsScreen })));
@@ -89,7 +90,7 @@ function useStudyTimer(active: boolean) {
 }
 
 export function App() {
-  const [screen = "home", id = ""] = useRoute();
+  const [screen = "home", id = "", part] = useRoute();
   const onboarded = useStore((s) => s.onboarded);
   const animations = useStore((s) => s.animations);
   const main = useRef<HTMLElement>(null);
@@ -98,7 +99,7 @@ export function App() {
     document.documentElement.dataset.animations = animations ? "on" : "off";
   }, [animations]);
 
-  useStudyTimer(onboarded && ["lesson", "practice", "project", "sandbox"].includes(screen));
+  useStudyTimer(onboarded && ["lesson", "practice", "test", "project", "sandbox"].includes(screen));
   useEffect(() => { main.current?.scrollTo(0, 0); }, [screen, id]);
 
   if (!onboarded) return <Onboarding />;
@@ -110,6 +111,7 @@ export function App() {
       case "filter": return <FilterScreen />;
       case "lesson": return <LessonScreen key={id} id={id} />;
       case "practice": return <PracticeScreen key={id} id={id} />;
+      case "test": return <SkipTestScreen key={`${id}/${part}`} id={id} chapter={part} />;
       case "projects": return <ProjectsScreen />;
       case "project": return <ProjectScreen key={id} id={id} />;
       case "sandbox": return <SandboxScreen />;
@@ -125,7 +127,7 @@ export function App() {
     }
   };
   // Layar belajar & halaman sub memakai ruang penuh di HP.
-  const focus = ["category", "streak", "levels", "saved", "lesson", "practice", "project", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
+  const focus = ["category", "streak", "levels", "saved", "lesson", "practice", "test", "project", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
   return (
     <div className="flex h-full flex-col md:flex-row">
       <main ref={main} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden md:order-2">
@@ -136,7 +138,7 @@ export function App() {
         {NAV.map(([name, Icon]) => {
           const on =
             screen === name ||
-            (name === "tracks" && ["category", "lesson", "practice", "filter", "saved"].includes(screen)) ||
+            (name === "tracks" && ["category", "lesson", "practice", "test", "filter", "saved"].includes(screen)) ||
             (name === "profile" && ["achievements", "levels"].includes(screen)) ||
             (name === "settings" && screen === "music") ||
             (name === "home" && ["projects", "project", "tools", "streak"].includes(screen));

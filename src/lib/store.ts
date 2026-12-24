@@ -1,7 +1,8 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { exerciseById } from "../../content";
-import { BADGES, badgeXp, dayKey, exerciseXp, LESSON_XP, PROJECT_XP, touchStreak, type Streak } from "./progress";
+import { openedBefore, openedCategories } from "./access";
+import { BADGES, badgeXp, dayKey, exerciseXp, LESSON_XP, PROJECT_XP, SKIP_XP, touchStreak, type Streak } from "./progress";
 import type { DeviceMode } from "./types";
 
 export interface Done {
@@ -44,6 +45,12 @@ export interface Data {
   exercises: Record<string, Done>;
   projects: Record<string, { code: string; step: number; done: boolean }>;
   bookmarks: string[];
+  /** Materi yang dilewati lewat tes, dengan tanggalnya. */
+  skipped: Record<string, string>;
+  /** Materi dan kategori yang pernah terbuka, supaya tidak terkunci lagi. */
+  opened: string[];
+  /** Latihan yang pernah muncul di tes lompat, supaya tes ulang memakai soal lain. */
+  asked: string[];
   badges: Record<string, string>;
   minutes: Record<string, number>;
   offlineLesson: boolean;
@@ -52,6 +59,9 @@ interface Actions {
   set: (patch: Partial<Data>) => void;
   finishLesson: (id: string) => void;
   finishExercise: (id: string, hints: number, sawSolution: boolean) => number;
+  openLesson: (id: string) => void;
+  /** Mengembalikan XP yang didapat. */
+  finishTest: (skip: string[], asked: string[]) => number;
   saveProject: (id: string, patch: { code?: string; step?: number }) => void;
   finishProject: (id: string) => void;
   toggleBookmark: (id: string) => void;
@@ -66,7 +76,7 @@ export const initial: Data = {
   device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false,
   animations: true, sfx: true, sfxVolume: 50, language: "id-ID", reminder: false,
   xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 }, days: [],
-  lessons: {}, exercises: {}, projects: {}, bookmarks: [], badges: {}, minutes: {}, offlineLesson: false,
+  lessons: {}, exercises: {}, projects: {}, bookmarks: [], skipped: {}, opened: [], asked: [], badges: {}, minutes: {}, offlineLesson: false,
 };
 
 export function computeBadgeFacts(next: Pick<Data, "lessons" | "exercises" | "projects" | "offlineLesson">, longest: number) {
@@ -98,7 +108,8 @@ function advance(state: Data, patch: Partial<Data>): Partial<Data> {
     xp += badge.xp;
   }
   const days = next.days.includes(today) ? next.days : [...next.days, today];
-  return { ...patch, xp, streak, badges, days };
+  const opened = [...new Set([...next.opened, ...openedCategories(next)])];
+  return { ...patch, xp, streak, badges, days, opened };
 }
 
 /** Data versi 1 mencatat lencana tanpa menambahkan bonus XP-nya. */
@@ -106,14 +117,14 @@ export const addMissedBadgeXp = <T extends Pick<Data, "xp" | "badges">>(data: T)
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 /** Versi data tersimpan dan file cadangan. */
-const SCHEMA = 2;
-const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days"]);
+const SCHEMA = 3;
+const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days", "skipped", "opened", "asked"]);
 
 /** Memeriksa isi backup sebelum menimpa progres. */
 export function parseBackup(raw: string): Data | null {
   try {
     const file: unknown = JSON.parse(raw);
-    if (!isRecord(file) || file.app !== "WithCodingPro" || (file.schema !== 1 && file.schema !== SCHEMA) || !isRecord(file.data)) return null;
+    if (!isRecord(file) || file.app !== "WithCodingPro" || ![1, 2, SCHEMA].includes(file.schema as number) || !isRecord(file.data)) return null;
     const data = file.data;
     for (const [key, sample] of Object.entries(initial)) {
       const value = data[key];
@@ -125,6 +136,8 @@ export function parseBackup(raw: string): Data | null {
       if (isRecord(sample) && !isRecord(value)) return null;
     }
     const merged = { ...initial, ...data } as Data;
+    if (Object.values(merged.skipped).some((v) => typeof v !== "string")) return null;
+    if (data.opened === undefined) merged.opened = openedBefore(merged);
     const { current, longest, lastDay, freezes } = merged.streak;
     if (![merged.xp, merged.goal, merged.fontSize, merged.sfxVolume, current, longest, freezes].every((n) => Number.isFinite(n) && n >= 0)) return null;
     if (lastDay !== null && !/^\d{4}-\d{2}-\d{2}$/.test(lastDay)) return null;
@@ -167,6 +180,15 @@ export const useStore = create<Data & Actions>()(
         set(advance(s, { exercises: { ...s.exercises, [id]: { day: dayKey(), xp, clean } }, xp: s.xp + xp }));
         return xp;
       },
+      openLesson: (id) => set((s) => (s.opened.includes(id) ? s : { opened: [...s.opened, id] })),
+      finishTest: (skip, asked) => {
+        const s = get();
+        const fresh = skip.filter((id) => !s.skipped[id]);
+        const xp = fresh.length * SKIP_XP;
+        const day = dayKey();
+        set(advance(s, { skipped: { ...s.skipped, ...Object.fromEntries(fresh.map((id) => [id, day])) }, asked: [...new Set([...s.asked, ...asked])], xp: s.xp + xp }));
+        return xp;
+      },
       saveProject: (id, patch) =>
         set((s) => {
           const old = s.projects[id] ?? { code: "", step: 0, done: false };
@@ -190,7 +212,10 @@ export const useStore = create<Data & Actions>()(
     }),
     {
       name: "withcodingpro", version: SCHEMA, storage: createJSONStorage(() => localStorage), partialize: (s) => dataOf(s),
-      migrate: (saved, version) => (version < 2 ? addMissedBadgeXp(saved as Data) : saved) as Data & Actions,
+      migrate: (saved, version) => {
+        const data = (version < 2 ? addMissedBadgeXp(saved as Data) : saved) as Data & Actions;
+        return version < 3 ? { ...data, opened: openedBefore({ ...initial, ...data }) } : data;
+      },
     },
   ),
 );

@@ -1,5 +1,5 @@
-import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbulb, Pencil, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbulb, Lock, Pencil, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { NotFound } from "../App";
 import { categories, lessonById, lessons, tracks } from "../../content";
 import { Console, Demo, LiveFrame, Near } from "../components/Preview";
@@ -13,10 +13,13 @@ import { usesReact } from "../lib/libs";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
 import type { Block, Lib } from "../lib/types";
+import { lessonOpen, nextAfter, passed } from "../lib/access";
 import { CategoryCard } from "./Category";
+import { LockedLesson } from "./Gate";
 
 export function TracksScreen() {
-  const { lessons: done, bookmarks } = useStore();
+  const store = useStore();
+  const { lessons: done, bookmarks } = store;
   const filters = useFilterStore();
   const { query, status, setFilter, resetFilters } = filters;
   const activeCount = countActiveFilters(filters);
@@ -74,7 +77,7 @@ export function TracksScreen() {
                   </span>
                   {done[l.id]
                     ? <Check size={20} className="flex-none text-ok" aria-label={t("common.done")} />
-                    : <ChevronRight size={18} className="flex-none text-muted" />}
+                    : lessonOpen(store, l) ? <ChevronRight size={18} className="flex-none text-muted" /> : <Lock size={17} className="flex-none text-muted" aria-label={t("gate.locked")} />}
                 </a>
               </li>
             ))}
@@ -175,13 +178,18 @@ function BlockView({ block, lib }: { block: Block; lib?: Lib }) {
 
 export function LessonScreen({ id }: { id: string }) {
   const lesson = lessonById.get(id);
-  const { lessons: done, exercises, bookmarks, toggleBookmark, finishLesson } = useStore();
+  const store = useStore();
+  const { lessons: done, exercises, bookmarks, toggleBookmark, finishLesson, openLesson } = store;
+  const open = lesson !== undefined && lessonOpen(store, lesson);
+  useEffect(() => { if (open) openLesson(id); }, [open, id, openLesson]);
   const scroller = useRef<HTMLDivElement>(null);
   if (!lesson) return <NotFound />;
+  if (!open) return <LockedLesson lesson={lesson} />;
   const category = categoryOf(lesson);
   const saved = bookmarks.includes(id);
-  const idx = lessons.findIndex((l) => l.id === id);
-  const nextLesson = idx >= 0 ? lessons[idx + 1] : undefined;
+  const nextLesson = nextAfter(store, lessons, lesson);
+  /** Sudah dibaca, tetapi belum ada latihan yang benar. */
+  const todo = passed(store, lesson) ? undefined : lesson.exercises[0];
 
   const reread = () => {
     playSfx("click");
@@ -189,7 +197,7 @@ export function LessonScreen({ id }: { id: string }) {
   };
   const goNext = () => {
     playSfx("nav");
-    go(nextLesson ? `lesson/${nextLesson.id}` : "tracks", true);
+    go(todo ? `practice/${todo.id}` : nextLesson ? `lesson/${nextLesson.id}` : "tracks", true);
   };
   const goHome = () => {
     playSfx("nav");
@@ -265,7 +273,7 @@ export function LessonScreen({ id }: { id: string }) {
                 <span className="grid size-7 place-items-center rounded-full bg-ok/15 text-ok"><Check size={17} strokeWidth={2.6} /></span>
                 <div>
                   <p className="font-semibold text-ok">{t("lesson.finished")}</p>
-                  <p className="text-[13px] text-muted">{nextLesson ? t("lesson.next_hint", { title: nextLesson.title }) : t("lesson.all_hint")}</p>
+                  <p className="text-[13px] text-muted">{todo ? t("gate.one_exercise") : nextLesson ? t("lesson.next_hint", { title: nextLesson.title }) : t("lesson.all_hint")}</p>
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -278,7 +286,7 @@ export function LessonScreen({ id }: { id: string }) {
                   <span className="truncate">{t("nav.home")}</span>
                 </button>
                 <button className="btn btn-main min-w-0 px-2! text-[13px]" onClick={goNext}>
-                  <span className="truncate">{nextLesson ? t("common.next") : t("nav.tracks")}</span>
+                  <span className="truncate">{todo ? t("lesson.practice") : nextLesson ? t("common.next") : t("nav.tracks")}</span>
                   <ArrowRight size={16} className="flex-none" />
                 </button>
               </div>

@@ -44,6 +44,8 @@ export function levelOf(xp: number): { index: number; floor: number; next: numbe
 }
 
 export const LESSON_XP = 10;
+/** Per materi yang dilewati lewat tes. Lebih kecil daripada belajar sungguhan. */
+export const SKIP_XP = 2;
 export const PROJECT_XP = 80;
 export function exerciseXp(base: number, hintsUsed: number, sawSolution: boolean): number {
   if (sawSolution) return 5;

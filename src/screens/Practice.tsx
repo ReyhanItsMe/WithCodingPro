@@ -15,9 +15,11 @@ import { evaluate, isReact, runJs, runNode, type Evaluation, type RunResult } fr
 import { previewDoc } from "../lib/preview";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
-import type { Lib } from "../lib/types";
+import type { Exercise, Lib } from "../lib/types";
+import { lessonOpen, nextAfter, passed as lessonPassed } from "../lib/access";
+import { LockedLesson } from "./Gate";
 
-type Tab = "brief" | "editor" | "result";
+export type Tab = "brief" | "editor" | "result";
 
 function Tabs<T extends string>({ value, items, onPick, className = "" }: { value: T; items: [T, string][]; onPick: (v: T) => void; className?: string }) {
   return (
@@ -31,9 +33,9 @@ function Tabs<T extends string>({ value, items, onPick, className = "" }: { valu
 }
 
 const Output = ({ lines }: { lines: string[] }) => <pre className="code-scroll rounded-lg border border-raised bg-editor p-3 font-mono text-[13.5px] whitespace-pre-wrap">{lines.join("\n")}</pre>;
-const ErrorText = ({ error }: { error: string }) => <p className="rounded-lg bg-danger/14 p-3 font-mono text-[13.5px] break-words text-danger">{error === "timeout" ? t("practice.timeout") : error}</p>;
+export const ErrorText = ({ error }: { error: string }) => <p className="rounded-lg bg-danger/14 p-3 font-mono text-[13.5px] break-words text-danger">{error === "timeout" ? t("practice.timeout") : error}</p>;
 
-function Checks({ result }: { result: Evaluation }) {
+export function Checks({ result }: { result: Evaluation }) {
   return (
     <ul className="anim-stagger space-y-3">
       {result.checks.map((c, i) => (
@@ -50,7 +52,7 @@ function Checks({ result }: { result: Evaluation }) {
 }
 
 /** HP: satu panel per tab. Desktop: petunjuk dan hasil di kiri, editor di kanan. */
-function Workspace({ tab, setTab, brief, editor, result, action }: { tab: Tab; setTab: (t: Tab) => void; brief: ReactNode; editor: ReactNode; result: ReactNode; action: ReactNode }) {
+export function Workspace({ tab, setTab, brief, editor, result, action }: { tab: Tab; setTab: (t: Tab) => void; brief: ReactNode; editor: ReactNode; result: ReactNode; action: ReactNode }) {
   const hide = (name: Tab) => (tab === name ? "" : "hidden lg:block");
   return (
     <>
@@ -75,36 +77,56 @@ function PlainPreview({ html, css, lib }: { html: string; css?: string; lib?: Li
   return files.error ? <Broken text={files.error} /> : <><Preview doc={previewDoc(html, files.css)} />{lib === "tailwind" && <UnknownClasses html={html} css={css} />}</>;
 }
 
+export const checkExercise = (x: Exercise, code: string): Promise<Evaluation> => evaluate(x.checks, x.lang, code, x.lang === "css" ? undefined : x.html, undefined, x.files);
+/** Halaman, berkas, dan kode awal yang menyertai soal. */
+export function Given({ x }: { x: Exercise }) {
+  return (
+    <>
+      {x.lang === "javascript" && x.html && <div className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.page")}</p><CodeBlock code={x.html} lang="html" /></div>}
+      {Object.entries(x.files ?? {}).map(([name, text]) => <div key={name} className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.file", { name })}</p><CodeBlock code={text} lang={/js$/.test(name) ? "javascript" : name.endsWith(".json") ? "json" : "text"} /></div>)}
+      <div className="min-w-0 lg:hidden"><CodeBlock code={x.starter} lang={x.lang} /></div>
+    </>
+  );
+}
+
 export function PracticeScreen({ id }: { id: string }) {
   const entry = exerciseById.get(id);
-  const { finishExercise, finishLesson } = useStore();
+  const s = useStore();
+  if (!entry) return <NotFound />;
+  return lessonOpen(s, entry.lesson) ? <ExerciseView entry={entry} /> : <LockedLesson lesson={entry.lesson} />;
+}
+
+function ExerciseView({ entry }: { entry: NonNullable<ReturnType<typeof exerciseById.get>> }) {
+  const { exercise: x, lesson } = entry;
+  const id = x.id;
+  const s = useStore();
+  const { finishExercise, finishLesson } = s;
   const [tab, setTab] = useState<Tab>("brief");
-  const [code, setCode] = useState(entry?.exercise.starter ?? "");
+  const [code, setCode] = useState(x.starter);
   const [round, setRound] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const [hints, setHints] = useState(0);
   const [solution, setSolution] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ value: Evaluation; code: string; xp: number } | null>(null);
-  if (!entry) return <NotFound />;
-  const { exercise: x, lesson } = entry;
+  const [result, setResult] = useState<{ value: Evaluation; code: string; xp: number; opened: boolean } | null>(null);
   const exIndex = lesson.exercises.indexOf(x);
   const next = lesson.exercises[exIndex + 1];
-  const lessonIndex = lessons.findIndex((l) => l.id === lesson.id);
-  const nextLesson = lessonIndex >= 0 ? lessons[lessonIndex + 1] : undefined;
+  const nextLesson = nextAfter(s, lessons, lesson);
 
   const check = async () => {
     setBusy(true);
-    const value = await evaluate(x.checks, x.lang, code, x.lang === "css" ? undefined : x.html, undefined, x.files);
+    const value = await checkExercise(x, code);
+    const opened = value.passed && !lessonPassed(s, lesson);
     const xp = value.passed ? finishExercise(id, hints, solution) : 0;
     if (value.passed) {
-      if (!next) finishLesson(lesson.id);
+      // Satu latihan benar sudah menuntaskan materi. Sisanya boleh dikerjakan kapan saja.
+      finishLesson(lesson.id);
       playSfx("success");
     } else {
       playSfx("error");
     }
     setAttempt((n) => n + 1);
-    setResult({ value, code, xp });
+    setResult({ value, code, xp, opened });
     setBusy(false);
     setTab("result");
     (document.activeElement as HTMLElement | null)?.blur();
@@ -127,9 +149,7 @@ export function PracticeScreen({ id }: { id: string }) {
     <div className="min-w-0 space-y-5">
       <div className="flex items-center gap-3"><ModeTag mode={x.mode} /><span className="tabular text-[13px] text-muted">{t("common.xp", { n: x.xp })}</span></div>
       <p className="text-[17px] break-words"><Rich text={x.brief} /></p>
-      {x.lang === "javascript" && x.html && <div className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.page")}</p><CodeBlock code={x.html} lang="html" /></div>}
-      {Object.entries(x.files ?? {}).map(([name, text]) => <div key={name} className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.file", { name })}</p><CodeBlock code={text} lang={/js$/.test(name) ? "javascript" : name.endsWith(".json") ? "json" : "text"} /></div>)}
-      <div className="min-w-0 lg:hidden"><CodeBlock code={x.starter} lang={x.lang} /></div>
+      <Given x={x} />
       {hints > 0 && (
         <ol className="space-y-2">
           {x.hints.slice(0, hints).map((h) => (
@@ -168,6 +188,7 @@ export function PracticeScreen({ id }: { id: string }) {
       <div key={attempt} className={`rounded-xl border p-4 ${result.value.passed ? "anim-celebrate border-ok/40 bg-ok/8" : "anim-shake border-danger/40 bg-danger/8"}`}>
         <h2 className={`text-[21px] font-semibold ${result.value.passed ? "text-ok" : "text-danger"}`}>{t(result.value.passed ? "practice.pass" : "practice.fail")}</h2>
         {result.value.passed && <p className="tabular text-soft">{result.xp ? <span className="anim-pop inline-block">{t("practice.xp", { xp: result.xp })}</span> : t("practice.again")}</p>}
+        {result.opened && nextLesson && <p className="mt-1 text-soft">{t("gate.opened", { title: nextLesson.title })}</p>}
       </div>
       {result.value.error && <ErrorText error={result.value.error} />}
       <Checks result={result.value} />

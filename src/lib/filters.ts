@@ -45,4 +45,10 @@ export function findLessons(f: Filters, done: Record<string, string>, bookmarks:
 }
 
 export const categoryOf = (lesson: Lesson): Category | undefined => categories.find((c) => (lesson.category ? c.id === lesson.category : c.has?.(lesson)));
-export const lessonsIn = (category: Category): Lesson[] => lessons.filter((l) => categoryOf(l) === category);
+/** Isi kategori tidak berubah selama aplikasi berjalan, jadi cukup dicari sekali. */
+const inside = new Map<Category, Lesson[]>();
+export const lessonsIn = (category: Category): Lesson[] => {
+  let list = inside.get(category);
+  if (!list) inside.set(category, list = lessons.filter((l) => categoryOf(l) === category));
+  return list;
+};

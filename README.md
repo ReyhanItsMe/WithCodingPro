@@ -58,6 +58,7 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
   - Filter berdasarkan bahasa, level, status, durasi, tipe konten, dan kecocokan perangkat.
 - **Profil & Achievement (Gamifikasi)**
   - Profil lokal tanpa wajib login/akun cloud.
+  - Materi terbuka bertahap: satu latihan benar membuka materi berikutnya. Kategori yang butuh dasar (misalnya CSS butuh HTML) terkunci sampai dasarnya dikuasai, atau sampai lulus tes lompat berisi 5 sampai 8 soal. Kalau gagal, cukup pelajari bagian yang lemah.
   - Halaman streak dengan maskot, kalender, dan gelar; halaman 20 level; halaman materi tersimpan.
   - **XP & Level**, **Daily Streak** (+ *Streak Freeze* offline), dan **Badges** dengan 4 tingkat kelangkaan (*Perunggu, Perak, Emas, Legendaris*).
 - **Musik Latar Sendiri**

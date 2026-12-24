@@ -19,6 +19,7 @@ import { compileReact } from "../src/lib/react-code";
 import { usesPage } from "../src/lib/draft";
 import { guardLoops } from "../src/lib/guard";
 import { linkNotice, previewDoc } from "../src/lib/preview";
+import { buildTest, categoryOpen, chaptersOf, cleared, gradeTest, hasChapterTest, hasTest, lessonOpen, needsOf, nextFor, nextIn, openLessons, passed, testUnits } from "../src/lib/access";
 import { compareVersions } from "../src/lib/native";
 import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
 import { BADGES, dayKey, exerciseXp, LEVELS, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
@@ -369,5 +370,106 @@ describe("pratinjau", () => {
     expect(seen.length).toBeGreaterThan(2);
     expect(new Set(seen).size).toBe(1);
     await act(async () => root.unmount());
+  });
+});
+
+describe("materi terkunci dan tes lompat", () => {
+  const cat = (id: string) => categories.find((c) => c.id === id)!;
+  const solve = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, { day: "2026-12-23", xp: 1, clean: true }]));
+  const first = (id: string) => lessonsIn(cat(id)).map((l) => l.exercises[0].id);
+
+  it("syarat kategori sah, dan semuanya bisa dicapai dari nol", () => {
+    for (const c of categories) expect(needsOf(c).length, c.id).toBe(c.needs?.length ?? 0);
+    expect(categories.some((c) => lessonById.has(c.id))).toBe(false);
+    const p = { ...initial, exercises: {} as typeof initial.exercises };
+    for (const c of categories) {
+      let step;
+      while ((step = nextIn(p, c)) && !cleared(p, c)) {
+        expect(lessonOpen(p, step), step.id).toBe(true);
+        p.exercises[step.exercises[0].id] = { day: "2026-12-23", xp: 1, clean: true };
+      }
+      expect(cleared(p, c), c.id).toBe(true);
+    }
+  });
+  it("pemula hanya melihat materi pertama, lalu terbuka satu per satu", () => {
+    expect(categories.filter((c) => categoryOpen(initial, c)).map((c) => c.id)).toEqual(["html", "php", "database", "rust", "cli", "git", "cloudflare", "ai-chatbot", "vibe-engineering"]);
+    const [a, b, c] = lessonsIn(cat("html"));
+    expect([...openLessons(initial, cat("html"))]).toEqual([a.id]);
+    const read = { ...initial, lessons: { [a.id]: "2026-12-23" } };
+    expect(lessonOpen(read, b)).toBe(false);
+    const done = { ...initial, exercises: solve([a.exercises[0].id]) };
+    expect([lessonOpen(done, b), lessonOpen(done, c)]).toEqual([true, false]);
+    expect(categoryOpen({ ...initial, exercises: solve(first("html")) }, cat("css"))).toBe(true);
+    expect(categoryOpen({ ...initial, exercises: solve(first("html").slice(1)) }, cat("css"))).toBe(false);
+  });
+  it("beranda menyarankan materi yang benar-benar terbuka", () => {
+    for (const track of tracks.filter((x) => x.ready)) {
+      const next = nextFor(initial, lessons, [track.id]);
+      expect(next && lessonOpen(initial, next), track.id).toBe(true);
+    }
+  });
+  it("setiap tes berisi 5 sampai 8 soal yang berbeda, dan tes ulang memakai soal lain", () => {
+    const used = new Set(categories.flatMap((c) => c.needs ?? []));
+    for (const c of categories.filter(hasTest)) {
+      const units = testUnits(initial, c);
+      expect(units.flatMap((u) => u.lessons).length, c.id).toBe(lessonsIn(c).length);
+      const one = buildTest(units, []);
+      const ids = one.questions.map((q) => q.exercise.id);
+      expect(ids.length, c.id).toBeGreaterThanOrEqual(5);
+      expect(ids.length, c.id).toBeLessThanOrEqual(8);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(buildTest(units, ids).questions.filter((q) => ids.includes(q.exercise.id)), c.id).toEqual([]);
+    }
+    expect([...used].filter((id) => !hasTest(cat(id)))).toEqual(["laravel", "ai-chatbot"]);
+  });
+  it("lulus membuka kategori berikutnya, gagal hanya menyisakan bagian yang lemah", () => {
+    const html = cat("html");
+    const test = buildTest(testUnits(initial, html), []);
+    const good = gradeTest(test, test.questions.map((_, i) => i !== 0));
+    expect([good.passed, good.weak.length, good.skip.length]).toEqual([true, 1, lessonsIn(html).length]);
+    const bad = gradeTest(test, test.questions.map((_, i) => i !== 0 && i !== 4));
+    expect(bad.passed).toBe(false);
+    expect(bad.weak.map((u) => u.name)).toEqual([test.units[0].name, test.units[4].name]);
+    const p = { ...initial, skipped: Object.fromEntries(bad.skip.map((id) => [id, "2026-12-23"])) };
+    expect(categoryOpen(p, cat("css"))).toBe(false);
+    const again = buildTest(testUnits(p, html), test.questions.map((q) => q.exercise.id));
+    expect(again.units.map((u) => u.name)).toEqual(bad.weak.map((u) => u.name));
+    expect(again.questions.length).toBe(3);
+    const weak = lessonsIn(html).filter((l) => !passed(p, l));
+    expect(categoryOpen({ ...p, exercises: solve(weak.map((l) => l.exercises[0].id)) }, cat("css"))).toBe(true);
+    expect(gradeTest(test, test.questions.map(() => false)).skip).toEqual([]);
+  });
+  it("tes bab hanya untuk bab yang sedang dijalani", () => {
+    const html = cat("html");
+    const chapters = chaptersOf(html);
+    expect(chapters.map(([, list]) => hasChapterTest(initial, html, list))).toEqual(chapters.map((_, i) => i === 0));
+    const units = testUnits(initial, html, chapters[0][0]);
+    const { skip } = gradeTest(buildTest(units, []), Array(9).fill(true) as boolean[]);
+    expect(skip).toEqual(chapters[0][1].map((l) => l.id));
+    const p = { ...initial, skipped: Object.fromEntries(skip.map((id) => [id, "2026-12-23"])) };
+    expect(nextIn(p, html)?.id).toBe(chapters[1][1][0].id);
+  });
+  it("tes memberi XP kecil satu kali, dan yang pernah terbuka tidak terkunci lagi", () => {
+    useStore.setState(initial);
+    const ids = lessonsIn(cat("html")).map((l) => l.id);
+    expect(useStore.getState().finishTest(ids, ["x"])).toBe(ids.length * 2);
+    expect(useStore.getState().finishTest(ids, ["x"])).toBe(0);
+    const s = useStore.getState();
+    expect([s.asked, s.opened.includes("css"), s.opened.includes("tailwind")]).toEqual([["x"], true, false]);
+    expect(categoryOpen({ ...s, skipped: {} }, cat("css"))).toBe(true);
+    expect(parseBackup(serialize(s))?.skipped).toEqual(s.skipped);
+    useStore.setState(initial);
+  });
+  it("pengguna lama tetap bisa membuka semua yang pernah dibacanya", async () => {
+    const css = lessonsIn(cat("css"));
+    const { skipped: _s, opened: _o, asked: _a, ...old } = { ...initial, lessons: { [css[9].id]: "2026-12-20" }, bookmarks: [lessonsIn(cat("react"))[30].id] };
+    localStorage.setItem("withcodingpro", JSON.stringify({ state: old, version: 2 }));
+    await useStore.persist.rehydrate();
+    const now = useStore.getState();
+    expect(css.filter((l) => lessonOpen(now, l)).length).toBe(11);
+    expect(lessonOpen(now, lessonById.get(old.bookmarks[0])!)).toBe(true);
+    const file = JSON.stringify({ app: "WithCodingPro", schema: 2, data: old });
+    expect(parseBackup(file)?.opened).toEqual(now.opened);
+    useStore.setState(initial);
   });
 });

@@ -88,6 +88,8 @@ export interface Category {
   about: string;
   /** Gambar 8:3 di folder `public`. */
   banner?: string;
+  /** Id kategori yang harus dikuasai dulu. Kosong berarti terbuka dari awal. */
+  needs?: string[];
   /** Untuk materi yang tidak menyebut kategorinya sendiri. */
   has?: (lesson: Lesson) => boolean;
 }

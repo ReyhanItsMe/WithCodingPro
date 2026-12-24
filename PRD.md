@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.16` (Materi Frontend dan enam kategori baru) |
+| **Versi Dokumen** | `1.0.17` (Materi terkunci dan tes lompat) |
 | **Tanggal** | 23 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -190,6 +190,8 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 - Filter multi-kriteria: **Bidang**, **Bahasa Pemrograman**, **Tingkat Kesulitan** (*Pemula / Menengah / Mahir*), **Tipe Konten** (*Pengenalan / Teori / Latihan / Troubleshooting / Proyek*), **Status** (*Belum Mulai / Sedang Dipelajari / Selesai / Di-bookmark*), **Estimasi Waktu** (< 10 mnt, 10–30 mnt, > 30 mnt), dan **Kecocokan Perangkat** (*Ramah HP / Lebih Nyaman di Desktop*).
 - Urutan (*Sort*): Rekomendasi Jalur, Urutan Kurikulum, Terbaru, Paling Singkat, atau Paling Banyak Latihan.
 - **Kategori**: halaman Materi menampilkan kategori (24 kategori, dari HTML sampai Vibe Engineering). Setiap kategori punya halaman sendiri berisi banner, progres, dan daftar materinya.
+- **Materi terkunci**: di dalam kategori, satu latihan benar membuka materi berikutnya. Syarat antarkategori ditulis di `content/id-ID/categories.ts` (`NEEDS`) dan hanya dipakai untuk kategori yang benar-benar butuh dasar. HTML, PHP, Database, Rust, CLI, Git, Cloudflare, AI Chatbot, dan Vibe Engineering terbuka dari awal. Judul, ringkasan, dan daftar isi materi terkunci tetap bisa dilihat. Materi yang pernah terbuka tidak dikunci lagi.
+- **Tes lompat**: 5 sampai 8 soal acak dari latihan yang ada, lulus dengan 75% benar, dua kali cek per soal, tanpa petunjuk. Kalau gagal, bagian yang benar tetap dianggap dikuasai, dan tes ulang hanya menanyakan sisanya dengan soal lain. Setiap bab juga punya tes sendiri. Materi yang dilewati ditandai "Lulus tes" dan bernilai 2 XP. Aturannya ada di `src/lib/access.ts`.
 - **Bab**: materi satu kategori bisa dibagi dalam bab (`chapter`). HTML berisi 26 materi dalam 7 bab, dari pengenalan sampai HTML5, semantik, dan kamus tag. Tiap contoh menampilkan hasilnya, penjelasan per tag dan atribut, serta sumber bacaan. CSS berisi 43 materi dalam 9 bab, dari selector sampai variabel, media query, animasi, dan CSS modern. Contoh responsif bisa dilihat dalam beberapa lebar layar, dan contoh animasi bisa diputar ulang.
 - **Materi JavaScript**: JavaScript dasar berisi 33 materi dan 68 latihan dalam 10 bab. JavaScript Lanjutan berisi 54 materi dan 78 latihan dalam 14 bab, dari DOM, closure, prototype, dan asinkron sampai performa, keamanan, dan proyek. Materinya ditulis dalam Markdown sederhana (`content/id-ID/js` dan `content/id-ID/jslanjut`), dan keluaran setiap contoh dicocokkan dengan hasil sebenarnya oleh tes.
 - **Materi Bootstrap**: 38 materi dan 58 latihan dalam 10 bab, memakai Bootstrap 5.3.9 yang ikut di dalam aplikasi. Contohnya bisa dibuka di Sandbox tanpa internet.

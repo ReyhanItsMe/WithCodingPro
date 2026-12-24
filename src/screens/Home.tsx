@@ -6,6 +6,7 @@ import { locale, t } from "../lib/i18n";
 import { BADGES, dayKey, visibleStreak } from "../lib/progress";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
+import { known, nextFor } from "../lib/access";
 import { Banner, CategoryCard } from "./Category";
 
 const greeting = (hour: number) => t(`home.${hour >= 4 && hour < 11 ? "morning" : hour >= 11 && hour < 15 ? "noon" : hour >= 15 && hour < 18 ? "evening" : "night"}`);
@@ -35,13 +36,13 @@ export function HomeScreen() {
   const s = useStore();
   const today = dayKey();
   const minutes = s.minutes[today] ?? 0;
-  const next = lessons.find((l) => s.tracks.includes(l.track) && !s.lessons[l.id]);
+  const next = nextFor(s, lessons, s.tracks);
   const category = next && categoryOf(next);
   const inside = category ? lessonsIn(category) : [];
-  const left = inside.filter((l) => !s.lessons[l.id]).length;
+  const left = inside.filter((l) => !known(s, l.id)).length;
   const story = Object.keys(s.lessons).length === 0 ? "begin" : left < inside.length ? "more" : "new";
   const skipped = lessons.filter((l) => s.lessons[l.id]).flatMap((l) => l.exercises).filter((x) => !s.exercises[x.id]);
-  const ready = projectIdeas.filter((idea) => idea.prerequisites.every((id) => Boolean(s.lessons[id]))).length;
+  const ready = projectIdeas.filter((idea) => idea.prerequisites.every((id) => known(s, id))).length;
   const badges = BADGES.filter((b) => Boolean(s.badges[b.id])).length;
   const greet = greeting(new Date().getHours());
   const links = [
