@@ -1,7 +1,8 @@
-import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbulb, Lock, Pencil, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbulb, Lock, Pencil, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { NotFound } from "../App";
 import { lessonById, lessons, tracks } from "../../content";
+import { CollapsingSearch } from "../components/CollapsingSearch";
 import { PinButton, Pinned } from "../components/Pinned";
 import { Console, Demo, LiveFrame, Near } from "../components/Preview";
 import { CodeBlock, ModeTag, Page, Rich, TopBar } from "../components/ui";
@@ -30,18 +31,7 @@ export function TracksScreen() {
 
   return (
     <Page title={t("tracks.title")}>
-      <div className="relative">
-        <Search size={18} className="pointer-events-none absolute top-3.5 left-3.5 text-muted" />
-        <input
-          type="search"
-          aria-label={t("tracks.search")}
-          placeholder={t("tracks.search")}
-          className="field px-11!"
-          value={query}
-          onChange={(e) => setFilter({ query: e.target.value })}
-        />
-        {query && <button className="icon-btn absolute top-0.5 right-0.5" aria-label={t("tracks.search_clear")} onClick={() => { playSfx("click"); setFilter({ query: "" }); }}><X size={18} /></button>}
-      </div>
+      <CollapsingSearch value={query} onChange={(text) => setFilter({ query: text })} />
 
       <div className="scroll-x -mx-5 mt-4 px-5 md:mx-0 md:px-0">
         <button

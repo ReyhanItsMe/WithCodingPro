@@ -5,6 +5,7 @@ import { Choice, CodeText } from "../components/ui";
 import { t } from "../lib/i18n";
 import { askNotification, deviceInfo, type DeviceInfo } from "../lib/native";
 import { go } from "../lib/router";
+import { dayKey } from "../lib/progress";
 import { useStore } from "../lib/store";
 import type { DeviceMode } from "../lib/types";
 
@@ -79,7 +80,7 @@ export function Onboarding() {
   }, []);
 
   const finish = () => {
-    store.set({ onboarded: true, name: store.name.trim() });
+    store.set({ onboarded: true, joined: store.joined || dayKey(), name: store.name.trim() });
     go("home", true);
   };
   const toggle = (id: string) => store.set({ tracks: store.tracks.includes(id) ? store.tracks.filter((x) => x !== id) : [...store.tracks, id] });

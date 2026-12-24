@@ -15,16 +15,8 @@ const RARITY_COLOR: Record<Rarity, string> = {
 };
 const RARITIES: Rarity[] = ["bronze", "silver", "gold", "legend"];
 
-const BADGE_ACTION: Record<string, string> = {
-  first_lesson: "tracks",
-  first_exercise: "tracks",
-  offline: "tracks",
-  all_modes: "tracks",
-  no_help: "tracks",
-  builder: "projects",
-  streak_7: "home",
-  finisher: "tracks",
-};
+/** Layar yang membantu mengejar lencana ini. */
+const actionOf = (id: string): string => (id === "builder" ? "projects" : id.startsWith("cat_") ? `category/${id.slice(4)}` : /^(time|focus|goal)_/.test(id) ? "stats" : id.startsWith("level_") ? "levels" : id.startsWith("streak_") ? "streak" : "tracks");
 
 export function AchievementsScreen({ selectedId = "" }: { selectedId?: string }) {
   const s = useStore();
@@ -217,7 +209,7 @@ export function AchievementsScreen({ selectedId = "" }: { selectedId?: string })
                   onClick={() => {
                     playSfx("nav");
                     dialog.current?.close();
-                    go(BADGE_ACTION[active.id] ?? "tracks");
+                    go(actionOf(active.id));
                   }}
                 >
                   {t("ach.start_now")}

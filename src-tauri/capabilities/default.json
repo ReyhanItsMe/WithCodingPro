@@ -3519,6 +3519,135 @@
         },
         {
           "url": "https://sre.google/sre-book/managing-incidents/"
+        },
+        {
+          "url": "https://www.php.net/manual/en/configuration.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/class.dateperiod.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/errorfunc.configuration.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.error-log.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.extract.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/book.image.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.hash-hmac.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.operators.type.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/class.jsonserializable.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.ob-start.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.random-bytes.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/language.oop5.basic.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/book.reflection.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/session.security.ini.php"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/303"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/405"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:target"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/insertAdjacentHTML"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/implicit-commit.html"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://docs.phpunit.de/en/13.0/assertions.html"
+        },
+        {
+          "url": "https://docs.phpunit.de/en/13.0/installation.html"
+        },
+        {
+          "url": "https://getcomposer.org/doc/00-intro.md"
+        },
+        {
+          "url": "https://getcomposer.org/doc/03-cli.md"
+        },
+        {
+          "url": "https://phpstan.org/blog/generics-in-php-using-phpdocs"
+        },
+        {
+          "url": "https://github.com/PHPMailer/PHPMailer"
+        },
+        {
+          "url": "https://xdebug.org/docs/step_debug"
+        },
+        {
+          "url": "https://docs.midtrans.com/reference/receiving-notifications"
+        },
+        {
+          "url": "https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html"
+        },
+        {
+          "url": "https://httpd.apache.org/docs/2.4/howto/htaccess.html"
+        },
+        {
+          "url": "https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html"
+        },
+        {
+          "url": "https://eff-certbot.readthedocs.io/en/stable/using.html"
+        },
+        {
+          "url": "https://github.com/shivammathur/setup-php"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers"
         }
       ]
     }

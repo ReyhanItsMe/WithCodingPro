@@ -1,4 +1,4 @@
-import { Award, Bookmark, ChevronRight, Crown, Flame, Globe, Lock, Music, Pencil, Wrench } from "lucide-react";
+import { Award, Bookmark, ChartColumn, ChevronRight, Crown, Flame, Globe, Lock, Music, Pencil, Wrench } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { exerciseById, tracks } from "../../content";
 import { Select, Sheet } from "../components/Select";
@@ -10,14 +10,23 @@ import { checkUpdate, type Update } from "../lib/update";
 import { APP_VERSION, canSchedule, deviceInfo, saveText, setReminder, type DeviceInfo } from "../lib/native";
 import { pickFolder, setBacksound, setEnabled, setVolume, useMusic } from "../lib/music";
 import { titleOf } from "../lib/playlist";
-import { BADGES, dayKey, levelOf, visibleStreak, type Rarity } from "../lib/progress";
+import { BADGES, dayKey, levelOf, visibleStreak, type BadgeDef, type Rarity } from "../lib/progress";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
-import { parseBackup, PROFILE_FIELDS, serialize, useStore } from "../lib/store";
+import { duration } from "../lib/stats";
+import { computeBadgeFacts, parseBackup, PROFILE_FIELDS, serialize, useStore, type Data } from "../lib/store";
 import type { Mode } from "../lib/types";
 
 const RARITY: Record<Rarity, string> = { bronze: "#D6A16B", silver: "#C9C9D2", gold: "#FCD34D", legend: "#C4A7F7" };
 const MODES: Mode[] = ["fill_blank", "replace_code", "delete_code", "fix_bug", "scratch"];
+
+/** Dua lencana terbaru dan empat yang paling dekat terbuka. Sisanya ada di halaman Lencana. */
+function nearBadges(s: Data): BadgeDef[] {
+  const facts = computeBadgeFacts(s, s.streak.longest);
+  const ratio = (b: BadgeDef) => { const { value, target } = b.progress(facts); return value / target; };
+  const got = BADGES.filter((b) => s.badges[b.id]).sort((a, b) => s.badges[b.id].localeCompare(s.badges[a.id])).slice(0, 2);
+  return [...got, ...BADGES.filter((b) => !s.badges[b.id]).sort((a, b) => ratio(b) - ratio(a)).slice(0, 4)];
+}
 
 export function ProfileScreen() {
   const s = useStore();
@@ -53,7 +62,7 @@ export function ProfileScreen() {
         <span className="tabular mt-2 block text-[13px] text-muted">{level.next === null ? t("profile.max") : t("profile.next", { n: level.next - s.xp })}</span>
       </a>
       <ul className="mt-3">
-        {([["streak", Flame, t("streak.title"), t("home.streak", { n: visibleStreak(s.streak, dayKey()) }), "text-warn"], ["saved", Bookmark, t("saved.title"), s.bookmarks.length ? t("saved.count", { n: s.bookmarks.length }) : t("saved.none"), "text-info"]] as const).map(([path, Icon, title, body, tone]) => (
+        {([["stats", ChartColumn, t("stats.title"), t("stats.today_short", { time: duration(s.minutes[dayKey()] ?? 0) }), "text-ok"], ["streak", Flame, t("streak.title"), t("home.streak", { n: visibleStreak(s.streak, dayKey()) }), "text-warn"], ["saved", Bookmark, t("saved.title"), s.bookmarks.length ? t("saved.count", { n: s.bookmarks.length }) : t("saved.none"), "text-info"]] as const).map(([path, Icon, title, body, tone]) => (
           <li key={path} className="border-b border-raised last:border-0">
             <a href={`#/${path}`} onClick={() => playSfx("nav")} className="flex min-h-14 items-center gap-3.5 py-2"><Icon size={20} className={`flex-none ${tone}`} /><span className="flex-1 font-semibold">{title}</span><span className="tabular text-[13px] text-muted">{body}</span><ChevronRight size={17} className="flex-none text-muted" /></a>
           </li>
@@ -73,7 +82,7 @@ export function ProfileScreen() {
         </button>
       </div>
       <ul className="anim-stagger">
-        {BADGES.map((b) => {
+        {nearBadges(s).map((b) => {
           const got = s.badges[b.id];
           return (
             <li key={b.id} className="border-b border-raised last:border-0">

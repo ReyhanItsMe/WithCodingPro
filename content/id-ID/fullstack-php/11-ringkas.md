@@ -1,5 +1,6 @@
-# Mulai dari sini
-## fp-dasar | Aplikasi lengkap dengan PHP | HTML, CSS, JavaScript, PHP, dan MySQL dalam satu proyek. | 35 | php-server,pdo-prepare,mdn-fetch,mdn-status,my-tutorial,owasp-xss,owasp-csrf
+# Proyek dan rangkuman
+## fp-dasar | Rangkuman: papan tugas | HTML, CSS, JavaScript, PHP, dan MySQL dalam satu proyek kecil. | 35 | php-server,pdo-prepare,mdn-fetch,mdn-status,my-tutorial,owasp-xss,owasp-csrf
+Proyek kecil ini berdiri sendiri, terpisah dari Warung. Pakai untuk mengulang seluruh alurnya dalam satu duduk.
 **Fullstack** berarti mengerjakan bagian yang dilihat pengguna sekaligus bagian yang berjalan di server. Di sini kamu membuat **papan tugas**: pengguna menambah tugas, menandainya selesai, dan datanya tersimpan di MySQL.
 ### Siapa mengerjakan apa
 : HTML dan CSS :: Susunan dan rupa halaman.

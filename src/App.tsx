@@ -1,9 +1,11 @@
 import { Award, BookOpen, Home, Play, Settings, User } from "lucide-react";
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Loading } from "./components/ui";
 import { UpdatePrompt } from "./components/UpdateSheet";
 import { t } from "./lib/i18n";
+import { motionOn } from "./lib/motion";
 import { go, useRoute } from "./lib/router";
+import { keepScroll, keptScroll, visit } from "./lib/scroll";
 import { playSfx } from "./lib/sfx";
 import { useStore } from "./lib/store";
 import { CategoryScreen } from "./screens/Category";
@@ -23,6 +25,7 @@ const ProjectsScreen = lazy(() => import("./screens/Projects").then((m) => ({ de
 const MusicScreen = lazy(() => import("./screens/Music").then((m) => ({ default: m.MusicScreen })));
 const StreakScreen = lazy(() => import("./screens/Streak").then((m) => ({ default: m.StreakScreen })));
 const LevelsScreen = lazy(() => import("./screens/Levels").then((m) => ({ default: m.LevelsScreen })));
+const StatsScreen = lazy(() => import("./screens/Stats").then((m) => ({ default: m.StatsScreen })));
 const SavedScreen = lazy(() => import("./screens/Saved").then((m) => ({ default: m.SavedScreen })));
 const ProfileEditScreen = lazy(() => import("./screens/ProfileEdit").then((m) => ({ default: m.ProfileEditScreen })));
 
@@ -62,13 +65,13 @@ function BadgeToast() {
     <div aria-live="polite" className="fixed inset-x-4 top-16 z-20 mx-auto max-w-sm pointer-events-none">
       {fresh.length > 0 && (
         <button
-          onClick={() => { setFresh([]); playSfx("nav"); go(`achievements/${fresh[0]}`); }}
+          onClick={() => { setFresh([]); playSfx("nav"); go(fresh.length > 2 ? "achievements" : `achievements/${fresh[0]}`); }}
           className={`${leaving ? "anim-toast-out" : "anim-toast"} pointer-events-auto flex w-full items-center gap-3 rounded-xl border border-warn bg-surface p-4 text-left`}
         >
           <Award className="anim-pop flex-none text-warn" />
           <div className="min-w-0 flex-1">
             <p className="text-[13px] text-muted">{t("badge_new")}</p>
-            <p className="truncate font-semibold">{fresh.map((id) => t(`badge.${id}.name`)).join(", ")}</p>
+            <p className="truncate font-semibold">{fresh.length > 2 ? t("badge_many", { n: fresh.length }) : fresh.map((id) => t(`badge.${id}.name`)).join(", ")}</p>
           </div>
         </button>
       )}
@@ -78,13 +81,14 @@ function BadgeToast() {
 
 function useStudyTimer(active: boolean) {
   const addMinute = useStore((s) => s.addMinute);
+  // Detik yang belum genap semenit ikut dibawa saat berpindah layar.
+  const seconds = useRef(0);
   useEffect(() => {
     if (!active) return;
-    let seconds = 0;
     const timer = setInterval(() => {
       if (document.visibilityState !== "visible") return;
-      seconds += 10;
-      if (seconds % 60 === 0) addMinute();
+      seconds.current += 10;
+      if (seconds.current % 60 === 0) addMinute();
     }, 10_000);
     return () => clearInterval(timer);
   }, [active, addMinute]);
@@ -101,7 +105,11 @@ export function App() {
   }, [animations]);
 
   useStudyTimer(onboarded && ["lesson", "practice", "test", "project", "sandbox"].includes(screen));
-  useEffect(() => { main.current?.scrollTo(0, 0); }, [screen, id]);
+  // Tab utama membuka lagi di posisi terakhir. Layar lain selalu mulai dari atas.
+  const route = `${screen}/${id}`;
+  const tab = NAV.some(([name]) => name === screen) && !id;
+  visit(route);
+  useLayoutEffect(() => { if (main.current) main.current.scrollTop = tab ? keptScroll(route).top : 0; }, [route, tab]);
 
   if (!onboarded) return <Onboarding />;
   const view = () => {
@@ -122,16 +130,17 @@ export function App() {
       case "achievements": return <AchievementsScreen selectedId={id} />;
       case "streak": return <StreakScreen />;
       case "levels": return <LevelsScreen />;
+      case "stats": return <StatsScreen />;
       case "saved": return <SavedScreen />;
       case "settings": return <SettingsScreen />;
       default: return <NotFound />;
     }
   };
   // Layar belajar & halaman sub memakai ruang penuh di HP.
-  const focus = ["category", "streak", "levels", "saved", "lesson", "practice", "test", "project", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
+  const focus = ["category", "streak", "stats", "levels", "saved", "lesson", "practice", "test", "project", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
   return (
     <div className="flex h-full flex-col md:flex-row">
-      <main ref={main} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden md:order-2">
+      <main ref={main} onScroll={(e) => { if (tab && e.target === e.currentTarget) keepScroll(route, e.currentTarget); }} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden md:order-2">
         <Boundary key={`${screen}/${id}`}><Suspense fallback={<Loading />}>{view()}</Suspense></Boundary>
       </main>
       <nav className={`${focus ? "hidden md:flex" : "flex"} flex-none border-t border-raised bg-surface md:w-56 md:flex-col md:gap-1 md:border-t-0 md:border-r md:p-3`}>
@@ -140,11 +149,11 @@ export function App() {
           const on =
             screen === name ||
             (name === "tracks" && ["category", "lesson", "practice", "test", "filter", "saved"].includes(screen)) ||
-            (name === "profile" && ["achievements", "levels"].includes(screen)) ||
+            (name === "profile" && ["achievements", "levels", "stats"].includes(screen)) ||
             (name === "settings" && screen === "music") ||
             (name === "home" && ["projects", "project", "tools", "streak"].includes(screen));
           return (
-            <a key={name} href={`#/${name}`} aria-current={on ? "page" : undefined} onClick={() => playSfx("nav")}
+            <a key={name} href={`#/${name}`} aria-current={on ? "page" : undefined} onClick={() => { playSfx("nav"); if (screen === name && !id) main.current?.scrollTo({ top: 0, behavior: motionOn() ? "smooth" : "auto" }); }}
               className={`nav-item flex min-h-15 flex-1 flex-col items-center justify-center gap-1 text-[12px] font-medium md:min-h-11 md:flex-none md:flex-row md:justify-start md:gap-3 md:rounded-lg md:px-3 md:text-[14px] ${on ? "text-ink md:bg-raised" : "text-muted"}`}>
               <Icon key={String(on)} size={21} strokeWidth={on ? 2.4 : 1.8} className={on ? "anim-pop" : ""} />{t(`nav.${name}`)}
             </a>

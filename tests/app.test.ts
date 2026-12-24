@@ -1,9 +1,9 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import vm from "node:vm";
 import { webcrypto } from "node:crypto";
 // @ts-expect-error jsdom tidak membawa tipe.
 import { JSDOM } from "jsdom";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { outputKey } from "../content/id-ID/js/kit";
 import { categories, lessonById, lessons, projectIdeas, projects, tools, tracks } from "../content";
 import { INTRO } from "../content/id-ID/categories";
@@ -26,6 +26,7 @@ import { notesOf, parseNotes, pickUpdate, postpone, postponed, takeWhatsNew } fr
 import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
 import { BADGES, dayKey, exerciseXp, LEVELS, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
 import { buildProgram, evaluate, runNode, type runJs } from "../src/lib/runner";
+import { bestOf, duration, firstDay, lastWeek, monthsBetween, oldestShift, seriesOf } from "../src/lib/stats";
 import { computeBadgeFacts, initial, parseBackup, serialize, useStore } from "../src/lib/store";
 
 /** Pustaka seperti kit Node.js besar, jadi cukup dibaca sekali. */
@@ -211,13 +212,16 @@ describe("progres", () => {
     expect(exerciseXp(25, 0, false)).toBe(25);
     expect(exerciseXp(25, 2, false)).toBe(15);
     expect(exerciseXp(25, 0, true)).toBe(5);
-    expect(levelOf(99).index).toBe(0);
-    expect(levelOf(100).index).toBe(1);
+    expect(levelOf(499).index).toBe(0);
+    expect(levelOf(500).index).toBe(1);
     expect(levelOf(99_999).next).toBeNull();
-    expect(LEVELS.slice(0, 5)).toEqual([0, 100, 250, 450, 700]);
+    expect(LEVELS.slice(0, 5)).toEqual([0, 500, 1020, 1560, 2120]);
+    expect(LEVELS).toHaveLength(50);
     expect(LEVELS.filter((_, i) => t(`levels.${i}`) === `levels.${i}`)).toEqual([]);
     const facts = computeBadgeFacts(initial, 0);
     for (const b of BADGES) expect(b.progress(facts).target).toBeGreaterThan(0);
+    expect(new Set(BADGES.map((b) => b.id)).size).toBe(BADGES.length);
+    expect(BADGES.flatMap((b) => [`badge.${b.id}.name`, `badge.${b.id}.how`]).filter((k) => t(k) === k)).toEqual([]);
   });
 });
 
@@ -228,7 +232,7 @@ describe("kategori", () => {
     expect(categories.filter((c) => lessonsIn(c).length === 0).map((c) => c.id)).toEqual([]);
   });
   it("punya banner yang ringan", () => {
-    for (const c of categories) if (c.banner) expect(readFileSync(`public/${c.banner}`).length).toBeLessThan(80_000);
+    for (const c of categories) if (c.banner) expect(statSync(`public/${c.banner}`).size).toBeLessThan(80_000);
   });
   it("menyaring materi menurut status dan kata", () => {
     const base = { query: "", level: "all", status: "all", duration: "all", sort: "default" } as const;
@@ -279,6 +283,9 @@ describe("gelar", () => {
 });
 
 describe("bonus XP lencana", () => {
+  // Lencana jam belajar ikut menambah XP, jadi jamnya dikunci di siang hari.
+  beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 11, 23, 13) }); });
+  afterAll(() => { vi.useRealTimers(); });
   it("masuk ke total XP satu kali saja", () => {
     useStore.setState(initial);
     useStore.getState().finishLesson(lessons[0].id);
@@ -299,6 +306,38 @@ describe("bonus XP lencana", () => {
     await useStore.persist.rehydrate();
     expect(useStore.getState().xp).toBe(30);
     useStore.setState(initial);
+  });
+});
+
+describe("statistik", () => {
+  const now = new Date(2026, 11, 23, 13);
+  const minutes = { "2026-12-19": 90, "2026-12-21": 30, "2026-12-23": 15, "2026-11-02": 5 };
+  it("menandai hari dengan waktu terbanyak", () => {
+    const week = lastWeek(minutes, now);
+    expect(week.map((x) => x.minutes)).toEqual([0, 0, 90, 0, 30, 0, 15]);
+    expect(bestOf(week)).toBe(2);
+    expect(bestOf(lastWeek({}, now))).toBe(-1);
+  });
+  it("menjumlahkan minggu, bulan, dan tahun", () => {
+    expect(seriesOf(minutes, "week", 0, now)).toMatchObject({ total: 45, best: 0, now: 2 });
+    expect(seriesOf(minutes, "week", -1, now)).toMatchObject({ total: 90, best: 5, now: -1 });
+    expect(seriesOf(minutes, "month", 0, now)).toMatchObject({ total: 135, best: 18, now: 22 });
+    expect(seriesOf(minutes, "month", -1, now).slots).toHaveLength(30);
+    expect(seriesOf(minutes, "year", 0, now)).toMatchObject({ total: 140, best: 11, now: 11 });
+  });
+  it("tidak mundur melewati hari pertama", () => {
+    expect(dayKey(firstDay({ ...initial, joined: "2026-12-05" }, now))).toBe("2026-12-05");
+    expect(dayKey(firstDay({ ...initial, joined: "2026-12-05", minutes }, now))).toBe("2026-11-02");
+    expect(dayKey(firstDay({ ...initial, joined: "" }, now))).toBe("2026-12-23");
+    const first = new Date(2026, 11, 5);
+    expect(monthsBetween(first, now)).toBe(0);
+    expect(monthsBetween(first, new Date(2027, 0, 1))).toBe(1);
+    expect(oldestShift("month", first, now)).toBe(-0);
+    expect(oldestShift("week", first, now)).toBe(-3);
+    expect(oldestShift("year", first, new Date(2027, 0, 1))).toBe(-1);
+  });
+  it("menulis lama waktu dengan jam dan menit", () => {
+    expect([duration(45), duration(60), duration(90)]).toEqual(["45 menit", "1 jam", "1 jam 30 menit"]);
   });
 });
 

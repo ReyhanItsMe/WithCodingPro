@@ -1,8 +1,11 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { exerciseById } from "../../content";
+import { categories, exerciseById } from "../../content";
+import { INTRO } from "../../content/id-ID/categories";
 import { openedBefore, openedCategories } from "./access";
-import { BADGES, badgeXp, dayKey, exerciseXp, LESSON_XP, PROJECT_XP, SKIP_XP, touchStreak, type Streak } from "./progress";
+import { BADGES, badgeXp, dayKey, exerciseXp, LESSON_XP, levelOf, PROJECT_XP, SKIP_XP, touchStreak, type Streak } from "./progress";
+import { activeDays } from "./honor";
+import { doneCategories } from "./stats";
 import type { DeviceMode } from "./types";
 
 export interface Done {
@@ -25,6 +28,8 @@ export const PROFILE_FIELDS = ["bio", "dream", "birthday", "city", "job", "schoo
 
 export interface Data {
   onboarded: boolean;
+  /** Hari pertama memakai aplikasi. Kosong di data lama. */
+  joined: string;
   name: string;
   profile: Profile;
   device: DeviceMode;
@@ -76,7 +81,7 @@ interface Actions {
 }
 
 export const initial: Data = {
-  onboarded: false, name: "",
+  onboarded: false, joined: "", name: "",
   profile: { bio: "", dream: "", birthday: "", city: "", job: "", school: "", hobby: "", contact: "" },
   device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false,
   animations: true, sfx: true, sfxVolume: 50, language: "id-ID", reminder: false, autoUpdate: true,
@@ -84,8 +89,11 @@ export const initial: Data = {
   lessons: {}, exercises: {}, projects: {}, bookmarks: [], pinned: [], skipped: {}, opened: [], asked: [], badges: {}, minutes: {}, offlineLesson: false,
 };
 
-export function computeBadgeFacts(next: Pick<Data, "lessons" | "exercises" | "projects" | "offlineLesson">, longest: number) {
+export function computeBadgeFacts(next: Pick<Data, "lessons" | "exercises" | "projects" | "offlineLesson" | "minutes" | "days" | "goal" | "skipped" | "xp">, longest: number, now = new Date()) {
   const done = Object.entries(next.exercises);
+  const minutes = Object.values(next.minutes);
+  const days = activeDays(next);
+  const sunday = (key: string) => { const [y, m, d] = key.split("-").map(Number); return dayKey(new Date(y, m - 1, d + 1)); };
   return {
     lessons: Object.keys(next.lessons).length,
     exercises: done.length,
@@ -96,7 +104,34 @@ export function computeBadgeFacts(next: Pick<Data, "lessons" | "exercises" | "pr
     noHelp: done.filter(([, d]) => d.clean).length,
     allExercises: [...exerciseById.keys()].every((id) => next.exercises[id]),
     totalExercises: exerciseById.size,
+    minutes: minutes.reduce((a, b) => a + b, 0),
+    bestDay: Math.max(0, ...minutes),
+    activeDays: days.size,
+    goalDays: minutes.filter((n) => n >= next.goal).length,
+    weekends: [...days].filter((d) => new Date(`${d}T00:00:00`).getDay() === 6 && days.has(sunday(d))).length,
+    skipped: Object.keys(next.skipped).length,
+    categories: doneCategories(next.lessons).filter((id) => id !== INTRO),
+    totalCategories: categories.length - 1,
+    level: levelOf(next.xp).index + 1,
+    hour: now.getHours(),
   };
+}
+
+/** Memberi lencana yang syaratnya sudah terpenuhi. Bonus XP-nya bisa menaikkan level, jadi diperiksa sampai tidak ada yang baru. */
+function award(next: Data, longest: number): Pick<Data, "xp" | "badges"> {
+  const badges = { ...next.badges };
+  let xp = next.xp;
+  for (let more = true; more;) {
+    more = false;
+    const facts = computeBadgeFacts({ ...next, xp }, longest);
+    for (const badge of BADGES) {
+      if (badges[badge.id] || !badge.earned(facts)) continue;
+      badges[badge.id] = dayKey();
+      xp += badge.xp;
+      more = true;
+    }
+  }
+  return { xp, badges };
 }
 
 /** Menggabungkan progres baru dengan streak hari ini dan lencana yang baru terbuka. */
@@ -104,14 +139,7 @@ function advance(state: Data, patch: Partial<Data>): Partial<Data> {
   const next = { ...state, ...patch };
   const today = dayKey();
   const streak = touchStreak(next.streak, today);
-  const facts = computeBadgeFacts(next, streak.longest);
-  const badges = { ...next.badges };
-  let xp = next.xp;
-  for (const badge of BADGES) {
-    if (badges[badge.id] || !badge.earned(facts)) continue;
-    badges[badge.id] = today;
-    xp += badge.xp;
-  }
+  const { xp, badges } = award(next, streak.longest);
   const days = next.days.includes(today) ? next.days : [...next.days, today];
   const opened = [...new Set([...next.opened, ...openedCategories(next)])];
   return { ...patch, xp, streak, badges, days, opened };
@@ -123,7 +151,7 @@ export const addMissedBadgeXp = <T extends Pick<Data, "xp" | "badges">>(data: T)
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 /** Versi data tersimpan dan file cadangan. */
 const SCHEMA = 3;
-const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days", "skipped", "opened", "asked", "pinned", "autoUpdate"]);
+const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days", "skipped", "opened", "asked", "pinned", "autoUpdate", "joined"]);
 
 /** Memeriksa isi backup sebelum menimpa progres. */
 export function parseBackup(raw: string): Data | null {
@@ -208,7 +236,10 @@ export const useStore = create<Data & Actions>()(
       toggleBookmark: (id) =>
         set((s) => ({ bookmarks: s.bookmarks.includes(id) ? s.bookmarks.filter((b) => b !== id) : [...s.bookmarks, id] })),
       togglePin: (id) => set((s) => ({ pinned: s.pinned.includes(id) ? s.pinned.filter((x) => x !== id) : [id, ...s.pinned] })),
-      addMinute: () => set((s) => ({ minutes: { ...s.minutes, [dayKey()]: (s.minutes[dayKey()] ?? 0) + 1 } })),
+      addMinute: () => set((s) => {
+        const minutes = { ...s.minutes, [dayKey()]: (s.minutes[dayKey()] ?? 0) + 1 };
+        return { minutes, ...award({ ...s, minutes }, s.streak.longest) };
+      }),
       restore: (raw) => {
         const data = parseBackup(raw);
         if (data) set(data);

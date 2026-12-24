@@ -4,8 +4,9 @@ import { PinButton } from "../components/Pinned";
 import { NotFound } from "../App";
 import { Bar, TopBar } from "../components/ui";
 import { lessonsIn } from "../lib/filters";
-import { t } from "../lib/i18n";
+import { listOf, t } from "../lib/i18n";
 import { playSfx } from "../lib/sfx";
+import { useKeptScroll } from "../lib/scroll";
 import { useStore } from "../lib/store";
 import type { Category } from "../lib/types";
 import { categoryOpen, chaptersOf, cleared, hasChapterTest, hasTest, known, missingNeeds, nextIn, openLessons } from "../lib/access";
@@ -36,7 +37,7 @@ export function CategoryCard({ category, className = "" }: { category: Category;
           <span className="min-w-0 font-semibold leading-snug break-words">{category.name}</span>
           <span className="tabular inline-flex flex-none items-center gap-1.5 text-[13px] text-muted">{!open && <Lock size={13} />}{status}</span>
         </p>
-        {open ? <Bar value={finished} max={list.length} label={category.name} /> : <p className="text-[13px] text-muted">{t("gate.needs", { names: missingNeeds(s, category).map((n) => n.name).join(t("gate.and")) })}</p>}
+        {open ? <Bar value={finished} max={list.length} label={category.name} /> : <p className="text-[13px] text-muted">{t("gate.needs", { names: listOf(missingNeeds(s, category).map((n) => n.name)) })}</p>}
       </div>
     </a>
   );
@@ -46,6 +47,7 @@ export function CategoryScreen({ id }: { id: string }) {
   const category = categories.find((x) => x.id === id);
   const s = useStore();
   const { lessons: done, exercises } = s;
+  const scroller = useKeptScroll(`category/${id}`);
   if (!category) return <NotFound />;
   const list = lessonsIn(category);
   const finished = list.filter((l) => known(s, l.id)).length;
@@ -56,7 +58,7 @@ export function CategoryScreen({ id }: { id: string }) {
   return (
     <div className="flex h-full min-w-0 flex-col">
       <TopBar title={category.name} back="tracks" replace><PinButton id={category.id} /></TopBar>
-      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
         <div className="anim-page mx-auto w-full max-w-3xl pb-12 md:px-8 md:pt-6">
           <Banner category={category} className="md:rounded-xl" />
           <div className="px-5 pt-5 md:px-0">

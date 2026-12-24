@@ -2,6 +2,21 @@
 
 Setiap versi punya bagian `## versi (tanggal)`. Isinya tampil di popup pembaruan di aplikasi dan di GitHub Releases, jadi tulis untuk pengguna. `scripts/check-version.mjs` menolak versi tanpa catatan.
 
+## Berikutnya
+
+### Materi baru
+- **Fullstack PHP** kini lengkap: 46 pelajaran dan 62 latihan tanpa Laravel. Kamu membuat Warung, aplikasi pemesanan makanan, dari kerangka sendiri sampai tayang di server.
+
+### Fitur baru
+- Halaman **Statistik**: waktu belajar per minggu, bulan, dan tahun dengan diagram batang, ditambah kemajuan materi dan kategori.
+- Level bertambah menjadi 50 dan butuh lebih banyak XP. XP kamu tetap, tetapi angka levelnya bisa turun.
+- Lencana bertambah menjadi 70.
+- Kolom pencarian di Materi mengecil menjadi ikon saat digulir, dan streak di Beranda tetap terlihat di kanan atas.
+
+### Perbaikan
+- Kembali dari kategori tidak lagi melompat ke atas halaman Materi.
+- Kalender streak hanya bisa dibuka dari bulan pertamamu memakai aplikasi sampai bulan ini.
+
 ## 0.2.0-beta (2026-12-24)
 
 ### Materi baru

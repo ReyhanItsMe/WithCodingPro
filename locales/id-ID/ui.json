@@ -108,7 +108,10 @@
     "filter_btn": "Filter",
     "filter_count": "Filter ({n})",
     "search_clear": "Hapus pencarian",
-    "all": "Semua"
+    "all": "Semua",
+    "search_open": "Buka pencarian",
+    "search_close": "Tutup pencarian",
+    "search_active": "Buka pencarian yang sedang aktif"
   },
   "filter": {
     "title": "Filter Materi",
@@ -326,24 +329,54 @@
   "levels": {
     "0": "Pemula",
     "1": "Penjelajah Kode",
-    "2": "Perakit Proyek",
-    "3": "Pemecah Bug",
-    "4": "Arsitek",
-    "5": "Perancang Antarmuka",
-    "6": "Penyusun Logika",
-    "7": "Peracik Fungsi",
-    "8": "Penakluk Array",
-    "9": "Pengolah Data",
-    "10": "Penjaga Kualitas",
-    "11": "Ahli Debug",
-    "12": "Perancang Sistem",
-    "13": "Pembangun Aplikasi",
-    "14": "Insinyur Web",
-    "15": "Pemimpin Proyek",
-    "16": "Mentor Kode",
-    "17": "Master Kode",
-    "18": "Grandmaster",
-    "19": "Legenda Kode"
+    "2": "Pengetik Rajin",
+    "3": "Perakit Halaman",
+    "4": "Pemecah Bug",
+    "5": "Pembaca Dokumentasi",
+    "6": "Penata Gaya",
+    "7": "Penyusun Logika",
+    "8": "Peracik Fungsi",
+    "9": "Penakluk Array",
+    "10": "Perancang Antarmuka",
+    "11": "Pengolah Data",
+    "12": "Penjinak Event",
+    "13": "Pengurus Server",
+    "14": "Penjaga Kualitas",
+    "15": "Penulis Query",
+    "16": "Ahli Debug",
+    "17": "Perajut Komponen",
+    "18": "Pembuat API",
+    "19": "Perakit Proyek",
+    "20": "Penguji Teliti",
+    "21": "Penjaga Rahasia",
+    "22": "Pengatur Sesi",
+    "23": "Perapi Kode",
+    "24": "Pembangun Aplikasi",
+    "25": "Pengurai Masalah",
+    "26": "Peramu Basis Data",
+    "27": "Pengendali Versi",
+    "28": "Perilis Aplikasi",
+    "29": "Insinyur Web",
+    "30": "Pemburu Celah",
+    "31": "Pemercepat Halaman",
+    "32": "Penata Antrean",
+    "33": "Perancang Sistem",
+    "34": "Penjaga Produksi",
+    "35": "Arsitek",
+    "36": "Arsitek Data",
+    "37": "Insinyur Senior",
+    "38": "Peninjau Kode",
+    "39": "Pemimpin Proyek",
+    "40": "Mentor Kode",
+    "41": "Pakar Fullstack",
+    "42": "Penjelajah Kernel",
+    "43": "Empu Algoritma",
+    "44": "Master Kode",
+    "45": "Master Sistem",
+    "46": "Grandmaster",
+    "47": "Sang Visioner",
+    "48": "Mitos Kode",
+    "49": "Legenda Kode"
   },
   "rarity": {
     "bronze": "Perunggu",
@@ -383,6 +416,254 @@
     "finisher": {
       "name": "Tuntas",
       "how": "Selesaikan semua latihan"
+    },
+    "dawn": {
+      "name": "Bangun Sebelum Matahari",
+      "how": "Belajar antara pukul 04.00 dan 06.00"
+    },
+    "night": {
+      "name": "Burung Hantu",
+      "how": "Belajar antara pukul 22.00 dan 02.00"
+    },
+    "jumper": {
+      "name": "Pelompat",
+      "how": "Lewati satu materi lewat tes"
+    },
+    "lessons_10": {
+      "name": "Mulai Terbiasa",
+      "how": "Selesaikan 10 materi"
+    },
+    "lessons_25": {
+      "name": "Kutu Buku",
+      "how": "Selesaikan 25 materi"
+    },
+    "lessons_50": {
+      "name": "Rak Pertama",
+      "how": "Selesaikan 50 materi"
+    },
+    "lessons_100": {
+      "name": "Seratus Halaman",
+      "how": "Selesaikan 100 materi"
+    },
+    "lessons_200": {
+      "name": "Perpustakaan Kecil",
+      "how": "Selesaikan 200 materi"
+    },
+    "lessons_400": {
+      "name": "Pembaca Ulung",
+      "how": "Selesaikan 400 materi"
+    },
+    "lessons_600": {
+      "name": "Ensiklopedia Berjalan",
+      "how": "Selesaikan 600 materi"
+    },
+    "exercises_10": {
+      "name": "Pemanasan",
+      "how": "Selesaikan 10 latihan"
+    },
+    "exercises_50": {
+      "name": "Jari Lincah",
+      "how": "Selesaikan 50 latihan"
+    },
+    "exercises_100": {
+      "name": "Seratus Percobaan",
+      "how": "Selesaikan 100 latihan"
+    },
+    "exercises_250": {
+      "name": "Tangan Baja",
+      "how": "Selesaikan 250 latihan"
+    },
+    "exercises_500": {
+      "name": "Mesin Latihan",
+      "how": "Selesaikan 500 latihan"
+    },
+    "exercises_1000": {
+      "name": "Seribu Soal",
+      "how": "Selesaikan 1000 latihan"
+    },
+    "clean_50": {
+      "name": "Tanpa Contekan",
+      "how": "50 latihan tanpa petunjuk"
+    },
+    "clean_100": {
+      "name": "Kepala Dingin",
+      "how": "100 latihan tanpa petunjuk"
+    },
+    "clean_300": {
+      "name": "Kemandirian Penuh",
+      "how": "300 latihan tanpa petunjuk"
+    },
+    "streak_3": {
+      "name": "Api Kecil",
+      "how": "Belajar 3 hari beruntun"
+    },
+    "streak_14": {
+      "name": "Dua Minggu Penuh",
+      "how": "Belajar 14 hari beruntun"
+    },
+    "streak_30": {
+      "name": "Sebulan Tanpa Jeda",
+      "how": "Belajar 30 hari beruntun"
+    },
+    "streak_60": {
+      "name": "Dua Bulan Membara",
+      "how": "Belajar 60 hari beruntun"
+    },
+    "streak_100": {
+      "name": "Seratus Hari",
+      "how": "Belajar 100 hari beruntun"
+    },
+    "streak_365": {
+      "name": "Setahun Penuh",
+      "how": "Belajar 365 hari beruntun"
+    },
+    "days_10": {
+      "name": "Wajah Lama",
+      "how": "Belajar di 10 hari berbeda"
+    },
+    "days_30": {
+      "name": "Langganan Tetap",
+      "how": "Belajar di 30 hari berbeda"
+    },
+    "days_100": {
+      "name": "Penghuni Tetap",
+      "how": "Belajar di 100 hari berbeda"
+    },
+    "time_1": {
+      "name": "Satu Jam Pertama",
+      "how": "Total belajar 1 jam"
+    },
+    "time_10": {
+      "name": "Sepuluh Jam",
+      "how": "Total belajar 10 jam"
+    },
+    "time_50": {
+      "name": "Setengah Seratus",
+      "how": "Total belajar 50 jam"
+    },
+    "time_100": {
+      "name": "Seratus Jam Terbang",
+      "how": "Total belajar 100 jam"
+    },
+    "focus_30": {
+      "name": "Setengah Jam Fokus",
+      "how": "Belajar 30 menit dalam satu hari"
+    },
+    "focus_60": {
+      "name": "Satu Jam Fokus",
+      "how": "Belajar 60 menit dalam satu hari"
+    },
+    "focus_120": {
+      "name": "Tenggelam dalam Kode",
+      "how": "Belajar 120 menit dalam satu hari"
+    },
+    "goal_7": {
+      "name": "Tepat Sasaran",
+      "how": "Capai target harian di 7 hari"
+    },
+    "goal_30": {
+      "name": "Selalu Sampai Target",
+      "how": "Capai target harian di 30 hari"
+    },
+    "weekend_4": {
+      "name": "Pejuang Akhir Pekan",
+      "how": "Belajar Sabtu dan Minggu di 4 akhir pekan"
+    },
+    "category_1": {
+      "name": "Satu Tuntas",
+      "how": "Baca semua materi di 1 kategori"
+    },
+    "category_3": {
+      "name": "Tiga Serangkai",
+      "how": "Baca semua materi di 3 kategori"
+    },
+    "category_5": {
+      "name": "Lima Penjuru",
+      "how": "Baca semua materi di 5 kategori"
+    },
+    "category_10": {
+      "name": "Sepuluh Bidang",
+      "how": "Baca semua materi di 10 kategori"
+    },
+    "cat_html": {
+      "name": "Ahli Kerangka",
+      "how": "Baca semua materi HTML"
+    },
+    "cat_css": {
+      "name": "Ahli Gaya",
+      "how": "Baca semua materi CSS"
+    },
+    "cat_bootstrap": {
+      "name": "Perakit Kilat",
+      "how": "Baca semua materi Bootstrap"
+    },
+    "cat_tailwind": {
+      "name": "Angin Buritan",
+      "how": "Baca semua materi Tailwind CSS"
+    },
+    "cat_javascript": {
+      "name": "Penghidup Halaman",
+      "how": "Baca semua materi JavaScript"
+    },
+    "cat_javascript-lanjutan": {
+      "name": "Penyelam JavaScript",
+      "how": "Baca semua materi JavaScript Lanjutan"
+    },
+    "cat_react": {
+      "name": "Perakit Komponen",
+      "how": "Baca semua materi React"
+    },
+    "cat_frontend": {
+      "name": "Wajah Aplikasi",
+      "how": "Baca semua materi Frontend"
+    },
+    "cat_nodejs": {
+      "name": "Penguasa Event Loop",
+      "how": "Baca semua materi Node.js"
+    },
+    "cat_php": {
+      "name": "Gajah Biru",
+      "how": "Baca semua materi PHP"
+    },
+    "cat_database": {
+      "name": "Penjaga Tabel",
+      "how": "Baca semua materi Database"
+    },
+    "cat_database-php": {
+      "name": "Jembatan Data",
+      "how": "Baca semua materi Database dengan PHP"
+    },
+    "cat_backend": {
+      "name": "Tulang Punggung",
+      "how": "Baca semua materi Backend"
+    },
+    "cat_fullstack-php": {
+      "name": "Pengembang Fullstack",
+      "how": "Baca semua materi Fullstack PHP"
+    },
+    "level_10": {
+      "name": "Dua Digit",
+      "how": "Capai level 10"
+    },
+    "level_20": {
+      "name": "Setengah Jalan Emas",
+      "how": "Capai level 20"
+    },
+    "level_30": {
+      "name": "Tiga Puluh Tingkat",
+      "how": "Capai level 30"
+    },
+    "level_40": {
+      "name": "Di Atas Awan",
+      "how": "Capai level 40"
+    },
+    "level_50": {
+      "name": "Puncak",
+      "how": "Capai level 50"
+    },
+    "all_categories": {
+      "name": "Menguasai Semuanya",
+      "how": "Baca semua materi di setiap kategori"
     }
   },
   "badge_new": "Lencana baru",
@@ -722,7 +1003,6 @@
   },
   "gate": {
     "title": "Kuasai {names} dulu",
-    "and": " dan ",
     "body": "{name} dibangun di atasnya. Belajar dari awal, atau buktikan lewat tes singkat.",
     "start": "Mulai dari {name}",
     "resume": "Lanjutkan {name}",
@@ -788,5 +1068,31 @@
     "ok": "Mengerti",
     "keep": "Pasang di atas versi lama. Progresmu tidak hilang.",
     "no_notes": "Rincian perubahannya ada di halaman unduhan."
+  },
+  "badge_many": "{n} lencana sekaligus",
+  "stats": {
+    "title": "Statistik",
+    "today": "Belajar hari ini",
+    "today_short": "{time} hari ini",
+    "this_month": "Bulan ini",
+    "average": "Rata-rata per hari belajar",
+    "all_time": "Sejak awal",
+    "time": "Waktu belajar",
+    "week": "Minggu",
+    "month": "Bulan",
+    "year": "Tahun",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "best": "Paling lama",
+    "empty": "Belum ada waktu belajar di sini.",
+    "sum": "Jumlahnya {time}.",
+    "progress": "Kemajuan",
+    "read": "Materi dibaca",
+    "categories": "Kategori selesai",
+    "exercises": "Latihan dikerjakan",
+    "note": "Waktu dihitung saat materi, latihan, tes, proyek, atau halaman Coba terbuka di layar.",
+    "min": "{m} menit",
+    "hour": "{h} jam",
+    "hour_min": "{h} jam {m} menit"
   }
 }

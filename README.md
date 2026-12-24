@@ -52,18 +52,19 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
   - Kategori Tailwind CSS: 70 materi dan 74 latihan untuk versi 4.3, dari kelas pertama sampai tema sendiri, komponen, dan dasbor. Kelas apa pun yang kamu ketik langsung berlaku, tanpa internet.
   - Kategori Node.js: 84 materi dan 100 latihan untuk Node.js 26, dari `package.json` sampai Express, SQLite, keamanan, pengujian, dan rilis. Server dan Express berjalan langsung di aplikasi, tanpa internet.
   - Kategori Backend: 74 materi dan 77 latihan, dari permintaan pertama sampai merancang API, PostgreSQL, hak akses, keamanan, antrean, webhook, pengujian, dan menjalankan server di produksi.
+  - Kategori Fullstack PHP: 46 materi dan 62 latihan tanpa Laravel. Satu aplikasi pemesanan makanan dibangun dari kerangka sendiri sampai pembayaran, pengujian, dan tayang di server.
   - Kategori Frontend: 34 materi dan 69 latihan yang menyatukan HTML, CSS, dan JavaScript tanpa framework, dari dialog dan tabel sampai empat proyek lengkap.
   - Kategori Apa Itu Coding?: dua bacaan singkat tanpa soal. Semua materi lain terbuka setelah ini selesai.
-  - 15 kategori lain (Express.js, Next.js, Java, C++, CLI, Git, Cloudflare, AI Chatbot, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
+  - 14 kategori lain (Express.js, Next.js, Java, C++, CLI, Git, Cloudflare, AI Chatbot, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
   - Pilihan bidang: **Frontend**, **Backend**, **Fullstack**, **Web Development**, **Mobile / App**, **AI & Data**, dan track tambahan (*Systems & CLI, DevOps & Git, Game Dev Dasar, Cybersecurity Dasar*).
   - Halaman khusus per kategori dengan banner sendiri, 29 kategori.
   - Filter berdasarkan bahasa, level, status, durasi, tipe konten, dan kecocokan perangkat.
 - **Profil & Achievement (Gamifikasi)**
   - Profil lokal tanpa wajib login/akun cloud.
   - Materi terbuka bertahap: satu latihan benar membuka materi berikutnya. Kategori yang butuh dasar (misalnya CSS butuh HTML) terkunci sampai dasarnya dikuasai, atau sampai lulus tes lompat berisi 5 sampai 8 soal. Kalau gagal, cukup pelajari bagian yang lemah.
-  - Halaman streak dengan maskot, kalender, dan gelar; halaman 20 level; halaman materi tersimpan.
+  - Halaman streak dengan maskot, kalender, dan gelar; halaman 50 level; halaman statistik dengan diagram waktu belajar; halaman materi tersimpan.
   - Materi dan kategori bisa disematkan ke bagian atas Beranda dan halaman Materi.
-  - **XP & Level**, **Daily Streak** (+ *Streak Freeze* offline), dan **Badges** dengan 4 tingkat kelangkaan (*Perunggu, Perak, Emas, Legendaris*).
+  - **XP & Level**, **Daily Streak** (+ *Streak Freeze* offline), dan 70 **Badges** dengan 4 tingkat kelangkaan (*Perunggu, Perak, Emas, Legendaris*).
 - **Musik Latar Sendiri**
   - Pilih folder lagu di perangkat; lagu dibaca langsung tanpa disalin. Ada halaman Musik dengan acak, ulangi, urutan yang bisa diseret, geser ke kiri untuk mengeluarkan lagu, dan volume terpisah dari efek suara.
 - **Mudah Ditambah Bahasa (i18n Berbasis Variabel)**

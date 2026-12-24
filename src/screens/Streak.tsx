@@ -7,10 +7,12 @@ import { activeDays, HONORS, honorState } from "../lib/honor";
 import { locale, t } from "../lib/i18n";
 import { dayKey, visibleStreak } from "../lib/progress";
 import { playSfx } from "../lib/sfx";
+import { firstDay, monthsBetween } from "../lib/stats";
 import { useStore } from "../lib/store";
 
-function Calendar({ days }: { days: Set<string> }) {
+function Calendar({ days, first }: { days: Set<string>; first: Date }) {
   const now = new Date();
+  const oldest = -monthsBetween(first, now);
   const [shift, setShift] = useState(0);
   const month = new Date(now.getFullYear(), now.getMonth() + shift, 1);
   const total = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
@@ -20,7 +22,7 @@ function Calendar({ days }: { days: Set<string> }) {
     <section>
       <div className="flex items-center gap-1">
         <h2 className="min-w-0 flex-1 text-[18px] font-semibold">{month.toLocaleDateString(locale, { month: "long", year: "numeric" })}</h2>
-        <button className="icon-btn" aria-label={t("streak.prev_month")} onClick={() => move(-1)}><ChevronLeft size={20} /></button>
+        <button className="icon-btn disabled:opacity-30" aria-label={t("streak.prev_month")} disabled={shift <= oldest} onClick={() => move(-1)}><ChevronLeft size={20} /></button>
         <button className="icon-btn disabled:opacity-30" aria-label={t("streak.next_month")} disabled={shift === 0} onClick={() => move(1)}><ChevronRight size={20} /></button>
       </div>
       <div key={shift} className="anim-rise mt-2 grid grid-cols-7 gap-y-1.5 text-center">
@@ -81,7 +83,7 @@ export function StreakScreen() {
           </dl>
           <p className="mt-2 text-[13px] text-muted">{t("streak.freeze_hint")}</p>
 
-          <div className="mt-8"><Calendar days={days} /></div>
+          <div className="mt-8"><Calendar days={days} first={firstDay(s)} /></div>
 
           <section className="mt-9">
             <h2 className="text-[18px] font-semibold">{t("honor.title")}</h2>

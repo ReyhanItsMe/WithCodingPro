@@ -36,8 +36,8 @@ export function visibleStreak(streak: Streak, today: string): number {
   return dayNumber(today) - dayNumber(streak.lastDay) - 1 <= streak.freezes ? streak.current : 0;
 }
 
-/** Jarak antarlevel bertambah 50 XP setiap naik. Tambah jumlahnya bersama nama di `levels.*` saat materi bertambah. */
-export const LEVELS = Array.from({ length: 20 }, (_, n) => 25 * n * n + 75 * n);
+/** Naik ke level 2 butuh 500 XP, lalu jaraknya bertambah 20 XP setiap naik. Level 50 kira-kira setara menuntaskan hampir semua materi. Namanya ada di `levels.*`. */
+export const LEVELS = Array.from({ length: 50 }, (_, n) => 10 * n * n + 490 * n);
 export function levelOf(xp: number): { index: number; floor: number; next: number | null } {
   const index = LEVELS.findLastIndex((min) => xp >= min);
   return { index, floor: LEVELS[index], next: LEVELS[index + 1] ?? null };
@@ -65,6 +65,21 @@ export interface BadgeFacts {
   noHelp: number;
   allExercises: boolean;
   totalExercises: number;
+  /** Jumlah menit belajar, dan menit di hari terbaik. */
+  minutes: number;
+  bestDay: number;
+  activeDays: number;
+  /** Hari yang mencapai target menit. */
+  goalDays: number;
+  /** Sabtu dan Minggu yang sama-sama dipakai belajar. */
+  weekends: number;
+  skipped: number;
+  /** Id kategori yang semua materinya sudah dibaca, tanpa perkenalan. */
+  categories: string[];
+  totalCategories: number;
+  level: number;
+  /** Jam sekarang, untuk lencana waktu belajar. */
+  hour: number;
 }
 export interface BadgeDef {
   id: string;
@@ -73,15 +88,41 @@ export interface BadgeDef {
   earned: (f: BadgeFacts) => boolean;
   progress: (f: BadgeFacts) => { value: number; target: number };
 }
+const badge = (id: string, rarity: Rarity, count: (f: BadgeFacts) => number, target: number | ((f: BadgeFacts) => number)): BadgeDef => {
+  const goal = (f: BadgeFacts) => Math.max(1, typeof target === "number" ? target : target(f));
+  return { id, rarity, xp: BADGE_XP[rarity], earned: (f) => count(f) >= goal(f), progress: (f) => ({ value: Math.min(goal(f), count(f)), target: goal(f) }) };
+};
+/** Lencana bertingkat: `lessons_10`, `lessons_25`, dan seterusnya. */
+const steps = (name: string, count: (f: BadgeFacts) => number, list: [number, Rarity][]): BadgeDef[] => list.map(([n, rarity]) => badge(`${name}_${n}`, rarity, count, n));
+/** Kategori yang punya lencana sendiri. */
+export const CATEGORY_BADGES: [string, Rarity][] = [
+  ["html", "silver"], ["css", "silver"], ["bootstrap", "silver"], ["tailwind", "gold"], ["javascript", "silver"], ["javascript-lanjutan", "gold"], ["react", "gold"], ["frontend", "gold"],
+  ["nodejs", "gold"], ["php", "silver"], ["database", "silver"], ["database-php", "silver"], ["backend", "gold"], ["fullstack-php", "legend"],
+];
 export const BADGES: BadgeDef[] = [
-  { id: "first_lesson", rarity: "bronze", xp: BADGE_XP.bronze, earned: (f) => f.lessons >= 1, progress: (f) => ({ value: Math.min(1, f.lessons), target: 1 }) },
-  { id: "first_exercise", rarity: "bronze", xp: BADGE_XP.bronze, earned: (f) => f.exercises >= 1, progress: (f) => ({ value: Math.min(1, f.exercises), target: 1 }) },
-  { id: "offline", rarity: "bronze", xp: BADGE_XP.bronze, earned: (f) => f.offline, progress: (f) => ({ value: f.offline ? 1 : 0, target: 1 }) },
-  { id: "all_modes", rarity: "silver", xp: BADGE_XP.silver, earned: (f) => f.modes >= 5, progress: (f) => ({ value: Math.min(5, f.modes), target: 5 }) },
-  { id: "no_help", rarity: "silver", xp: BADGE_XP.silver, earned: (f) => f.noHelp >= 10, progress: (f) => ({ value: Math.min(10, f.noHelp), target: 10 }) },
-  { id: "builder", rarity: "gold", xp: BADGE_XP.gold, earned: (f) => f.projects >= 1, progress: (f) => ({ value: Math.min(1, f.projects), target: 1 }) },
-  { id: "streak_7", rarity: "gold", xp: BADGE_XP.gold, earned: (f) => f.longest >= 7, progress: (f) => ({ value: Math.min(7, f.longest), target: 7 }) },
-  { id: "finisher", rarity: "legend", xp: BADGE_XP.legend, earned: (f) => f.allExercises, progress: (f) => ({ value: Math.min(f.totalExercises, f.exercises), target: Math.max(1, f.totalExercises) }) },
+  badge("first_lesson", "bronze", (f) => f.lessons, 1),
+  badge("first_exercise", "bronze", (f) => f.exercises, 1),
+  badge("offline", "bronze", (f) => Number(f.offline), 1),
+  badge("dawn", "bronze", (f) => Number(f.hour >= 4 && f.hour < 6), 1),
+  badge("night", "bronze", (f) => Number(f.hour >= 22 || f.hour < 2), 1),
+  badge("jumper", "bronze", (f) => f.skipped, 1),
+  badge("all_modes", "silver", (f) => f.modes, 5),
+  badge("builder", "gold", (f) => f.projects, 1),
+  ...steps("lessons", (f) => f.lessons, [[10, "bronze"], [25, "bronze"], [50, "silver"], [100, "silver"], [200, "gold"], [400, "gold"], [600, "legend"]]),
+  ...steps("exercises", (f) => f.exercises, [[10, "bronze"], [50, "bronze"], [100, "silver"], [250, "silver"], [500, "gold"], [1000, "legend"]]),
+  badge("no_help", "silver", (f) => f.noHelp, 10),
+  ...steps("clean", (f) => f.noHelp, [[50, "silver"], [100, "gold"], [300, "legend"]]),
+  ...steps("streak", (f) => f.longest, [[3, "bronze"], [7, "gold"], [14, "gold"], [30, "gold"], [60, "legend"], [100, "legend"], [365, "legend"]]),
+  ...steps("days", (f) => f.activeDays, [[10, "bronze"], [30, "silver"], [100, "gold"]]),
+  ...steps("time", (f) => Math.floor(f.minutes / 60), [[1, "bronze"], [10, "silver"], [50, "gold"], [100, "legend"]]),
+  ...steps("focus", (f) => f.bestDay, [[30, "bronze"], [60, "silver"], [120, "gold"]]),
+  ...steps("goal", (f) => f.goalDays, [[7, "silver"], [30, "gold"]]),
+  ...steps("weekend", (f) => f.weekends, [[4, "silver"]]),
+  ...steps("category", (f) => f.categories.length, [[1, "silver"], [3, "gold"], [5, "gold"], [10, "legend"]]),
+  ...CATEGORY_BADGES.map(([id, rarity]) => badge(`cat_${id}`, rarity, (f) => Number(f.categories.includes(id)), 1)),
+  ...steps("level", (f) => f.level, [[10, "silver"], [20, "gold"], [30, "gold"], [40, "legend"], [50, "legend"]]),
+  badge("all_categories", "legend", (f) => f.categories.length, (f) => f.totalCategories),
+  badge("finisher", "legend", (f) => (f.allExercises ? f.totalExercises : Math.min(f.exercises, f.totalExercises - 1)), (f) => f.totalExercises),
 ];
 
 export const badgeXp = (badges: Record<string, string>): number =>

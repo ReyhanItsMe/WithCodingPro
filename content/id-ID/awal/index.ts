@@ -115,7 +115,7 @@ const SOURCES = {
 /** Nama file sama dengan id kategori. Setiap file berisi satu materi pembuka yang lengkap. */
 const FILES: Record<string, [Track["id"], Lang, Lib?]> = {
   "apa-itu-coding": ["web", "text"], express: ["backend", "javascript", "node"], nextjs: ["fullstack", "tsx"], java: ["backend", "java"], cpp: ["systems", "cpp"],
-  laravel: ["fullstack", "php"], "fullstack-php": ["fullstack", "php"], "fullstack-node": ["fullstack", "javascript"], "laravel-go": ["fullstack", "go"], rust: ["systems", "rust"],
+  laravel: ["fullstack", "php"], "fullstack-node": ["fullstack", "javascript"], "laravel-go": ["fullstack", "go"], rust: ["systems", "rust"],
   cli: ["systems", "bash"], git: ["devops", "bash"], cloudflare: ["devops", "javascript"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "vibe-engineering": ["ai", "javascript"],
 };
 const texts = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });

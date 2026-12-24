@@ -21,3 +21,6 @@ export function t(key: string, vars: Record<string, string | number> = {}): stri
   const text = lookup(locales[active], key) ?? lookup(fallback, key) ?? key;
   return text.replace(/\{(\w+)\}/g, (match, name) => String(vars[name] ?? match));
 }
+
+/** Menyusun nama menjadi "A, B, dan C". */
+export const listOf = (names: string[]): string => new Intl.ListFormat(locale).format(names);

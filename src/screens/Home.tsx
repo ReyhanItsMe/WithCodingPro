@@ -1,35 +1,28 @@
 import { Award, Bookmark, ChevronRight, Flame, Lightbulb, Music, PencilLine, Wrench } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { lessons, projectIdeas } from "../../content";
+import { BarChart } from "../components/BarChart";
 import { Pinned } from "../components/Pinned";
 import { Bar } from "../components/ui";
 import { categoryOf, lessonsIn } from "../lib/filters";
-import { locale, t } from "../lib/i18n";
+import { t } from "../lib/i18n";
 import { BADGES, dayKey, visibleStreak } from "../lib/progress";
+import { useKeptScroll } from "../lib/scroll";
 import { playSfx } from "../lib/sfx";
+import { lastWeek } from "../lib/stats";
 import { useStore } from "../lib/store";
 import { introDone, known, nextFor, orderedCategories } from "../lib/access";
 import { Banner, CategoryCard } from "./Category";
 
 const greeting = (hour: number) => t(`home.${hour >= 4 && hour < 11 ? "morning" : hour >= 11 && hour < 15 ? "noon" : hour >= 15 && hour < 18 ? "evening" : "night"}`);
 
-/** Menit belajar tujuh hari terakhir. */
-function Week({ minutes, goal }: { minutes: Record<string, number>; goal: number }) {
-  const now = new Date();
-  const days = Array.from({ length: 7 }, (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i));
+/** Streak di kepala Beranda. Salinannya meluncur dari atas saat yang asli sudah tergulir. */
+function StreakChip({ n, className = "" }: { n: number; className?: string }) {
   return (
-    <ol className="mt-4 grid grid-cols-7 gap-2">
-      {days.map((date, i) => {
-        const value = minutes[dayKey(date)] ?? 0;
-        return (
-          <li key={i} className="text-center" aria-label={`${date.toLocaleDateString(locale, { weekday: "long" })}: ${t("common.minutes", { n: value })}`}>
-            <span className="flex h-12 items-end overflow-hidden rounded-md bg-raised/60">
-              <span className={`week-fill block w-full rounded-md ${value >= goal ? "bg-ok" : "bg-ok/50"}`} style={{ height: `${value ? Math.max(12, Math.min(100, (value / goal) * 100)) : 0}%` }} />
-            </span>
-            <span aria-hidden className={`mt-1 block text-[12px] ${i === 6 ? "font-semibold text-ink" : "text-muted"}`}>{date.toLocaleDateString(locale, { weekday: "short" })}</span>
-          </li>
-        );
-      })}
-    </ol>
+    <a href="#/streak" onClick={() => playSfx("nav")} className={`chip tabular flex flex-none items-center gap-1.5 px-3.5! ${className}`}>
+      <Flame size={18} className="anim-float text-warn" />
+      {t("home.streak", { n })}
+    </a>
   );
 }
 
@@ -37,6 +30,16 @@ export function HomeScreen() {
   const s = useStore();
   const today = dayKey();
   const minutes = s.minutes[today] ?? 0;
+  const streak = visibleStreak(s.streak, today);
+  const chip = useRef<HTMLDivElement>(null);
+  const [away, setAway] = useState(false);
+  const row = useKeptScroll("home/categories");
+  useEffect(() => {
+    if (!chip.current) return;
+    const eye = new IntersectionObserver(([x]) => setAway(!x.isIntersecting), { root: chip.current.closest("main") });
+    eye.observe(chip.current);
+    return () => eye.disconnect();
+  }, []);
   const next = nextFor(s, lessons, s.tracks);
   const category = next && categoryOf(next);
   const inside = category ? lessonsIn(category) : [];
@@ -56,13 +59,14 @@ export function HomeScreen() {
   ] as const;
 
   return (
+    <>
+    <div className="pointer-events-none sticky top-3 z-10 mx-auto flex h-0 w-full max-w-3xl justify-end px-5 md:px-8">
+      <div className="streak-clone" data-on={away} inert={!away}><StreakChip n={streak} className="bg-surface" /></div>
+    </div>
     <div className="anim-stagger mx-auto w-full max-w-3xl min-w-0 px-5 pt-6 pb-10 md:px-8">
       <div className="mb-5 flex items-center justify-between gap-4">
         <h1 className="min-w-0 text-[24px] leading-tight font-bold break-words">{s.name ? t("home.hi", { greet, name: s.name }) : greet}</h1>
-        <a href="#/streak" onClick={() => playSfx("nav")} className="chip tabular flex flex-none items-center gap-1.5 px-3.5!">
-          <Flame size={18} className="anim-float text-warn" />
-          {t("home.streak", { n: visibleStreak(s.streak, today) })}
-        </a>
+        <div ref={chip} className="flex-none"><StreakChip n={streak} /></div>
       </div>
 
       {next && category ? (
@@ -97,14 +101,17 @@ export function HomeScreen() {
       )}
 
       <section className="mt-7">
-        <h2 className="text-[18px] font-semibold">{t("home.today")}</h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-[18px] font-semibold">{t("home.today")}</h2>
+          <a href="#/stats" onClick={() => playSfx("nav")} className="inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-info">{t("stats.title")}<ChevronRight size={16} /></a>
+        </div>
         <p className="tabular mt-0.5 text-soft">{t(minutes === 0 ? "home.goal_zero" : minutes < s.goal ? "home.goal_some" : "home.goal_done", { done: minutes, goal: s.goal, left: s.goal - minutes })}</p>
-        <Week minutes={s.minutes} goal={s.goal} />
+        <div className="mt-2"><BarChart slots={lastWeek(s.minutes)} now={6} height={72} /></div>
       </section>
 
       <section className="mt-9">
         <h2 className="mb-3 text-[18px] font-semibold">{t("category.title")}</h2>
-        <div className="scroll-x snap-x -mx-5 scroll-px-5 gap-3! px-5 md:-mx-8 md:scroll-px-8 md:px-8">
+        <div ref={row} className="scroll-x snap-x -mx-5 scroll-px-5 gap-3! px-5 md:-mx-8 md:scroll-px-8 md:px-8">
           {orderedCategories(s).map((x) => <CategoryCard key={x.id} category={x} className="w-[74%] max-w-72 flex-none snap-start" />)}
         </div>
       </section>
@@ -127,5 +134,6 @@ export function HomeScreen() {
         </ul>
       </section>
     </div>
+    </>
   );
 }

@@ -2,7 +2,7 @@ import { ArrowRight, Lock } from "lucide-react";
 import { TopBar } from "../components/ui";
 import { categoryOpen, chaptersOf, hasChapterTest, hasTest, introDone, missingNeeds, nextIn } from "../lib/access";
 import { categoryOf, lessonsIn } from "../lib/filters";
-import { t } from "../lib/i18n";
+import { listOf, t } from "../lib/i18n";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
 import type { Category, Lesson } from "../lib/types";
@@ -17,7 +17,7 @@ export function CategoryGate({ category }: { category: Category }) {
       <div className="flex items-start gap-3">
         <span className="grid size-10 flex-none place-items-center rounded-lg bg-warn/15 text-warn"><Lock size={19} /></span>
         <div className="min-w-0">
-          <h2 className="text-[18px] leading-snug font-semibold">{t(intro ? "gate.intro_title" : "gate.title", { names: missing.map((n) => n.name).join(t("gate.and")) })}</h2>
+          <h2 className="text-[18px] leading-snug font-semibold">{t(intro ? "gate.intro_title" : "gate.title", { names: listOf(missing.map((n) => n.name)) })}</h2>
           <p className="mt-1 text-[14.5px] text-soft">{t(intro ? "gate.intro_body" : "gate.body", { name: category.name })}</p>
         </div>
       </div>
