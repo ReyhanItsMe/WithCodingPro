@@ -1,6 +1,6 @@
 export type Lang = "javascript" | "html" | "css" | "json" | "jsx" | "tsx" | "php" | "go" | "rust" | "sql" | "bash" | "text";
 /** Pustaka yang dimuat di pratinjau materi. */
-export type Lib = "bootstrap" | "tailwind" | "react";
+export type Lib = "bootstrap" | "tailwind" | "react" | "react-tailwind";
 export type Mode = "fill_blank" | "replace_code" | "delete_code" | "fix_bug" | "scratch";
 export type DeviceMode = "mobile" | "desktop" | "both";
 
@@ -9,6 +9,8 @@ export type Check =
   | { kind: "expr"; expr: string; equals: unknown; label: string }
   | { kind: "dom"; selector: string; label: string; count?: number; text?: string; attr?: [string, string?] }
   | { kind: "css"; selector: string; prop: string; values: string[]; label: string }
+  /** Kelas `name` harus menghasilkan CSS yang memuat `pattern` jika disusun dengan CSS jawaban. */
+  | { kind: "tailwind"; name: string; pattern: string; label: string }
   | { kind: "source"; pattern: string; absent?: boolean; label: string };
 
 export interface Exercise {

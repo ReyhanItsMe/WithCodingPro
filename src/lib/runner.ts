@@ -270,7 +270,14 @@ export async function evaluate(
   if (lang === "sql") code = code.replace(/--.*$/gm, "");
   if (lang === "bash") code = code.replace(/^\s*#.*$/gm, "");
   const plain = lang === "css" ? code.replace(/\/\*[\s\S]*?\*\//g, " ") : lang === "javascript" ? code.replace(/^\s*\/\/.*$/gm, "") : code;
-  const broken = Boolean(js?.error || js?.timedOut);
+  // CSS jawaban disusun dengan kompiler Tailwind asli, lalu hasilnya yang diperiksa.
+  const made = new Map<string, string>();
+  let failed: string | undefined;
+  for (const c of checks) if (c.kind === "tailwind" && !failed) {
+    try { made.set(c.name, await (await import("./tailwind")).cssOf(code, c.name)); }
+    catch (error) { failed = error instanceof Error ? error.message : String(error); }
+  }
+  const broken = Boolean(js?.error || js?.timedOut || failed);
   let exprIndex = 0;
 
   const results = checks.map((check): CheckResult => {
@@ -294,6 +301,8 @@ export async function evaluate(
           .at(-1);
         return { label: check.label, ok: value !== undefined && check.values.includes(value), detail: value };
       }
+      case "tailwind":
+        return { label: check.label, ok: new RegExp(check.pattern).test(made.get(check.name) ?? "") };
       case "source":
         return { label: check.label, ok: new RegExp(check.pattern, lang === "css" || lang === "sql" ? "i" : "").test(plain) !== Boolean(check.absent) };
     }
@@ -302,6 +311,6 @@ export async function evaluate(
     passed: !broken && results.every((r) => r.ok),
     checks: results,
     logs: js?.logs ?? [],
-    error: js?.timedOut ? "timeout" : js?.error,
+    error: js?.timedOut ? "timeout" : js?.error ?? failed,
   };
 }

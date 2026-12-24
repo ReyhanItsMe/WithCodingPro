@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Lib } from "./types";
 
 export interface LibFiles { css: string; js: string }
+interface Page { html: string; css?: string; js?: string }
 
 /** Pustaka untuk pratinjau. Ikut di dalam aplikasi, supaya contoh tetap tampil tanpa internet. */
 const LOAD: Record<Lib, () => Promise<LibFiles>> = {
@@ -10,10 +11,12 @@ const LOAD: Record<Lib, () => Promise<LibFiles>> = {
     return { css: `${css.default}\nbody{padding:16px}`, js: js.default };
   },
   react: async () => ({ css: "body{padding:4px}", js: (await import("virtual:react-kit")).default }),
-  tailwind: async () => ({ css: `${(await import("../tailwind-lesson.css?inline")).default}\nbody{padding:16px}`, js: "" }),
+  tailwind: async () => ({ css: "", js: "" }),
+  "react-tailwind": async () => ({ css: "", js: (await import("virtual:react-kit")).default }),
 };
+export const usesTailwind = (lib?: Lib) => lib === "tailwind" || lib === "react-tailwind";
+export const usesReact = (lib?: Lib) => lib === "react" || lib === "react-tailwind";
 const cache = new Map<Lib, LibFiles>();
-const NONE: LibFiles = { css: "", js: "" };
 
 export async function loadLib(lib: Lib): Promise<LibFiles> {
   const files = cache.get(lib) ?? await LOAD[lib]();
@@ -21,14 +24,22 @@ export async function loadLib(lib: Lib): Promise<LibFiles> {
   return files;
 }
 
-/** Null selama berkasnya masih dimuat. */
-export function useLib(lib?: Lib): LibFiles | null {
-  const [, refresh] = useState(0);
+/** CSS dan JavaScript lengkap untuk satu halaman contoh. CSS Tailwind disusun dari kelas yang dipakai halaman itu. */
+export async function pageFiles(lib: Lib | undefined, page: Page): Promise<LibFiles> {
+  if (!lib) return { css: page.css ?? "", js: "" };
+  const files = await loadLib(lib);
+  if (usesTailwind(lib)) return { css: await (await import("./tailwind")).tailwindPage(page.html, page.css, page.js), js: files.js };
+  return { css: `${files.css}\n${page.css ?? ""}`, js: files.js };
+}
+
+/** Null selama berkasnya masih dimuat. `error` berisi pesan jika CSS Tailwind salah tulis. */
+export function usePage(lib: Lib | undefined, { html, css, js }: Page): (LibFiles & { error?: string }) | null {
+  const [files, setFiles] = useState<(LibFiles & { error?: string }) | null>(null);
   useEffect(() => {
-    if (!lib || cache.has(lib)) return;
+    if (!lib) return;
     let gone = false;
-    void loadLib(lib).then(() => { if (!gone) refresh((n) => n + 1); });
+    pageFiles(lib, { html, css, js }).then((x) => { if (!gone) setFiles(x); }, (e: unknown) => { if (!gone) setFiles({ css: "", js: "", error: e instanceof Error ? e.message : String(e) }); });
     return () => { gone = true; };
-  }, [lib]);
-  return lib ? cache.get(lib) ?? null : NONE;
+  }, [lib, html, css, js]);
+  return lib ? files : { css: css ?? "", js: "" };
 }

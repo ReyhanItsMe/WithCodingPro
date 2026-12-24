@@ -3,11 +3,11 @@ import { useState, type ReactNode } from "react";
 import { NotFound } from "../App";
 import { exerciseById, lessons, projects } from "../../content";
 import { CodeEditor } from "../components/CodeEditor";
-import { LiveFrame, Preview } from "../components/Preview";
+import { Broken, LiveFrame, Preview, UnknownClasses } from "../components/Preview";
 import { CodeBlock, ModeTag, Rich, Spinner, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
 import { takeDraft, usesPage } from "../lib/draft";
-import { useLib } from "../lib/libs";
+import { usePage, usesReact } from "../lib/libs";
 import { saveText } from "../lib/native";
 import { go } from "../lib/router";
 import { evaluate, isReact, runJs, type Evaluation, type RunResult } from "../lib/runner";
@@ -68,9 +68,10 @@ function Workspace({ tab, setTab, brief, editor, result, action }: { tab: Tab; s
 
 /** Bahasa lain tidak bisa dijalankan di dalam aplikasi, jadi hanya tulisannya yang diperiksa. */
 const RUNS: string[] = ["javascript", "html", "css", "json"];
-function PlainPreview({ html, lib }: { html: string; lib?: Lib }) {
-  const files = useLib(lib);
-  return files && <Preview doc={previewDoc(html, files.css)} />;
+function PlainPreview({ html, css, lib }: { html: string; css?: string; lib?: Lib }) {
+  const files = usePage(lib, { html, css });
+  if (!files) return null;
+  return files.error ? <Broken text={files.error} /> : <><Preview doc={previewDoc(html, files.css)} />{lib === "tailwind" && <UnknownClasses html={html} css={css} />}</>;
 }
 
 export function PracticeScreen({ id }: { id: string }) {
@@ -171,9 +172,9 @@ export function PracticeScreen({ id }: { id: string }) {
       {result.value.logs.length > 0 && <div className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.output")}</p><Output lines={result.value.logs} /></div>}
       {x.lang === "javascript" && x.html && !result.value.error && <LiveFrame key={attempt} js={result.code} html={x.html} guard />}
       {x.lang === "html" && (lesson.lib === "bootstrap" ? <LiveFrame key={attempt} js="" html={result.code} lib="bootstrap" /> : <PlainPreview html={result.code} lib={lesson.lib} />)}
-      {isReact(x.lang) && x.html && !result.value.error && <LiveFrame key={attempt} js={result.code} html={x.html} lib="react" guard />}
+      {isReact(x.lang) && x.html && !result.value.error && <LiveFrame key={attempt} js={result.code} html={x.html} lib={lesson.lib === "tailwind" ? "react-tailwind" : "react"} guard />}
       {(!RUNS.includes(x.lang) || (x.lang === "javascript" && x.checks.every((c) => c.kind === "source"))) && !(isReact(x.lang) && x.html) && <p className="text-[14px] text-muted">{t("practice.source_only")}</p>}
-      {x.lang === "css" && <Preview doc={previewDoc(x.html ?? "", result.code)} />}
+      {x.lang === "css" && <PlainPreview html={x.html ?? ""} css={result.code} lib={lesson.lib} />}
     </div>
   );
 
@@ -308,8 +309,8 @@ export function SandboxScreen() {
   return (
     <div className="flex h-full min-w-0 flex-col">
       <h1 className="sr-only">{t("sandbox.title")}</h1>
-      <Tabs value={lang} onPick={setLang} items={lib === "react" ? [["javascript", "JSX"], ["css", "CSS"]] : [["javascript", "JS"], ["html", "HTML"], ["css", "CSS"]]} />
-      <CodeEditor key={lang} initial={codes[lang]} lang={lib === "react" && lang === "javascript" ? "tsx" : lang} onChange={(value) => setCodes((c) => ({ ...c, [lang]: value }))} />
+      <Tabs value={lang} onPick={setLang} items={usesReact(lib) ? [["javascript", "JSX"], ["css", "CSS"]] : [["javascript", "JS"], ["html", "HTML"], ["css", "CSS"]]} />
+      <CodeEditor key={lang} initial={codes[lang]} lang={usesReact(lib) && lang === "javascript" ? "tsx" : lang} onChange={(value) => setCodes((c) => ({ ...c, [lang]: value }))} />
       <div className="max-h-[42%] flex-none overflow-x-hidden overflow-y-auto border-t border-raised p-3" aria-live="polite">
         {lang === "javascript" ? (
           <div className="space-y-3">

@@ -33,7 +33,8 @@ function marks(mode: Mode, starter: string, solution: string): number[] {
  * `react` atau `react tsx` (kode, css) menampilkan `export default` di pratinjau,
  * `demo` (html, css; lebar layar: `demo 360,900`), bahasa lain memakai namanya, dan `out` untuk keluaran kode di atasnya.
  * Latihan: `?? id | cara | judul | xp`, pagar `page`, `start`, `solve`, lalu `$ keluaran`, `= kode ==> nilai :: label`,
- * `@ selector :: label` (`@0` berarti tidak boleh ada, `@3` tepat tiga), `~ tulisan :: label`, `!~ tulisan :: label`, dan `* petunjuk`.
+ * `@ selector :: label` (`@0` berarti tidak boleh ada, `@3` tepat tiga, `@ selector = tulisan` memeriksa isinya), `~ tulisan :: label`, `!~ tulisan :: label`,
+ * `% kelas ==> potongan CSS :: label` (hasil kompiler Tailwind), dan `* petunjuk`.
  */
 export function readLessons(text: string, base: Pick<Lesson, "track" | "lang" | "level" | "category" | "lib">, list: Record<string, { label: string; url: string }> = SOURCES): Lesson[] {
   const lessons: Lesson[] = [];
@@ -92,8 +93,14 @@ export function readLessons(text: string, base: Pick<Lesson, "track" | "lang" | 
       } else if (mark === "=") {
         const [expr, value] = split(body, " ==> ");
         check({ kind: "expr", expr, equals: JSON.parse(value), label: label || `${expr} menghasilkan ${value}` });
+      } else if (mark === "%") {
+        const [name, css] = split(body, " ==> ");
+        check({ kind: "tailwind", name, pattern: loose(css), label });
       } else if (mark === "~" || mark === "!~") check({ kind: "source", pattern: loose(body), label, absent: mark === "!~" });
-      else if (/^@\d*$/.test(mark)) check({ kind: "dom", selector: body, label, count: mark === "@" ? undefined : Number(mark.slice(1)) });
+      else if (/^@\d*$/.test(mark)) {
+        const [selector, text] = split(body, " = ");
+        check({ kind: "dom", selector, text, label, count: mark === "@" ? undefined : Number(mark.slice(1)) });
+      }
       else if (mark === "*") exercise.hints.push(rest);
       else exercise.brief += (exercise.brief && " ") + line;
     } else if (mark === "###") block({ t: "h", text: rest });

@@ -606,6 +606,7 @@
   "preview": {
     "image": "Gambar",
     "embed": "Halaman, video, atau suara dari luar tidak diputar di pratinjau.",
+    "unknown_class": "Tailwind tidak mengenal kelas ini: {names}. Periksa ejaannya.",
     "link_empty": "Link ini belum punya tujuan. Isi atribut href.",
     "link_app": "Di situs asli, link ini membuka aplikasi email atau telepon.",
     "link_external": "Kamu tidak bisa membuka link luar ({host}) dari pratinjau.",

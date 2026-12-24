@@ -49,7 +49,8 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
   - Kategori Database: 41 materi dan 66 latihan, dari `SELECT` pertama sampai merancang tabel, transaksi, index, dan cadangan.
   - Kategori Database dengan PHP: 21 materi dan 33 latihan, dari sambungan PDO sampai login, API, dan proyek kelola menu.
   - Kategori React: 102 materi dan 115 latihan, dari komponen pertama sampai hook, Vite dan bundler, router, pengujian, dan proyek kasir. Contohnya berjalan langsung di aplikasi.
-  - 8 kategori lain (Tailwind CSS, Node.js, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
+  - Kategori Tailwind CSS: 70 materi dan 74 latihan untuk versi 4.3, dari kelas pertama sampai tema sendiri, komponen, dan dasbor. Kelas apa pun yang kamu ketik langsung berlaku, tanpa internet.
+  - 7 kategori lain (Node.js, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
   - Pilihan bidang: **Frontend**, **Backend**, **Fullstack**, **Web Development**, **Mobile / App**, **AI & Data**, dan track tambahan (*Systems & CLI, DevOps & Git, Game Dev Dasar, Cybersecurity Dasar*).
   - Halaman khusus per kategori dengan banner sendiri, 18 kategori.
   - Filter berdasarkan bahasa, level, status, durasi, tipe konten, dan kecocokan perangkat.

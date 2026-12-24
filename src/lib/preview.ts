@@ -6,7 +6,7 @@ const EMBEDS = "iframe, frame, object, embed, portal, video, audio";
 /** Tujuan asli disimpan di sini, sedangkan `href` diganti supaya klik tidak pernah berpindah halaman. */
 const LINK = "data-wcp-href";
 
-const BASE_CSS = "body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#0E0E10;background:#F2F2F5}img{max-width:100%;height:auto}::-webkit-scrollbar{display:none}@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}";
+const BASE_CSS = "@layer wcp{body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#0E0E10;background:#F2F2F5}img{max-width:100%;height:auto}}::-webkit-scrollbar{display:none}@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}";
 
 const escape = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 

@@ -54,7 +54,7 @@ export const projectIdeas: ProjectIdea[] = [
     id: "idea-harga-tailwind", track: "web", level: "beginner", device: "both", estimatedHours: "2–4 jam",
     title: "Halaman Paket Harga dengan Tailwind",
     summary: "Tiga pilihan paket yang mudah dibandingkan, lengkap dengan mode gelap.",
-    prerequisites: ["html-struktur", "html-heading", "html-daftar", "html-tautan", "css-box-model", "css-flexbox", "css-grid", "css-tema", "css-responsif", "tw-dasar"],
+    prerequisites: ["html-struktur", "html-heading", "html-daftar", "html-tautan", "css-box-model", "css-flexbox", "css-grid", "css-tema", "css-responsif", "tw-kartu", "tw-layar", "tw-gelap", "tw-proyek-harga"],
     features: ["Kartu tersusun ke bawah di HP dan berjajar di laptop", "Satu paket yang disarankan terlihat berbeda", "Warna untuk mode terang dan gelap"],
   },
   {

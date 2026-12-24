@@ -9,6 +9,7 @@ import { categoryOf, findLessons, lessonsIn } from "../src/lib/filters";
 import { honorState, HONORS, perfectRun } from "../src/lib/honor";
 import { t } from "../src/lib/i18n";
 import { LANG_LABEL } from "../src/lib/highlight";
+import { tailwindPage, unknownClasses } from "../src/lib/tailwind";
 import { isTokenLang, tokenize } from "../src/lib/tokens";
 import { loadLib } from "../src/lib/libs";
 import { compileReact } from "../src/lib/react-code";
@@ -88,7 +89,7 @@ describe("materi", () => {
     expect((await evaluate(x.checks, x.lang, x.starter, x.lang === "css" ? undefined : x.html, runInVm)).passed).toBe(false);
     expect(x.mark.every((n) => n <= x.starter.split("\n").length)).toBe(true);
   });
-  it.each(Object.entries({ ...Object.fromEntries(categories.filter((c) => c.id !== "backend").map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, javascript: 28, "javascript-lanjutan": 45, react: 90 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
+  it.each(Object.entries({ ...Object.fromEntries(categories.filter((c) => c.id !== "backend").map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, tailwind: 60, javascript: 28, "javascript-lanjutan": 45, react: 90 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
     const found = lessonsIn(categories.find((c) => c.id === id)!);
     expect(found.length).toBeGreaterThanOrEqual(least);
     for (const l of found) {
@@ -108,6 +109,25 @@ describe("materi", () => {
         for (const label of doc.querySelectorAll("label[for]")) expect(ids, l.id).toContain(label.getAttribute("for"));
       }
     }
+  });
+  it("contoh dan latihan Tailwind hanya memakai kelas yang ada", { timeout: 60_000 }, async () => {
+    const wrong: string[] = [];
+    const look = async (id: string, html: string, css?: string, js?: string) => {
+      try { await tailwindPage(html, css, js); for (const name of await unknownClasses(html, css)) wrong.push(`${id}: ${name}`); }
+      catch (error) { wrong.push(`${id}: ${String(error)}`); }
+    };
+    for (const l of lessons.filter((x) => x.lib === "tailwind")) {
+      for (const b of l.blocks) {
+        if (b.t === "demo") await look(l.id, b.code, b.css);
+        if (b.t === "live") await look(l.id, b.react ? b.js.replace(/\$\{[^}]*\}/g, "").replace(/className=(?:\{`([^`]*)`\}|"([^"]*)")/g, 'class="$1$2"') : b.html, b.css, b.js);
+        if (b.t === "code" && b.lang === "html" && /class="/.test(b.code)) await look(l.id, b.code, "@utility warna-merek { color: red; }");
+      }
+      for (const x of l.exercises) {
+        if (x.lang === "html") await look(x.id, x.solution);
+        if (x.lang === "css") await look(x.id, x.html ?? "", x.solution);
+      }
+    }
+    expect(wrong).toEqual([]);
   });
   it("contoh hidup React berjalan tanpa galat", { timeout: 120_000 }, async () => {
     const kit = (await loadLib("react")).js;

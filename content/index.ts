@@ -9,13 +9,14 @@ import { htmlLessons } from "./id-ID/html";
 import { jsAdvancedLessons, jsLessons } from "./id-ID/js";
 import { phpLessons } from "./id-ID/php";
 import { reactLessons } from "./id-ID/react";
+import { tailwindLessons } from "./id-ID/tailwind";
 import { projectIdeas as ideas } from "./id-ID/projectIdeas";
 import { tools } from "./id-ID/tools";
 import { tracks } from "./id-ID/tracks";
 import { projects } from "./id-ID/web";
 
 export { categories, projects, tools, tracks };
-export const lessons = [...htmlLessons, ...cssLessons, ...bootstrapLessons, ...jsLessons, ...jsAdvancedLessons, ...phpLessons, ...databaseLessons, ...databasePhpLessons, ...reactLessons, ...starterLessons, ...backendLessons];
+export const lessons = [...htmlLessons, ...cssLessons, ...bootstrapLessons, ...tailwindLessons, ...jsLessons, ...jsAdvancedLessons, ...phpLessons, ...databaseLessons, ...databasePhpLessons, ...reactLessons, ...starterLessons, ...backendLessons];
 export const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 /** Prasyarat diurutkan menurut urutan belajar, tanpa yang berulang. Id yang tidak dikenal tetap ikut supaya tertangkap tes. */
 export const projectIdeas = ideas.map((idea) => ({

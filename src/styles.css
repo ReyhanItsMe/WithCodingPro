@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @source not "../content/id-ID/awal";
 @source not "../content/id-ID/bootstrap";
+@source not "../content/id-ID/tailwind";
+@source not "../content/id-ID/react";
 
 :root {
   --graphite-950: #0e0e10;

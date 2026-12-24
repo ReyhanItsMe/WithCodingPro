@@ -2217,6 +2217,309 @@
         },
         {
           "url": "https://reactrouter.com/how-to/spa"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/compatibility"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/installation/tailwind-cli"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/installation/using-postcss"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/installation/play-cdn"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/editor-setup"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/preflight"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/list-style-type"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/adding-custom-styles"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/padding"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/margin"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/gap"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/width"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/max-width"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/height"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/min-height"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/aspect-ratio"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/font-size"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/font-weight"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/line-height"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/letter-spacing"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/text-align"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/colors"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/color"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/background-color"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/text-overflow"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/line-clamp"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/overflow-wrap"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/text-wrap"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/white-space"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/text-decoration-line"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/text-underline-offset"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/font-variant-numeric"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/display"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/flex-direction"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/justify-content"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/align-items"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/flex-wrap"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/flex"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/flex-grow"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/flex-shrink"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/flex-basis"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/order"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/grid-template-columns"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/grid-column"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/place-items"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/grid-template-rows"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/grid-auto-flow"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/position"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/top-right-bottom-left"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/z-index"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/scroll-margin"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/visibility"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/overflow"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/scroll-snap-type"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/scroll-snap-align"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/scrollbar-width"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/scrollbar-color"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/object-fit"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/object-position"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/border-width"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/border-color"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/border-radius"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/outline-width"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/box-shadow"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/filter-drop-shadow"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/text-shadow"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/background-image"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/background-size"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/background-position"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/background-clip"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/opacity"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/filter-blur"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/backdrop-filter-blur"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/filter-grayscale"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/mask-image"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/mix-blend-mode"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/rotate"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/scale"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/translate"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/transform-origin"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/perspective"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/transition-property"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/transition-duration"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/transition-timing-function"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/animation"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/fill"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/stroke"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/outline-style"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/accent-color"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/appearance"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/content"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/color-scheme"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/font-family"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/functions-and-directives"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/cursor"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/field-sizing"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/border-collapse"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/transition-behavior"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/installation/framework-guides/laravel/vite"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/forced-color-adjust"
+        },
+        {
+          "url": "https://tailwindcss.com/docs/upgrade-guide"
         }
       ]
     }

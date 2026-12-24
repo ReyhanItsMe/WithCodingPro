@@ -6,15 +6,12 @@ const mdn = (label: string, path: string) => S(`MDN: ${label}`, `https://develop
 const php = (label: string, page: string) => S(`PHP: ${label}`, `https://www.php.net/manual/en/${page}.php`);
 const mysql = (label: string, page: string) => S(`MySQL 8.4: ${label}`, `https://dev.mysql.com/doc/refman/8.4/en/${page}.html`);
 const laravel = (label: string, page: string) => S(`Laravel 13: ${label}`, `https://laravel.com/docs/13.x/${page}`);
-const tailwind = (label: string, page: string) => S(`Tailwind CSS: ${label}`, `https://tailwindcss.com/docs/${page}`);
 const node = (label: string, page: string) => S(`Node.js: ${label}`, `https://nodejs.org/api/${page}.html`);
 const express = (label: string, path: string) => S(`Express: ${label}`, `https://expressjs.com/en/${path}`);
 const book = (label: string, page: string) => S(`The Rust Book: ${label}`, `https://doc.rust-lang.org/book/${page}.html`);
 const owasp = (label: string, page: string) => S(`OWASP: ${label}`, `https://cheatsheetseries.owasp.org/cheatsheets/${page}_Cheat_Sheet.html`);
 
 const SOURCES = {
-  "tw-utility": tailwind("Styling with utility classes", "styling-with-utility-classes"), "tw-install": tailwind("Installing with Vite", "installation/using-vite"), "tw-responsive": tailwind("Responsive design", "responsive-design"),
-  "tw-states": tailwind("Hover, focus, and other states", "hover-focus-and-other-states"), "tw-theme": tailwind("Theme variables", "theme"), "tw-dark": tailwind("Dark mode", "dark-mode"), "tw-detect": tailwind("Detecting classes in source files", "detecting-classes-in-source-files"),
   "mdn-dom": mdn("Document Object Model", "Web/API/Document_Object_Model"), "mdn-text": mdn("textContent", "Web/API/Node/textContent"), "mdn-fetch": mdn("Using the Fetch API", "Web/API/Fetch_API/Using_Fetch"), "mdn-replace": mdn("replaceChildren()", "Web/API/Element/replaceChildren"), "mdn-status": mdn("HTTP response status codes", "Web/HTTP/Reference/Status"), "webdev-inp": S("web.dev: Web Vitals", "https://web.dev/articles/vitals"),
   "nd-learn": S("Node.js: Introduction", "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"), "nd-esm": node("ECMAScript modules", "esm"), "nd-fs": node("File system", "fs"), "nd-http": node("HTTP", "http"), "nd-cli": node("Command-line API", "cli"), "nd-test": node("Test runner", "test"), "nd-npm": S("npm: package.json", "https://docs.npmjs.com/cli/configuring-npm/package-json"), "nd-releases": S("Node.js: Releases", "https://nodejs.org/en/about/previous-releases"),
   "pdo-prepare": php("Prepared statements", "pdo.prepared-statements"), "php-server": php("Built-in web server", "features.commandline.webserver"), "my-tutorial": mysql("Tutorial", "tutorial"), "owasp-xss": owasp("Cross Site Scripting Prevention", "Cross_Site_Scripting_Prevention"), "owasp-csrf": owasp("Cross-Site Request Forgery Prevention", "Cross-Site_Request_Forgery_Prevention"),
@@ -26,9 +23,9 @@ const SOURCES = {
 
 /** Nama file sama dengan id kategori. Setiap file berisi satu materi pembuka yang lengkap. */
 const FILES: Record<string, [Track["id"], Lang]> = {
-  tailwind: ["web", "html"], frontend: ["frontend", "javascript"], nodejs: ["backend", "javascript"],
+  frontend: ["frontend", "javascript"], nodejs: ["backend", "javascript"],
   laravel: ["fullstack", "php"], "fullstack-php": ["fullstack", "php"], "fullstack-node": ["fullstack", "javascript"], "laravel-go": ["fullstack", "go"], rust: ["systems", "rust"],
 };
 const texts = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
 export const starterLessons = Object.entries(FILES).flatMap(([category, [track, lang]]) =>
-  readLessons(texts[`./${category}.md`], { track, lang, level: "beginner", category, lib: category === "tailwind" ? "tailwind" : undefined }, SOURCES));
+  readLessons(texts[`./${category}.md`], { track, lang, level: "beginner", category }, SOURCES));

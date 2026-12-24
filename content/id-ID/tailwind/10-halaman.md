@@ -1,8 +1,152 @@
-# Mulai dari sini
-## tw-dasar | Tailwind CSS dari nol | Merakit tampilan langsung di HTML dengan kelas kecil. | 25 | tw-utility,tw-install,tw-responsive,tw-states,tw-theme,tw-dark,tw-detect
-Bootstrap memberimu tombol jadi. **Tailwind** memberimu bahan bakunya: ratusan kelas kecil yang masing-masing mengerjakan satu hal. Kamu yang merakitnya.
+# Halaman jadi dan rangkuman
+## tw-proyek-harga | Proyek: halaman paket harga | Tiga paket, satu yang ditonjolkan. | 14 | responsive-design,grid-template-columns,hover-focus-and-other-states
+Kita rakit halaman harga dari HP ke layar lebar. Tidak ada CSS tambahan sama sekali.
+### Langkahnya
+1. Kerangka: wadah di tengah, judul, lalu grid.
+2. Satu kartu dengan `flex flex-col`, supaya tombolnya bisa didorong ke dasar.
+3. Salin menjadi tiga, lalu tonjolkan yang tengah.
+4. Periksa di tiga lebar layar.
+```demo 360,800,1100
+<section class="mx-auto max-w-5xl">
+  <div class="text-center">
+    <h2 class="text-3xl font-bold tracking-tight text-balance">Langganan kopi bulanan</h2>
+    <p class="mx-auto mt-3 max-w-prose text-pretty text-slate-600">Biji segar dikirim setiap Senin. Berhenti kapan saja.</p>
+  </div>
+  <div class="mt-10 grid gap-6 lg:grid-cols-3">
+    <article class="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+      <h3 class="text-lg font-semibold">Coba</h3>
+      <p class="mt-4"><span class="text-4xl font-bold tabular-nums">Rp59.000</span> <span class="text-slate-600">/bulan</span></p>
+      <ul role="list" class="mt-6 mb-8 space-y-3 text-slate-700"><li>✓ 200 gram biji</li><li>✓ Satu jenis kopi</li></ul>
+      <a href="#" class="mt-auto rounded-lg py-3 text-center font-semibold text-teal-800 ring-1 ring-teal-700 hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Pilih Coba</a>
+    </article>
+    <article class="relative flex flex-col rounded-2xl bg-slate-900 p-6 text-white shadow-xl lg:-my-4 lg:py-10">
+      <p class="absolute -top-3 left-6 rounded-full bg-amber-300 px-3 py-1 text-sm font-semibold text-amber-950">Paling dipilih</p>
+      <h3 class="text-lg font-semibold">Rutin</h3>
+      <p class="mt-4"><span class="text-4xl font-bold tabular-nums">Rp109.000</span> <span class="text-slate-300">/bulan</span></p>
+      <ul role="list" class="mt-6 mb-8 space-y-3 text-slate-200"><li>✓ 500 gram biji</li><li>✓ Tiga jenis kopi</li><li>✓ Gratis kirim</li></ul>
+      <a href="#" class="mt-auto rounded-lg bg-teal-300 py-3 text-center font-semibold text-slate-900 hover:bg-teal-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300">Pilih Rutin</a>
+    </article>
+    <article class="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+      <h3 class="text-lg font-semibold">Kantor</h3>
+      <p class="mt-4"><span class="text-4xl font-bold tabular-nums">Rp349.000</span> <span class="text-slate-600">/bulan</span></p>
+      <ul role="list" class="mt-6 mb-8 space-y-3 text-slate-700"><li>✓ 2 kilogram biji</li><li>✓ Pilih sendiri jenisnya</li></ul>
+      <a href="#" class="mt-auto rounded-lg py-3 text-center font-semibold text-teal-800 ring-1 ring-teal-700 hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Pilih Kantor</a>
+    </article>
+  </div>
+</section>
+```
+### Keputusan di dalamnya
+: lg:grid-cols-3 :: Tiga kolom baru muncul saat ruangnya cukup. Di tablet, kartu yang bertumpuk lebih mudah dibaca.
+: lg:-my-4 lg:py-10 :: Kartu tengah sedikit lebih tinggi, hanya saat berdampingan.
+: mt-auto :: Semua tombol sejajar di dasar.
+: tabular-nums :: Harga mudah dibandingkan.
+: “Pilih Rutin” :: Tulisan tombol berbeda-beda, jadi jelas saat dibaca pembaca layar.
+### Coba kembangkan
+- Tambahkan `dark:` atau pakai warna dengan nama fungsi.
+- Buat tombol bulanan dan tahunan dengan `has-checked:`.
+- Ubah kartunya menjadi komponen React.
+! Kartu tengah menutupi kartu lain di HP | Margin negatif berlaku untuk semua layar. | Menulis `-my-4` tanpa awalan. | Tulis `lg:-my-4`.
+?? tw-proyek-harga-kartu | tulis | Kartu paket | 35
+Buat `<article>` yang tersusun ke bawah dengan padding 6 dan sudut `2xl`. Isinya: `<h3>` nama paket, `<p>` harga dengan angka sama lebar, dan `<a href="#">` yang selalu berada di dasar.
+```solve
+<article class="flex flex-col rounded-2xl bg-white p-6">
+  <h3 class="font-semibold">Rutin</h3>
+  <p class="text-3xl font-bold tabular-nums">Rp109.000</p>
+  <a href="#" class="mt-auto rounded-lg bg-teal-700 py-3 text-center text-white">Pilih Rutin</a>
+</article>
+```
+@ article.flex.flex-col.p-6.rounded-2xl :: Kerangka kartunya benar
+@ article > h3 :: Ada nama paket
+@ article > p.tabular-nums :: Harga memakai angka sama lebar
+@ article > a[href].mt-auto :: Tautan berada di dasar kartu
+* `mt-auto` mendorong elemen terakhir ke bawah.
+
+## tw-proyek-dasbor | Proyek: dasbor kecil | Menu samping, angka penting, dan mode gelap. | 14 | responsive-design,dark-mode,theme,grid-template-columns
+Dasbor memakai banyak hal sekaligus: warna bernama, container query, dan menu yang berpindah tempat.
+```live
+<div id="hal" class="bg-latar text-tulisan">
+  <div class="md:grid md:grid-cols-[180px_minmax(0,1fr)]">
+    <aside class="border-garis p-3 max-md:border-b md:min-h-96 md:border-r">
+      <strong class="block px-3 py-2">Kedai Rani</strong>
+      <nav aria-label="Dasbor" class="flex gap-1 overflow-x-auto md:flex-col">
+        <a href="#" aria-current="page" class="rounded-lg px-3 py-2 whitespace-nowrap hover:bg-permukaan aria-[current=page]:bg-utama aria-[current=page]:text-di-utama">Ringkasan</a>
+        <a href="#" class="rounded-lg px-3 py-2 whitespace-nowrap hover:bg-permukaan">Pesanan</a>
+        <a href="#" class="rounded-lg px-3 py-2 whitespace-nowrap hover:bg-permukaan">Menu</a>
+      </nav>
+    </aside>
+    <main class="@container min-w-0 p-4">
+      <div class="flex items-center justify-between gap-3">
+        <h1 class="text-xl font-bold">Hari ini</h1>
+        <button id="tema" type="button" class="min-h-11 rounded-lg border border-garis bg-permukaan px-4">Tema</button>
+      </div>
+      <dl class="mt-4 grid gap-3 @md:grid-cols-3">
+        <div class="rounded-xl border border-garis bg-permukaan p-4"><dt class="text-sm text-redup">Pesanan</dt><dd class="text-2xl font-bold tabular-nums">48</dd></div>
+        <div class="rounded-xl border border-garis bg-permukaan p-4"><dt class="text-sm text-redup">Omzet</dt><dd class="text-2xl font-bold tabular-nums">Rp1,2 jt</dd></div>
+        <div class="rounded-xl border border-garis bg-permukaan p-4"><dt class="text-sm text-redup">Menu habis</dt><dd class="text-2xl font-bold tabular-nums">2</dd></div>
+      </dl>
+      <section class="mt-4 rounded-xl border border-garis bg-permukaan p-4">
+        <h2 class="font-semibold">Penjualan per jam</h2>
+        <div class="mt-4 flex h-28 items-end gap-2" role="img" aria-label="Paling ramai pukul 9 dan 16">
+          <div class="h-[40%] flex-1 rounded-t bg-utama"></div><div class="h-[90%] flex-1 rounded-t bg-utama"></div><div class="h-[55%] flex-1 rounded-t bg-utama"></div><div class="h-[30%] flex-1 rounded-t bg-utama"></div><div class="h-[75%] flex-1 rounded-t bg-utama"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+---
+document.querySelector("#tema").addEventListener("click", () => document.querySelector("#hal").classList.toggle("dark"));
+---
+:root { --latar: #f1f5f9; --permukaan: #fff; --garis: #cbd5e1; --tulisan: #0f172a; --redup: #475569; --utama: #0f766e; --di-utama: #fff; }
+.dark { --latar: #020617; --permukaan: #0f172a; --garis: #334155; --tulisan: #f1f5f9; --redup: #94a3b8; --utama: #5eead4; --di-utama: #042f2e; }
+@theme inline {
+  --color-latar: var(--latar);
+  --color-permukaan: var(--permukaan);
+  --color-garis: var(--garis);
+  --color-tulisan: var(--tulisan);
+  --color-redup: var(--redup);
+  --color-utama: var(--utama);
+  --color-di-utama: var(--di-utama);
+}
+```
+### Keputusan di dalamnya
+: md:grid-cols-[180px_minmax(0,1fr)] :: Menu samping muncul di layar lebar. `minmax(0,1fr)` mencegah isi mendorong keluar layar.
+: flex overflow-x-auto md:flex-col :: Menu yang sama menjadi baris yang bisa digeser di HP.
+: @container dan @md:grid-cols-3 :: Jumlah kolom angka mengikuti lebar isi, bukan layar. Menu samping sudah mengambil 180px.
+: dl, dt, dd :: Pasangan nama dan nilai yang dimengerti pembaca layar.
+: role="img" dan aria-label :: Grafik batang diberi satu kalimat penjelasan.
+> Warna hanya ditulis di satu tempat. Mengganti merek berarti mengubah satu baris CSS.
+! Isi dasbor lebih lebar dari layar | Kolom `1fr` tidak mau mengecil melewati isinya. | Ada tabel atau kode panjang di dalamnya. | Pakai `minmax(0,1fr)` dan `min-w-0`.
+?? tw-proyek-dasbor-angka | isi | Kartu angka mengikuti wadah | 30
+Jadikan `<main>` container. Daftar angkanya memakai grid dengan jarak 12px, dan menjadi 3 kolom mulai `@md`.
+```start
+<main class="___">
+  <dl class="___ ___ ___">
+    <div><dt>Pesanan</dt><dd>48</dd></div>
+    <div><dt>Omzet</dt><dd>Rp1,2 jt</dd></div>
+    <div><dt>Habis</dt><dd>2</dd></div>
+  </dl>
+</main>
+```
+```solve
+<main class="@container">
+  <dl class="grid gap-3 @md:grid-cols-3">
+    <div><dt>Pesanan</dt><dd>48</dd></div>
+    <div><dt>Omzet</dt><dd>Rp1,2 jt</dd></div>
+    <div><dt>Habis</dt><dd>2</dd></div>
+  </dl>
+</main>
+```
+@ main.\@container :: main menjadi container
+@ dl.grid.gap-3 :: Memakai grid berjarak 12px
+@ dl.\@md\:grid-cols-3 :: Tiga kolom mulai @md
+* Awalan container diawali `@`.
+
+## tw-dasar | Rangkuman Tailwind CSS | Semua yang penting dalam satu halaman. | 25 | styling-with-utility-classes,installation/using-vite,responsive-design,hover-focus-and-other-states,theme,dark-mode,detecting-classes-in-source-files
+Halaman ini merangkum seluruh kategori. Pakai sebagai catatan saat lupa, atau sebagai jalan cepat kalau kamu sudah paham CSS.
 ```demo 420
 <button class="rounded-lg bg-merek px-4 py-2 font-semibold text-white">Pesan</button>
+---
+@theme { --color-merek: #0f766e; }
 ```
 : rounded-lg :: Sudut membulat.
 : bg-merek :: Warna latar. `merek` adalah warna buatan sendiri, dibahas di bawah.
@@ -95,6 +239,8 @@ Awalan `md:` berarti “mulai 768px **ke atas**”. Kelas tanpa awalan berlaku u
   <button class="rounded-lg bg-merek px-4 py-2 text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-merek active:scale-95">Pesan</button>
   <button class="rounded-lg bg-merek px-4 py-2 text-white disabled:opacity-50" disabled>Habis</button>
 </div>
+---
+@theme { --color-merek: #0f766e; }
 ```
 Awalan bisa digabung. `md:hover:bg-teal-800` berarti “saat ditunjuk, dan layarnya minimal 768px”.
 ### Mode gelap
@@ -148,6 +294,8 @@ Kalau tombol yang sama muncul 20 kali, jangan menyalin kelasnya 20 kali. Buat **
     </div>
   </div>
 </article>
+---
+@theme { --color-merek: #0f766e; }
 ```
 1. Mulai dari wadah: lebar, sudut, dan bayangan.
 2. Susun isinya dengan flex.

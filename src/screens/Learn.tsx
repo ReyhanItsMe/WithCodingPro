@@ -9,6 +9,7 @@ import { setDraft, type Draft } from "../lib/draft";
 import { t } from "../lib/i18n";
 import { openLink } from "../lib/native";
 import { go } from "../lib/router";
+import { usesReact } from "../lib/libs";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
 import type { Block, Lib } from "../lib/types";
@@ -126,7 +127,7 @@ function BlockView({ block, lib }: { block: Block; lib?: Lib }) {
         {block.css && <CodeBlock code={block.css} lang="css" />}
         <CodeBlock code={block.code} lang="html" />
         <Demo code={block.code} css={block.css} widths={block.widths} lib={lib} />
-        {lib === "bootstrap" && <TryButton draft={{ javascript: "", html: block.code, css: block.css ?? "", lib }} />}
+        {lib && !usesReact(lib) && <TryButton draft={{ javascript: "", html: block.code, css: block.css ?? "", lib }} />}
       </div>
     );
     case "run": return (
@@ -136,7 +137,7 @@ function BlockView({ block, lib }: { block: Block; lib?: Lib }) {
         <TryButton draft={{ javascript: block.code }} />
       </div>
     );
-    case "live": return <LiveBlock js={block.js} html={block.html} css={block.css} lib={block.react ? "react" : lib} react={block.react} />;
+    case "live": return <LiveBlock js={block.js} html={block.html} css={block.css} lib={!block.react ? lib : lib === "tailwind" ? "react-tailwind" : "react"} react={block.react} />;
     case "parts": return (
       <dl className="min-w-0 divide-y divide-raised border-y border-raised">
         {block.items.map(([part, about]) => (
