@@ -96,7 +96,7 @@ export const projectIdeas: ProjectIdea[] = [
     id: "idea-katalog-react", track: "frontend", level: "intermediate", device: "desktop", estimatedHours: "6–10 jam",
     title: "Katalog Produk dengan React",
     summary: "Daftar produk dengan pencarian, saringan, dan keranjang.",
-    prerequisites: ["css-grid", "css-responsif", "js-panah", "js-array", "js-array-cari", "js-objek", "js-destruktur", "js-referensi", "jl-async", "jl-fetch", "jl-modul", "rx-dasar"],
+    prerequisites: ["css-grid", "css-responsif", "js-panah", "js-array", "js-array-cari", "js-objek", "js-destruktur", "js-referensi", "jl-async", "jl-fetch", "jl-modul", "rx-vite-buat", "rx-props", "rx-daftar", "rx-key", "rx-state", "rx-objek", "rx-array", "rx-form", "rx-angkat", "rx-effect-fetch", "rx-build"],
     features: ["Komponen kartu, daftar, dan keranjang yang terpisah", "Pencarian langsung saat mengetik", "Jumlah dan total keranjang dihitung dari state, bukan disimpan dua kali"],
   },
   {

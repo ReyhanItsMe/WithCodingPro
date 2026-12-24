@@ -1,5 +1,5 @@
-# Mulai dari sini
-## rx-dasar | React dari nol | Komponen, props, state, daftar, dan formulir. | 30 | rx-learn,rx-jsx,rx-props,rx-state,rx-lists,rx-form,rx-effect,rx-create
+# Rangkuman
+## rx-dasar | Rangkuman dasar React | Inti seluruh materi dalam satu halaman. | 20 | rx-learn,writing-markup-with-jsx,passing-props-to-a-component,state-a-components-memory,rendering-lists,updating-arrays-in-state,synchronizing-with-effects,vite-guide
 **React** adalah pustaka JavaScript untuk membuat tampilan. Kamu tidak lagi menyuruh browser “ubah teks ini, hapus baris itu”. Kamu menulis **seperti apa tampilannya untuk data tertentu**, lalu React yang mengubah layar.
 ```banding js
 hitung += 1;
@@ -10,7 +10,7 @@ setHitung(hitung + 1);
 ---
 Tanpa React, kamu harus ingat setiap bagian layar yang memakai `hitung`. Dengan React, cukup ubah datanya.
 ```
-> Sebelum lanjut, pastikan kamu paham fungsi, array `map`, destructuring, dan modul JavaScript. Semuanya dipakai terus di React.
+> Pakai halaman ini untuk mengulang. Penjelasan lengkapnya ada di bab-bab sebelumnya.
 ### Membuat proyek
 ```bash
 npm create vite@latest kedai -- --template react
@@ -21,7 +21,7 @@ npm run dev
 Buka alamat yang muncul di terminal. File utamanya `src/App.jsx`, dan perubahan langsung terlihat setiap kali kamu menyimpan.
 ### Komponen
 Komponen adalah **fungsi yang mengembalikan tampilan**. Namanya wajib diawali huruf besar.
-```jsx
+```react
 export default function App() {
   return (
     <main>
@@ -31,9 +31,6 @@ export default function App() {
   );
 }
 ```
-```out
-<main><h1>Kedai Rani</h1><p>Buka setiap hari</p></main>
-```
 Tulisan mirip HTML itu bernama **JSX**. Sebelum dijalankan, JSX diubah menjadi JavaScript biasa.
 ### Aturan JSX
 : Satu pembungkus :: Setiap komponen mengembalikan satu elemen. Pakai `<>…</>` kalau tidak ingin menambah tag.
@@ -41,7 +38,7 @@ Tulisan mirip HTML itu bernama **JSX**. Sebelum dijalankan, JSX diubah menjadi J
 : className :: Pengganti `class`, karena `class` adalah kata khusus JavaScript.
 : htmlFor :: Pengganti `for` pada label.
 : { } :: Memasukkan nilai JavaScript.
-```jsx
+```react
 export default function App() {
   const nama = "Rani";
   const poin = 120;
@@ -54,12 +51,9 @@ export default function App() {
   );
 }
 ```
-```out
-<p class="sapa">Halo, Rani!</p><p>Anggota emas</p>
-```
 Di dalam kurung kurawal hanya boleh ada **nilai**, bukan perintah seperti `if` atau `for`. Untuk pilihan, pakai `? :` atau `&&`.
 ### Props: memberi data ke komponen
-```jsx
+```react
 function Menu({ nama, harga, habis = false }) {
   return (
     <li>
@@ -78,16 +72,13 @@ export default function App() {
   );
 }
 ```
-```out
-<ul><li>Kopi, Rp18.000</li><li>Roti, Rp12.000 (habis)</li></ul>
-```
 : nama="Kopi" :: Teks memakai tanda kutip.
 : harga={18000} :: Selain teks memakai kurung kurawal.
 : habis :: Sama dengan `habis={true}`.
 : habis = false :: Nilai kalau tidak diberikan.
 Props hanya boleh **dibaca**. Komponen tidak boleh mengubah props miliknya.
 ### Menampilkan daftar
-```jsx
+```react
 const daftar = [
   { id: 1, nama: "Kopi" },
   { id: 2, nama: "Teh" },
@@ -103,12 +94,9 @@ export default function App() {
   );
 }
 ```
-```out
-<ul><li>Kopi</li><li>Teh</li></ul>
-```
 `key` membantu React mengenali baris yang sama saat daftar berubah. Pakai `id` dari data. Jangan memakai urutan array kalau barisnya bisa dihapus atau diurutkan, karena isian di dalamnya bisa tertukar.
 ### State: data yang berubah
-```jsx
+```react
 import { useState } from "react";
 
 export default function App() {
@@ -120,9 +108,6 @@ export default function App() {
     </div>
   );
 }
-```
-```out
-<div><p>0 gelas</p><button>Tambah</button></div>
 ```
 1. `useState(0)` menyimpan nilai awal `0`.
 2. `jumlah` adalah nilai sekarang, `setJumlah` untuk menggantinya.
@@ -151,7 +136,7 @@ Kalau nilai baru bergantung pada nilai lama, pakai bentuk fungsi: `setJumlah((n)
 Bentuk pertama langsung **menjalankan** `hapus` saat komponen digambar. Bentuk kedua memberikan fungsi yang dijalankan nanti.
 ```
 ### Formulir
-```jsx
+```react
 import { useState } from "react";
 
 export default function App() {
@@ -176,13 +161,10 @@ export default function App() {
   );
 }
 ```
-```out
-<form><label for="menu">Menu baru</label><input id="menu" value=""/><button disabled="">Tambah</button><ul><li>Kopi</li></ul></form>
-```
 `value` dan `onChange` selalu berpasangan. Isi kotak berasal dari state, dan setiap ketikan memperbarui state itu.
 ### State ditaruh di induk
 Kalau dua komponen membutuhkan data yang sama, simpan datanya di **induk terdekat**, lalu kirim lewat props. Anak yang ingin mengubahnya menerima fungsi.
-```jsx
+```react
 import { useState } from "react";
 
 function Tombol({ onTambah }) {
@@ -203,13 +185,10 @@ export default function App() {
   );
 }
 ```
-```out
-<button>Tambah</button><strong>Total 2</strong>
-```
 Data turun lewat props, dan kejadian naik lewat fungsi.
 ### Mengambil data dengan useEffect
 `useEffect` menghubungkan komponen dengan sesuatu di luar React, misalnya server.
-```jsx
+```react
 import { useEffect, useState } from "react";
 
 export default function DaftarMenu() {
@@ -235,9 +214,6 @@ export default function DaftarMenu() {
   return <ul>{menu.map((m) => <li key={m.id}>{m.nama}</li>)}</ul>;
 }
 ```
-```out
-<p>Memuat…</p>
-```
 : [] :: Dijalankan sekali saat komponen muncul.
 : [kota] :: Dijalankan lagi setiap `kota` berubah.
 : return () => … :: Pembersihan saat komponen hilang.
@@ -249,7 +225,9 @@ Fungsi yang diawali `use` disebut **hook**. Panggil hanya di bagian paling atas 
 - Komponen adalah fungsi, props adalah masukannya, dan state adalah ingatannya.
 - Ubah state dengan membuat nilai baru.
 - Setiap baris daftar butuh `key` yang tetap.
-- Setelah nyaman, lanjutkan ke React Router untuk halaman, dan Next.js untuk aplikasi lengkap.
+- Pakai effect hanya untuk hal di luar React.
+- Vite untuk mengembangkan dan membangun, React Router untuk halaman, TanStack Query untuk data server.
+- Berikutnya: buat satu aplikasi sendiri sampai terbit, lalu coba Next.js.
 ! Objects are not valid as a React child | Sebuah objek ditaruh langsung di `{ }`. | Menulis `{menu}`. | Tampilkan bagiannya, misalnya `{menu.nama}`.
 ! Each child in a list should have a unique "key" prop | Baris daftar tidak punya tanda pengenal. | `map` tanpa `key`. | Tambahkan `key={item.id}` pada elemen terluar.
 ! Too many re-renders | Komponen terus menjalankan ulang dirinya. | `setJumlah(1)` dipanggil langsung saat menggambar. | Panggil di dalam event atau `useEffect`.

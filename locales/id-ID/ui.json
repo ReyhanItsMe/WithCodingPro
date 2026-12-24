@@ -518,7 +518,7 @@
     },
     "react": {
       "name": "React",
-      "about": "Komponen, props, state, daftar, dan formulir."
+      "about": "React 19 dari komponen pertama sampai hook, Vite dan bundler, router, data, tes, dan proyek jadi."
     },
     "frontend": {
       "name": "Frontend",

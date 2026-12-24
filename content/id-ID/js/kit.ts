@@ -12,6 +12,8 @@ export function outputKey(code: string): string {
 const MODES: Record<string, Mode> = { isi: "fill_blank", ganti: "replace_code", hapus: "delete_code", perbaiki: "fix_bug", tulis: "scratch" };
 /** Awal editor kosong untuk setiap bahasa. */
 const EMPTY: Partial<Record<Lang, string>> = { html: "<!-- Tulis kodemu di bawah ini -->\n", php: "<?php\n\n", sql: "-- Tulis perintahmu di bawah ini\n", bash: "# Tulis perintahmu di bawah ini\n" };
+/** Halaman contoh React, sama seperti `index.html` buatan Vite. */
+const ROOT = '<div id="root"></div>';
 const LANGS: Record<string, Lang> = { js: "javascript" };
 const loose = (text: string) => text.trim().split(/\s+/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s*");
 const split = (text: string, by: string) => text.split(by).map((x) => x.trim());
@@ -28,6 +30,7 @@ function marks(mode: Mode, starter: string, solution: string): number[] {
  * `# bab`, `## id | judul | ringkasan | menit | sumber`, `### subjudul`, `: potongan :: penjelasan`,
  * `- butir`, `1. langkah`, `> catatan`, `! pesan | arti | sebab | perbaikan`.
  * Pagar kode: `js`, `html`, `css`, `run` (dengan keluaran), `live` (html, js, css dipisah `---`), `banding` (salah, benar, alasan; bahasa lain: `banding php`),
+ * `react` atau `react tsx` (kode, css) menampilkan `export default` di pratinjau,
  * `demo` (html, css; lebar layar: `demo 360,900`), bahasa lain memakai namanya, dan `out` untuk keluaran kode di atasnya.
  * Latihan: `?? id | cara | judul | xp`, pagar `page`, `start`, `solve`, lalu `$ keluaran`, `= kode ==> nilai :: label`,
  * `@ selector :: label` (`@0` berarti tidak boleh ada, `@3` tepat tiga), `~ tulisan :: label`, `!~ tulisan :: label`, dan `* petunjuk`.
@@ -64,6 +67,7 @@ export function readLessons(text: string, base: Pick<Lesson, "track" | "lang" | 
         else { exercise.solution = body; exercise.mark = marks(exercise.mode, exercise.starter, body); }
       } else if (kind === "run") block({ t: "run", code: body, out: (outputs as Record<string, string>)[outputKey(body)] ?? "" });
       else if (kind === "live") block({ t: "live", html: a, js: b, css: c });
+      else if (kind === "react") block({ t: "live", html: ROOT, js: a, css: b || undefined, react: extra === "tsx" ? "tsx" : "jsx" });
       else if (kind === "banding") block({ t: "compare", lang: extra ? LANGS[extra] ?? (extra as Lang) : "javascript", bad: a, good: b, why: c ?? "" });
       else if (kind === "demo") block({ t: "demo", code: a, css: b || undefined, widths: extra?.split(",").map(Number) });
       else if (kind === "out") { const end = lesson?.blocks.at(-1); if (end?.t !== "code") throw new Error(`Keluaran tanpa kode di ${lesson?.id}`); end.out = body; }
@@ -102,5 +106,7 @@ export function readLessons(text: string, base: Pick<Lesson, "track" | "lang" | 
       lesson?.troubles.push({ message, meaning, cause, fix } satisfies Trouble);
     } else block({ t: "p", text: line });
   }
+  // Latihan React dijalankan jika ada pemeriksaan selain tulisan kodenya.
+  for (const x of lessons.flatMap((l) => l.exercises)) if ((x.lang === "jsx" || x.lang === "tsx") && x.checks.some((c) => c.kind !== "source")) x.html ??= ROOT;
   return lessons;
 }

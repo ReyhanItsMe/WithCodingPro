@@ -10,6 +10,8 @@ import { honorState, HONORS, perfectRun } from "../src/lib/honor";
 import { t } from "../src/lib/i18n";
 import { LANG_LABEL } from "../src/lib/highlight";
 import { isTokenLang, tokenize } from "../src/lib/tokens";
+import { loadLib } from "../src/lib/libs";
+import { compileReact } from "../src/lib/react-code";
 import { usesPage } from "../src/lib/draft";
 import { guardLoops } from "../src/lib/guard";
 import { linkNotice, previewDoc } from "../src/lib/preview";
@@ -36,8 +38,12 @@ const runInVm = async (code: string, exprs: Parameters<typeof runJs>[1], settle 
         vm.runInContext(buildProgram(code, exprs).source, context, { timeout: 1000 });
       } else {
         const { window: page } = new JSDOM(`<!doctype html><body>${html}</body>`, { runScripts: "outside-only", pretendToBeVisual: true });
-        Object.assign(page, { structuredClone, Response, __post: postMessage, IntersectionObserver: class { observe() {} disconnect() {} } });
-        page.eval(lib + "\n" + buildProgram(guardLoops(code), exprs, true).source.replace(/const __post = .*;/, ""));
+        Object.assign(page, { structuredClone, Response, ...(lib.includes("react-dom") ? { Request, Headers, AbortController, AbortSignal } : {}), __post: postMessage, IntersectionObserver: class { observe() {} disconnect() {} } });
+        page.addEventListener("error", (e: ErrorEvent) => { result.error ??= e.message; });
+        // Chromium punya keduanya dan jsdom tidak. React memeriksanya saat dimuat.
+        Object.assign(page.console, { timeStamp: () => {}, createTask: () => ({ run: (f: () => unknown) => f() }) });
+        page.eval(lib);
+        page.eval(buildProgram(guardLoops(code), exprs, true).source.replace(/const __post = .*;/, ""));
       }
     } catch (error) {
       result.error = String(error);
@@ -77,12 +83,12 @@ describe("materi", () => {
     expect([...tools, ...lessons].flatMap((x) => x.sources?.map((s) => s.url) ?? []).filter((url) => !allowed.includes(url))).toEqual([]);
   });
   it.each(exercises.map((x) => [x.id, x] as const))("%s: solusi lulus, kode awal gagal", async (_, x) => {
-    const solved = await evaluate(x.checks, x.lang, x.solution, x.lang === "javascript" ? x.html : undefined, runInVm);
+    const solved = await evaluate(x.checks, x.lang, x.solution, x.lang === "css" ? undefined : x.html, runInVm);
     expect(solved, JSON.stringify(solved)).toMatchObject({ passed: true });
-    expect((await evaluate(x.checks, x.lang, x.starter, x.lang === "javascript" ? x.html : undefined, runInVm)).passed).toBe(false);
+    expect((await evaluate(x.checks, x.lang, x.starter, x.lang === "css" ? undefined : x.html, runInVm)).passed).toBe(false);
     expect(x.mark.every((n) => n <= x.starter.split("\n").length)).toBe(true);
   });
-  it.each(Object.entries({ ...Object.fromEntries(categories.filter((c) => c.id !== "backend").map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, javascript: 28, "javascript-lanjutan": 45 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
+  it.each(Object.entries({ ...Object.fromEntries(categories.filter((c) => c.id !== "backend").map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, javascript: 28, "javascript-lanjutan": 45, react: 90 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
     const found = lessonsIn(categories.find((c) => c.id === id)!);
     expect(found.length).toBeGreaterThanOrEqual(least);
     for (const l of found) {
@@ -103,11 +109,21 @@ describe("materi", () => {
       }
     }
   });
+  it("contoh hidup React berjalan tanpa galat", { timeout: 120_000 }, async () => {
+    const kit = (await loadLib("react")).js;
+    const wrong: string[] = [];
+    for (const l of lessons) for (const b of l.blocks) {
+      if (b.t !== "live" || !b.react) continue;
+      const got = await runInVm(compileReact(b.js), [], 0, b.html, kit);
+      if (got.error) wrong.push(`${l.id}: ${got.error}`);
+    }
+    expect(wrong).toEqual([]);
+  });
   it("keluaran contoh JavaScript cocok dengan hasil sebenarnya", { timeout: 120_000 }, async () => {
     const all: Record<string, string> = {};
     const wrong: string[] = [];
     await Promise.all(lessons.flatMap((l) => l.blocks.map(async (b) => {
-      if (b.t !== "run" && b.t !== "live") return;
+      if ((b.t !== "run" && b.t !== "live") || (b.t === "live" && b.react)) return;
       const code = b.t === "run" ? b.code : b.js;
       const got = await runInVm(code, [], /setTimeout|setInterval|async|await|Promise|fetch|queueMicrotask/.test(code) ? 900 : 0, b.t === "live" ? b.html : undefined, l.lib === "bootstrap" ? bootstrapJs : "");
       if (b.t === "live") { if (got.error) wrong.push(`${l.id}: ${got.error}`); return; }
@@ -129,10 +145,10 @@ describe("materi", () => {
     for (const [lang, text] of code) expect(tokenize(text, lang as Parameters<typeof tokenize>[1]).map((x) => x.text).join("")).toBe(text);
   });
   it("latihan bahasa yang tidak bisa dijalankan hanya memeriksa tulisannya", () => {
-    expect(exercises.filter((x) => (isTokenLang(x.lang) || x.lang === "jsx") && x.checks.some((c) => c.kind !== "source")).map((x) => x.id)).toEqual([]);
+    expect(exercises.filter((x) => isTokenLang(x.lang) && x.checks.some((c) => c.kind !== "source")).map((x) => x.id)).toEqual([]);
   });
   it("contoh hidup JavaScript dikenali sebagai kode halaman di Sandbox", () => {
-    expect(lessons.flatMap((l) => l.blocks.filter((b) => b.t === "live" && !l.lib && !usesPage(b.js)).map(() => l.id))).toEqual([]);
+    expect(lessons.flatMap((l) => l.blocks.filter((b) => b.t === "live" && !b.react && !l.lib && !usesPage(b.js)).map(() => l.id))).toEqual([]);
   });
   it("contoh proyek lulus di setiap langkah", async () => {
     const steps = projects[0].steps;

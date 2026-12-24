@@ -124,14 +124,20 @@ export function LiveFrame({ js, html, css, guard = false, lib }: { js: string; h
     const begin = () => {
       setLogs([]);
       setError(undefined);
-      if (guard) void import("../lib/guard").then(({ guardLoops }) => start(guardLoops(js)));
-      else start(js);
+      void (async () => {
+        let code = js;
+        try {
+          if (lib === "react") code = (await import("../lib/react-code")).compileReact(js);
+          if (guard) code = (await import("../lib/guard")).guardLoops(code);
+          start(code);
+        } catch (e) { if (!gone) setError(String(e)); }
+      })();
     };
     // Saat kodenya sedang diketik, tunggu sebentar supaya halaman tidak dimuat ulang di setiap huruf.
     const wait = setTimeout(begin, started.current ? 400 : 0);
     started.current = true;
     return () => { gone = true; clearTimeout(wait); stop?.(); };
-  }, [js, html, css, guard, files]);
+  }, [js, html, css, guard, files, lib]);
   return (
     <div className="min-w-0 space-y-2">
       <iframe ref={frame} sandbox={FRAME_SANDBOX} title={t("practice.preview")} style={{ height }} className="block w-full rounded-lg border border-raised bg-ink" />

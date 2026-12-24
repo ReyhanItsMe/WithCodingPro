@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.12` (Materi Database dan Database dengan PHP lengkap) |
+| **Versi Dokumen** | `1.0.13` (Materi React lengkap) |
 | **Tanggal** | 23 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -197,8 +197,9 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 - **Ide Proyek**: 22 ide dari halaman tautan sampai Laravel dan Go. Prasyaratnya dikelompokkan per kategori dan mengikuti urutan belajar.
 - **Materi Database**: 41 materi dan 66 latihan dalam 9 bab, dari `SELECT` pertama sampai merancang tabel, transaksi, index, cadangan, dan proyek perpustakaan kelas. Keluaran contohnya berasal dari MySQL 9.7.
 - **Materi Database dengan PHP**: 21 materi dan 33 latihan dalam 5 bab memakai PDO, dari sambungan pertama sampai transaksi, login, API, migrasi, dan proyek kelola menu. Contohnya dijalankan dengan PHP 8.5 dan MySQL 9.7.
-- **Materi pembuka**: Tailwind CSS, React, Frontend, Node.js, Laravel, Fullstack PHP, Fullstack Node.js, Laravel dan Golang, serta Rust masing-masing berisi satu materi lengkap (41 latihan). Bab lanjutannya belum ditulis.
-- **Bahasa yang tidak bisa dijalankan di aplikasi**: latihan PHP, SQL, Go, Rust, JSX, dan terminal hanya memeriksa tulisan kodenya, dan layar hasil menyebutkannya.
+- **Materi React**: 102 materi dan 115 latihan dalam 13 bab untuk React 19, dari komponen pertama sampai state, effect, hook sendiri, fitur React 19, Vite dan bundler lain, React Router, TanStack Query, Zustand, TypeScript, pengujian, keamanan, dan proyek kasir. Contoh JSX dan TSX berjalan langsung tanpa internet.
+- **Materi pembuka**: Tailwind CSS, Frontend, Node.js, Laravel, Fullstack PHP, Fullstack Node.js, Laravel dan Golang, serta Rust masing-masing berisi satu materi lengkap (36 latihan). Bab lanjutannya belum ditulis.
+- **Bahasa yang tidak bisa dijalankan di aplikasi**: latihan PHP, SQL, Go, Rust, dan terminal hanya memeriksa tulisan kodenya, dan layar hasil menyebutkannya. JSX dan TSX berjalan langsung, kecuali potongan kode yang tidak berdiri sendiri.
 - **Contoh hidup**: contoh DOM berjalan di `iframe` terisolasi tanpa akses ke aplikasi. Tombol **Coba ubah** membuka contoh di Sandbox, dan perulangan tanpa akhir dihentikan otomatis.
 - Pencarian instan offline (teks penuh lewat SQLite FTS5).
 

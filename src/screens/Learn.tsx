@@ -94,13 +94,13 @@ function TryButton({ draft }: { draft: Draft }) {
   );
 }
 
-function LiveBlock({ js, html, css, lib }: { js: string; html: string; css?: string; lib?: Lib }) {
+function LiveBlock({ js, html, css, lib, react }: { js: string; html: string; css?: string; lib?: Lib; react?: "jsx" | "tsx" }) {
   const [run, setRun] = useState(0);
   return (
     <div className="min-w-0 space-y-2">
-      <CodeBlock code={html} lang="html" />
+      {!react && <CodeBlock code={html} lang="html" />}
       {css && <CodeBlock code={css} lang="css" />}
-      {js && <CodeBlock code={js} lang="javascript" />}
+      {js && <CodeBlock code={js} lang={react ?? "javascript"} />}
       <div className="flex min-h-10 flex-wrap items-center gap-2">
         <p className="mr-auto text-[13px] font-semibold text-muted">{t("lesson.result")}</p>
         <button onClick={() => { playSfx("click"); setRun((n) => n + 1); }} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line px-3 text-[13px] text-soft"><RotateCcw size={14} />{t("lesson.replay")}</button>
@@ -136,7 +136,7 @@ function BlockView({ block, lib }: { block: Block; lib?: Lib }) {
         <TryButton draft={{ javascript: block.code }} />
       </div>
     );
-    case "live": return <LiveBlock js={block.js} html={block.html} css={block.css} lib={lib} />;
+    case "live": return <LiveBlock js={block.js} html={block.html} css={block.css} lib={block.react ? "react" : lib} react={block.react} />;
     case "parts": return (
       <dl className="min-w-0 divide-y divide-raised border-y border-raised">
         {block.items.map(([part, about]) => (

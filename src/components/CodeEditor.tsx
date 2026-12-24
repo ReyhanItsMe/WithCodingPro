@@ -30,7 +30,7 @@ const tokenPlugin = (lang: TokenLang) => {
     { decorations: (plugin) => plugin.decorations },
   );
 };
-const languageFor = (lang: Lang): Extension => (isTokenLang(lang) ? tokenPlugin(lang) : lang === "html" ? html() : lang === "css" ? css() : javascript({ jsx: lang === "jsx" }));
+const languageFor = (lang: Lang): Extension => (isTokenLang(lang) ? tokenPlugin(lang) : lang === "html" ? html() : lang === "css" ? css() : javascript({ jsx: lang === "jsx" || lang === "tsx", typescript: lang === "tsx" }));
 
 const blanks = new MatchDecorator({ regexp: /___/g, decoration: Decoration.mark({ class: "blank" }) });
 const blankPlugin = ViewPlugin.fromClass(

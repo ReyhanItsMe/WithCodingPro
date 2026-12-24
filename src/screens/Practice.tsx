@@ -10,7 +10,7 @@ import { takeDraft, usesPage } from "../lib/draft";
 import { useLib } from "../lib/libs";
 import { saveText } from "../lib/native";
 import { go } from "../lib/router";
-import { evaluate, runJs, type Evaluation, type RunResult } from "../lib/runner";
+import { evaluate, isReact, runJs, type Evaluation, type RunResult } from "../lib/runner";
 import { previewDoc } from "../lib/preview";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
@@ -93,7 +93,7 @@ export function PracticeScreen({ id }: { id: string }) {
 
   const check = async () => {
     setBusy(true);
-    const value = await evaluate(x.checks, x.lang, code, x.lang === "javascript" ? x.html : undefined);
+    const value = await evaluate(x.checks, x.lang, code, x.lang === "css" ? undefined : x.html);
     const xp = value.passed ? finishExercise(id, hints, solution) : 0;
     if (value.passed) {
       if (!next) finishLesson(lesson.id);
@@ -171,7 +171,8 @@ export function PracticeScreen({ id }: { id: string }) {
       {result.value.logs.length > 0 && <div className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.output")}</p><Output lines={result.value.logs} /></div>}
       {x.lang === "javascript" && x.html && !result.value.error && <LiveFrame key={attempt} js={result.code} html={x.html} guard />}
       {x.lang === "html" && (lesson.lib === "bootstrap" ? <LiveFrame key={attempt} js="" html={result.code} lib="bootstrap" /> : <PlainPreview html={result.code} lib={lesson.lib} />)}
-      {!RUNS.includes(x.lang) && <p className="text-[14px] text-muted">{t("practice.source_only")}</p>}
+      {isReact(x.lang) && x.html && !result.value.error && <LiveFrame key={attempt} js={result.code} html={x.html} lib="react" guard />}
+      {(!RUNS.includes(x.lang) || (x.lang === "javascript" && x.checks.every((c) => c.kind === "source"))) && !(isReact(x.lang) && x.html) && <p className="text-[14px] text-muted">{t("practice.source_only")}</p>}
       {x.lang === "css" && <Preview doc={previewDoc(x.html ?? "", result.code)} />}
     </div>
   );
@@ -307,8 +308,8 @@ export function SandboxScreen() {
   return (
     <div className="flex h-full min-w-0 flex-col">
       <h1 className="sr-only">{t("sandbox.title")}</h1>
-      <Tabs value={lang} onPick={setLang} items={[["javascript", "JS"], ["html", "HTML"], ["css", "CSS"]]} />
-      <CodeEditor key={lang} initial={codes[lang]} lang={lang} onChange={(value) => setCodes((c) => ({ ...c, [lang]: value }))} />
+      <Tabs value={lang} onPick={setLang} items={lib === "react" ? [["javascript", "JSX"], ["css", "CSS"]] : [["javascript", "JS"], ["html", "HTML"], ["css", "CSS"]]} />
+      <CodeEditor key={lang} initial={codes[lang]} lang={lib === "react" && lang === "javascript" ? "tsx" : lang} onChange={(value) => setCodes((c) => ({ ...c, [lang]: value }))} />
       <div className="max-h-[42%] flex-none overflow-x-hidden overflow-y-auto border-t border-raised p-3" aria-live="polite">
         {lang === "javascript" ? (
           <div className="space-y-3">

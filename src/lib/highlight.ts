@@ -25,8 +25,9 @@ const htmlWithNesting = htmlParser.configure({
   ),
 });
 const jsxParser = javascriptParser.configure({ dialect: "jsx" });
-export const parserFor = (lang: Lang) => (lang === "jsx" ? jsxParser : lang === "html" ? htmlWithNesting : lang === "css" ? cssParser : javascriptParser);
+const tsxParser = javascriptParser.configure({ dialect: "jsx ts" });
+export const parserFor = (lang: Lang) => (lang === "jsx" ? jsxParser : lang === "tsx" ? tsxParser : lang === "html" ? htmlWithNesting : lang === "css" ? cssParser : javascriptParser);
 export const LANG_LABEL: Record<Lang, [string, string]> = {
   javascript: ["JavaScript", "#FCD34D"], html: ["HTML", "#F472B6"], css: ["CSS", "#C4A7F7"], json: ["JSON", "#86EFAC"],
-  jsx: ["JSX", "#67E8F9"], php: ["PHP", "#A5B4FC"], go: ["Go", "#7DD3FC"], rust: ["Rust", "#FDBA74"], sql: ["SQL", "#93C5FD"], bash: ["Terminal", "#C9C9D2"], text: ["Teks", "#C9C9D2"],
+  jsx: ["JSX", "#67E8F9"], tsx: ["TSX", "#93C5FD"], php: ["PHP", "#A5B4FC"], go: ["Go", "#7DD3FC"], rust: ["Rust", "#FDBA74"], sql: ["SQL", "#93C5FD"], bash: ["Terminal", "#C9C9D2"], text: ["Teks", "#C9C9D2"],
 };

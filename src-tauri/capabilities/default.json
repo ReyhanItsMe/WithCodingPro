@@ -1788,6 +1788,435 @@
         },
         {
           "url": "https://www.php.net/manual/en/ref.pdo-sqlite.php"
+        },
+        {
+          "url": "https://react.dev/versions"
+        },
+        {
+          "url": "https://react.dev/learn/installation"
+        },
+        {
+          "url": "https://nodejs.org/learn/getting-started/an-introduction-to-the-npm-package-manager"
+        },
+        {
+          "url": "https://nodejs.org/learn/getting-started/differences-between-nodejs-and-the-browser"
+        },
+        {
+          "url": "https://docs.npmjs.com/about-semantic-versioning"
+        },
+        {
+          "url": "https://react.dev/learn/build-a-react-app-from-scratch"
+        },
+        {
+          "url": "https://react.dev/learn/editor-setup"
+        },
+        {
+          "url": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/client/createRoot"
+        },
+        {
+          "url": "https://react.dev/reference/react/StrictMode"
+        },
+        {
+          "url": "https://react.dev/learn/your-first-component"
+        },
+        {
+          "url": "https://react.dev/learn/understanding-your-ui-as-a-tree"
+        },
+        {
+          "url": "https://react.dev/learn/importing-and-exporting-components"
+        },
+        {
+          "url": "https://vite.dev/guide/features"
+        },
+        {
+          "url": "https://react.dev/reference/react/Fragment"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/components/common"
+        },
+        {
+          "url": "https://react.dev/learn/javascript-in-jsx-with-curly-braces"
+        },
+        {
+          "url": "https://react.dev/learn/conditional-rendering"
+        },
+        {
+          "url": "https://react.dev/learn/preserving-and-resetting-state"
+        },
+        {
+          "url": "https://react.dev/learn/keeping-components-pure"
+        },
+        {
+          "url": "https://react.dev/reference/rules/components-and-hooks-must-be-pure"
+        },
+        {
+          "url": "https://react.dev/learn/responding-to-events"
+        },
+        {
+          "url": "https://react.dev/reference/react/useState"
+        },
+        {
+          "url": "https://react.dev/learn/render-and-commit"
+        },
+        {
+          "url": "https://react.dev/learn/state-as-a-snapshot"
+        },
+        {
+          "url": "https://react.dev/learn/queueing-a-series-of-state-updates"
+        },
+        {
+          "url": "https://react.dev/learn/updating-objects-in-state"
+        },
+        {
+          "url": "https://react.dev/learn/reacting-to-input-with-state"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/components/input"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/components/select"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/components/textarea"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/components/form"
+        },
+        {
+          "url": "https://react.dev/learn/thinking-in-react"
+        },
+        {
+          "url": "https://react.dev/learn/choosing-the-state-structure"
+        },
+        {
+          "url": "https://react.dev/learn/sharing-state-between-components"
+        },
+        {
+          "url": "https://react.dev/learn/extracting-state-logic-into-a-reducer"
+        },
+        {
+          "url": "https://react.dev/reference/react/useReducer"
+        },
+        {
+          "url": "https://react.dev/learn/passing-data-deeply-with-context"
+        },
+        {
+          "url": "https://react.dev/reference/react/useContext"
+        },
+        {
+          "url": "https://react.dev/reference/react/createContext"
+        },
+        {
+          "url": "https://react.dev/blog/2024/12/05/react-19"
+        },
+        {
+          "url": "https://react.dev/learn/scaling-up-with-reducer-and-context"
+        },
+        {
+          "url": "https://react.dev/learn/referencing-values-with-refs"
+        },
+        {
+          "url": "https://react.dev/reference/react/useRef"
+        },
+        {
+          "url": "https://react.dev/learn/manipulating-the-dom-with-refs"
+        },
+        {
+          "url": "https://react.dev/reference/react/useImperativeHandle"
+        },
+        {
+          "url": "https://react.dev/reference/react/forwardRef"
+        },
+        {
+          "url": "https://react.dev/reference/react/useEffect"
+        },
+        {
+          "url": "https://react.dev/learn/lifecycle-of-reactive-effects"
+        },
+        {
+          "url": "https://react.dev/learn/removing-effect-dependencies"
+        },
+        {
+          "url": "https://react.dev/reference/eslint-plugin-react-hooks"
+        },
+        {
+          "url": "https://react.dev/learn/you-might-not-need-an-effect"
+        },
+        {
+          "url": "https://react.dev/reference/react/useEffectEvent"
+        },
+        {
+          "url": "https://react.dev/learn/separating-events-from-effects"
+        },
+        {
+          "url": "https://react.dev/blog/2025/10/01/react-19-2"
+        },
+        {
+          "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+        },
+        {
+          "url": "https://react.dev/reference/react/useDebugValue"
+        },
+        {
+          "url": "https://react.dev/reference/rules/rules-of-hooks"
+        },
+        {
+          "url": "https://react.dev/reference/react/hooks"
+        },
+        {
+          "url": "https://react.dev/reference/react/useId"
+        },
+        {
+          "url": "https://react.dev/reference/react/useSyncExternalStore"
+        },
+        {
+          "url": "https://react.dev/reference/react/useLayoutEffect"
+        },
+        {
+          "url": "https://react.dev/reference/react/Suspense"
+        },
+        {
+          "url": "https://react.dev/reference/react/lazy"
+        },
+        {
+          "url": "https://react.dev/reference/react/use"
+        },
+        {
+          "url": "https://react.dev/reference/react/Component"
+        },
+        {
+          "url": "https://react.dev/reference/react/useTransition"
+        },
+        {
+          "url": "https://react.dev/reference/react/useDeferredValue"
+        },
+        {
+          "url": "https://react.dev/reference/react/useActionState"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/hooks/useFormStatus"
+        },
+        {
+          "url": "https://react.dev/reference/react/useOptimistic"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/createPortal"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"
+        },
+        {
+          "url": "https://react.dev/reference/react/Activity"
+        },
+        {
+          "url": "https://react.dev/reference/react/ViewTransition"
+        },
+        {
+          "url": "https://react.dev/blog/2026/09/09/react-19-3"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/components/title"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/components/link"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/preload"
+        },
+        {
+          "url": "https://react.dev/reference/react/Profiler"
+        },
+        {
+          "url": "https://react.dev/learn/react-developer-tools"
+        },
+        {
+          "url": "https://react.dev/reference/dev-tools/react-performance-tracks"
+        },
+        {
+          "url": "https://react.dev/reference/react/useMemo"
+        },
+        {
+          "url": "https://react.dev/reference/react/memo"
+        },
+        {
+          "url": "https://react.dev/reference/react/useCallback"
+        },
+        {
+          "url": "https://react.dev/learn/react-compiler/introduction"
+        },
+        {
+          "url": "https://react.dev/learn/react-compiler/installation"
+        },
+        {
+          "url": "https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react"
+        },
+        {
+          "url": "https://rolldown.rs/in-depth/why-bundlers"
+        },
+        {
+          "url": "https://vite.dev/guide/why"
+        },
+        {
+          "url": "https://vite.dev/guide/dep-pre-bundling"
+        },
+        {
+          "url": "https://vite.dev/config/"
+        },
+        {
+          "url": "https://vite.dev/config/server-options"
+        },
+        {
+          "url": "https://vite.dev/config/shared-options"
+        },
+        {
+          "url": "https://vite.dev/guide/assets"
+        },
+        {
+          "url": "https://vite.dev/config/build-options"
+        },
+        {
+          "url": "https://vite.dev/guide/env-and-mode"
+        },
+        {
+          "url": "https://vite.dev/guide/build"
+        },
+        {
+          "url": "https://vite.dev/guide/cli"
+        },
+        {
+          "url": "https://webpack.js.org/concepts/"
+        },
+        {
+          "url": "https://esbuild.github.io/getting-started/"
+        },
+        {
+          "url": "https://parceljs.org/recipes/react/"
+        },
+        {
+          "url": "https://rsbuild.dev/guide/framework/react"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/commands/npm-ci"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/commands/npm-audit"
+        },
+        {
+          "url": "https://oxc.rs/docs/guide/usage/linter.html"
+        },
+        {
+          "url": "https://reactrouter.com/start/modes"
+        },
+        {
+          "url": "https://reactrouter.com/start/declarative/installation"
+        },
+        {
+          "url": "https://reactrouter.com/start/declarative/routing"
+        },
+        {
+          "url": "https://reactrouter.com/start/declarative/navigating"
+        },
+        {
+          "url": "https://reactrouter.com/start/declarative/url-values"
+        },
+        {
+          "url": "https://reactrouter.com/start/data/data-loading"
+        },
+        {
+          "url": "https://reactrouter.com/start/data/actions"
+        },
+        {
+          "url": "https://tanstack.com/query/latest/docs/framework/react/quick-start"
+        },
+        {
+          "url": "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults"
+        },
+        {
+          "url": "https://tanstack.com/query/latest/docs/framework/react/guides/query-keys"
+        },
+        {
+          "url": "https://tanstack.com/query/latest/docs/framework/react/guides/mutations"
+        },
+        {
+          "url": "https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation"
+        },
+        {
+          "url": "https://zustand.docs.pmnd.rs/learn/getting-started/introduction"
+        },
+        {
+          "url": "https://zustand.docs.pmnd.rs/learn/guides/updating-state"
+        },
+        {
+          "url": "https://zustand.docs.pmnd.rs/reference/middlewares/persist"
+        },
+        {
+          "url": "https://react-hook-form.com/get-started"
+        },
+        {
+          "url": "https://zod.dev/basics"
+        },
+        {
+          "url": "https://react.dev/learn/typescript"
+        },
+        {
+          "url": "https://vitest.dev/guide/"
+        },
+        {
+          "url": "https://testing-library.com/docs/react-testing-library/intro/"
+        },
+        {
+          "url": "https://testing-library.com/docs/user-event/intro"
+        },
+        {
+          "url": "https://testing-library.com/docs/queries/about"
+        },
+        {
+          "url": "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions"
+        },
+        {
+          "url": "https://vite.dev/guide/static-deploy"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/server/renderToString"
+        },
+        {
+          "url": "https://react.dev/reference/react-dom/client/hydrateRoot"
+        },
+        {
+          "url": "https://react.dev/learn/creating-a-react-app"
+        },
+        {
+          "url": "https://react.dev/reference/rsc/server-components"
+        },
+        {
+          "url": "https://react.dev/reference/rsc/use-client"
+        },
+        {
+          "url": "https://react.dev/reference/rsc/server-functions"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/installation"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/fetching-data"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/mutating-data"
+        },
+        {
+          "url": "https://reactrouter.com/how-to/spa"
         }
       ]
     }

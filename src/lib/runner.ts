@@ -102,7 +102,10 @@ const __same = (a, b) => Object.is(a, b) || (typeof a === "object" && typeof b =
   Object.keys(a).every((k) => __same(a[k], b[k])));
 let __n = 0;
 let __pad = "";
-const __log = (...a) => { if (__n++ < ${MAX_LOGS}) __post({ log: __pad + a.map(__fmt).join(" ") }); };
+const __log = (...a) => {
+  // React menulis peringatannya dengan %s.
+  if (typeof a[0] === "string" && /%[sdoO]/.test(a[0]) && a.length > 1) { const [first, ...more] = a; a = [first.replace(/%[sdoO]/g, (x) => (more.length ? __fmt(more.shift()) : x)), ...more]; }
+  if (__n++ < ${MAX_LOGS}) __post({ log: __pad + a.map(__fmt).join(" ") }); };
 const __counts = {};
 const __times = {};
 self.console = {
@@ -112,6 +115,8 @@ self.console = {
   count: (k = "default") => __log(k + ": " + (__counts[k] = (__counts[k] ?? 0) + 1)),
   assert: (ok, ...a) => { if (!ok) __log("Assertion failed:", ...a); },
   time: (k = "default") => { __times[k] = Date.now(); }, timeEnd: (k = "default") => __log(k + ": " + (Date.now() - __times[k]) + " ms"),
+  // Dipakai React untuk alat pengembang peramban.
+  timeStamp() {}, createTask: () => ({ run: (f) => f() }),
 };
 ${FAKE_FETCH}
 __set("fetch", __fetch);
@@ -164,18 +169,19 @@ export function mountFrame(frame: HTMLIFrameElement, page: { html: string; css?:
   return () => window.removeEventListener("message", listen);
 }
 
-async function runInFrame(code: string, exprs: ExprCheck[], settleMs: number, html: string): Promise<RunResult> {
+async function runInFrame(code: string, exprs: ExprCheck[], settleMs: number, html: string, lib = ""): Promise<RunResult> {
   const { guardLoops } = await import("./guard");
   const frame = document.createElement("iframe");
   frame.setAttribute("sandbox", FRAME_SANDBOX);
   frame.setAttribute("aria-hidden", "true");
   frame.tabIndex = -1;
-  frame.style.cssText = "position:fixed;top:0;left:-500px;width:390px;height:640px;opacity:0;pointer-events:none;border:0";
+  // Tetap di dalam layar, sebab peramban menghentikan requestAnimationFrame dan transisi di iframe yang tidak terlihat.
+  frame.style.cssText = "position:fixed;top:0;left:0;width:390px;height:640px;opacity:0;pointer-events:none;border:0";
   return new Promise((resolve) => {
     const result: RunResult = { logs: [], values: [] };
     const finish = (extra: Partial<RunResult> = {}) => { clearTimeout(timer); stop(); frame.remove(); resolve({ ...result, ...extra }); };
     const timer = setTimeout(() => finish({ timedOut: true }), TIMEOUT_MS * 2 + settleMs);
-    const stop = mountFrame(frame, { html }, guardLoops(code), exprs, (m) => {
+    const stop = mountFrame(frame, { html, lib }, guardLoops(code), exprs, (m) => {
       if (m.log !== undefined) result.logs.push(m.log);
       if (m.error) { result.error = m.error; if (!m.done) finish(); }
       if (m.done) { result.values = m.done; setTimeout(finish, result.error ? 0 : settleMs); }
@@ -184,8 +190,8 @@ async function runInFrame(code: string, exprs: ExprCheck[], settleMs: number, ht
   });
 }
 
-export function runJs(code: string, exprs: ExprCheck[] = [], settleMs = 0, html?: string): Promise<RunResult> {
-  if (html !== undefined) return runInFrame(code, exprs, settleMs, html);
+export function runJs(code: string, exprs: ExprCheck[] = [], settleMs = 0, html?: string, lib?: string): Promise<RunResult> {
+  if (html !== undefined) return runInFrame(code, exprs, settleMs, html, lib);
   const { source, offset } = buildProgram(code, exprs);
   const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
   return new Promise((resolve) => {
@@ -239,6 +245,14 @@ function checkDom(doc: Document, check: Extract<Check, { kind: "dom" }>): boolea
   return true;
 }
 
+export const isReact = (lang: Exercise["lang"]): boolean => lang === "jsx" || lang === "tsx";
+/** Latihan React berjalan di pratinjau hanya jika punya halaman. */
+async function runReact(code: string, exprs: ExprCheck[], html: string, run: typeof runJs): Promise<RunResult> {
+  const [{ compileReact }, { loadLib }] = await Promise.all([import("./react-code"), import("./libs")]);
+  try { return await run(compileReact(code), exprs, isAsync(code) ? SETTLE_MS : 0, html, (await loadLib("react")).js); }
+  catch (error) { return { logs: [], values: [], error: String(error) }; }
+}
+
 export async function evaluate(
   checks: Check[],
   lang: Exercise["lang"],
@@ -248,11 +262,11 @@ export async function evaluate(
 ): Promise<Evaluation> {
   const exprs = checks.filter((c): c is ExprCheck => c.kind === "expr");
   // Kode modul tidak bisa dijalankan di sini, jadi latihannya hanya memeriksa tulisannya.
-  const js = lang === "javascript" && checks.some((c) => c.kind !== "source") ? await run(code, exprs, isAsync(code) ? SETTLE_MS : 0, html) : undefined;
+  const js = lang === "javascript" && checks.some((c) => c.kind !== "source") ? await run(code, exprs, isAsync(code) ? SETTLE_MS : 0, html) : isReact(lang) && html !== undefined ? await runReact(code, exprs, html, run) : undefined;
   const doc = lang === "html" ? new DOMParser().parseFromString(code, "text/html") : undefined;
   const rules = lang === "css" ? cssRules(code) : [];
   // Komentar tidak boleh dihitung sebagai jawaban.
-  if (lang === "php" || lang === "go" || lang === "rust" || lang === "jsx") code = code.replace(/^\s*\/\/.*$/gm, "");
+  if (lang === "php" || lang === "go" || lang === "rust" || isReact(lang)) code = code.replace(/^\s*\/\/.*$/gm, "");
   if (lang === "sql") code = code.replace(/--.*$/gm, "");
   if (lang === "bash") code = code.replace(/^\s*#.*$/gm, "");
   const plain = lang === "css" ? code.replace(/\/\*[\s\S]*?\*\//g, " ") : lang === "javascript" ? code.replace(/^\s*\/\/.*$/gm, "") : code;

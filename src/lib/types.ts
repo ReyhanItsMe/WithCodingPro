@@ -1,6 +1,6 @@
-export type Lang = "javascript" | "html" | "css" | "json" | "jsx" | "php" | "go" | "rust" | "sql" | "bash" | "text";
+export type Lang = "javascript" | "html" | "css" | "json" | "jsx" | "tsx" | "php" | "go" | "rust" | "sql" | "bash" | "text";
 /** Pustaka yang dimuat di pratinjau materi. */
-export type Lib = "bootstrap" | "tailwind";
+export type Lib = "bootstrap" | "tailwind" | "react";
 export type Mode = "fill_blank" | "replace_code" | "delete_code" | "fix_bug" | "scratch";
 export type DeviceMode = "mobile" | "desktop" | "both";
 
@@ -24,7 +24,7 @@ export interface Exercise {
   checks: Check[];
   hints: string[];
   xp: number;
-  /** HTML pendamping untuk latihan CSS, atau halaman tempat latihan JavaScript berjalan. */
+  /** HTML pendamping untuk latihan CSS, atau halaman tempat latihan JavaScript dan React berjalan. */
   html?: string;
 }
 
@@ -37,7 +37,7 @@ export type Block =
   /** JavaScript dan keluaran konsolnya. */
   | { t: "run"; code: string; out: string }
   /** JavaScript yang berjalan di halaman contoh. */
-  | { t: "live"; js: string; html: string; css?: string }
+  | { t: "live"; js: string; html: string; css?: string; /** Kode React. */ react?: "jsx" | "tsx" }
   /** Potongan kode dan penjelasannya. */
   | { t: "parts"; items: [string, string][] }
   | { t: "list"; items: string[]; ordered?: boolean }
