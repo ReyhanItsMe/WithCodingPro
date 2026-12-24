@@ -134,7 +134,7 @@ function BlockView({ block, lib }: { block: Block; lib?: Lib }) {
       <div className="min-w-0 space-y-2">
         <CodeBlock code={block.code} lang="javascript" />
         {block.out && <Console text={block.out} />}
-        <TryButton draft={{ javascript: block.code }} />
+        <TryButton draft={{ javascript: block.code, lib: lib === "node" ? lib : undefined }} />
       </div>
     );
     case "live": return <LiveBlock js={block.js} html={block.html} css={block.css} lib={!block.react ? lib : lib === "tailwind" ? "react-tailwind" : "react"} react={block.react} />;

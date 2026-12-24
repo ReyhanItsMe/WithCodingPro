@@ -14,7 +14,7 @@ const MODES: Record<string, Mode> = { isi: "fill_blank", ganti: "replace_code", 
 const EMPTY: Partial<Record<Lang, string>> = { html: "<!-- Tulis kodemu di bawah ini -->\n", php: "<?php\n\n", sql: "-- Tulis perintahmu di bawah ini\n", bash: "# Tulis perintahmu di bawah ini\n" };
 /** Halaman contoh React, sama seperti `index.html` buatan Vite. */
 const ROOT = '<div id="root"></div>';
-const LANGS: Record<string, Lang> = { js: "javascript" };
+const LANGS: Record<string, Lang> = { js: "javascript", ts: "tsx" };
 const loose = (text: string) => text.trim().split(/\s+/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s*");
 const split = (text: string, by: string) => text.split(by).map((x) => x.trim());
 
@@ -32,7 +32,8 @@ function marks(mode: Mode, starter: string, solution: string): number[] {
  * Pagar kode: `js`, `html`, `css`, `run` (dengan keluaran), `live` (html, js, css dipisah `---`), `banding` (salah, benar, alasan; bahasa lain: `banding php`),
  * `react` atau `react tsx` (kode, css) menampilkan `export default` di pratinjau,
  * `demo` (html, css; lebar layar: `demo 360,900`), bahasa lain memakai namanya, dan `out` untuk keluaran kode di atasnya.
- * Latihan: `?? id | cara | judul | xp`, pagar `page`, `start`, `solve`, lalu `$ keluaran`, `= kode ==> nilai :: label`,
+ * `node` sama seperti `run`, tetapi memakai modul Node.js.
+ * Latihan: `?? id | cara | judul | xp`, pagar `page`, `file nama` (berkas untuk latihan Node.js), `start`, `solve`, lalu `$ keluaran`, `= kode ==> nilai :: label`,
  * `@ selector :: label` (`@0` berarti tidak boleh ada, `@3` tepat tiga, `@ selector = tulisan` memeriksa isinya), `~ tulisan :: label`, `!~ tulisan :: label`,
  * `% kelas ==> potongan CSS :: label` (hasil kompiler Tailwind), dan `* petunjuk`.
  */
@@ -64,9 +65,10 @@ export function readLessons(text: string, base: Pick<Lesson, "track" | "lang" | 
       const [kind, extra] = line.slice(3).split(" ");
       if (exercise) {
         if (kind === "page") exercise.html = body;
+        else if (kind === "file") exercise.files = { ...exercise.files, [extra]: body };
         else if (kind === "start") exercise.starter = body;
         else { exercise.solution = body; exercise.mark = marks(exercise.mode, exercise.starter, body); }
-      } else if (kind === "run") block({ t: "run", code: body, out: (outputs as Record<string, string>)[outputKey(body)] ?? "" });
+      } else if (kind === "run" || kind === "node") block({ t: "run", code: body, out: (outputs as Record<string, string>)[outputKey(body)] ?? "" });
       else if (kind === "live") block({ t: "live", html: a, js: b, css: c });
       else if (kind === "react") block({ t: "live", html: ROOT, js: a, css: b || undefined, react: extra === "tsx" ? "tsx" : "jsx" });
       else if (kind === "banding") block({ t: "compare", lang: extra ? LANGS[extra] ?? (extra as Lang) : "javascript", bad: a, good: b, why: c ?? "" });
@@ -82,7 +84,7 @@ export function readLessons(text: string, base: Pick<Lesson, "track" | "lang" | 
     } else if (mark === "??") {
       const [id, mode, title, xp, own] = split(rest, " | ");
       const lang = (own as Lang | undefined) ?? base.lang;
-      exercise = { id, mode: MODES[mode], lang, title, brief: "", starter: EMPTY[lang] ?? "// Tulis kodemu di bawah ini\n", solution: "", mark: [], checks: [], hints: [], xp: Number(xp) };
+      exercise = { id, mode: MODES[mode], lang, title, brief: "", starter: EMPTY[lang] ?? "// Tulis kodemu di bawah ini\n", solution: "", mark: [], checks: [], hints: [], xp: Number(xp), ...(base.lib === "node" && (lang === "javascript" || lang === "tsx") ? { files: {} } : {}) };
       lesson?.exercises.push(exercise);
     } else if (exercise) {
       const [body, label = ""] = split(rest, " :: ");

@@ -2520,6 +2520,276 @@
         },
         {
           "url": "https://tailwindcss.com/docs/upgrade-guide"
+        },
+        {
+          "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs"
+        },
+        {
+          "url": "https://nodejs.org/api/globals.html"
+        },
+        {
+          "url": "https://nodejs.org/api/repl.html"
+        },
+        {
+          "url": "https://nodejs.org/learn/command-line/run-nodejs-scripts-from-the-command-line"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/configuring-npm/package-json/"
+        },
+        {
+          "url": "https://nodejs.org/api/packages.html"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/commands/npm-install/"
+        },
+        {
+          "url": "https://docs.npmjs.com/about-semantic-versioning/"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/commands/npm-ci/"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/using-npm/scripts/"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/commands/npx/"
+        },
+        {
+          "url": "https://nodejs.org/learn/getting-started/ecmascript-2015-es6-and-beyond"
+        },
+        {
+          "url": "https://nodejs.org/api/modules.html"
+        },
+        {
+          "url": "https://nodejs.org/api/process.html"
+        },
+        {
+          "url": "https://nodejs.org/api/environment_variables.html"
+        },
+        {
+          "url": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs"
+        },
+        {
+          "url": "https://nodejs.org/api/util.html"
+        },
+        {
+          "url": "https://nodejs.org/api/path.html"
+        },
+        {
+          "url": "https://nodejs.org/api/url.html"
+        },
+        {
+          "url": "https://nodejs.org/api/buffer.html"
+        },
+        {
+          "url": "https://nodejs.org/api/events.html"
+        },
+        {
+          "url": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter"
+        },
+        {
+          "url": "https://nodejs.org/api/console.html"
+        },
+        {
+          "url": "https://nodejs.org/api/errors.html"
+        },
+        {
+          "url": "https://nodejs.org/learn/asynchronous-work/javascript-asynchronous-programming-and-callbacks"
+        },
+        {
+          "url": "https://nodejs.org/learn/asynchronous-work/asynchronous-flow-control"
+        },
+        {
+          "url": "https://nodejs.org/api/timers.html#timers-promises-api"
+        },
+        {
+          "url": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick"
+        },
+        {
+          "url": "https://nodejs.org/learn/asynchronous-work/understanding-processnexttick"
+        },
+        {
+          "url": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop"
+        },
+        {
+          "url": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking"
+        },
+        {
+          "url": "https://nodejs.org/api/async_context.html"
+        },
+        {
+          "url": "https://nodejs.org/learn/manipulating-files/reading-files-with-nodejs"
+        },
+        {
+          "url": "https://nodejs.org/learn/manipulating-files/writing-files-with-nodejs"
+        },
+        {
+          "url": "https://nodejs.org/learn/manipulating-files/working-with-folders-in-nodejs"
+        },
+        {
+          "url": "https://nodejs.org/learn/manipulating-files/nodejs-file-stats"
+        },
+        {
+          "url": "https://nodejs.org/api/stream.html"
+        },
+        {
+          "url": "https://nodejs.org/learn/modules/how-to-use-streams"
+        },
+        {
+          "url": "https://nodejs.org/api/zlib.html"
+        },
+        {
+          "url": "https://nodejs.org/learn/modules/backpressuring-in-streams"
+        },
+        {
+          "url": "https://nodejs.org/api/readline.html"
+        },
+        {
+          "url": "https://nodejs.org/learn/http/anatomy-of-an-http-transaction"
+        },
+        {
+          "url": "https://nodejs.org/learn/getting-started/security-best-practices"
+        },
+        {
+          "url": "https://nodejs.org/learn/getting-started/fetch"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+        },
+        {
+          "url": "https://github.com/websockets/ws"
+        },
+        {
+          "url": "https://nodejs.org/learn/getting-started/websocket"
+        },
+        {
+          "url": "https://expressjs.com/en/starter/hello-world/"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/routing/"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/migrating-5/"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/writing-middleware/"
+        },
+        {
+          "url": "https://expressjs.com/en/guide/error-handling/"
+        },
+        {
+          "url": "https://expressjs.com/en/advanced/best-practice-performance/"
+        },
+        {
+          "url": "https://expressjs.com/en/starter/static-files/"
+        },
+        {
+          "url": "https://github.com/expressjs/multer"
+        },
+        {
+          "url": "https://fastify.dev/docs/latest/Guides/Getting-Started/"
+        },
+        {
+          "url": "https://nodejs.org/api/sqlite.html"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://nodejs.org/api/crypto.html"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+        },
+        {
+          "url": "https://github.com/panva/jose"
+        },
+        {
+          "url": "https://helmet.js.org/"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+        },
+        {
+          "url": "https://expressjs.com/en/advanced/best-practice-security/"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://nodejs.org/api/permissions.html"
+        },
+        {
+          "url": "https://nodejs.org/api/assert.html"
+        },
+        {
+          "url": "https://nodejs.org/learn/test-runner/using-test-runner"
+        },
+        {
+          "url": "https://nodejs.org/learn/test-runner/mocking"
+        },
+        {
+          "url": "https://nodejs.org/api/typescript.html"
+        },
+        {
+          "url": "https://nodejs.org/learn/typescript/run-natively"
+        },
+        {
+          "url": "https://eslint.org/docs/latest/use/getting-started"
+        },
+        {
+          "url": "https://prettier.io/docs/"
+        },
+        {
+          "url": "https://nodejs.org/learn/getting-started/debugging"
+        },
+        {
+          "url": "https://nodejs.org/api/child_process.html"
+        },
+        {
+          "url": "https://nodejs.org/api/worker_threads.html"
+        },
+        {
+          "url": "https://nodejs.org/api/cluster.html"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+        },
+        {
+          "url": "https://nodejs.org/learn/getting-started/profiling"
+        },
+        {
+          "url": "https://nodejs.org/learn/diagnostics/memory"
+        },
+        {
+          "url": "https://nodejs.org/api/perf_hooks.html"
+        },
+        {
+          "url": "https://getpino.io/"
+        },
+        {
+          "url": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown/"
+        },
+        {
+          "url": "https://nodemailer.com/"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/commands/npm-publish/"
+        },
+        {
+          "url": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "url": "https://nodejs.org/learn/getting-started/nodejs-the-difference-between-development-and-production"
+        },
+        {
+          "url": "https://pm2.keymetrics.io/docs/usage/quick-start/"
         }
       ]
     }

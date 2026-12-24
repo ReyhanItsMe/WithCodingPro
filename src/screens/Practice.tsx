@@ -8,9 +8,10 @@ import { CodeBlock, ModeTag, Rich, Spinner, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
 import { takeDraft, usesPage } from "../lib/draft";
 import { usePage, usesReact } from "../lib/libs";
+import { usesNode } from "../lib/node-code";
 import { saveText } from "../lib/native";
 import { go } from "../lib/router";
-import { evaluate, isReact, runJs, type Evaluation, type RunResult } from "../lib/runner";
+import { evaluate, isReact, runJs, runNode, type Evaluation, type RunResult } from "../lib/runner";
 import { previewDoc } from "../lib/preview";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
@@ -94,7 +95,7 @@ export function PracticeScreen({ id }: { id: string }) {
 
   const check = async () => {
     setBusy(true);
-    const value = await evaluate(x.checks, x.lang, code, x.lang === "css" ? undefined : x.html);
+    const value = await evaluate(x.checks, x.lang, code, x.lang === "css" ? undefined : x.html, undefined, x.files);
     const xp = value.passed ? finishExercise(id, hints, solution) : 0;
     if (value.passed) {
       if (!next) finishLesson(lesson.id);
@@ -127,6 +128,7 @@ export function PracticeScreen({ id }: { id: string }) {
       <div className="flex items-center gap-3"><ModeTag mode={x.mode} /><span className="tabular text-[13px] text-muted">{t("common.xp", { n: x.xp })}</span></div>
       <p className="text-[17px] break-words"><Rich text={x.brief} /></p>
       {x.lang === "javascript" && x.html && <div className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.page")}</p><CodeBlock code={x.html} lang="html" /></div>}
+      {Object.entries(x.files ?? {}).map(([name, text]) => <div key={name} className="min-w-0"><p className="mb-2 text-[13px] text-muted">{t("practice.file", { name })}</p><CodeBlock code={text} lang={/js$/.test(name) ? "javascript" : name.endsWith(".json") ? "json" : "text"} /></div>)}
       <div className="min-w-0 lg:hidden"><CodeBlock code={x.starter} lang={x.lang} /></div>
       {hints > 0 && (
         <ol className="space-y-2">
@@ -294,14 +296,15 @@ export function SandboxScreen() {
   const [run, setRun] = useState<RunResult | null>(null);
   const execute = async () => {
     playSfx("click");
-    if (lib || usesPage(codes.javascript)) {
+    const node = lib === "node" || (!lib && usesNode(codes.javascript));
+    if (!node && (lib || usesPage(codes.javascript))) {
       setRun(null);
       setPage((old) => ({ n: (old?.n ?? 0) + 1, js: codes.javascript, html: codes.html, css: codes.css }));
       return;
     }
     setPage(null);
     setBusy(true);
-    const out = await runJs(codes.javascript, [], 1000);
+    const out = await (node ? runNode(codes.javascript, [], 1000) : runJs(codes.javascript, [], 1000));
     setRun(out);
     setBusy(false);
     playSfx(out.error || out.timedOut ? "error" : "success");
@@ -309,7 +312,7 @@ export function SandboxScreen() {
   return (
     <div className="flex h-full min-w-0 flex-col">
       <h1 className="sr-only">{t("sandbox.title")}</h1>
-      <Tabs value={lang} onPick={setLang} items={usesReact(lib) ? [["javascript", "JSX"], ["css", "CSS"]] : [["javascript", "JS"], ["html", "HTML"], ["css", "CSS"]]} />
+      <Tabs value={lang} onPick={setLang} items={lib === "node" ? [["javascript", "Node.js"]] : usesReact(lib) ? [["javascript", "JSX"], ["css", "CSS"]] : [["javascript", "JS"], ["html", "HTML"], ["css", "CSS"]]} />
       <CodeEditor key={lang} initial={codes[lang]} lang={usesReact(lib) && lang === "javascript" ? "tsx" : lang} onChange={(value) => setCodes((c) => ({ ...c, [lang]: value }))} />
       <div className="max-h-[42%] flex-none overflow-x-hidden overflow-y-auto border-t border-raised p-3" aria-live="polite">
         {lang === "javascript" ? (
@@ -320,7 +323,7 @@ export function SandboxScreen() {
             {run?.error && <ErrorText error={run.error} />}
             {run?.timedOut && <ErrorText error="timeout" />}
           </div>
-        ) : lib ? <LiveFrame js={codes.javascript} html={codes.html} css={codes.css} lib={lib} guard /> : <div className="space-y-2"><Preview doc={previewDoc(codes.html, codes.css)} /><p className="text-[13px] text-muted">{t("sandbox.web_note")}</p></div>}
+        ) : lib && lib !== "node" ? <LiveFrame js={codes.javascript} html={codes.html} css={codes.css} lib={lib} guard /> : <div className="space-y-2"><Preview doc={previewDoc(codes.html, codes.css)} /><p className="text-[13px] text-muted">{t("sandbox.web_note")}</p></div>}
       </div>
     </div>
   );

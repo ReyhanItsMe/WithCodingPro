@@ -1,6 +1,6 @@
-export type Lang = "javascript" | "html" | "css" | "json" | "jsx" | "tsx" | "php" | "go" | "rust" | "sql" | "bash" | "text";
+export type Lang = "javascript" | "html" | "css" | "json" | "jsx" | "tsx" | "php" | "go" | "rust" | "sql" | "bash" | "yaml" | "ini" | "nginx" | "dockerfile" | "text";
 /** Pustaka yang dimuat di pratinjau materi. */
-export type Lib = "bootstrap" | "tailwind" | "react" | "react-tailwind";
+export type Lib = "bootstrap" | "tailwind" | "react" | "react-tailwind" | "node";
 export type Mode = "fill_blank" | "replace_code" | "delete_code" | "fix_bug" | "scratch";
 export type DeviceMode = "mobile" | "desktop" | "both";
 
@@ -26,6 +26,8 @@ export interface Exercise {
   checks: Check[];
   hints: string[];
   xp: number;
+  /** Berkas yang sudah ada saat latihan Node.js dijalankan. */
+  files?: Record<string, string>;
   /** HTML pendamping untuk latihan CSS, atau halaman tempat latihan JavaScript dan React berjalan. */
   html?: string;
 }

@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.14` (Materi Tailwind CSS lengkap) |
+| **Versi Dokumen** | `1.0.15` (Materi Node.js lengkap) |
 | **Tanggal** | 23 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -199,8 +199,9 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 - **Materi Database dengan PHP**: 21 materi dan 33 latihan dalam 5 bab memakai PDO, dari sambungan pertama sampai transaksi, login, API, migrasi, dan proyek kelola menu. Contohnya dijalankan dengan PHP 8.5 dan MySQL 9.7.
 - **Materi React**: 102 materi dan 115 latihan dalam 13 bab untuk React 19, dari komponen pertama sampai state, effect, hook sendiri, fitur React 19, Vite dan bundler lain, React Router, TanStack Query, Zustand, TypeScript, pengujian, keamanan, dan proyek kasir. Contoh JSX dan TSX berjalan langsung tanpa internet.
 - **Materi Tailwind CSS**: 70 materi dan 74 latihan dalam 10 bab untuk Tailwind 4.3, dari kelas pertama sampai tema sendiri, komponen, pemakaian di React dan Laravel, serta proyek dasbor. Kompiler Tailwind asli ikut di dalam aplikasi, jadi contoh, latihan, dan Sandbox menerima kelas serta `@theme` apa pun tanpa internet. Kelas yang salah ketik diberi tahu.
-- **Materi pembuka**: Frontend, Node.js, Laravel, Fullstack PHP, Fullstack Node.js, Laravel dan Golang, serta Rust masing-masing berisi satu materi lengkap (32 latihan). Bab lanjutannya belum ditulis.
-- **Bahasa yang tidak bisa dijalankan di aplikasi**: latihan PHP, SQL, Go, Rust, dan terminal hanya memeriksa tulisan kodenya, dan layar hasil menyebutkannya. JSX dan TSX berjalan langsung, kecuali potongan kode yang tidak berdiri sendiri.
+- **Materi Node.js**: 84 materi dan 100 latihan dalam 13 bab untuk Node.js 26 dan Express 5, dari proyek pertama sampai stream, HTTP, database, keamanan, pengujian, TypeScript, kinerja, dan rilis, serta proyek API kedai. Aplikasi membawa tiruan modul Node.js (file di memori, server tanpa jaringan, `node:test`) bersama Express dan Zod yang asli, jadi 108 contoh dan latihannya berjalan di dalam aplikasi. Modul yang tidak bisa ditiru, seperti `node:sqlite` dan `node:worker_threads`, contohnya dijalankan dengan Node.js 26 asli.
+- **Materi pembuka**: Frontend, Laravel, Fullstack PHP, Fullstack Node.js, Laravel dan Golang, serta Rust masing-masing berisi satu materi lengkap (27 latihan). Bab lanjutannya belum ditulis.
+- **Bahasa yang tidak bisa dijalankan di aplikasi**: latihan PHP, SQL, Go, Rust, dan terminal hanya memeriksa tulisan kodenya, dan layar hasil menyebutkannya. JSX, TSX, dan kode Node.js berjalan langsung, kecuali potongan kode yang tidak berdiri sendiri.
 - **Contoh hidup**: contoh DOM berjalan di `iframe` terisolasi tanpa akses ke aplikasi. Tombol **Coba ubah** membuka contoh di Sandbox, dan perulangan tanpa akhir dihentikan otomatis.
 - Pencarian instan offline (teks penuh lewat SQLite FTS5).
 

@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import vm from "node:vm";
+import { webcrypto } from "node:crypto";
 // @ts-expect-error jsdom tidak membawa tipe.
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
@@ -19,9 +20,12 @@ import { linkNotice, previewDoc } from "../src/lib/preview";
 import { compareVersions } from "../src/lib/native";
 import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
 import { BADGES, dayKey, exerciseXp, LEVELS, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
-import { buildProgram, evaluate, type runJs } from "../src/lib/runner";
+import { buildProgram, evaluate, runNode, type runJs } from "../src/lib/runner";
 import { computeBadgeFacts, initial, parseBackup, serialize, useStore } from "../src/lib/store";
 
+/** Pustaka seperti kit Node.js besar, jadi cukup dibaca sekali. */
+const scripts = new Map<string, vm.Script>();
+const compiled = (lib: string) => scripts.get(lib) ?? scripts.set(lib, new vm.Script(lib)).get(lib)!;
 /** Menjalankan program yang sama persis: di node:vm sebagai pengganti worker, atau di jsdom sebagai pengganti iframe. */
 const runInVm = async (code: string, exprs: Parameters<typeof runJs>[1], settle = 0, html?: string, lib = ""): ReturnType<typeof runJs> => {
   const result: Awaited<ReturnType<typeof runJs>> = { logs: [], values: [] };
@@ -31,11 +35,14 @@ const runInVm = async (code: string, exprs: Parameters<typeof runJs>[1], settle 
       if (m.error) result.error = m.error;
       if (m.done) { result.values = m.done; setTimeout(() => resolve(result), result.error ? 0 : settle); }
     };
-    const extras = { setTimeout, clearTimeout, setInterval, clearInterval, queueMicrotask, structuredClone, Response, Headers, performance, TextEncoder, TextDecoder };
+    /** Galat di dalam pengatur waktu dilaporkan seperti acara `error` di browser, bukan menghentikan tes. */
+    const later = (run: (...a: unknown[]) => void, ms?: number, ...args: unknown[]) => setTimeout(() => { try { run(...args); } catch (error) { postMessage({ error: String(error) }); } }, ms);
+    const extras = { setTimeout: later, clearTimeout, setInterval, clearInterval, queueMicrotask, structuredClone, Response, Headers, performance, TextEncoder, TextDecoder };
     try {
       if (html === undefined) {
-        const context = vm.createContext({ ...extras, AbortController, AbortSignal, URL, URLSearchParams, Intl, atob, btoa, postMessage });
+        const context = vm.createContext({ ...extras, ReadableStream, WritableStream, TextDecoderStream, TextEncoderStream, crypto: webcrypto, Request, Blob, FormData, Event, EventTarget, DOMException, CompressionStream, AbortController, AbortSignal, URL, URLSearchParams, Intl, atob, btoa, postMessage });
         context.self = context;
+        if (lib) compiled(lib).runInContext(context);
         vm.runInContext(buildProgram(code, exprs).source, context, { timeout: 1000 });
       } else {
         const { window: page } = new JSDOM(`<!doctype html><body>${html}</body>`, { runScripts: "outside-only", pretendToBeVisual: true });
@@ -84,12 +91,12 @@ describe("materi", () => {
     expect([...tools, ...lessons].flatMap((x) => x.sources?.map((s) => s.url) ?? []).filter((url) => !allowed.includes(url))).toEqual([]);
   });
   it.each(exercises.map((x) => [x.id, x] as const))("%s: solusi lulus, kode awal gagal", async (_, x) => {
-    const solved = await evaluate(x.checks, x.lang, x.solution, x.lang === "css" ? undefined : x.html, runInVm);
+    const solved = await evaluate(x.checks, x.lang, x.solution, x.lang === "css" ? undefined : x.html, runInVm, x.files);
     expect(solved, JSON.stringify(solved)).toMatchObject({ passed: true });
-    expect((await evaluate(x.checks, x.lang, x.starter, x.lang === "css" ? undefined : x.html, runInVm)).passed).toBe(false);
+    expect((await evaluate(x.checks, x.lang, x.starter, x.lang === "css" ? undefined : x.html, runInVm, x.files)).passed).toBe(false);
     expect(x.mark.every((n) => n <= x.starter.split("\n").length)).toBe(true);
   });
-  it.each(Object.entries({ ...Object.fromEntries(categories.filter((c) => c.id !== "backend").map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, tailwind: 60, javascript: 28, "javascript-lanjutan": 45, react: 90 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
+  it.each(Object.entries({ ...Object.fromEntries(categories.filter((c) => c.id !== "backend").map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, tailwind: 60, javascript: 28, "javascript-lanjutan": 45, react: 90, nodejs: 70 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
     const found = lessonsIn(categories.find((c) => c.id === id)!);
     expect(found.length).toBeGreaterThanOrEqual(least);
     for (const l of found) {
@@ -142,15 +149,20 @@ describe("materi", () => {
   it("keluaran contoh JavaScript cocok dengan hasil sebenarnya", { timeout: 120_000 }, async () => {
     const all: Record<string, string> = {};
     const wrong: string[] = [];
-    await Promise.all(lessons.flatMap((l) => l.blocks.map(async (b) => {
+    const play = async (l: (typeof lessons)[number], b: (typeof lessons)[number]["blocks"][number]) => {
       if ((b.t !== "run" && b.t !== "live") || (b.t === "live" && b.react)) return;
       const code = b.t === "run" ? b.code : b.js;
-      const got = await runInVm(code, [], /setTimeout|setInterval|async|await|Promise|fetch|queueMicrotask/.test(code) ? 900 : 0, b.t === "live" ? b.html : undefined, l.lib === "bootstrap" ? bootstrapJs : "");
+      const got = l.lib === "node" ? await runNode(code, [], 900, undefined, runInVm) : await runInVm(code, [], /setTimeout|setInterval|async|await|Promise|fetch|queueMicrotask/.test(code) ? 900 : 0, b.t === "live" ? b.html : undefined, l.lib === "bootstrap" ? bootstrapJs : "");
       if (b.t === "live") { if (got.error) wrong.push(`${l.id}: ${got.error}`); return; }
       const out = [...got.logs, ...(got.error ? [got.error] : [])].join("\n");
       all[outputKey(code)] = out;
       if (out !== b.out) wrong.push(`${l.id}: ${out}`);
-    })));
+    };
+    const isNode = (l: (typeof lessons)[number]) => l.lib === "node";
+    await Promise.all(lessons.filter((l) => !isNode(l)).flatMap((l) => l.blocks.map((b) => play(l, b))));
+    // Kit Node.js berat dimuat, jadi hanya beberapa sekaligus supaya contoh yang mengukur waktu tidak terganggu.
+    const queue = lessons.filter(isNode).flatMap((l) => l.blocks.map((b) => [l, b] as const));
+    await Promise.all(Array.from({ length: 8 }, async () => { for (let next = queue.shift(); next; next = queue.shift()) await play(...next); }));
     // UPDATE_OUTPUTS=1 menulis ulang keluaran setelah contoh diubah.
     if (process.env.UPDATE_OUTPUTS) writeFileSync("content/id-ID/js/outputs.json", `${JSON.stringify(all, Object.keys(all).sort(), 1)}\n`);
     else expect(wrong).toEqual([]);

@@ -192,7 +192,9 @@ async function runInFrame(code: string, exprs: ExprCheck[], settleMs: number, ht
 
 export function runJs(code: string, exprs: ExprCheck[] = [], settleMs = 0, html?: string, lib?: string): Promise<RunResult> {
   if (html !== undefined) return runInFrame(code, exprs, settleMs, html, lib);
-  const { source, offset } = buildProgram(code, exprs);
+  const program = buildProgram(code, exprs);
+  const source = lib ? `${lib}\n${program.source}` : program.source;
+  const offset = program.offset + (lib ? lib.split("\n").length : 0);
   const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
   return new Promise((resolve) => {
     const worker = new Worker(url);
@@ -253,16 +255,25 @@ async function runReact(code: string, exprs: ExprCheck[], html: string, run: typ
   catch (error) { return { logs: [], values: [], error: String(error) }; }
 }
 
+/** Kode Node.js berjalan di worker bersama tiruan modul bawaannya. */
+export async function runNode(code: string, exprs: ExprCheck[] = [], settleMs = SETTLE_MS, files?: Record<string, string>, run: typeof runJs = runJs): Promise<RunResult> {
+  try {
+    const { compileNode, nodeLib } = await import("./node-code");
+    return await run(compileNode(code, files), exprs, settleMs, undefined, await nodeLib(code, files));
+  } catch (error) { return { logs: [], values: [], error: String(error) }; }
+}
+
 export async function evaluate(
   checks: Check[],
   lang: Exercise["lang"],
   code: string,
   html?: string,
   run: typeof runJs = runJs,
+  files?: Record<string, string>,
 ): Promise<Evaluation> {
   const exprs = checks.filter((c): c is ExprCheck => c.kind === "expr");
   // Kode modul tidak bisa dijalankan di sini, jadi latihannya hanya memeriksa tulisannya.
-  const js = lang === "javascript" && checks.some((c) => c.kind !== "source") ? await run(code, exprs, isAsync(code) ? SETTLE_MS : 0, html) : isReact(lang) && html !== undefined ? await runReact(code, exprs, html, run) : undefined;
+  const js = files ? checks.some((c) => c.kind !== "source") ? await runNode(code, exprs, SETTLE_MS, files, run) : undefined : lang === "javascript" && checks.some((c) => c.kind !== "source") ? await run(code, exprs, isAsync(code) ? SETTLE_MS : 0, html) : isReact(lang) && html !== undefined ? await runReact(code, exprs, html, run) : undefined;
   const doc = lang === "html" ? new DOMParser().parseFromString(code, "text/html") : undefined;
   const rules = lang === "css" ? cssRules(code) : [];
   // Komentar tidak boleh dihitung sebagai jawaban.

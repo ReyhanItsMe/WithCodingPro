@@ -11,6 +11,7 @@ const PHP = ["php-pasang", "php-tulis", "php-variabel", "php-tipe", "php-teks", 
 const PHP_WEB = ["php-request", "php-formulir", "php-periksa", "php-aman"];
 const SQL = ["db-select", "db-where", "db-join", "db-kelompok", "db-insert", "db-update", "db-delete", "db-buat-tabel", "db-relasi"];
 const PDO = ["pdo-sambung", "pdo-prepare", "pdo-tambah", "pdo-ubah", "pdo-galat"];
+const NODE = ["nd-apa", "nd-proyek", "nd-npm", "nd-modul", "nd-env", "nd-galat", "nd-http", "nd-express", "nd-ex-rute", "nd-middleware", "nd-ex-isi", "nd-ex-galat"];
 
 /** Saran ide proyek yang terhubung langsung ke materi prasyarat di aplikasi, dari yang termudah di setiap track. */
 export const projectIdeas: ProjectIdea[] = [
@@ -131,7 +132,7 @@ export const projectIdeas: ProjectIdea[] = [
     id: "idea-api-catatan", track: "backend", level: "intermediate", device: "desktop", estimatedHours: "4–6 jam",
     title: "API Catatan dengan Node.js",
     summary: "API JSON untuk membuat, membaca, mengubah, dan menghapus catatan.",
-    prerequisites: ["js-array", "js-array-cari", "js-objek", "js-json", "jl-promise", "jl-async", "jl-try", "jl-modul", "nd-dasar", "be-json", "be-validasi", "be-request"],
+    prerequisites: ["js-array", "js-array-cari", "js-objek", "js-json", "jl-promise", "jl-async", "jl-try", "jl-modul", ...NODE, "nd-rest", "nd-tes", "nd-uji-api", "be-json", "be-validasi", "be-request"],
     features: ["Bentuk data tetap: `id`, `title`, dan `done`", "Isian diperiksa sebelum disimpan", "Status `200`, `201`, `400`, dan `404` dipakai dengan tepat", "Tes dengan `node:test`"],
   },
   {
@@ -152,7 +153,7 @@ export const projectIdeas: ProjectIdea[] = [
     id: "idea-tautan-node", track: "fullstack", level: "intermediate", device: "desktop", estimatedHours: "8–14 jam",
     title: "Pemendek Tautan dengan Node.js",
     summary: "Ubah alamat panjang menjadi pendek dan hitung berapa kali dibuka.",
-    prerequisites: ["html-struktur", ...FORM, "css-flexbox", "css-responsif", "js-objek", "js-json", ...DOM, "jl-formulir", "jl-async", "jl-fetch", "jl-try", "jl-modul", "nd-dasar", ...SQL, "be-validasi", "be-request", "fn-dasar"],
+    prerequisites: ["html-struktur", ...FORM, "css-flexbox", "css-responsif", "js-objek", "js-json", ...DOM, "jl-formulir", "jl-async", "jl-fetch", "jl-try", "jl-modul", ...NODE, "nd-sqlite", "nd-sql-aman", ...SQL, "be-validasi", "be-request", "fn-dasar"],
     features: ["Hanya menerima alamat `http` dan `https`", "Kode pendek yang unik di database", "Pengalihan dan jumlah kunjungan", "Tombol salin"],
   },
   {

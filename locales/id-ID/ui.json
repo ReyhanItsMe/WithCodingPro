@@ -166,6 +166,7 @@
     "editor": "Editor",
     "result": "Hasil",
     "check": "Cek jawaban",
+    "file": "Berkas {name}",
     "source_only": "Bahasa ini tidak bisa dijalankan di dalam aplikasi, jadi yang diperiksa adalah tulisan kodenya. Coba jalankan juga di komputermu.",
     "checking": "Memeriksa",
     "reset": "Ulangi",

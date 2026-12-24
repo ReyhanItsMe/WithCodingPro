@@ -23,7 +23,7 @@ const SOURCES = {
 
 /** Nama file sama dengan id kategori. Setiap file berisi satu materi pembuka yang lengkap. */
 const FILES: Record<string, [Track["id"], Lang]> = {
-  frontend: ["frontend", "javascript"], nodejs: ["backend", "javascript"],
+  frontend: ["frontend", "javascript"],
   laravel: ["fullstack", "php"], "fullstack-php": ["fullstack", "php"], "fullstack-node": ["fullstack", "javascript"], "laravel-go": ["fullstack", "go"], rust: ["systems", "rust"],
 };
 const texts = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });

@@ -1,6 +1,6 @@
 import type { Lang } from "./types";
 
-export type TokenLang = Extract<Lang, "php" | "go" | "rust" | "sql" | "bash">;
+export type TokenLang = Extract<Lang, "php" | "go" | "rust" | "sql" | "bash" | "yaml" | "ini" | "nginx" | "dockerfile">;
 type Kind = "comment" | "string" | "number" | "keyword" | "type" | "function" | "variable" | "operator" | "text";
 
 const words = (list: string, flags = "") => new RegExp(`(?:${list.trim().split(/\s+/).join("|")})\\b`, `y${flags}`);
@@ -11,6 +11,9 @@ const TYPE = /[A-Z][\p{L}\p{N}_]*/uy;
 const WORD = /[\p{L}_][\p{L}\p{N}_]*/uy;
 const OPERATOR = /[^\p{L}\p{N}_\s"'`$#]/uy;
 const SLASH = /\/\/.*|\/\*.*?(?:\*\/|$)/y;
+
+const PLAIN = /[\p{L}\p{N}_./:@^~*-]+/uy;
+const HASH = /#.*/y;
 
 /** Aturan pertama yang cocok menang. */
 const RULES: Record<TokenLang, [Kind, RegExp][]> = {
@@ -28,6 +31,10 @@ const RULES: Record<TokenLang, [Kind, RegExp][]> = {
     ["number", words("null true false current_timestamp", "i")], ["type", words("int bigint varchar char text decimal boolean date datetime timestamp unsigned enum json", "i")], ["function", CALL], ["number", NUMBER], ["text", WORD], ["operator", OPERATOR]],
   bash: [["comment", /#.*/y], ["string", STRING], ["variable", /\$\w+/y], ["type", /--?[\w-]+/y],
     ["function", words("npm npx node php composer go cargo rustc rustup mysql git cd mkdir curl docker")], ["number", /\d[\d.]*\b/y], ["text", /[\p{L}\p{N}_./:@^~*-]+/uy], ["operator", OPERATOR]],
+  yaml: [["comment", HASH], ["string", STRING], ["keyword", /[\w.-]+(?=:(?:\s|$))/y], ["variable", /\$\{\{.*?\}\}/y], ["number", /\d[\d.]*\b/y], ["text", PLAIN], ["operator", OPERATOR]],
+  ini: [["comment", HASH], ["type", /\[[^\]]*\]/y], ["keyword", /[A-Za-z]+(?==)/y], ["string", STRING], ["text", PLAIN], ["operator", OPERATOR]],
+  nginx: [["comment", HASH], ["string", STRING], ["variable", /\$\w+/y], ["keyword", /[a-z_]+(?=[ ][^;{]*[;{])/y], ["text", PLAIN], ["operator", OPERATOR]],
+  dockerfile: [["comment", HASH], ["string", STRING], ["keyword", words("FROM AS WORKDIR COPY RUN ENV USER EXPOSE CMD ENTRYPOINT ARG")], ["type", /--[\w-]+/y], ["text", PLAIN], ["operator", OPERATOR]],
 };
 const CLASS: Record<Kind, string> = { comment: "tk-comment", string: "tk-string", number: "tk-number", keyword: "tk-keyword", type: "tk-type", function: "tk-function", variable: "tk-attr", operator: "tk-operator", text: "" };
 

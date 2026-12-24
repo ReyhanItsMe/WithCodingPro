@@ -1,0 +1,88 @@
+import { readLessons } from "../js/kit";
+
+const files = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
+const S = (label: string, url: string) => ({ label, url });
+/** Halaman dokumentasi API, kuncinya diawali `api-`. */
+const API: Record<string, string> = {
+  assert: "Assert", async_context: "Asynchronous context tracking", buffer: "Buffer", child_process: "Child process", cli: "Command-line API", cluster: "Cluster", console: "Console", crypto: "Crypto", debugger: "Debugger", errors: "Errors", esm: "ECMAScript modules", events: "Events", environment_variables: "Environment variables", fs: "File system", globals: "Global objects", http: "HTTP", modules: "CommonJS modules", os: "OS", packages: "Packages", path: "Path", perf_hooks: "Performance hooks", permissions: "Permissions", process: "Process", readline: "Readline", repl: "REPL", sqlite: "SQLite", stream: "Stream", test: "Test runner", timers: "Timers", typescript: "TypeScript", url: "URL", util: "Util", v8: "V8", worker_threads: "Worker threads", zlib: "Zlib",
+};
+const ALIAS: Record<string, [string, string]> = { env: ["environment_variables", ""], "async-context": ["async_context", ""], child: ["child_process", ""], worker: ["worker_threads", ""], "timers-promises": ["timers", "#timers-promises-api"], perf: ["perf_hooks", ""] };
+/** Halaman belajar di nodejs.org, kuncinya diawali `learn-`. */
+const LEARN: Record<string, [string, string]> = {
+  intro: ["Introduction", "getting-started/introduction-to-nodejs"],
+  run: ["Run scripts from the command line", "command-line/run-nodejs-scripts-from-the-command-line"],
+  env: ["Environment variables", "command-line/how-to-read-environment-variables-from-nodejs"],
+  events: ["The event emitter", "asynchronous-work/the-nodejs-event-emitter"],
+  callback: ["Asynchronous programming and callbacks", "asynchronous-work/javascript-asynchronous-programming-and-callbacks"],
+  async: ["Asynchronous flow control", "asynchronous-work/asynchronous-flow-control"],
+  loop: ["The event loop", "asynchronous-work/event-loop-timers-and-nexttick"],
+  nexttick: ["Understanding process.nextTick()", "asynchronous-work/understanding-processnexttick"],
+  block: ["Don't block the event loop", "asynchronous-work/dont-block-the-event-loop"],
+  blocking: ["Blocking vs non-blocking", "asynchronous-work/overview-of-blocking-vs-non-blocking"],
+  esm: ["ECMAScript 2015 and beyond", "getting-started/ecmascript-2015-es6-and-beyond"],
+  read: ["Reading files", "manipulating-files/reading-files-with-nodejs"],
+  write: ["Writing files", "manipulating-files/writing-files-with-nodejs"],
+  folder: ["Working with folders", "manipulating-files/working-with-folders-in-nodejs"],
+  stat: ["File stats", "manipulating-files/nodejs-file-stats"],
+  stream: ["How to use streams", "modules/how-to-use-streams"],
+  backpressure: ["Backpressuring in streams", "modules/backpressuring-in-streams"],
+  http: ["Anatomy of an HTTP transaction", "http/anatomy-of-an-http-transaction"],
+  security: ["Security best practices", "getting-started/security-best-practices"],
+  fetch: ["Fetch", "getting-started/fetch"],
+  ws: ["WebSocket", "getting-started/websocket"],
+  test: ["Using the test runner", "test-runner/using-test-runner"],
+  mock: ["Mocking in tests", "test-runner/mocking"],
+  ts: ["Running TypeScript natively", "typescript/run-natively"],
+  debug: ["Debugging", "getting-started/debugging"],
+  profil: ["Profiling", "getting-started/profiling"],
+  memori: ["Memory diagnostics", "diagnostics/memory"],
+  prod: ["Development and production", "getting-started/nodejs-the-difference-between-development-and-production"],
+};
+const SOURCES = {
+  ...Object.fromEntries(Object.entries(API).map(([page, title]) => [`api-${page}`, S(`Node.js: ${title}`, `https://nodejs.org/api/${page}.html`)])),
+  ...Object.fromEntries(Object.entries(ALIAS).map(([key, [page, hash]]) => [`api-${key}`, S(`Node.js: ${API[page]}`, `https://nodejs.org/api/${page}.html${hash}`)])),
+  ...Object.fromEntries(Object.entries(LEARN).map(([key, [title, page]]) => [`learn-${key}`, S(`Node.js: ${title}`, `https://nodejs.org/learn/${page}`)])),
+  "npm-json": S("npm: package.json", "https://docs.npmjs.com/cli/configuring-npm/package-json/"),
+  "npm-install": S("npm: npm install", "https://docs.npmjs.com/cli/commands/npm-install/"),
+  "npm-ci": S("npm: npm ci", "https://docs.npmjs.com/cli/commands/npm-ci/"),
+  "npm-semver": S("npm: Semantic versioning", "https://docs.npmjs.com/about-semantic-versioning/"),
+  "npm-scripts": S("npm: Scripts", "https://docs.npmjs.com/cli/using-npm/scripts/"),
+  "npm-npx": S("npm: npx", "https://docs.npmjs.com/cli/commands/npx/"),
+  "npm-publish": S("npm: npm publish", "https://docs.npmjs.com/cli/commands/npm-publish/"),
+  "nd-download": S("Node.js: Download", "https://nodejs.org/en/download"),
+  "nd-releases": S("Node.js: Releases", "https://nodejs.org/en/about/previous-releases"),
+  "ex-hello": S("Express: Hello world", "https://expressjs.com/en/starter/hello-world/"),
+  "ex-statis": S("Express: Static files", "https://expressjs.com/en/starter/static-files/"),
+  "ex-routing": S("Express: Routing", "https://expressjs.com/en/guide/routing/"),
+  "ex-middleware": S("Express: Writing middleware", "https://expressjs.com/en/guide/writing-middleware/"),
+  "ex-galat": S("Express: Error handling", "https://expressjs.com/en/guide/error-handling/"),
+  "ex-pindah5": S("Express: Migrating to Express 5", "https://expressjs.com/en/guide/migrating-5/"),
+  "ex-aman": S("Express: Security best practices", "https://expressjs.com/en/advanced/best-practice-security/"),
+  "ex-kinerja": S("Express: Performance best practices", "https://expressjs.com/en/advanced/best-practice-performance/"),
+  "ex-tutup": S("Express: Health checks and graceful shutdown", "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown/"),
+  "mdn-status": S("MDN: HTTP status codes", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"),
+  "mdn-sse": S("MDN: Server-sent events", "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"),
+  "mdn-cors": S("MDN: CORS", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"),
+  "mdn-cache": S("MDN: HTTP caching", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"),
+  "mdn-cookie": S("MDN: Cookies", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"),
+  "owasp-sandi": S("OWASP: Password storage", "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"),
+  "owasp-sesi": S("OWASP: Session management", "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"),
+  "owasp-node": S("OWASP: Node.js security", "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html"),
+  "owasp-npm": S("OWASP: npm security", "https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html"),
+  "ws": S("ws", "https://github.com/websockets/ws"),
+  "multer": S("Multer", "https://github.com/expressjs/multer"),
+  "jose": S("jose", "https://github.com/panva/jose"),
+  "zod": S("Zod: Basic usage", "https://zod.dev/basics"),
+  "fastify": S("Fastify: Getting started", "https://fastify.dev/docs/latest/Guides/Getting-Started/"),
+  "helmet": S("Helmet", "https://helmet.js.org/"),
+  "mysql2": S("MySQL2", "https://sidorares.github.io/node-mysql2/docs"),
+  "nodemailer": S("Nodemailer", "https://nodemailer.com/"),
+  "pino": S("Pino", "https://getpino.io/"),
+  "pm2": S("PM2: Quick start", "https://pm2.keymetrics.io/docs/usage/quick-start/"),
+  "eslint": S("ESLint: Getting started", "https://eslint.org/docs/latest/use/getting-started"),
+  "prettier": S("Prettier", "https://prettier.io/docs/"),
+  "docker": S("Docker: Building best practices", "https://docs.docker.com/build/building/best-practices/"),
+};
+
+/** Nama file menentukan urutan belajar. */
+export const nodeLessons = Object.keys(files).sort().flatMap((name) => readLessons(files[name], { track: "backend", lang: "javascript", level: "beginner", category: "nodejs", lib: "node" }, SOURCES));

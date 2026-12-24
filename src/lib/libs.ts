@@ -11,6 +11,7 @@ const LOAD: Record<Lib, () => Promise<LibFiles>> = {
     return { css: `${css.default}\nbody{padding:16px}`, js: js.default };
   },
   react: async () => ({ css: "body{padding:4px}", js: (await import("virtual:react-kit")).default }),
+  node: async () => ({ css: "", js: (await import("virtual:node-kit")).default }),
   tailwind: async () => ({ css: "", js: "" }),
   "react-tailwind": async () => ({ css: "", js: (await import("virtual:react-kit")).default }),
 };
