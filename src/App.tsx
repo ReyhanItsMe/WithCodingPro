@@ -1,6 +1,7 @@
 import { Award, BookOpen, Home, Play, Settings, User } from "lucide-react";
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Loading } from "./components/ui";
+import { UpdatePrompt } from "./components/UpdateSheet";
 import { t } from "./lib/i18n";
 import { go, useRoute } from "./lib/router";
 import { playSfx } from "./lib/sfx";
@@ -151,6 +152,7 @@ export function App() {
         })}
       </nav>
       <BadgeToast />
+      <UpdatePrompt calm={NAV.some(([path]) => path === screen) && screen !== "sandbox"} />
     </div>
   );
 }

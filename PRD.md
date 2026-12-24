@@ -3,14 +3,14 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.18` (Perkenalan wajib, sematan, dan empat kategori baru) |
-| **Tanggal** | 23 Desember 2026 |
+| **Versi Dokumen** | `1.0.19` (Backend lengkap dan pembaruan otomatis) |
+| **Tanggal** | 24 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
 | **Bahasa Default** | Bahasa Indonesia (`id-ID`) dengan sistem i18n berbasis variabel |
 | **Skema Versi** | MMP (`MAJOR.MINOR.PATCH` / Semantic Versioning) |
 | **Repositori & CI/CD** | GitHub (`ReyhanItsMe/WithCodingPro`) + GitHub Actions + GitHub Releases |
-| **Status** | Fase 0 (`v0.1.0`) berjalan; Fase 1 dalam pengembangan. Belum ada rilis resmi |
+| **Status** | Fase 0 (`v0.1.0`) berjalan; Fase 1 dalam pengembangan. Rilis uji coba pertama `v0.2.0-beta` |
 
 ---
 
@@ -203,6 +203,7 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 - **Materi Database dengan PHP**: 21 materi dan 33 latihan dalam 5 bab memakai PDO, dari sambungan pertama sampai transaksi, login, API, migrasi, dan proyek kelola menu. Contohnya dijalankan dengan PHP 8.5 dan MySQL 9.7.
 - **Materi React**: 102 materi dan 115 latihan dalam 13 bab untuk React 19, dari komponen pertama sampai state, effect, hook sendiri, fitur React 19, Vite dan bundler lain, React Router, TanStack Query, Zustand, TypeScript, pengujian, keamanan, dan proyek kasir. Contoh JSX dan TSX berjalan langsung tanpa internet.
 - **Materi Tailwind CSS**: 70 materi dan 74 latihan dalam 10 bab untuk Tailwind 4.3, dari kelas pertama sampai tema sendiri, komponen, pemakaian di React dan Laravel, serta proyek dasbor. Kompiler Tailwind asli ikut di dalam aplikasi, jadi contoh, latihan, dan Sandbox menerima kelas serta `@theme` apa pun tanpa internet. Kelas yang salah ketik diberi tahu.
+- **Materi Backend**: 74 materi dan 77 latihan dalam 13 bab, dari HTTP sampai operasi di produksi dan proyek pesan antar. Contoh JavaScript berjalan di aplikasi; keluaran contoh SQL diambil dari PostgreSQL 17.
 - **Materi Node.js**: 84 materi dan 100 latihan dalam 13 bab untuk Node.js 26 dan Express 5, dari proyek pertama sampai stream, HTTP, database, keamanan, pengujian, TypeScript, kinerja, dan rilis, serta proyek API kedai. Aplikasi membawa tiruan modul Node.js (file di memori, server tanpa jaringan, `node:test`) bersama Express dan Zod yang asli, jadi 108 contoh dan latihannya berjalan di dalam aplikasi. Modul yang tidak bisa ditiru, seperti `node:sqlite` dan `node:worker_threads`, contohnya dijalankan dengan Node.js 26 asli.
 - **Materi Frontend**: 34 materi dan 69 latihan dalam 6 bab dengan HTML, CSS, dan JavaScript saja: komponen antarmuka, formulir, data dan alamat, kualitas, serta empat proyek. Framework belum dibahas di kategori ini.
 - **Materi pembuka**: Laravel, Fullstack PHP, Fullstack Node.js, Laravel dan Golang, Express.js, Next.js, Java, C++, Rust, CLI, Git, Cloudflare, AI Chatbot, Agentic AI, dan Vibe Engineering masing-masing berisi satu materi lengkap (64 latihan). Bab lanjutannya belum ditulis.
@@ -400,8 +401,10 @@ Satu *source of truth* (mis. tag Git / skrip rilis) menyinkronkan versi ke:
 - *Changelog* otomatis berbasis *Conventional Commits* (`feat:`, `fix:`, `feat!:`, `docs:`, `chore:`).
 
 ### 10.3 Mekanisme Cek Pembaruan Online
-- **Default**: Tidak memaksa koneksi saat dibuka. Pengguna dapat menekan tombol *"Cek Pembaruan"* di Pengaturan, atau mengaktifkan *"Cek otomatis saat online (maks. 1x sehari)"*.
-- **Desktop**: Menggunakan `tauri-plugin-updater` dengan `latest.json` dan verifikasi *cryptographic signature* dari GitHub Releases.
+- **Default**: Aplikasi mengecek GitHub Releases setiap dibuka saat ada internet, tanpa memaksa koneksi dan tanpa pesan kalau gagal. Bisa dimatikan di Pengaturan, dan tombol *"Cek Pembaruan"* tetap ada.
+- **Popup**: Hanya muncul di layar utama. Isinya catatan semua versi yang terlewat, dengan tombol *Unduh* dan *Nanti saja* (menunda versi itu sampai besok). Setelah diperbarui, catatan versi baru tampil sekali.
+- **Versi uji coba**: Rilis bertanda *prerelease* hanya ditawarkan kepada pemakai versi uji coba.
+- **Desktop** *(direncanakan)*: Menggunakan `tauri-plugin-updater` dengan `latest.json` dan verifikasi *cryptographic signature* dari GitHub Releases.
 - **Android**: Mengambil metadata release terbaru dari GitHub Releases API, membandingkan versi MMP secara lokal, lalu otomatis menyarankan unduhan APK sesuai ABI perangkat (`armeabi-v7a` untuk 32-bit atau `arm64-v8a` untuk 64-bit) beserta *checksum* SHA-256.
 
 ---

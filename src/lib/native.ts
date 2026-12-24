@@ -72,18 +72,11 @@ export function openLink(url: string): void {
   else window.open(url, "_blank", "noopener");
 }
 
+/** Versi dengan akhiran, misalnya `0.2.0-beta`, lebih lama daripada `0.2.0`. */
 export function compareVersions(a: string, b: string): number {
-  const parse = (v: string) => v.replace(/^v/, "").split("-")[0].split(".").map(Number);
+  const parse = (v: string) => { const [core, ...rest] = v.replace(/^v/, "").split("-"); return { core: core.split(".").map(Number), tail: rest.join("-") }; };
   const [x, y] = [parse(a), parse(b)];
-  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
-  return 0;
-}
-
-export async function checkUpdate(): Promise<{ version: string; url: string } | null> {
-  const response = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { signal: AbortSignal.timeout(10_000) });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const release: { tag_name: string } = await response.json();
-  if (compareVersions(release.tag_name, APP_VERSION) <= 0) return null;
-  return { version: release.tag_name, url: `https://github.com/${REPO}/releases/tag/${encodeURIComponent(release.tag_name)}` };
+  for (let i = 0; i < 3; i++) if ((x.core[i] || 0) !== (y.core[i] || 0)) return (x.core[i] || 0) - (y.core[i] || 0);
+  if (!x.tail || !y.tail) return Number(!x.tail) - Number(!y.tail);
+  return x.tail.localeCompare(y.tail, "en", { numeric: true });
 }

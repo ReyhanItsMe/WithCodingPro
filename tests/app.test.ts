@@ -21,7 +21,8 @@ import { usesPage } from "../src/lib/draft";
 import { guardLoops } from "../src/lib/guard";
 import { linkNotice, previewDoc } from "../src/lib/preview";
 import { buildTest, categoryOpen, chaptersOf, cleared, gradeTest, hasChapterTest, hasTest, lessonOpen, needsOf, nextFor, nextIn, openLessons, orderedCategories, passed, testUnits } from "../src/lib/access";
-import { compareVersions } from "../src/lib/native";
+import { APP_VERSION, compareVersions } from "../src/lib/native";
+import { notesOf, parseNotes, pickUpdate, postpone, postponed, takeWhatsNew } from "../src/lib/update";
 import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
 import { BADGES, dayKey, exerciseXp, LEVELS, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
 import { buildProgram, evaluate, runNode, type runJs } from "../src/lib/runner";
@@ -100,7 +101,7 @@ describe("materi", () => {
     expect((await evaluate(x.checks, x.lang, x.starter, x.lang === "css" ? undefined : x.html, runInVm, x.files)).passed).toBe(false);
     expect(x.mark.every((n) => n <= x.starter.split("\n").length)).toBe(true);
   }, 30_000);
-  it.each(Object.entries({ ...Object.fromEntries(categories.filter((c) => c.id !== "backend").map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, tailwind: 60, javascript: 28, "javascript-lanjutan": 45, react: 90, nodejs: 70 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
+  it.each(Object.entries({ ...Object.fromEntries(categories.map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, tailwind: 60, javascript: 28, "javascript-lanjutan": 45, react: 90, nodejs: 70, backend: 55 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
     const found = lessonsIn(categories.find((c) => c.id === id)!);
     expect(found.length).toBeGreaterThanOrEqual(least);
     for (const l of found) {
@@ -327,6 +328,50 @@ describe("cadangan dan versi", () => {
   it("membandingkan versi secara numerik", () => {
     expect(compareVersions("v0.10.0", "0.9.9")).toBeGreaterThan(0);
     expect(compareVersions("v0.1.0", "0.1.0")).toBe(0);
+  });
+  it("menganggap beta lebih lama daripada versi jadinya", () => {
+    const order = ["0.1.9", "0.2.0-beta", "0.2.0-beta.2", "0.2.0-beta.10", "0.2.0", "0.2.1-beta"];
+    expect([...order].reverse().sort(compareVersions)).toEqual(order);
+  });
+});
+
+describe("pembaruan", () => {
+  const page = "https://github.com/ReyhanItsMe/WithCodingPro/releases/";
+  const release = (tag_name: string, more = {}) => ({ tag_name, draft: false, prerelease: false, body: `### Materi baru\n- Isi ${tag_name}`, assets: [] as { name: string; browser_download_url: string }[], ...more });
+  it("membaca catatan rilis menjadi kelompok", () => {
+    expect(parseNotes("Pembuka\n### Materi baru\r\n- Backend\n- React\n### Kosong\n### Perbaikan\n* Typo")).toEqual([{ title: "Materi baru", items: ["Backend", "React"] }, { title: "Perbaikan", items: ["Typo"] }]);
+    expect(notesOf("1.0.0", "# x\n## 1.0.0-beta (a)\n- salah\n## 1.0.0 (b)\n- benar")).toEqual([{ title: "", items: ["benar"] }]);
+  });
+  it("punya catatan untuk versi sekarang", () => {
+    expect(notesOf(APP_VERSION).map((g) => g.title)).toContain("Materi baru");
+  });
+  it("menawarkan versi terbaru beserta semua catatan yang terlewat", () => {
+    const found = pickUpdate([release("v0.3.0"), release("v0.4.0"), release("v0.2.0-beta"), release("v0.9.0", { draft: true })], "0.2.0-beta", null);
+    expect(found?.version).toBe("0.4.0");
+    expect(found?.url).toBe(`${page}tag/v0.4.0`);
+    expect(found?.notes.map((n) => n.version)).toEqual(["0.4.0", "0.3.0"]);
+    expect(pickUpdate([release("v0.2.0-beta")], "0.2.0-beta", null)).toBeNull();
+  });
+  it("versi uji coba hanya untuk pemakai versi uji coba", () => {
+    const list = [release("v0.3.0-beta", { prerelease: true })];
+    expect(pickUpdate(list, "0.2.0", null)).toBeNull();
+    expect(pickUpdate(list, "0.2.0-beta", null)?.version).toBe("0.3.0-beta");
+  });
+  it("memilih file yang cocok dan menolak alamat asing", () => {
+    const asset = (name: string, base = page) => ({ name, browser_download_url: `${base}download/v0.3.0/${name}` });
+    const list = [release("v0.3.0", { assets: [asset("a-arm64-v8a.apk"), asset("a-armeabi-v7a.apk"), asset("a-setup.exe", "https://jahat.id/")] })];
+    expect(pickUpdate(list, "0.2.0", { os: "android", bits: 64, arch: "aarch64" } as never)?.url).toMatch(/arm64-v8a\.apk$/);
+    expect(pickUpdate(list, "0.2.0", { os: "android", bits: 32, arch: "arm" } as never)?.url).toMatch(/armeabi-v7a\.apk$/);
+    expect(pickUpdate(list, "0.2.0", { os: "windows", bits: 64, arch: "x86_64" } as never)?.url).toBe(`${page}tag/v0.3.0`);
+  });
+  it("menunda satu versi, dan menampilkan catatan versi sekali saja", () => {
+    postpone("0.3.0");
+    expect([postponed("0.3.0"), postponed("0.4.0")]).toEqual([true, false]);
+    localStorage.removeItem("withcodingpro-seen-version");
+    expect(takeWhatsNew(false)).toBeNull();
+    localStorage.removeItem("withcodingpro-seen-version");
+    expect(takeWhatsNew(true)?.version).toBe(APP_VERSION);
+    expect(takeWhatsNew(true)).toBeNull();
   });
 });
 

@@ -5,7 +5,9 @@ import { Select, Sheet } from "../components/Select";
 import { Bar, CountUp, ModeTag, Page, Slider } from "../components/ui";
 import { honorState } from "../lib/honor";
 import { locale, t } from "../lib/i18n";
-import { APP_VERSION, canSchedule, checkUpdate, deviceInfo, openLink, saveText, setReminder, type DeviceInfo } from "../lib/native";
+import { UpdateSheet } from "../components/UpdateSheet";
+import { checkUpdate, type Update } from "../lib/update";
+import { APP_VERSION, canSchedule, deviceInfo, saveText, setReminder, type DeviceInfo } from "../lib/native";
 import { pickFolder, setBacksound, setEnabled, setVolume, useMusic } from "../lib/music";
 import { titleOf } from "../lib/playlist";
 import { BADGES, dayKey, levelOf, visibleStreak, type Rarity } from "../lib/progress";
@@ -145,7 +147,9 @@ export function SettingsScreen() {
   const [asking, setAsking] = useState(false);
   const [note, setNote] = useState("");
   const [reminderNote, setReminderNote] = useState("");
-  const [update, setUpdate] = useState<{ state: "idle" | "busy" | "latest" | "fail" } | { state: "new"; version: string; url: string }>({ state: "idle" });
+  const [update, setUpdate] = useState<"idle" | "busy" | "latest" | "fail" | "new">("idle");
+  const [found, setFound] = useState<Update | null>(null);
+  const [showUpdate, setShowUpdate] = useState(false);
   useEffect(() => { void deviceInfo().then(setInfo); }, []);
   const confirm = (text: string, yes: string, run: () => void) => { playSfx("click"); setAsk({ text, yes, run }); setAsking(true); };
 
@@ -163,12 +167,14 @@ export function SettingsScreen() {
   };
   const look = async () => {
     playSfx("click");
-    setUpdate({ state: "busy" });
+    setUpdate("busy");
     try {
-      const found = await checkUpdate();
-      setUpdate(found ? { state: "new", ...found } : { state: "latest" });
+      const next = await checkUpdate();
+      setFound(next);
+      setUpdate(next ? "new" : "latest");
+      if (next) setShowUpdate(true);
     } catch {
-      setUpdate({ state: "fail" });
+      setUpdate("fail");
     }
   };
   const toggleTrack = (id: string) => {
@@ -233,16 +239,18 @@ export function SettingsScreen() {
         </button>
         <Row label={t("settings.version")}><span className="tabular text-soft">{APP_VERSION}</span></Row>
         {info && <Row label={t("settings.device")}><span className="tabular text-soft">{info.os}, {info.arch}, {info.bits}-bit</span></Row>}
+        <Row label={t("settings.auto_update")} hint={t("settings.auto_update_hint")}><Switch label={t("settings.auto_update")} on={s.autoUpdate} onChange={(autoUpdate) => { playSfx("toggle"); s.set({ autoUpdate }); }} /></Row>
         <div className="space-y-2 py-3">
-          <button className="btn btn-side w-full sm:w-auto" disabled={update.state === "busy"} onClick={() => void look()}>{t(update.state === "busy" ? "settings.checking" : "settings.update")}</button>
+          <button className="btn btn-side w-full sm:w-auto" disabled={update === "busy"} onClick={() => void look()}>{t(update === "busy" ? "settings.checking" : "settings.update")}</button>
           <div aria-live="polite" className="text-[14px] text-soft">
-            {update.state === "latest" && t("settings.latest")}{update.state === "fail" && t("settings.update_fail")}
-            {update.state === "new" && <><p>{t("settings.available", { version: update.version })}</p><button className="btn btn-main mt-2" onClick={() => openLink(update.url)}>{t("settings.download")}</button></>}
+            {update === "latest" && t("settings.latest")}{update === "fail" && t("settings.update_fail")}
+            {update === "new" && found && <><p>{t("settings.available", { version: found.version })}</p><button className="btn btn-main mt-2" onClick={() => { playSfx("click"); setShowUpdate(true); }}>{t("settings.see_update")}</button></>}
           </div>
         </div>
         <div className="py-3"><button className="btn btn-ghost px-0!" onClick={() => { playSfx("nav"); s.set({ onboarded: false }); }}>{t("settings.intro")}</button><p className="text-[13px] text-muted">{t("settings.privacy")}</p></div>
       </Group>
 
+      <UpdateSheet update={found} open={showUpdate} onClose={() => setShowUpdate(false)} />
       <Sheet open={asking} title={ask?.yes ?? ""} onClose={() => setAsking(false)}>
         <div className="p-5">
           <p className="mb-5 text-soft">{ask?.text}</p>

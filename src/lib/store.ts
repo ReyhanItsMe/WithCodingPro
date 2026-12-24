@@ -37,6 +37,8 @@ export interface Data {
   sfxVolume: number;
   language: string;
   reminder: boolean;
+  /** Mencari versi baru setiap aplikasi dibuka. */
+  autoUpdate: boolean;
   xp: number;
   streak: Streak;
   /** Hari yang berisi kegiatan belajar, untuk kalender dan gelar. */
@@ -77,7 +79,7 @@ export const initial: Data = {
   onboarded: false, name: "",
   profile: { bio: "", dream: "", birthday: "", city: "", job: "", school: "", hobby: "", contact: "" },
   device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false,
-  animations: true, sfx: true, sfxVolume: 50, language: "id-ID", reminder: false,
+  animations: true, sfx: true, sfxVolume: 50, language: "id-ID", reminder: false, autoUpdate: true,
   xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 }, days: [],
   lessons: {}, exercises: {}, projects: {}, bookmarks: [], pinned: [], skipped: {}, opened: [], asked: [], badges: {}, minutes: {}, offlineLesson: false,
 };
@@ -121,7 +123,7 @@ export const addMissedBadgeXp = <T extends Pick<Data, "xp" | "badges">>(data: T)
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 /** Versi data tersimpan dan file cadangan. */
 const SCHEMA = 3;
-const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days", "skipped", "opened", "asked", "pinned"]);
+const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days", "skipped", "opened", "asked", "pinned", "autoUpdate"]);
 
 /** Memeriksa isi backup sebelum menimpa progres. */
 export function parseBackup(raw: string): Data | null {

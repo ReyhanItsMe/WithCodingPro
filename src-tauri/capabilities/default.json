@@ -3300,6 +3300,225 @@
         },
         {
           "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8259"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers"
+        },
+        {
+          "url": "https://curl.se/docs/httpscripting.html"
+        },
+        {
+          "url": "https://12factor.net/"
+        },
+        {
+          "url": "https://martinfowler.com/bliki/PresentationDomainDataLayering.html"
+        },
+        {
+          "url": "https://12factor.net/config"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9457"
+        },
+        {
+          "url": "https://use-the-index-luke.com/no-offset"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/indexes-intro.html"
+        },
+        {
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        },
+        {
+          "url": "https://martinfowler.com/bliki/ParallelChange.html"
+        },
+        {
+          "url": "https://spec.openapis.org/oas/latest.html"
+        },
+        {
+          "url": "https://learn.openapis.org/"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/ddl.html"
+        },
+        {
+          "url": "https://redis.io/docs/latest/develop/"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/datatype.html"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/using-explain.html"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/sql-altertable.html"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc7519"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8725"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9700"
+        },
+        {
+          "url": "https://openid.net/developers/how-connect-works/"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429"
+        },
+        {
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/runtime-config-connection.html"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+        },
+        {
+          "url": "https://www.rabbitmq.com/tutorials"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry"
+        },
+        {
+          "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+        },
+        {
+          "url": "https://microservices.io/patterns/data/transactional-outbox.html"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+        },
+        {
+          "url": "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+        },
+        {
+          "url": "https://graphql.org/learn/"
+        },
+        {
+          "url": "https://grpc.io/docs/what-is-grpc/introduction/"
+        },
+        {
+          "url": "https://martinfowler.com/bliki/MonolithFirst.html"
+        },
+        {
+          "url": "https://martinfowler.com/articles/microservices.html"
+        },
+        {
+          "url": "https://nginx.org/en/docs/http/load_balancing.html"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/high-availability.html"
+        },
+        {
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+        },
+        {
+          "url": "https://grafana.com/docs/k6/latest/"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://opentelemetry.io/docs/concepts/signals/"
+        },
+        {
+          "url": "https://sre.google/sre-book/service-level-objectives/"
+        },
+        {
+          "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+        },
+        {
+          "url": "https://docs.docker.com/compose/"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/get-started/quickstart"
+        },
+        {
+          "url": "https://sre.google/workbook/canarying-releases/"
+        },
+        {
+          "url": "https://martinfowler.com/articles/feature-toggles.html"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/backup.html"
+        },
+        {
+          "url": "https://sre.google/sre-book/managing-incidents/"
         }
       ]
     }

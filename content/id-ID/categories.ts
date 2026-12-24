@@ -30,7 +30,7 @@ export const categories: Category[] = [
   make("php"),
   make("database"),
   make("database-php"),
-  make("backend", (l) => l.track === "backend"),
+  make("backend"),
   make("laravel"),
   make("fullstack-php"),
   make("fullstack-node"),

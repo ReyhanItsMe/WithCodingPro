@@ -423,7 +423,6 @@
     "checking": "Memeriksa",
     "latest": "Kamu memakai versi terbaru.",
     "available": "Versi {version} tersedia.",
-    "download": "Buka halaman unduhan",
     "update_fail": "Tidak bisa memeriksa. Pastikan internet aktif, lalu coba lagi.",
     "version": "Versi",
     "device": "Perangkat",
@@ -439,7 +438,10 @@
     "music_song": "Lagu yang diputar",
     "music_all": "Semua lagu bergiliran",
     "music_volume": "Volume lagu latar",
-    "language_name": "Bahasa Indonesia"
+    "language_name": "Bahasa Indonesia",
+    "see_update": "Lihat isinya",
+    "auto_update": "Cek pembaruan otomatis",
+    "auto_update_hint": "Bertanya ke GitHub setiap aplikasi dibuka saat ada internet. Data belajarmu tidak dikirim."
   },
   "reminder": {
     "title": "Waktunya belajar",
@@ -511,7 +513,7 @@
     },
     "backend": {
       "name": "Backend",
-      "about": "JSON, validasi input, dan alur request."
+      "about": "Dari HTTP pertama sampai API yang aman, cepat, teruji, dan siap dirilis."
     },
     "bootstrap": {
       "name": "Bootstrap",
@@ -777,5 +779,14 @@
     "add": "Sematkan {title}",
     "remove": "Lepas sematan {title}",
     "all": "Lihat semua sematan ({n})"
+  },
+  "update": {
+    "title": "Versi {version} sudah ada",
+    "fresh": "Yang baru di {version}",
+    "later": "Nanti saja",
+    "get": "Unduh",
+    "ok": "Mengerti",
+    "keep": "Pasang di atas versi lama. Progresmu tidak hilang.",
+    "no_notes": "Rincian perubahannya ada di halaman unduhan."
   }
 }

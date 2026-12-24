@@ -107,6 +107,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with: { path: files, merge-multiple: true }
       - name: Terbitkan rilis
@@ -115,8 +116,14 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
+          node scripts/release-notes.mjs "$TAG" > "$RUNNER_TEMP/notes.md"
           cd files
           sha256sum -- * > SHA256SUMS.txt
           cat SHA256SUMS.txt
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "WithCodingPro $TAG" --generate-notes
-          gh release upload "$TAG" --clobber -- *
+          # File ikut di perintah create, jadi rilis baru terlihat oleh aplikasi setelah semuanya terunggah.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+            gh release upload "$TAG" --clobber -- *
+          else
+            gh release create "$TAG" --verify-tag --title "WithCodingPro $TAG" --latest --notes-file "$RUNNER_TEMP/notes.md" -- *
+          fi
