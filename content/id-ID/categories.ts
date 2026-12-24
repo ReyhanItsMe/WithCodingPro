@@ -23,4 +23,10 @@ export const categories: Category[] = [
   make("fullstack-node"),
   make("laravel-go"),
   make("rust"),
+  make("cli"),
+  make("git"),
+  make("cloudflare"),
+  make("ai-chatbot"),
+  make("agentic-ai"),
+  make("vibe-engineering"),
 ];

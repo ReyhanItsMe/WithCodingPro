@@ -3,7 +3,7 @@
 | Informasi Dokumen | Detail |
 | :--- | :--- |
 | **Nama Produk** | WithCodingPro |
-| **Versi Dokumen** | `1.0.15` (Materi Node.js lengkap) |
+| **Versi Dokumen** | `1.0.16` (Materi Frontend dan enam kategori baru) |
 | **Tanggal** | 23 Desember 2026 |
 | **Platform Target** | Android (32-bit & 64-bit), Windows, Linux *(iOS: tahap lanjut)* |
 | **Stack Utama** | Rust + Tauri v2 + React 19 + TypeScript |
@@ -189,7 +189,7 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 **Fitur Sortir & Filter Materi**:
 - Filter multi-kriteria: **Bidang**, **Bahasa Pemrograman**, **Tingkat Kesulitan** (*Pemula / Menengah / Mahir*), **Tipe Konten** (*Pengenalan / Teori / Latihan / Troubleshooting / Proyek*), **Status** (*Belum Mulai / Sedang Dipelajari / Selesai / Di-bookmark*), **Estimasi Waktu** (< 10 mnt, 10–30 mnt, > 30 mnt), dan **Kecocokan Perangkat** (*Ramah HP / Lebih Nyaman di Desktop*).
 - Urutan (*Sort*): Rekomendasi Jalur, Urutan Kurikulum, Terbaru, Paling Singkat, atau Paling Banyak Latihan.
-- **Kategori**: halaman Materi menampilkan kategori (18 kategori, dari HTML sampai Rust). Setiap kategori punya halaman sendiri berisi banner, progres, dan daftar materinya.
+- **Kategori**: halaman Materi menampilkan kategori (24 kategori, dari HTML sampai Vibe Engineering). Setiap kategori punya halaman sendiri berisi banner, progres, dan daftar materinya.
 - **Bab**: materi satu kategori bisa dibagi dalam bab (`chapter`). HTML berisi 26 materi dalam 7 bab, dari pengenalan sampai HTML5, semantik, dan kamus tag. Tiap contoh menampilkan hasilnya, penjelasan per tag dan atribut, serta sumber bacaan. CSS berisi 43 materi dalam 9 bab, dari selector sampai variabel, media query, animasi, dan CSS modern. Contoh responsif bisa dilihat dalam beberapa lebar layar, dan contoh animasi bisa diputar ulang.
 - **Materi JavaScript**: JavaScript dasar berisi 33 materi dan 68 latihan dalam 10 bab. JavaScript Lanjutan berisi 54 materi dan 78 latihan dalam 14 bab, dari DOM, closure, prototype, dan asinkron sampai performa, keamanan, dan proyek. Materinya ditulis dalam Markdown sederhana (`content/id-ID/js` dan `content/id-ID/jslanjut`), dan keluaran setiap contoh dicocokkan dengan hasil sebenarnya oleh tes.
 - **Materi Bootstrap**: 38 materi dan 58 latihan dalam 10 bab, memakai Bootstrap 5.3.9 yang ikut di dalam aplikasi. Contohnya bisa dibuka di Sandbox tanpa internet.
@@ -200,7 +200,8 @@ Daftar bidang awal yang disediakan (skema terbuka agar mudah ditambah):
 - **Materi React**: 102 materi dan 115 latihan dalam 13 bab untuk React 19, dari komponen pertama sampai state, effect, hook sendiri, fitur React 19, Vite dan bundler lain, React Router, TanStack Query, Zustand, TypeScript, pengujian, keamanan, dan proyek kasir. Contoh JSX dan TSX berjalan langsung tanpa internet.
 - **Materi Tailwind CSS**: 70 materi dan 74 latihan dalam 10 bab untuk Tailwind 4.3, dari kelas pertama sampai tema sendiri, komponen, pemakaian di React dan Laravel, serta proyek dasbor. Kompiler Tailwind asli ikut di dalam aplikasi, jadi contoh, latihan, dan Sandbox menerima kelas serta `@theme` apa pun tanpa internet. Kelas yang salah ketik diberi tahu.
 - **Materi Node.js**: 84 materi dan 100 latihan dalam 13 bab untuk Node.js 26 dan Express 5, dari proyek pertama sampai stream, HTTP, database, keamanan, pengujian, TypeScript, kinerja, dan rilis, serta proyek API kedai. Aplikasi membawa tiruan modul Node.js (file di memori, server tanpa jaringan, `node:test`) bersama Express dan Zod yang asli, jadi 108 contoh dan latihannya berjalan di dalam aplikasi. Modul yang tidak bisa ditiru, seperti `node:sqlite` dan `node:worker_threads`, contohnya dijalankan dengan Node.js 26 asli.
-- **Materi pembuka**: Frontend, Laravel, Fullstack PHP, Fullstack Node.js, Laravel dan Golang, serta Rust masing-masing berisi satu materi lengkap (27 latihan). Bab lanjutannya belum ditulis.
+- **Materi Frontend**: 34 materi dan 69 latihan dalam 6 bab dengan HTML, CSS, dan JavaScript saja: komponen antarmuka, formulir, data dan alamat, kualitas, serta empat proyek. Framework belum dibahas di kategori ini.
+- **Materi pembuka**: Laravel, Fullstack PHP, Fullstack Node.js, Laravel dan Golang, Rust, CLI, Git, Cloudflare, AI Chatbot, Agentic AI, dan Vibe Engineering masing-masing berisi satu materi lengkap (46 latihan). Bab lanjutannya belum ditulis.
 - **Bahasa yang tidak bisa dijalankan di aplikasi**: latihan PHP, SQL, Go, Rust, dan terminal hanya memeriksa tulisan kodenya, dan layar hasil menyebutkannya. JSX, TSX, dan kode Node.js berjalan langsung, kecuali potongan kode yang tidak berdiri sendiri.
 - **Contoh hidup**: contoh DOM berjalan di `iframe` terisolasi tanpa akses ke aplikasi. Tombol **Coba ubah** membuka contoh di Sandbox, dan perulangan tanpa akhir dihentikan otomatis.
 - Pencarian instan offline (teks penuh lewat SQLite FTS5).

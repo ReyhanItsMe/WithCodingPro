@@ -15,9 +15,9 @@ const MODE_STYLE: Record<Mode, string> = {
 };
 export const ModeTag = ({ mode }: { mode: Mode }) => <span className={`tag ${MODE_STYLE[mode]}`}>{t(`mode.${mode}`)}</span>;
 
-/** Teks dengan `kode` di dalam backtick dan **tebal** di antara dua bintang. */
+/** Teks dengan `kode` di dalam backtick, **tebal** di antara dua bintang, dan *miring* di antara satu bintang. */
 export const Rich = ({ text }: { text: string }) => (
-  <>{text.split(/(`[^`]+`|\*\*[^*`]+\*\*)/).map((part, i) => (part.startsWith("`") && part.length > 1 ? <code key={i} className="inline-code">{part.slice(1, -1)}</code> : part.startsWith("**") && part.length > 4 ? <strong key={i} className="font-semibold text-ink">{part.slice(2, -2)}</strong> : part))}</>
+  <>{text.split(/(`[^`]+`|\*\*[^*`]+\*\*|(?<![\w*])\*[A-Za-z](?:[^*`]*[^*`\s])?\*(?![\w*]))/).map((part, i) => (part.startsWith("`") && part.length > 1 ? <code key={i} className="inline-code">{part.slice(1, -1)}</code> : part.startsWith("**") && part.length > 4 ? <strong key={i} className="font-semibold text-ink">{part.slice(2, -2)}</strong> : /^\*[A-Za-z].*\*$/s.test(part) ? <em key={i}>{part.slice(1, -1)}</em> : part))}</>
 );
 
 export function CodeText({ code, lang }: { code: string; lang: Lang }) {

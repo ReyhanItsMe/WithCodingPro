@@ -57,7 +57,7 @@ const __tick = () => {
   if (now - __began > 1500) throw new Error("Perulangan terlalu lama, lalu dihentikan");
 };
 self.addEventListener("click", (e) => { const a = e.target.closest?.("a[href]"); if (a && !a.getAttribute("href").startsWith("#")) e.preventDefault(); });
-self.addEventListener("submit", (e) => e.preventDefault());
+self.addEventListener("submit", (e) => { if ((e.submitter?.formMethod || e.target.method) !== "dialog") e.preventDefault(); });
 if (self.ResizeObserver) new ResizeObserver(() => __post({ height: Math.ceil(document.documentElement.getBoundingClientRect().height) })).observe(document.documentElement);
 `;
 

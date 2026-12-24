@@ -12,7 +12,9 @@ import { t } from "../src/lib/i18n";
 import { LANG_LABEL } from "../src/lib/highlight";
 import { tailwindPage, unknownClasses } from "../src/lib/tailwind";
 import { isTokenLang, tokenize } from "../src/lib/tokens";
-import { loadLib } from "../src/lib/libs";
+import { act, createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { loadLib, usePage } from "../src/lib/libs";
 import { compileReact } from "../src/lib/react-code";
 import { usesPage } from "../src/lib/draft";
 import { guardLoops } from "../src/lib/guard";
@@ -354,5 +356,18 @@ describe("i18n", () => {
     expect(keys.length).toBeGreaterThan(50);
     expect(keys.filter((k) => t(k) === k)).toEqual([]);
     expect(BADGES.filter((b) => t(`badge.${b.id}.name`).startsWith("badge."))).toEqual([]);
+  });
+});
+
+describe("pratinjau", () => {
+  it("halaman tanpa pustaka tidak dimuat ulang saat komponennya digambar ulang", async () => {
+    Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+    const seen: unknown[] = [];
+    const Probe = () => { seen.push(usePage(undefined, { html: "<p></p>", css: "p{}", js: "" })); return null; };
+    const root = createRoot(document.createElement("div"));
+    for (let i = 0; i < 3; i++) await act(async () => root.render(createElement(Probe, { key: "sama" })));
+    expect(seen.length).toBeGreaterThan(2);
+    expect(new Set(seen).size).toBe(1);
+    await act(async () => root.unmount());
   });
 });

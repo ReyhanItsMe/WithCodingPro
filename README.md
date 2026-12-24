@@ -51,9 +51,10 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
   - Kategori React: 102 materi dan 115 latihan, dari komponen pertama sampai hook, Vite dan bundler, router, pengujian, dan proyek kasir. Contohnya berjalan langsung di aplikasi.
   - Kategori Tailwind CSS: 70 materi dan 74 latihan untuk versi 4.3, dari kelas pertama sampai tema sendiri, komponen, dan dasbor. Kelas apa pun yang kamu ketik langsung berlaku, tanpa internet.
   - Kategori Node.js: 84 materi dan 100 latihan untuk Node.js 26, dari `package.json` sampai Express, SQLite, keamanan, pengujian, dan rilis. Server dan Express berjalan langsung di aplikasi, tanpa internet.
-  - 6 kategori lain (Frontend, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
+  - Kategori Frontend: 34 materi dan 69 latihan yang menyatukan HTML, CSS, dan JavaScript tanpa framework, dari dialog dan tabel sampai empat proyek lengkap.
+  - 11 kategori lain (CLI, Git, Cloudflare, AI Chatbot, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
   - Pilihan bidang: **Frontend**, **Backend**, **Fullstack**, **Web Development**, **Mobile / App**, **AI & Data**, dan track tambahan (*Systems & CLI, DevOps & Git, Game Dev Dasar, Cybersecurity Dasar*).
-  - Halaman khusus per kategori dengan banner sendiri, 18 kategori.
+  - Halaman khusus per kategori dengan banner sendiri, 24 kategori.
   - Filter berdasarkan bahasa, level, status, durasi, tipe konten, dan kecocokan perangkat.
 - **Profil & Achievement (Gamifikasi)**
   - Profil lokal tanpa wajib login/akun cloud.

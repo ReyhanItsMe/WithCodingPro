@@ -89,6 +89,6 @@ export const FRAME_SANDBOX = "allow-scripts allow-forms";
 /** Halaman untuk contoh dan latihan JavaScript. Skripnya hanya boleh dari aplikasi ini atau blob buatan `dom-runner.js`. */
 export function frameDoc(html: string, css = ""): string {
   const runner = new URL("dom-runner.js", location.href.split("#")[0]).href;
-  const csp = `default-src 'none'; script-src ${runner} blob:; style-src 'unsafe-inline'; img-src data:; form-action 'none'`;
+  const csp = `default-src 'none'; script-src ${runner} blob:; style-src 'unsafe-inline'; img-src data: blob:; form-action 'none'`;
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="viewport" content="width=device-width"><style>${BASE_CSS}</style><style>${css.replace(/<\/style/gi, "")}</style><script defer src="${runner}"></script></head><body>${html}</body></html>`;
 }

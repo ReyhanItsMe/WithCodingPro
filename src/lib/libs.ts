@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Lib } from "./types";
 
 export interface LibFiles { css: string; js: string }
@@ -36,11 +36,13 @@ export async function pageFiles(lib: Lib | undefined, page: Page): Promise<LibFi
 /** Null selama berkasnya masih dimuat. `error` berisi pesan jika CSS Tailwind salah tulis. */
 export function usePage(lib: Lib | undefined, { html, css, js }: Page): (LibFiles & { error?: string }) | null {
   const [files, setFiles] = useState<(LibFiles & { error?: string }) | null>(null);
+  /** Objeknya harus tetap sama, sebab `LiveFrame` memuat ulang halamannya setiap kali objek ini berganti. */
+  const plain = useMemo(() => ({ css: css ?? "", js: "" }), [css]);
   useEffect(() => {
     if (!lib) return;
     let gone = false;
     pageFiles(lib, { html, css, js }).then((x) => { if (!gone) setFiles(x); }, (e: unknown) => { if (!gone) setFiles({ css: "", js: "", error: e instanceof Error ? e.message : String(e) }); });
     return () => { gone = true; };
   }, [lib, html, css, js]);
-  return lib ? files : { css: css ?? "", js: "" };
+  return lib ? files : plain;
 }

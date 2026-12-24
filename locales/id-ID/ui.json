@@ -523,11 +523,11 @@
     },
     "frontend": {
       "name": "Frontend",
-      "about": "Mengubah data menjadi tampilan yang selalu sesuai."
+      "about": "Menyatukan HTML, CSS, dan JavaScript menjadi halaman jadi, tanpa framework."
     },
     "nodejs": {
       "name": "Node.js",
-      "about": "Menjalankan JavaScript di komputer dan membuat server."
+      "about": "Node.js 26 dari npm dan modul sampai Express, SQLite, keamanan, pengujian, dan rilis."
     },
     "php": {
       "name": "PHP",
@@ -560,6 +560,30 @@
     "rust": {
       "name": "Rust",
       "about": "Kepemilikan, peminjaman, Result, dan thread."
+    },
+    "cli": {
+      "name": "CLI dan Command Prompt",
+      "about": "Terminal di Linux, Windows, dan Android dengan Termux."
+    },
+    "git": {
+      "name": "Git dan GitHub",
+      "about": "Menyimpan riwayat kode, bekerja di cabang, dan berbagi."
+    },
+    "cloudflare": {
+      "name": "Cloudflare",
+      "about": "DNS, CDN, keamanan, dan Workers di depan situsmu."
+    },
+    "ai-chatbot": {
+      "name": "AI Chatbot",
+      "about": "Memanggil model bahasa, memberi data sendiri, dan menjaganya tetap aman."
+    },
+    "agentic-ai": {
+      "name": "Agentic AI",
+      "about": "Agen yang merencanakan, bertindak, dan mengamati hasilnya."
+    },
+    "vibe-engineering": {
+      "name": "Vibe Engineering",
+      "about": "Membangun bersama AI dengan rencana, tes, dan tinjauan."
     }
   },
   "track": {
@@ -584,8 +608,8 @@
       "about": "Gabungan UI, API, dan database."
     },
     "ai": {
-      "name": "AI & Data",
-      "about": "Python, data, dan dasar machine learning."
+      "name": "AI",
+      "about": "Chatbot, agen AI, dan membangun bersama AI."
     },
     "systems": {
       "name": "Systems & CLI",
