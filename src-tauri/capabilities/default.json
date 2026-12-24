@@ -1422,6 +1422,372 @@
         },
         {
           "url": "https://www.php.net/releases/8.5/en.php"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/tutorial.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/what-is-mysql.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/glossary.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/installing.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/mysql.html"
+        },
+        {
+          "url": "https://hub.docker.com/_/mysql"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/create-table.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/insert.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/batch-mode.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/select.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/retrieving-data.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/problems-with-alias.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/selecting-rows.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/comparison-operators.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/logical-operators.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/pattern-matching.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/working-with-null.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/problems-with-null.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/order-by-optimization.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/sorting-rows.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/string-functions.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/mathematical-functions.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/cast-functions.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/date-and-time-functions.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/date-and-time-types.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/time-zone-support.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/flow-control-functions.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/case.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/aggregate-functions.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/counting-rows.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/group-by-modifiers.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/group-by-handling.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/join.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/multiple-tables.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/outer-join-optimization.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/subqueries.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/exists-and-not-exists-subqueries.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/correlated-subqueries.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/with.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/window-functions-usage.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/window-function-descriptions.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/window-functions-frames.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/union.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/intersect.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/insert-on-duplicate.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/example-auto-increment.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/update.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/mysql-tips.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/delete.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/truncate-table.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/create-table-foreign-keys.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/commit.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/mysql-acid.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/innodb-autocommit-commit-rollback.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/innodb-locking-reads.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/innodb-transaction-isolation-levels.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/innodb-deadlocks-handling.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/charset-unicode-utf8mb4.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/data-types.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/integer-types.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/fixed-point-types.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/char.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/enum.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/constraints.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/create-table-check-constraints.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/create-index.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/example-foreign-keys.html"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/access/database-normalization-description"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/alter-table.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/innodb-online-ddl-operations.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/json.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/json-functions.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/create-table-generated-columns.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/mysql-indexes.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/multiple-column-indexes.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/explain-output.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/explain.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/slow-query-log.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/limit-optimization.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/views.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/create-view.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/stored-routines.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/triggers.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/stored-programs-defining.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/create-user.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/grant.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/privileges-provided.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/mysqldump.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/backup-and-recovery.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/point-in-time-recovery.html"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://mariadb.com/docs/release-notes/community-server/about/compatibility-and-differences/mariadb-vs-mysql-compatibility"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        },
+        {
+          "url": "https://www.sqlite.org/whentouse.html"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/9.7/en/mysql-releases.html"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.drivers.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/mysqlinfo.api.choosing.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.construct.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.connect.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.setattribute.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.query.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdostatement.fetch.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdostatement.fetchall.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.constants.fetch-modes.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.prepare.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdostatement.execute.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdostatement.bindvalue.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdostatement.bindparam.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.lastinsertid.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.exec.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdostatement.rowcount.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.error-handling.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/class.pdoexception.php"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/mysql-errors/9.7/en/server-error-reference.html"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.begintransaction.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/pdo.rollback.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/function.http-build-query.php"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
+        },
+        {
+          "url": "https://www.php.net/manual/en/mysqlinfo.concepts.buffering.php"
+        },
+        {
+          "url": "https://www.php.net/manual/en/class.pdo-mysql.php"
+        },
+        {
+          "url": "https://docs.phpunit.de/en/13.0/fixtures.html"
+        },
+        {
+          "url": "https://www.php.net/manual/en/ref.pdo-sqlite.php"
         }
       ]
     }

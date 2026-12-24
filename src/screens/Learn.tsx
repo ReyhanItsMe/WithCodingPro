@@ -210,7 +210,7 @@ export function LessonScreen({ id }: { id: string }) {
       <div ref={scroller} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
         <article className="anim-page mx-auto w-full max-w-3xl min-w-0 space-y-5 px-5 pt-6 pb-12 md:px-8">
           {lesson.blocks.map((block, i) => <div key={i} className="anim-reveal min-w-0"><BlockView block={block} lib={lesson.lib} /></div>)}
-          <section className="anim-reveal min-w-0 pt-4">
+          {lesson.troubles.length > 0 && <section className="anim-reveal min-w-0 pt-4">
             <h2 className="mb-2 text-[19px] font-semibold">{t("lesson.trouble")}</h2>
             {lesson.troubles.map((x) => (
               <details key={x.message} className="border-b border-raised" onToggle={() => playSfx("click")}>
@@ -225,7 +225,7 @@ export function LessonScreen({ id }: { id: string }) {
                 </dl>
               </details>
             ))}
-          </section>
+          </section>}
           <section className="anim-reveal min-w-0 pt-4">
             <h2 className="mb-3 text-[19px] font-semibold">{t("lesson.practice")}</h2>
             <ul className="card anim-stagger divide-y divide-raised overflow-hidden">

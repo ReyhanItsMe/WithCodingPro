@@ -534,11 +534,11 @@
     },
     "database": {
       "name": "Database",
-      "about": "SQL dan MySQL: tabel, pencarian, JOIN, dan transaksi."
+      "about": "SQL dan MySQL dari SELECT pertama sampai merancang tabel, index, dan cadangan."
     },
     "database-php": {
       "name": "Database dengan PHP",
-      "about": "CRUD lengkap memakai PDO dan MySQL."
+      "about": "PDO dari sambungan pertama sampai transaksi, login, API, dan proyek utuh."
     },
     "laravel": {
       "name": "Laravel",

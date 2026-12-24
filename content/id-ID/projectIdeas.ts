@@ -9,6 +9,8 @@ const JS_DATA = ["js-for-of", "js-fungsi", "js-array-dasar", "js-array", "js-obj
 const DOM = ["jl-pilih", "jl-ubah", "jl-buat", "jl-event"];
 const PHP = ["php-pasang", "php-tulis", "php-variabel", "php-tipe", "php-teks", "php-if", "php-ulang", "php-array", "php-fungsi"];
 const PHP_WEB = ["php-request", "php-formulir", "php-periksa", "php-aman"];
+const SQL = ["db-select", "db-where", "db-join", "db-kelompok", "db-insert", "db-update", "db-delete", "db-buat-tabel", "db-relasi"];
+const PDO = ["pdo-sambung", "pdo-prepare", "pdo-tambah", "pdo-ubah", "pdo-galat"];
 
 /** Saran ide proyek yang terhubung langsung ke materi prasyarat di aplikasi, dari yang termudah di setiap track. */
 export const projectIdeas: ProjectIdea[] = [
@@ -122,7 +124,7 @@ export const projectIdeas: ProjectIdea[] = [
     id: "idea-perpustakaan", track: "backend", level: "intermediate", device: "desktop", estimatedHours: "8–12 jam",
     title: "Perpustakaan Kelas",
     summary: "Data buku, peminjam, dan tanggal kembali yang tersimpan di MySQL.",
-    prerequisites: ["html-tabel", "html-form", ...PHP, "php-pisah", ...PHP_WEB, "php-sesi", "php-tanggal", "php-kelas", "php-galat-tangani", "db-dasar", "pdo-dasar"],
+    prerequisites: ["html-tabel", "html-form", ...PHP, "php-pisah", ...PHP_WEB, "php-sesi", "php-tanggal", "php-kelas", "php-galat-tangani", ...SQL, "db-transaksi", "db-tanggal", ...PDO, "pdo-transaksi"],
     features: ["Tabel buku, anggota, dan pinjaman yang saling terhubung", "Pencarian judul dengan prepared statement", "Buku yang sedang dipinjam tidak bisa dipinjam lagi", "Daftar pinjaman yang terlambat"],
   },
   {
@@ -136,28 +138,28 @@ export const projectIdeas: ProjectIdea[] = [
     id: "idea-pesanan-php", track: "fullstack", level: "intermediate", device: "desktop", estimatedHours: "12–20 jam",
     title: "Pemesanan Warung dengan PHP",
     summary: "Pelanggan memesan dari HP, dan dapur melihat antreannya.",
-    prerequisites: [...HTML, ...FORM, "css-flexbox", "css-grid", "css-responsif", "js-array", "js-objek", ...DOM, "jl-async", "jl-fetch", ...PHP, "php-pisah", ...PHP_WEB, "php-sesi", "php-masuk", "php-rute", "php-json", "db-dasar", "pdo-dasar", "fp-dasar"],
+    prerequisites: [...HTML, ...FORM, "css-flexbox", "css-grid", "css-responsif", "js-array", "js-objek", ...DOM, "jl-async", "jl-fetch", ...PHP, "php-pisah", ...PHP_WEB, "php-sesi", "php-masuk", "php-rute", "php-json", ...SQL, "db-transaksi", "db-tanggal", ...PDO, "pdo-transaksi", "pdo-relasi", "pdo-masuk", "pdo-json-api", "fp-dasar"],
     features: ["Menu dan keranjang untuk pelanggan", "Total dihitung ulang di server, bukan diambil dari browser", "Halaman dapur yang terkunci dengan kata sandi", "Pesanan disimpan dalam satu transaksi"],
   },
   {
     id: "idea-blog-laravel", track: "fullstack", level: "intermediate", device: "desktop", estimatedHours: "10–16 jam",
     title: "Blog dengan Laravel",
     summary: "Tulisan, kategori, dan komentar dengan halaman penulis.",
-    prerequisites: [...HTML, "html-form", "css-responsif", ...PHP, "php-closure", ...PHP_WEB, "php-kelas", "php-warisan", "php-namespace", "php-uji", "db-dasar", "lv-dasar"],
+    prerequisites: [...HTML, "html-form", "css-responsif", ...PHP, "php-closure", ...PHP_WEB, "php-kelas", "php-warisan", "php-namespace", "php-uji", ...SQL, "lv-dasar"],
     features: ["Relasi tulisan, kategori, dan komentar", "Hanya penulisnya yang bisa mengubah tulisan", "Alamat tulisan yang mudah dibaca", "Tes untuk membuat dan menghapus tulisan"],
   },
   {
     id: "idea-tautan-node", track: "fullstack", level: "intermediate", device: "desktop", estimatedHours: "8–14 jam",
     title: "Pemendek Tautan dengan Node.js",
     summary: "Ubah alamat panjang menjadi pendek dan hitung berapa kali dibuka.",
-    prerequisites: ["html-struktur", ...FORM, "css-flexbox", "css-responsif", "js-objek", "js-json", ...DOM, "jl-formulir", "jl-async", "jl-fetch", "jl-try", "jl-modul", "nd-dasar", "db-dasar", "be-validasi", "be-request", "fn-dasar"],
+    prerequisites: ["html-struktur", ...FORM, "css-flexbox", "css-responsif", "js-objek", "js-json", ...DOM, "jl-formulir", "jl-async", "jl-fetch", "jl-try", "jl-modul", "nd-dasar", ...SQL, "be-validasi", "be-request", "fn-dasar"],
     features: ["Hanya menerima alamat `http` dan `https`", "Kode pendek yang unik di database", "Pengalihan dan jumlah kunjungan", "Tombol salin"],
   },
   {
     id: "idea-laporan-go", track: "fullstack", level: "intermediate", device: "desktop", estimatedHours: "12–20 jam",
     title: "Laporan Penjualan Laravel dan Go",
     summary: "Laravel mengurus pengguna dan data, sedangkan Go menghitung laporan besar.",
-    prerequisites: ["php-array", "php-fungsi", "php-periksa", "php-json", "php-kelas", "php-galat-tangani", "php-namespace", "php-api", "db-dasar", "lv-dasar", "lg-dasar"],
+    prerequisites: ["php-array", "php-fungsi", "php-periksa", "php-json", "php-kelas", "php-galat-tangani", "php-namespace", "php-api", ...SQL, "lv-dasar", "lg-dasar"],
     features: ["Layanan Go hanya menerima permintaan dengan kunci", "Laravel memberi batas waktu dan tetap tampil saat Go mati", "Tes di kedua sisi"],
   },
   {
