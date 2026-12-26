@@ -129,7 +129,7 @@ kedai/
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kedai Rani</title>
+  <title>Kedai Sabrina</title>
   <link rel="stylesheet" href="css/dasar.css">
   <link rel="stylesheet" href="css/tata-letak.css">
   <link rel="stylesheet" href="css/komponen.css">

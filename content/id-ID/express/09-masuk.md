@@ -20,10 +20,10 @@ app.use(session({
 }));
 
 app.post("/masuk", (req, res, next) => {
-  if (req.body.nama !== "rani") return res.sendStatus(401);
+  if (req.body.nama !== "sabrina") return res.sendStatus(401);
   req.session.regenerate((galat) => {
     if (galat) return next(galat);
-    req.session.pengguna = { id: 1, nama: "rani" };
+    req.session.pengguna = { id: 1, nama: "sabrina" };
     res.json({ masuk: true });
   });
 });
@@ -41,7 +41,7 @@ app.listen(3000);
 ```
 ```bash
 curl -w ' %{http_code}\n' http://localhost:3000/saya
-curl -c kue.txt --json '{"nama":"rani"}' http://localhost:3000/masuk; echo
+curl -c kue.txt --json '{"nama":"sabrina"}' http://localhost:3000/masuk; echo
 curl -b kue.txt http://localhost:3000/saya; echo
 curl -b kue.txt -X POST -w '%{http_code}\n' http://localhost:3000/keluar
 curl -b kue.txt -w ' %{http_code}\n' http://localhost:3000/saya
@@ -49,7 +49,7 @@ curl -b kue.txt -w ' %{http_code}\n' http://localhost:3000/saya
 ```out
 Unauthorized 401
 {"masuk":true}
-{"id":1,"nama":"rani"}
+{"id":1,"nama":"sabrina"}
 204
 Unauthorized 401
 ```
@@ -127,9 +127,9 @@ const kirim = async (alamat, isi) => {
   const r = await fetch(`http://localhost:3000${alamat}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(isi) });
   console.log(r.status, await r.text());
 };
-await kirim("/daftar", { email: "Rani@contoh.id", sandi: "kopi-susu-gula-aren" });
-await kirim("/masuk", { email: "rani@contoh.id", sandi: "kopi-susu-gula-aren" });
-await kirim("/masuk", { email: "rani@contoh.id", sandi: "salah" });
+await kirim("/daftar", { email: "Sabrina@contoh.id", sandi: "kopi-susu-gula-aren" });
+await kirim("/masuk", { email: "sabrina@contoh.id", sandi: "kopi-susu-gula-aren" });
+await kirim("/masuk", { email: "sabrina@contoh.id", sandi: "salah" });
 await kirim("/masuk", { email: "siapa@contoh.id", sandi: "salah" });
 server.close();
 ```
@@ -151,7 +151,7 @@ import express from "express";
 
 const app = express();
 app.use(express.json());
-const pengguna = new Map([["rani@contoh.id", "rahasia"]]);
+const pengguna = new Map([["sabrina@contoh.id", "rahasia"]]);
 
 app.post("/masuk", (req, res) => {
   const sandi = pengguna.get(req.body.email);
@@ -166,7 +166,7 @@ import express from "express";
 
 const app = express();
 app.use(express.json());
-const pengguna = new Map([["rani@contoh.id", "rahasia"]]);
+const pengguna = new Map([["sabrina@contoh.id", "rahasia"]]);
 
 app.post("/masuk", (req, res) => {
   const sandi = pengguna.get(req.body.email);
@@ -175,7 +175,7 @@ app.post("/masuk", (req, res) => {
 });
 app.listen(3000);
 ```
-= Promise.all([["x@y.id", "a"], ["rani@contoh.id", "a"], ["rani@contoh.id", "rahasia"]].map(([email, sandi]) => fetch("http://localhost:3000/masuk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, sandi }) }).then(async (r) => [r.status, (await r.json()).galat ?? "ok"]))) ==> [[401,"Email atau sandi salah"],[401,"Email atau sandi salah"],[200,"ok"]]
+= Promise.all([["x@y.id", "a"], ["sabrina@contoh.id", "a"], ["sabrina@contoh.id", "rahasia"]].map(([email, sandi]) => fetch("http://localhost:3000/masuk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, sandi }) }).then(async (r) => [r.status, (await r.json()).galat ?? "ok"]))) ==> [[401,"Email atau sandi salah"],[401,"Email atau sandi salah"],[200,"ok"]]
 * Gabungkan kedua syaratnya dengan `||`.
 ## ej-token | Token untuk aplikasi HP | JWT dengan jose, dan kapan memakainya. | 7 | jose,nd-konteks
 Untuk situs web, sesi dengan cookie lebih sederhana dan lebih aman. Token dipakai kalau pemanggilnya aplikasi HP atau layanan lain yang tidak menyimpan cookie.
@@ -188,7 +188,7 @@ import express from "express";
 import { errors, jwtVerify, SignJWT } from "jose";
 
 const kunci = new TextEncoder().encode(process.env.KUNCI_TOKEN);
-const PENERBIT = "kedai-rani", UNTUK = "aplikasi-kasir";
+const PENERBIT = "kedai-sabrina", UNTUK = "aplikasi-kasir";
 
 const buatToken = (pengguna) =>
   new SignJWT({ peran: pengguna.peran })
@@ -300,7 +300,7 @@ Siapa pun yang masuk bisa membaca pesanan orang lain. Jawab 404 kalau pesanannya
 import express from "express";
 
 const app = express();
-const pesanan = [{ id: 1, pemilik: "rani" }, { id: 2, pemilik: "budi" }];
+const pesanan = [{ id: 1, pemilik: "sabrina" }, { id: 2, pemilik: "budi" }];
 app.use((req, res, next) => { req.pengguna = req.get("X-Nama"); next(); });
 
 app.get("/pesanan/:id", (req, res) => {
@@ -314,7 +314,7 @@ app.listen(3000);
 import express from "express";
 
 const app = express();
-const pesanan = [{ id: 1, pemilik: "rani" }, { id: 2, pemilik: "budi" }];
+const pesanan = [{ id: 1, pemilik: "sabrina" }, { id: 2, pemilik: "budi" }];
 app.use((req, res, next) => { req.pengguna = req.get("X-Nama"); next(); });
 
 app.get("/pesanan/:id", (req, res) => {
@@ -324,7 +324,7 @@ app.get("/pesanan/:id", (req, res) => {
 });
 app.listen(3000);
 ```
-= Promise.all([1, 2, 3].map((id) => fetch(`http://localhost:3000/pesanan/${id}`, { headers: { "X-Nama": "rani" } }).then((r) => r.status))) ==> [200,404,404]
+= Promise.all([1, 2, 3].map((id) => fetch(`http://localhost:3000/pesanan/${id}`, { headers: { "X-Nama": "sabrina" } }).then((r) => r.status))) ==> [200,404,404]
 * Tambahkan pemiliknya sebagai syarat pencarian.
 ## ej-csrf | Mencegah CSRF | Situs lain yang mengirim atas namamu. | 7 | owasp-csrf,mdn-fetch-site
 Browser menyertakan cookie secara otomatis. Situs jahat bisa memasang formulir yang mengirim ke `kedai.id/hapus-akun`, dan cookie-mu ikut terkirim. Inilah **CSRF**.

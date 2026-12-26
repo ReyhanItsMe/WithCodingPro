@@ -4,9 +4,9 @@ Program satu file cukup untuk belajar. Untuk proyek, kamu butuh alat yang mengun
 ```text
 kedai/
   pom.xml
-  src/main/java/id/kedairani/      kode
+  src/main/java/id/kedaisabrina/      kode
   src/main/resources/              file pengaturan
-  src/test/java/id/kedairani/      tes
+  src/test/java/id/kedaisabrina/      tes
   target/                          hasil, jangan masuk Git
 ```
 Mulai bab ini kita memakai kelas biasa dengan `package`, `public`, dan `import`.
@@ -15,7 +15,7 @@ Mulai bab ini kita memakai kelas biasa dengan `package`, `public`, dan `import`.
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>id.kedairani</groupId>
+  <groupId>id.kedaisabrina</groupId>
   <artifactId>kedai</artifactId>
   <version>1.0.0</version>
 
@@ -48,8 +48,8 @@ Mulai bab ini kita memakai kelas biasa dengan `package`, `public`, dan `import`.
 </project>
 ```
 ```java
-// src/main/java/id/kedairani/Aplikasi.java
-package id.kedairani;
+// src/main/java/id/kedaisabrina/Aplikasi.java
+package id.kedaisabrina;
 
 public class Aplikasi {
     public static void main(String[] args) {
@@ -59,7 +59,7 @@ public class Aplikasi {
 ```
 ```bash
 mvn -q compile
-java -cp target/classes id.kedairani.Aplikasi
+java -cp target/classes id.kedaisabrina.Aplikasi
 ```
 ```out
 Kedai siap
@@ -107,8 +107,8 @@ Pustaka diambil dari **Maven Central**. Cari namanya di central.sonatype.com, la
 ```
 Tambahkan ke bagian `<dependencies>`, lalu pakai:
 ```java
-// src/main/java/id/kedairani/ContohJson.java
-package id.kedairani;
+// src/main/java/id/kedaisabrina/ContohJson.java
+package id.kedaisabrina;
 
 import java.util.List;
 import tools.jackson.databind.json.JsonMapper;
@@ -172,8 +172,8 @@ Menu baca(String teks) {
 * Jenis tujuannya ditulis dengan `.class`.
 ## jv-junit | Menulis tes | JUnit: susun, jalankan, periksa. | 8 | jv-junit-doc
 ```java
-// src/main/java/id/kedairani/Kasir.java
-package id.kedairani;
+// src/main/java/id/kedaisabrina/Kasir.java
+package id.kedaisabrina;
 
 public class Kasir {
     public long total(long harga, int jumlah) {
@@ -184,8 +184,8 @@ public class Kasir {
 }
 ```
 ```java
-// src/test/java/id/kedairani/KasirTest.java
-package id.kedairani;
+// src/test/java/id/kedaisabrina/KasirTest.java
+package id.kedaisabrina;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -229,7 +229,7 @@ Ubah `>= 5` menjadi `> 5`, lalu jalankan lagi:
 mvn -B test | grep -A2 "FAILURE!$" | grep -v "Tests run"
 ```
 ```out
-[ERROR] id.kedairani.KasirTest.menghitungTotal(int, long)[3] -- Time elapsed: 0.026 s <<< FAILURE!
+[ERROR] id.kedaisabrina.KasirTest.menghitungTotal(int, long)[3] -- Time elapsed: 0.026 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <81000> but was: <90000>
 	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:673)
 ```
@@ -252,8 +252,8 @@ class HargaTest {
 ## jv-tiruan | Mengganti ketergantungan | Kelas palsu dan Mockito. | 7 | jv-mockito,jv-junit-doc
 Tes tidak boleh mengirim SMS sungguhan. Karena `Layanan` menerima **interface**, kita bisa memberinya yang palsu.
 ```java
-// src/main/java/id/kedairani/Layanan.java
-package id.kedairani;
+// src/main/java/id/kedaisabrina/Layanan.java
+package id.kedaisabrina;
 
 public class Layanan {
     public interface Gudang {
@@ -282,8 +282,8 @@ public class Layanan {
 }
 ```
 ```java
-// src/test/java/id/kedairani/LayananTest.java
-package id.kedairani;
+// src/test/java/id/kedaisabrina/LayananTest.java
+package id.kedaisabrina;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -362,8 +362,8 @@ void contoh() {
 ## jv-catatan | Mencatat | SLF4J, tingkat, dan isi catatan yang berguna. | 5 | jv-slf4j,jv-logback
 `System.out.println` tidak punya waktu, tingkat, atau nama kelas. Proyek memakai **SLF4J** sebagai pintu dan **Logback** sebagai penulisnya.
 ```java
-// src/main/java/id/kedairani/ContohCatatan.java
-package id.kedairani;
+// src/main/java/id/kedaisabrina/ContohCatatan.java
+package id.kedaisabrina;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -441,7 +441,7 @@ File `.jar` adalah zip berisi kelas. Supaya bisa dijalankan sendirian, pustakany
       <configuration>
         <transformers>
           <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-            <mainClass>id.kedairani.Aplikasi</mainClass>
+            <mainClass>id.kedaisabrina.Aplikasi</mainClass>
           </transformer>
         </transformers>
       </configuration>
@@ -501,7 +501,7 @@ java {
 }
 
 application {
-    mainClass = "id.kedairani.Aplikasi"
+    mainClass = "id.kedaisabrina.Aplikasi"
 }
 
 tasks.test {

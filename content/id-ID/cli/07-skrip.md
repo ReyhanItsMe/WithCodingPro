@@ -5,7 +5,7 @@ Skrip adalah file berisi perintah yang dijalankan dari atas ke bawah.
 #!/usr/bin/env bash
 # Ringkasan isi kedai
 
-echo "Kedai Rani, $(date +%d/%m/%Y)"
+echo "Kedai Sabrina, $(date +%d/%m/%Y)"
 echo "Jumlah menu: $(tail -n +2 menu.csv | wc -l)"
 ```
 Simpan sebagai `ringkas.sh`, beri izin, lalu jalankan:
@@ -14,7 +14,7 @@ chmod +x ringkas.sh
 ./ringkas.sh
 ```
 ```out
-Kedai Rani, 24/12/2026
+Kedai Sabrina, 24/12/2026
 Jumlah menu: 4
 ```
 : #!/usr/bin/env bash :: Program yang menjalankannya. Harus di baris pertama, tanpa spasi di depan.

@@ -15,8 +15,8 @@ pkg install git
 ```
 Lalu perkenalkan dirimu, sekali saja per komputer:
 ```bash
-git config --global user.name "Rani"
-git config --global user.email "rani@contoh.id"
+git config --global user.name "Sabrina"
+git config --global user.email "sabrina@contoh.id"
 git config --global init.defaultBranch main
 ```
 ### Tiga tempat yang perlu dipahami
@@ -34,7 +34,7 @@ git add index.html
 git commit -m "Tambah halaman awal"
 ```
 ```out
-Initialized empty Git repository in /home/rani/kedai/.git/
+Initialized empty Git repository in /home/sabrina/kedai/.git/
 ?? index.html
 [main (root-commit) ef10ef8] Tambah halaman awal
  1 file changed, 1 insertion(+)
@@ -130,7 +130,7 @@ Kalau bingung, `git merge --abort` mengembalikan semuanya seperti sebelum digabu
 ### Mengirim ke GitHub
 Buat repositori **kosong** di github.com, lalu:
 ```bash
-git remote add origin git@github.com:rani/kedai.git
+git remote add origin git@github.com:sabrina/kedai.git
 git push -u origin main
 ```
 Alamat `git@` memakai kunci SSH. Buat dengan `ssh-keygen -t ed25519`, lalu tempelkan isi file `.pub` di pengaturan GitHub. Kata sandi akun tidak bisa dipakai untuk `git push`.

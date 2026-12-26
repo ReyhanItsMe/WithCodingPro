@@ -334,7 +334,7 @@ final class Periksa
     public function email(string $nama): self
     {
         $isi = $this->nilai[$nama] = mb_strtolower($this->p->teks($nama));
-        if (mb_strlen($isi) > 255 || !filter_var($isi, FILTER_VALIDATE_EMAIL)) return $this->salah($nama, "Tulis email yang lengkap, misalnya rani@contoh.id");
+        if (mb_strlen($isi) > 255 || !filter_var($isi, FILTER_VALIDATE_EMAIL)) return $this->salah($nama, "Tulis email yang lengkap, misalnya sabrina@contoh.id");
         return $this;
     }
 

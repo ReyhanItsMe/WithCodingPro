@@ -6,7 +6,7 @@ Kerjakan di komputer atau Termux. Hasil akhirnya: situs yang bisa dibuka siapa p
 mkdir portofolio && cd portofolio
 git init
 printf '.env\nnode_modules/\n.DS_Store\n' > .gitignore
-echo '<h1>Rani</h1>' > index.html
+echo '<h1>Sabrina</h1>' > index.html
 git add .
 git commit -m "Tambah halaman awal"
 ```

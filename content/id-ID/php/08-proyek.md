@@ -48,14 +48,14 @@ final class BukuTamu
 }
 
 $buku = new BukuTamu(sys_get_temp_dir() . "/tamu/pesan.json");
-$buku->tambah("Rani", "Kopinya enak!", new DateTimeImmutable("2026-12-23 09:00"));
+$buku->tambah("Sabrina", "Kopinya enak!", new DateTimeImmutable("2026-12-23 09:00"));
 $buku->tambah("Budi", "Tempatnya nyaman", new DateTimeImmutable("2026-12-23 10:00"));
 
 foreach ($buku->semua() as $p) echo "{$p['nama']}: {$p['isi']}\n";
 ```
 ```out
 Budi: Tempatnya nyaman
-Rani: Kopinya enak!
+Sabrina: Kopinya enak!
 ```
 1. Letak berkas dikirim dari luar, jadi kelasnya bisa diuji dengan berkas sementara.
 2. `flock` menjaga supaya dua tamu yang mengirim bersamaan tidak saling menimpa.
@@ -235,14 +235,14 @@ php -S localhost:8000
 ### Kode pertama
 ```php
 <?php
-$nama = "Rani";
+$nama = "Sabrina";
 $harga = 18000;
 echo "Halo, $nama\n";
 echo 'Halo, $nama' . "\n";
 echo "Harga: Rp" . number_format($harga, 0, ",", ".") . "\n";
 ```
 ```out
-Halo, Rani
+Halo, Sabrina
 Halo, $nama
 Harga: Rp18.000
 ```

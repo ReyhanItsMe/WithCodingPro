@@ -22,12 +22,12 @@ g++ -std=c++20 -Wall -Wextra main.cpp -o kedai
 #include <iostream>
 
 int main() {
-    std::cout << "Halo, Kedai Rani!\n";
+    std::cout << "Halo, Kedai Sabrina!\n";
     return 0;
 }
 ```
 ```out
-Halo, Kedai Rani!
+Halo, Kedai Sabrina!
 ```
 : #include <iostream> :: Memuat alat untuk membaca dan menampilkan.
 : int main() :: Titik mulai program.

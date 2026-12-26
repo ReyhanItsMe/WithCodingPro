@@ -115,7 +115,7 @@ Nama isian di PHP berasal dari atribut `name`, bukan `id`.
 declare(strict_types=1);
 
 // Meniru kiriman formulir
-$_POST = ["nama" => " Rani ", "topping" => ["keju"]];
+$_POST = ["nama" => " Sabrina ", "topping" => ["keju"]];
 
 $nama = trim($_POST["nama"] ?? "");
 $topping = $_POST["topping"] ?? [];
@@ -123,7 +123,7 @@ $topping = $_POST["topping"] ?? [];
 echo "$nama memilih ", implode(", ", $topping), "\n";
 ```
 ```out
-Rani memilih keju
+Sabrina memilih keju
 ```
 Kotak centang yang tidak dipilih **tidak dikirim sama sekali**. Karena itu selalu sediakan cadangan dengan `??`.
 ### Satu berkas untuk dua keadaan
@@ -212,14 +212,14 @@ Anggap semua isian salah sampai terbukti benar. `filter_var` memeriksa sekaligus
 var_dump(filter_var("25", FILTER_VALIDATE_INT));
 var_dump(filter_var("25 tahun", FILTER_VALIDATE_INT));
 var_dump(filter_var("150", FILTER_VALIDATE_INT, ["options" => ["min_range" => 1, "max_range" => 100]]));
-var_dump(filter_var("rani@contoh.id", FILTER_VALIDATE_EMAIL));
-var_dump(filter_var("rani@", FILTER_VALIDATE_EMAIL));
+var_dump(filter_var("sabrina@contoh.id", FILTER_VALIDATE_EMAIL));
+var_dump(filter_var("sabrina@", FILTER_VALIDATE_EMAIL));
 ```
 ```out
 int(25)
 bool(false)
 bool(false)
-string(14) "rani@contoh.id"
+string(14) "sabrina@contoh.id"
 bool(false)
 ```
 Yang tidak sah menghasilkan `false`. Bandingkan dengan `=== false`, karena angka 0 yang sah juga dianggap `false`.
@@ -247,14 +247,14 @@ function periksaPesanan(array $isian): array
     return [["nama" => $nama, "jumlah" => $jumlah, "ukuran" => $ukuran], $galat];
 }
 
-[$data, $galat] = periksaPesanan(["nama" => " Rani ", "jumlah" => "2", "ukuran" => "besar"]);
+[$data, $galat] = periksaPesanan(["nama" => " Sabrina ", "jumlah" => "2", "ukuran" => "besar"]);
 echo json_encode($data), " ", count($galat), " galat\n";
 
 [, $galat] = periksaPesanan(["jumlah" => "99", "ukuran" => "raksasa"]);
 foreach ($galat as $isian => $pesan) echo "$isian: $pesan\n";
 ```
 ```out
-{"nama":"Rani","jumlah":2,"ukuran":"besar"} 0 galat
+{"nama":"Sabrina","jumlah":2,"ukuran":"besar"} 0 galat
 nama: Nama wajib diisi.
 jumlah: Jumlah harus 1 sampai 20.
 ukuran: Pilih kecil atau besar.
@@ -326,11 +326,11 @@ function e(string $teks): string
     return htmlspecialchars($teks, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
 }
 ?>
-<h2><?= e("Toko \"Rani\" <3") ?></h2>
+<h2><?= e("Toko \"Sabrina\" <3") ?></h2>
 <input value="<?= e("a\" onfocus=\"jahat()") ?>">
 ```
 ```out
-<h2>Toko &quot;Rani&quot; &lt;3</h2>
+<h2>Toko &quot;Sabrina&quot; &lt;3</h2>
 <input value="a&quot; onfocus=&quot;jahat()">
 ```
 - Amankan **saat menampilkan**, bukan saat menyimpan. Data di database tetap asli.
@@ -493,14 +493,14 @@ Nilainya baru terbaca di `$_COOKIE["tema"]` pada permintaan **berikutnya**.
 > Jangan menyimpan harga, peran, atau saldo di cookie. Pengunjung bisa mengubahnya.
 ! Session cannot be started after headers have already been sent | Sesi dimulai terlambat. | Ada tampilan sebelum `session_start()`. | Pindahkan ke baris pertama setelah `declare`.
 ?? php-sesi-hitung | tulis | Menyimpan nama | 20
-Mulai sesi, lalu simpan `"Rani"` di `$_SESSION` dengan kunci `"nama"`.
+Mulai sesi, lalu simpan `"Sabrina"` di `$_SESSION` dengan kunci `"nama"`.
 ```solve
 <?php
 
 session_start();
-$_SESSION["nama"] = "Rani";
+$_SESSION["nama"] = "Sabrina";
 ```
-~ session_start(); $_SESSION["nama"] = "Rani"; :: Sesi dimulai sebelum diisi
+~ session_start(); $_SESSION["nama"] = "Sabrina"; :: Sesi dimulai sebelum diisi
 * Sesi harus dimulai lebih dulu.
 ?? php-sesi-harga | perbaiki | Harga di tangan pengunjung | 20
 Total belanja diambil dari cookie, jadi pengunjung bisa mengubahnya. Ambil dari sesi dengan kunci yang sama.
@@ -556,9 +556,9 @@ function daftar(array &$akun, string $email, string $sandi): ?string
 }
 
 $akun = [];
-var_dump(daftar($akun, "rani@contoh.id", "123"));
-var_dump(daftar($akun, " Rani@contoh.id", "kopi-susu-2026"));
-var_dump(daftar($akun, "rani@contoh.id", "sandi-lain-9"));
+var_dump(daftar($akun, "sabrina@contoh.id", "123"));
+var_dump(daftar($akun, " Sabrina@contoh.id", "kopi-susu-2026"));
+var_dump(daftar($akun, "sabrina@contoh.id", "sandi-lain-9"));
 ```
 ```out
 string(30) "Kata sandi minimal 8 karakter."
@@ -586,16 +586,16 @@ function masuk(array $akun, string $email, string $sandi): bool
     return true;
 }
 
-$akun = ["rani@contoh.id" => password_hash("kopi-susu-2026", PASSWORD_DEFAULT)];
-$salah = masuk($akun, "rani@contoh.id", "salah");
-$benar = masuk($akun, "rani@contoh.id", "kopi-susu-2026");
+$akun = ["sabrina@contoh.id" => password_hash("kopi-susu-2026", PASSWORD_DEFAULT)];
+$salah = masuk($akun, "sabrina@contoh.id", "salah");
+$benar = masuk($akun, "sabrina@contoh.id", "kopi-susu-2026");
 var_dump($salah, $benar);
 echo $_SESSION["email"], "\n";
 ```
 ```out
 bool(false)
 bool(true)
-rani@contoh.id
+sabrina@contoh.id
 ```
 1. Pesan gagalnya cukup “Email atau kata sandi salah.” Jangan sebutkan yang mana.
 2. `session_regenerate_id(true)` mengganti nomor sesi setelah masuk. Tanpa ini, orang yang tahu nomor lama ikut masuk.

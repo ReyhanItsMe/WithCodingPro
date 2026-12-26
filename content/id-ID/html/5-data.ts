@@ -77,7 +77,7 @@ export default chapter("Tabel dan formulir", [
       h("Dua cara memasang label"),
       demo(`<label for="kota">Kota</label>\n<input id="kota" name="kota">\n\n<label>\n  Kode pos\n  <input name="kodepos" inputmode="numeric">\n</label>`),
       p("Cara pertama memakai `for` dan `id`. Cara kedua membungkus kolom di dalam label."),
-      compare(`<input type="text" placeholder="Nama">`, `<label for="nama">Nama</label>\n<input type="text" id="nama" name="nama" placeholder="Contoh: Rani">`, "`placeholder` hilang saat mulai mengetik, jadi tidak bisa menggantikan label. Pakai untuk contoh isian."),
+      compare(`<input type="text" placeholder="Nama">`, `<label for="nama">Nama</label>\n<input type="text" id="nama" name="nama" placeholder="Contoh: Sabrina">`, "`placeholder` hilang saat mulai mengetik, jadi tidak bisa menggantikan label. Pakai untuk contoh isian."),
       h("Jenis tombol"),
       parts([`type="submit"`, "Mengirim formulir. Ini bawaan `<button>` di dalam form, walaupun tidak ditulis."], [`type="button"`, "Tidak melakukan apa-apa sampai diberi JavaScript."], [`type="reset"`, "Mengembalikan semua kolom ke isi awal. Jarang berguna dan mudah tertekan."]),
       h("Mengelompokkan kolom"),

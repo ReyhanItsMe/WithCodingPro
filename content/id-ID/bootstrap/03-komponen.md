@@ -264,7 +264,7 @@ Unggahan sudah 40%, tetapi batangnya kosong. Isi lebar batang dan samakan nilain
 ```live
 <nav class="navbar navbar-expand-md bg-body-tertiary" aria-label="Utama">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">Kedai Rani</a>
+    <a class="navbar-brand" href="#">Kedai Sabrina</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -616,7 +616,7 @@ f.addEventListener("submit", (e) => {
 ### Dari server
 ```demo 460
 <label for="nama" class="form-label">Nama pengguna</label>
-<input class="form-control is-invalid" id="nama" value="rani" aria-describedby="galat" aria-invalid="true">
+<input class="form-control is-invalid" id="nama" value="sabrina" aria-describedby="galat" aria-invalid="true">
 <div class="invalid-feedback" id="galat">Nama ini sudah dipakai.</div>
 ```
 : is-invalid :: Menandai satu isian salah.
@@ -629,12 +629,12 @@ Cara ini dipakai kalau server yang memeriksa, misalnya di Laravel.
 Email ini ditolak server, tetapi pesannya tidak tampil. Tandai isiannya.
 ```start
 <label for="email" class="form-label">Email</label>
-<input class="form-control" id="email" value="rani@">
+<input class="form-control" id="email" value="sabrina@">
 <div class="invalid-feedback">Email belum lengkap.</div>
 ```
 ```solve
 <label for="email" class="form-label">Email</label>
-<input class="form-control is-invalid" id="email" value="rani@">
+<input class="form-control is-invalid" id="email" value="sabrina@">
 <div class="invalid-feedback">Email belum lengkap.</div>
 ```
 @ input.form-control.is-invalid + .invalid-feedback :: Isian ditandai dan pesannya tampil

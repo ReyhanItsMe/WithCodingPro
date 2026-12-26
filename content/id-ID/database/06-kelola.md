@@ -242,7 +242,7 @@ SELECT nama FROM pelanggan WHERE email = '' OR '1'='1';
 ```
 ```out
 nama
-Rani
+Sabrina
 Budi
 Sari
 Dewi
@@ -393,7 +393,7 @@ CREATE TABLE pinjaman (
 INSERT INTO buku (judul, penulis) VALUES
   ('Belajar SQL', 'A. Pratama'), ('Kopi Nusantara', 'S. Lestari'), ('Sejarah Kota', 'D. Hakim');
 INSERT INTO eksemplar (buku_id) VALUES (1), (1), (2), (3);
-INSERT INTO anggota (nama) VALUES ('Rani'), ('Budi'), ('Sari');
+INSERT INTO anggota (nama) VALUES ('Sabrina'), ('Budi'), ('Sari');
 INSERT INTO pinjaman (eksemplar_id, anggota_id, dipinjam, kembali) VALUES
   (1, 1, '2026-12-01', '2026-12-06'),
   (3, 2, '2026-12-02', '2026-12-12'),

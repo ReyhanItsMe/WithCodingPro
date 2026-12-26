@@ -25,16 +25,16 @@ class Rekening
     }
 }
 
-$rani = new Rekening("Rani");
-$budi = new Rekening("Budi");
-$rani->setor(50000);
+$sabrina = new Rekening("Sabrina");
+$raihan = new Rekening("Raihan");
+$sabrina->setor(50000);
 
-echo $rani->pemilik, " ", $rani->saldo(), "\n";
-echo $budi->pemilik, " ", $budi->saldo(), "\n";
+echo $sabrina->pemilik, " ", $sabrina->saldo(), "\n";
+echo $raihan->pemilik, " ", $raihan->saldo(), "\n";
 ```
 ```out
-Rani 50000
-Budi 0
+Sabrina 50000
+Raihan 0
 ```
 : class Rekening :: Nama kelas diawali huruf besar.
 : private int $saldo :: **Properti**, data milik objek.
@@ -242,11 +242,11 @@ class Pengguna
 }
 
 $u = new Pengguna();
-$u->email = "  Rani@Contoh.ID ";
+$u->email = "  Sabrina@Contoh.ID ";
 echo $u->email, " ", $u->inisial, "\n";
 ```
 ```out
-rani@contoh.id R
+sabrina@contoh.id R
 ```
 : set => :: Mengubah nilai sebelum disimpan. `$value` adalah nilai yang dikirim.
 : get => :: Menghitung nilai saat dibaca.
@@ -388,12 +388,12 @@ function kabari(Pemberitahuan $cara, string $ke): string
     return $cara->kirim($ke, "Pesanan siap");
 }
 
-echo kabari(new LewatEmail(), "Rani"), "\n";
-echo kabari(new LewatWa(), "Budi"), "\n";
+echo kabari(new LewatEmail(), "Sabrina"), "\n";
+echo kabari(new LewatWa(), "Raihan"), "\n";
 ```
 ```out
-Email ke Rani: Pesanan siap
-WhatsApp ke Budi: Pesanan siap
+Email ke Sabrina: Pesanan siap
+WhatsApp ke Raihan: Pesanan siap
 ```
 `kabari` tidak peduli caranya. Menambah cara baru tidak mengubah fungsi itu, dan saat menguji kamu bisa mengirim versi tiruan. Satu kelas boleh memakai banyak interface.
 ### Trait

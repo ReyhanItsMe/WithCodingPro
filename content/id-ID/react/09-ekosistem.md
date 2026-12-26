@@ -215,7 +215,7 @@ import { useState } from "react";
 function Kerangka() {
   return (
     <>
-      <header><strong>Kedai Rani</strong> <Link to="/">Menu</Link> <Link to="/dapur">Dapur</Link></header>
+      <header><strong>Kedai Sabrina</strong> <Link to="/">Menu</Link> <Link to="/dapur">Dapur</Link></header>
       <main style={{ padding: "8px 0" }}><Outlet /></main>
       <footer><small>Buka 08.00 sampai 21.00</small></footer>
     </>
@@ -233,7 +233,7 @@ export default function App() {
       <Routes>
         <Route element={<Kerangka />}>
           <Route index element={<p>Daftar menu</p>} />
-          <Route path="masuk" element={masuk ? <Navigate to="/dapur" replace /> : <button onClick={() => setMasuk(true)}>Masuk sebagai Rani</button>} />
+          <Route path="masuk" element={masuk ? <Navigate to="/dapur" replace /> : <button onClick={() => setMasuk(true)}>Masuk sebagai Sabrina</button>} />
           <Route element={<Terkunci masuk={masuk} />}>
             <Route path="dapur" element={<p>Pesanan dapur <button onClick={() => setMasuk(false)}>Keluar</button></p>} />
           </Route>
@@ -375,7 +375,7 @@ function Profil() {
 }
 
 const router = createMemoryRouter([
-  { path: "/", Component: Profil, HydrateFallback: () => null, ___: async () => ({ nama: "Rani" }) },
+  { path: "/", Component: Profil, HydrateFallback: () => null, ___: async () => ({ nama: "Sabrina" }) },
 ]);
 
 export default function App() {
@@ -391,14 +391,14 @@ function Profil() {
 }
 
 const router = createMemoryRouter([
-  { path: "/", Component: Profil, HydrateFallback: () => null, loader: async () => ({ nama: "Rani" }) },
+  { path: "/", Component: Profil, HydrateFallback: () => null, loader: async () => ({ nama: "Sabrina" }) },
 ]);
 
 export default function App() {
   return <RouterProvider router={router} />;
 }
 ```
-= tunggu(100).then(() => teks("h1")) ==> "Rani" :: Data dari loader tampil
+= tunggu(100).then(() => teks("h1")) ==> "Sabrina" :: Data dari loader tampil
 * Hook-nya `useLoaderData()`.
 * Fungsi pengambil datanya bernama `loader`.
 ## rx-query | TanStack Query: data dari server | Simpanan, pengulangan, dan status tanpa useEffect. | 12 | rq-start,rq-defaults,rq-keys
@@ -843,7 +843,7 @@ export const bentukPesanan = z.object({
   email: z.email("Email tidak benar"),
 });
 
-const hasil = bentukPesanan.safeParse({ nama: "Ra", jumlah: "2", email: "rani" });
+const hasil = bentukPesanan.safeParse({ nama: "Ra", jumlah: "2", email: "sabrina" });
 ```
 : safeParse(data) :: Tidak melempar error. Mengembalikan `{ success, data }` atau `{ success, error }`.
 : z.coerce.number() :: Mengubah teks dari kolom menjadi angka dulu.

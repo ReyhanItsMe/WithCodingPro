@@ -95,7 +95,7 @@ ${look}`, row),
       h("Pola yang sering dipakai"),
       demo(`
 .kepala { display: flex; align-items: center; gap: 12px; background: white; padding: 12px; }
-.kepala nav { margin-left: auto; display: flex; gap: 12px; }`, `<header class="kepala">\n  <strong>Kedai Rani</strong>\n  <nav><a href="/menu">Menu</a><a href="/kontak">Kontak</a></nav>\n</header>`),
+.kepala nav { margin-left: auto; display: flex; gap: 12px; }`, `<header class="kepala">\n  <strong>Kedai Sabrina</strong>\n  <nav><a href="/menu">Menu</a><a href="/kontak">Kontak</a></nav>\n</header>`),
       p("`margin-left: auto` mendorong menu ke kanan. Di Flexbox, margin `auto` memakan semua sisa ruang."),
       compare(`.tengah {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n}`, `.induk {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}`, "Menengahkan dua arah cukup tiga baris di induknya, dan elemennya tetap di aliran halaman."),
     ],
@@ -331,7 +331,7 @@ body {
     exercises: [
       ex("css-posisi-label", "fix_bug", "Label yang kabur", "Label lari ke pojok halaman. Jadikan `.kartu` sebagai patokannya.", `<br><br><div class="kartu">Es kopi <span class="label">Baru</span></div>`,
         `.kartu {\n  padding: 24px;\n  background: white;\n}\n\n.label {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}`, `.kartu {\n  position: relative;\n  padding: 24px;\n  background: white;\n}\n\n.label {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}`, [2], [rule(".kartu", "position: relative", "Kartu menjadi patokan"), rule(".label", "position: absolute", "Label tetap absolute")], ["Tambahkan satu baris di `.kartu`."]),
-      ex("css-posisi-sticky", "scratch", "Kepala menempel", "Buat `.kepala` menempel di atas saat digulir, dengan latar `white`.", `<div class="kepala">Kedai Rani</div><p>Isi</p>`,
+      ex("css-posisi-sticky", "scratch", "Kepala menempel", "Buat `.kepala` menempel di atas saat digulir, dengan latar `white`.", `<div class="kepala">Kedai Sabrina</div><p>Isi</p>`,
         ``, `.kepala {\n  position: sticky;\n  top: 0;\n  background: white;\n}`, [], [rule(".kepala", "position: sticky", "Memakai sticky"), rule(".kepala", ["top: 0", "top: 0px", "inset-block-start: 0"], "Menempel di atas"), rule(".kepala", ["background: white", "background-color: white", "background: #fff"], "Latar putih")], ["Tanpa `top`, elemen tidak akan menempel."], 25),
     ],
   },

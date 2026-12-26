@@ -16,7 +16,7 @@ const log = pino({
 });
 
 log.info({ pesanan: 7, ms: 12 }, "Pesanan dibuat");
-log.warn({ email: "rani@contoh.id", sandi: "rahasia" }, "Gagal masuk");
+log.warn({ email: "sabrina@contoh.id", sandi: "rahasia" }, "Gagal masuk");
 log.debug("tidak tampil");
 
 const permintaan = log.child({ nomor: "a1b2" });
@@ -24,7 +24,7 @@ permintaan.error({ err: { message: "Koneksi putus" } }, "Database gagal");
 ```
 ```out
 {"level":30,"pesanan":7,"ms":12,"msg":"Pesanan dibuat"}
-{"level":40,"email":"rani@contoh.id","sandi":"[Redacted]","msg":"Gagal masuk"}
+{"level":40,"email":"sabrina@contoh.id","sandi":"[Redacted]","msg":"Gagal masuk"}
 {"level":50,"nomor":"a1b2","err":{"type":"Object","message":"Koneksi putus","stack":""},"msg":"Database gagal"}
 ```
 : level :: Tingkat paling rendah yang ditulis. `info` bernilai 30, `warn` 40, `error` 50.
@@ -44,7 +44,7 @@ function sensor(data, rahasia) {
   return Object.fromEntries(Object.entries(data).map(([k, v]) => [k, rahasia.includes(k) ? "[rahasia]" : v]));
 }
 ```
-= sensor({ nama: "Rani", sandi: "x" }, ["sandi", "token"]) ==> {"nama":"Rani","sandi":"[rahasia]"}
+= sensor({ nama: "Sabrina", sandi: "x" }, ["sandi", "token"]) ==> {"nama":"Sabrina","sandi":"[rahasia]"}
 = (() => { const a = { sandi: "x" }; sensor(a, ["sandi"]); return a; })() ==> {"sandi":"x"} :: Data aslinya tidak berubah
 * `Object.entries` lalu `Object.fromEntries`.
 ## nd-tutup | Berhenti dengan rapi | SIGTERM, koneksi yang tersisa, dan pemeriksaan kesehatan. | 8 | ex-tutup,api-process,api-http
@@ -135,7 +135,7 @@ const pos = nodemailer.createTransport({
 });
 
 await pos.sendMail({
-  from: "Kedai Rani <halo@kedai.example>",
+  from: "Kedai Sabrina <halo@kedai.example>",
   to: "budi@contoh.id",
   subject: "Pesanan 7 siap",
   text: "Pesananmu sudah bisa diambil.",
@@ -225,7 +225,7 @@ Tulis baris ini paling atas di `catat.js`, sebelum apa pun, supaya sistem tahu f
 Lalu daftarkan nama perintahnya di `package.json`:
 ```json
 {
-  "name": "catat-rani",
+  "name": "catat-sabrina",
   "version": "1.0.0",
   "type": "module",
   "bin": { "catat": "./catat.js" },
@@ -340,7 +340,7 @@ systemd sudah ada di hampir semua server Linux.
 ```ini
 # /etc/systemd/system/kedai.service
 [Unit]
-Description=Kedai Rani
+Description=Kedai Sabrina
 After=network.target
 
 [Service]

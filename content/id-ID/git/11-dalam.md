@@ -11,8 +11,8 @@ git cat-file -p HEAD
 ```out
 tree 1f2e95aa8c81de091addfc6f3c06c995227aa02b
 parent 8fbb8ad283097979fd5f5126dccdaecdbb3e34f5
-author Rani <rani@contoh.id> 1796089740 +0700
-committer Rani <rani@contoh.id> 1796089740 +0700
+author Sabrina <sabrina@contoh.id> 1796089740 +0700
+committer Sabrina <sabrina@contoh.id> 1796089740 +0700
 
 Tambah gaya dasar
 ```
@@ -137,7 +137,7 @@ Bisecting: 0 revisions left to test after this (roughly 0 steps)
 running 'sh' '-c' 'test "$(sh total.sh)" = 36000'
 8588c2acdcfe11e5efb58a3f7a2d8ed29742678a is the first 'bad' commit
 commit 8588c2acdcfe11e5efb58a3f7a2d8ed29742678a
-Author: Rani <rani@contoh.id>
+Author: Sabrina <sabrina@contoh.id>
 Date:   Tue Dec 1 09:45:00 2026 +0700
 
     Rapikan hitungan
@@ -230,7 +230,7 @@ Pasang **sebelum** file besarnya di-commit. LFS punya jatah penyimpanan dan undu
 : git clone --filter=blob:none alamat :: Riwayat lengkap, isi file lama diunduh saat dibutuhkan. Pilihan terbaik untuk bekerja.
 : git clone --sparse alamat :: Hanya file di folder terluar. Tambah folder dengan `git sparse-checkout`.
 ```bash
-git clone -q --sparse git@github.com:rani/toko.git
+git clone -q --sparse git@github.com:sabrina/toko.git
 cd toko
 ls
 git sparse-checkout add web
@@ -244,27 +244,27 @@ web
 Folder `api` dan `dokumen` tetap ada di riwayat, tetapi tidak memenuhi komputermu.
 ! remote: error: File video.mp4 is 142.00 MB; this exceeds GitHub's file size limit of 100.00 MB | Ada file terlalu besar di salah satu commit yang dikirim. | File itu sudah masuk riwayat, jadi menghapusnya di commit baru tidak cukup. | Buang dari commit yang memuatnya dengan `git commit --amend` atau `git rebase -i`, atau pakai `git filter-repo`.
 ?? gt-besar-salin | tulis | Salinan yang ringan | 25
-Salin `git@github.com:rani/toko.git` dengan riwayat lengkap, tetapi isi file lama diunduh saat dibutuhkan.
+Salin `git@github.com:sabrina/toko.git` dengan riwayat lengkap, tetapi isi file lama diunduh saat dibutuhkan.
 ```solve
-git clone --filter=blob:none git@github.com:rani/toko.git
+git clone --filter=blob:none git@github.com:sabrina/toko.git
 ```
-~ git clone --filter=blob:none git@github.com:rani/toko.git :: Riwayat lengkap tanpa isi file lama
+~ git clone --filter=blob:none git@github.com:sabrina/toko.git :: Riwayat lengkap tanpa isi file lama
 * Pilihannya `--filter`, bukan `--depth`.
 ## gt-submodule | Repo di dalam repo | Submodule, dan kapan sebaiknya dihindari. | 6 | git-submodule,book-submodule
 **Submodule** menempelkan repo lain di sebuah folder, terkunci di commit tertentu.
 ```bash
-git submodule add git@github.com:rani/ikon.git ikon
+git submodule add git@github.com:sabrina/ikon.git ikon
 git status --short
 cat .gitmodules
 ```
 ```out
-Cloning into '/home/rani/kedai/ikon'...
+Cloning into '/home/sabrina/kedai/ikon'...
 done.
 A  .gitmodules
 A  ikon
 [submodule "ikon"]
 	path = ikon
-	url = git@github.com:rani/ikon.git
+	url = git@github.com:sabrina/ikon.git
 ```
 Yang dicatat repo utama hanya alamat dan nama commit-nya, bukan isi filenya.
 ### Yang sering membuat bingung
@@ -358,8 +358,8 @@ git config --global branch.sort -committerdate
 ```ini
 # ~/.gitconfig
 [user]
-  name = Rani
-  email = rani@contoh.id
+  name = Sabrina
+  email = sabrina@contoh.id
 [includeIf "gitdir:~/kantor/"]
   path = ~/.gitconfig-kantor
 ```

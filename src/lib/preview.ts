@@ -6,7 +6,7 @@ const EMBEDS = "iframe, frame, object, embed, portal, video, audio";
 /** Tujuan asli disimpan di sini, sedangkan `href` diganti supaya klik tidak pernah berpindah halaman. */
 const LINK = "data-wcp-href";
 
-const BASE_CSS = "@layer wcp{body{font:16px/1.6 system-ui,sans-serif;margin:16px;color:#0E0E10;background:#F2F2F5}img{max-width:100%;height:auto}}::-webkit-scrollbar{display:none}@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}";
+const BASE_CSS = "@layer wcp{body{font-size:16px;line-height:1.6;font-family:system-ui,sans-serif;margin:16px;color:#0E0E10;background:#F2F2F5}img{max-width:100%;height:auto}}::-webkit-scrollbar{display:none}@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}";
 
 const escape = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -31,12 +31,10 @@ export function previewDoc(body: string, css = ""): string {
       if (/^on/i.test(name) || ["srcdoc", "srcset", "autofocus", "ping", "target", "action", "formaction", "background", LINK].includes(name.toLowerCase())) el.removeAttribute(name);
     }
     if (el.matches("a, area")) {
+      // href dibiarkan apa adanya supaya CSS seperti a[href$=".pdf"] tetap cocok persis seperti di browser; klik yang berpindah halaman dicegah Preview.tsx.
       const href = el.getAttribute("href") ?? el.getAttribute("xlink:href");
       el.removeAttribute("xlink:href");
-      if (href !== null) {
-        el.setAttribute(LINK, href.trim());
-        el.setAttribute("href", "javascript:void 0");
-      }
+      if (href !== null) el.setAttribute(LINK, href.trim());
     }
     if (el.matches("img, input[type=image]") && !/^data:image\//i.test(el.getAttribute("src") ?? "")) el.setAttribute("src", placeholder(el.getAttribute("alt") || t("preview.image")));
   });
@@ -65,7 +63,7 @@ export function linkNotice(href: string): string | null {
 /** Menangani klik di dalam pratinjau. Mengembalikan pesan untuk ditampilkan, jika ada. */
 export function previewClick(event: Event): string | null {
   const target = event.target as Element | null;
-  const link = target?.closest?.(`[${LINK}]`);
+  const link = target?.closest?.("a[href], area[href]");
   if (link) {
     event.preventDefault();
     const href = link.getAttribute(LINK) ?? "";

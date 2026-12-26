@@ -162,7 +162,7 @@ wss.on("connection", (ws) => {
 ```
 Yang harus kamu urus sendiri: menyambung ulang, mendeteksi sambungan mati, memeriksa login dan header `Origin`, serta membatasi ukuran pesan.
 ### Beberapa server
-Rani tersambung ke server A dan Budi ke server B. Pesan Rani harus sampai ke B. Biasanya lewat **pub/sub** milik Redis: A menerbitkan pesan, lalu semua server meneruskannya ke klien masing-masing.
+Sabrina tersambung ke server A dan Raihan ke server B. Pesan Sabrina harus sampai ke B. Biasanya lewat **pub/sub** milik Redis: A menerbitkan pesan, lalu semua server meneruskannya ke klien masing-masing.
 ### Memilih
 Mulai dari polling 10 detik. Pindah ke SSE kalau harus terasa langsung. Pakai WebSocket hanya kalau klien juga sering mengirim.
 ?? be-realtime-format | tulis | Menulis pesan SSE | 35
@@ -188,7 +188,7 @@ query {
 }
 ```
 ```json
-{ "data": { "pesanan": { "total": 36000, "pelanggan": { "nama": "Rani" }, "barang": [{ "jumlah": 2, "menu": { "nama": "Kopi" } }] } } }
+{ "data": { "pesanan": { "total": 36000, "pelanggan": { "nama": "Sabrina" }, "barang": [{ "jumlah": 2, "menu": { "nama": "Kopi" } }] } } }
 ```
 : Kelebihan :: Satu permintaan untuk banyak data. Bentuknya bertipe jelas.
 : Biayanya :: Cache HTTP lebih sulit, mudah terkena N+1, dan query rakus harus dibatasi.

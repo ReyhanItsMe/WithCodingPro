@@ -5,7 +5,7 @@ Daftar di github.com. Nama penggunamu akan muncul di alamat semua proyekmu, jadi
 Segera nyalakan **verifikasi dua langkah** di **Settings → Password and authentication**. GitHub mewajibkannya bagi yang mengirim kode. Pakai aplikasi autentikator atau passkey, lalu **simpan kode pemulihannya** di tempat terpisah. Tanpa kode itu, HP yang hilang berarti akun yang hilang.
 ### Repositori baru
 Tekan **+ → New repository**:
-: Repository name :: Huruf kecil dan tanda hubung, misalnya `kedai-rani`.
+: Repository name :: Huruf kecil dan tanda hubung, misalnya `kedai-sabrina`.
 : Public :: Siapa pun bisa melihat. Cocok untuk portofolio dan proyek terbuka.
 : Private :: Hanya kamu dan yang kamu undang.
 : Add README :: Membuat file pengenalan. **Matikan** kalau kamu sudah punya proyek di komputer.
@@ -22,14 +22,14 @@ Yang private bisa dijadikan public nanti. Sebelum itu, pastikan tidak ada rahasi
 ?? gt-github-pilih | hapus | Repo untuk proyek yang sudah ada | 20 | text
 Kamu sudah punya proyek dengan riwayat di komputer, dan ingin repo tertutup yang kosong. Hapus pilihan yang tidak sesuai.
 ```start
-Nama: kedai-rani
+Nama: kedai-sabrina
 Visibility: Public
 Visibility: Private
 Add README: On
 Add README: Off
 ```
 ```solve
-Nama: kedai-rani
+Nama: kedai-sabrina
 Visibility: Private
 Add README: Off
 ```
@@ -46,7 +46,7 @@ Kata sandi akun **tidak bisa** dipakai untuk `git push`. Ada dua cara yang diter
 Keduanya aman. SSH lebih mudah di Linux dan Termux.
 ### 1. Membuat pasangan kunci
 ```bash
-ssh-keygen -t ed25519 -C "rani@contoh.id"
+ssh-keygen -t ed25519 -C "sabrina@contoh.id"
 ```
 Tekan Enter untuk menerima letak bawaannya, lalu isi frasa sandi. Hasilnya dua file:
 : ~/.ssh/id_ed25519 :: Kunci **pribadi**. Tidak pernah dikirim ke siapa pun.
@@ -61,7 +61,7 @@ Salin seluruh barisnya. Di GitHub buka **Settings → SSH and GPG keys → New S
 ssh -T git@github.com
 ```
 ```text
-Hi rani! You've successfully authenticated, but GitHub does not provide shell access.
+Hi sabrina! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 Kalimat itu berarti berhasil. Saat pertama menyambung, SSH menampilkan sidik jari server dan bertanya apakah kamu yakin. Cocokkan dengan yang tertulis di dokumentasi GitHub sebelum mengetik `yes`:
 ```text
@@ -87,19 +87,19 @@ cat ~/.ssh/id_ed25519.pub
 ## gt-push | Mengirim untuk pertama kali | Menghubungkan repo lokal dengan GitHub. | 8 | git-remote,git-push,gh-remote
 **Remote** adalah nama untuk alamat salinan repo di tempat lain. Nama yang lazim untuk salinan utamamu: `origin`.
 ```bash
-git remote add origin git@github.com:rani/kedai.git
+git remote add origin git@github.com:sabrina/kedai.git
 git remote -v
 ```
 ```out
-origin	git@github.com:rani/kedai.git (fetch)
-origin	git@github.com:rani/kedai.git (push)
+origin	git@github.com:sabrina/kedai.git (fetch)
+origin	git@github.com:sabrina/kedai.git (push)
 ```
 Kirim cabang `main`:
 ```bash
 git push -u origin main
 ```
 ```out
-To git@github.com:rani/kedai.git
+To git@github.com:sabrina/kedai.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
 ```
@@ -117,7 +117,7 @@ git push
 [main f9399bd] Tambah es teh
  1 file changed, 1 insertion(+)
 ## main...origin/main [ahead 1]
-To git@github.com:rani/kedai.git
+To git@github.com:sabrina/kedai.git
    8d04a7a..f9399bd  main -> main
 ```
 `[ahead 1]` berarti ada satu commit di komputermu yang belum dikirim.
@@ -128,7 +128,7 @@ git config --global push.autoSetupRemote true
 ```
 ### Salah alamat?
 ```bash
-git remote set-url origin git@github.com:rani/kedai-baru.git
+git remote set-url origin git@github.com:sabrina/kedai-baru.git
 ```
 ! error: remote origin already exists. | Nama `origin` sudah dipakai. | Repo ini hasil `git clone`, atau perintahnya dijalankan dua kali. | Ganti alamatnya dengan `git remote set-url origin alamat`.
 ! error: src refspec main does not match any | Tidak ada cabang bernama `main` untuk dikirim. | Belum ada commit, atau cabangmu bernama `master`. | Buat commit dulu, atau ganti namanya dengan `git branch -m main`.
@@ -155,7 +155,7 @@ git remote set-url origin git@github.com:budi/toko.git
 ## gt-clone | Menyalin proyek dari GitHub | git clone, dan yang ikut terbawa. | 6 | git-clone
 Tekan tombol **Code** di halaman repo, salin alamatnya, lalu:
 ```bash
-git clone git@github.com:rani/kedai.git
+git clone git@github.com:sabrina/kedai.git
 cd kedai
 git log --oneline -1
 git branch -a
@@ -185,12 +185,12 @@ Baca `README.md`, lalu pasang paketnya, misalnya `npm install`. Folder seperti `
 ! fatal: destination path 'kedai' already exists and is not an empty directory. | Sudah ada folder dengan nama itu. | Pernah disalin sebelumnya. | Masuk ke folder itu dan jalankan `git pull`, atau pakai nama folder lain.
 ! ERROR: Repository not found. | GitHub tidak menemukan repo itu untuk akunmu. | Alamat salah, atau reponya private dan kamu belum diundang. | Periksa ejaannya, lalu pastikan kamu masuk dengan akun yang benar.
 ?? gt-clone-nama | tulis | Salin ke folder lain | 20
-Salin `git@github.com:rani/kedai.git` ke folder bernama `kedai-coba`, lalu masuk ke folder itu.
+Salin `git@github.com:sabrina/kedai.git` ke folder bernama `kedai-coba`, lalu masuk ke folder itu.
 ```solve
-git clone git@github.com:rani/kedai.git kedai-coba
+git clone git@github.com:sabrina/kedai.git kedai-coba
 cd kedai-coba
 ```
-~ git clone git@github.com:rani/kedai.git kedai-coba :: Disalin ke folder pilihanmu
+~ git clone git@github.com:sabrina/kedai.git kedai-coba :: Disalin ke folder pilihanmu
 ~ cd kedai-coba :: Masuk ke folder
 * Nama folder ditulis di akhir.
 ## gt-pull | Mengambil perubahan | Beda fetch dan pull, dan menyatukan riwayat yang berpisah. | 9 | git-fetch,git-pull,gh-ambil
@@ -201,7 +201,7 @@ git status -sb
 git log --oneline main..origin/main
 ```
 ```out
-From git@github.com:rani/kedai
+From git@github.com:sabrina/kedai
    8d04a7a..8a79d47  main       -> origin/main
 ## main...origin/main [behind 1]
 8a79d47 (origin/main, origin/HEAD) Tambah es teh
@@ -224,9 +224,9 @@ Kali ini kalian berdua sama-sama punya commit baru:
 git push
 ```
 ```out
-To git@github.com:rani/kedai.git
+To git@github.com:sabrina/kedai.git
  ! [rejected]        main -> main (fetch first)
-error: failed to push some refs to 'git@github.com:rani/kedai.git'
+error: failed to push some refs to 'git@github.com:sabrina/kedai.git'
 hint: Updates were rejected because the remote contains work that you do not
 hint: have locally. This is usually caused by another repository pushing to
 hint: the same ref. If you want to integrate the remote changes, use
@@ -238,7 +238,7 @@ GitHub menolak supaya commit Budi tidak tertimpa. Ambil dulu miliknya:
 git pull
 ```
 ```out
-From git@github.com:rani/kedai
+From git@github.com:sabrina/kedai
    8a79d47..6ec0e71  main       -> origin/main
 hint: You have divergent branches and need to specify how to reconcile them.
 hint: You can do so by running one of the following commands sometime before
@@ -267,7 +267,7 @@ git log --oneline -3
 ```
 ```out
 Successfully rebased and updated refs/heads/main.
-To git@github.com:rani/kedai.git
+To git@github.com:sabrina/kedai.git
    6ec0e71..d2bca24  main -> main
 d2bca24 (HEAD -> main, origin/main, origin/HEAD) Ubah warna judul
 6ec0e71 Tambah roti bakar
@@ -322,7 +322,7 @@ gh auth login
 Pilih GitHub.com, lalu SSH atau HTTPS, lalu masuk lewat browser. `gh` juga menawarkan mendaftarkan kunci SSH-mu.
 ### Yang paling sering dipakai
 : gh repo create kedai --private --source=. --push :: Membuat repo dari folder ini dan langsung mengirimnya.
-: gh repo clone rani/kedai :: Menyalin repo tanpa menulis alamat lengkap.
+: gh repo clone sabrina/kedai :: Menyalin repo tanpa menulis alamat lengkap.
 : gh pr create --fill :: Membuka pull request, judulnya dari commit.
 : gh pr checkout 12 :: Membuka cabang dari pull request nomor 12.
 : gh pr status :: Pull request yang menunggumu.
@@ -347,7 +347,7 @@ gh repo create catatan --private --source=. --push
 ## gt-readme | README, lisensi, dan profil | Halaman pertama yang dilihat orang. | 8 | gh-readme,gh-markdown,gh-lisensi
 GitHub menampilkan `README.md` di halaman depan repo. Pengunjung memutuskan dalam beberapa detik apakah proyekmu layak dilihat.
 ```text
-# Kedai Rani
+# Kedai Sabrina
 
 Aplikasi pesan makanan untuk warung kecil. Bisa dipakai tanpa internet.
 

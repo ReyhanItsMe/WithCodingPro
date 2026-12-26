@@ -244,7 +244,7 @@ foreach (pesananTerbaru($db, 3) as $p) {
 #7 Sari: Rp44000
   2 x Es jeruk
   1 x Mi ayam
-#6 Rani: Rp43000
+#6 Sabrina: Rp43000
   1 x Kopi susu
   1 x Nasi goreng
 ```
@@ -306,9 +306,9 @@ function daftar(PDO $db, string $email, string $sandi): int
     return (int) $db->lastInsertId();
 }
 
-echo daftar($db, "Rani@Contoh.id ", "kopi-susu-2026"), "\n";
+echo daftar($db, "Sabrina@Contoh.id ", "kopi-susu-2026"), "\n";
 try {
-    daftar($db, "rani@contoh.id", "sandi-lain-99");
+    daftar($db, "sabrina@contoh.id", "sandi-lain-99");
 } catch (InvalidArgumentException $e) {
     echo $e->getMessage(), "\n";
 }
@@ -340,15 +340,15 @@ function cocokkan(PDO $db, string $email, string $sandi): ?array
     return $orang;
 }
 
-var_dump(cocokkan($db, "rani@contoh.id", "salah"));
-print_r(cocokkan($db, "rani@contoh.id", "kopi-susu-2026"));
+var_dump(cocokkan($db, "sabrina@contoh.id", "salah"));
+print_r(cocokkan($db, "sabrina@contoh.id", "kopi-susu-2026"));
 ```
 ```out
 NULL
 Array
 (
     [id] => 1
-    [email] => rani@contoh.id
+    [email] => sabrina@contoh.id
     [peran] => kasir
 )
 ```

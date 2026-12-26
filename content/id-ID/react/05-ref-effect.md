@@ -324,7 +324,7 @@ Ubah `document.title` menjadi isi `nama`, hanya saat `nama` berubah.
 import { useEffect, useState } from "react";
 
 export default function App() {
-  const [nama, setNama] = useState("Rani");
+  const [nama, setNama] = useState("Sabrina");
   ___(() => {
     document.title = nama;
   }, ___);
@@ -335,14 +335,14 @@ export default function App() {
 import { useEffect, useState } from "react";
 
 export default function App() {
-  const [nama, setNama] = useState("Rani");
+  const [nama, setNama] = useState("Sabrina");
   useEffect(() => {
     document.title = nama;
   }, [nama]);
   return <input aria-label="Nama" value={nama} onChange={(e) => setNama(e.target.value)} />;
 }
 ```
-= document.title ==> "Rani" :: Judul awal terisi
+= document.title ==> "Sabrina" :: Judul awal terisi
 = isi("input", "Budi").then(() => document.title) ==> "Budi" :: Judul mengikuti ketikan
 * Hook-nya `useEffect`.
 * Ketergantungannya ditulis dalam array.

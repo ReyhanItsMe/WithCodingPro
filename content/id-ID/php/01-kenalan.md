@@ -112,7 +112,7 @@ Kode PHP selalu berada setelah `<?php`. Di luar tanda itu, semuanya dianggap tek
 <?php
 
 // Menampilkan satu kalimat
-echo "Selamat datang di Kedai Rani\n";
+echo "Selamat datang di Kedai Sabrina\n";
 
 /*
   Komentar panjang.
@@ -121,7 +121,7 @@ echo "Selamat datang di Kedai Rani\n";
 echo "Buka ", 8, " sampai ", 21, "\n";
 ```
 ```out
-Selamat datang di Kedai Rani
+Selamat datang di Kedai Sabrina
 Buka 8 sampai 21
 ```
 : <?php :: Mulai kode PHP. Harus ada spasi atau baris baru setelahnya.
@@ -147,13 +147,13 @@ Kalau berkas hanya berisi PHP, **jangan** tulis `?>` di akhir. Spasi atau baris 
 Tanda penutup hanya dipakai saat kembali ke HTML:
 ```php
 <?php $buka = true; ?>
-<h1>Kedai Rani</h1>
+<h1>Kedai Sabrina</h1>
 <?php if ($buka): ?>
   <p>Kami buka.</p>
 <?php endif; ?>
 ```
 ```out
-<h1>Kedai Rani</h1>
+<h1>Kedai Sabrina</h1>
   <p>Kami buka.</p>
 ```
 Bentuk `if (…):` dan `endif;` dibuat untuk keadaan ini. Lebih mudah dibaca daripada kurung kurawal di sela HTML.
@@ -162,11 +162,11 @@ Nama variabel membedakan huruf besar dan kecil. `$nama` dan `$Nama` adalah dua h
 ```banding php
 <?php
 Echo "Halo"
-ECHO "Rani";
+ECHO "Sabrina";
 ---
 <?php
 echo "Halo";
-echo "Rani";
+echo "Sabrina";
 ---
 Baris pertama yang salah tidak punya titik koma, jadi PHP berhenti sebelum menjalankan apa pun.
 ```

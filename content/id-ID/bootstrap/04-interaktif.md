@@ -96,7 +96,7 @@ Buat kedua jawaban saling menutup.
 <div class="dropdown" style="min-height:230px">
   <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Akun</button>
   <ul class="dropdown-menu">
-    <li><h3 class="dropdown-header">Rani</h3></li>
+    <li><h3 class="dropdown-header">Sabrina</h3></li>
     <li><a class="dropdown-item" href="#">Profil</a></li>
     <li><a class="dropdown-item" href="#">Pesanan</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -463,7 +463,7 @@ Warna saat ditunjuk, ditekan, dan mati sudah diurus. Kamu tidak menulis satu pun
 ```
 ### Seluruh halaman
 ```demo 460
-<h1 class="h4">Kedai Rani</h1>
+<h1 class="h4">Kedai Sabrina</h1>
 <p>Tulisan dan <a href="#">tautan</a> ikut berubah.</p>
 <div class="border p-3 rounded">Sudutnya lebih bulat.</div>
 ---
@@ -640,7 +640,7 @@ Kita satukan semuanya menjadi satu halaman yang rapi di HP dan komputer.
 ```live
 <nav class="navbar navbar-expand-md bg-body-tertiary rounded" aria-label="Utama">
   <div class="container">
-    <a class="navbar-brand fw-bold" href="#">Kedai Rani</a>
+    <a class="navbar-brand fw-bold" href="#">Kedai Sabrina</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="nav">
       <div class="navbar-nav ms-auto"><a class="nav-link" href="#menu">Menu</a><a class="nav-link" href="#pesan">Pesan</a></div>
@@ -674,7 +674,7 @@ Kita satukan semuanya menjadi satu halaman yang rapi di HP dan komputer.
     </div></div>
   </section>
 </main>
-<footer class="border-top py-3 text-center text-body-secondary small">Kedai Rani, Bandung</footer>
+<footer class="border-top py-3 text-center text-body-secondary small">Kedai Sabrina, Bandung</footer>
 ---
 const f = document.querySelector("#f");
 f.addEventListener("submit", (e) => {
@@ -718,7 +718,7 @@ Buat `<section id="menu">` berisi `<h2>` dan satu `row` yang menampilkan 1 kolom
 Buat `<header>` dengan tulisan di tengah dan padding tegak ukuran 5. Isinya `<h1>` berkelas `display-5`, `<p>` berkelas `lead`, dan tautan menuju `#menu` yang berupa tombol utama besar.
 ```solve
 <header class="text-center py-5">
-  <h1 class="display-5">Kedai Rani</h1>
+  <h1 class="display-5">Kedai Sabrina</h1>
   <p class="lead">Kopi hangat setiap hari.</p>
   <a class="btn btn-primary btn-lg" href="#menu">Lihat menu</a>
 </header>

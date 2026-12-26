@@ -52,7 +52,7 @@ export default chapter("Satuan, warna, dan teks", [
     exercises: [
       ex("css-satuan-spasi", "fix_bug", "Satuan yang salah tulis", "Kedua baris diabaikan browser. Perbaiki penulisan ukurannya.", `<p class="info">Buka setiap hari.</p>`,
         `.info {\n  padding: 16 px;\n  margin: 8;\n}`, `.info {\n  padding: 16px;\n  margin: 8px;\n}`, [2, 3], [rule(".info", "padding: 16px", "padding 16px"), rule(".info", "margin: 8px", "margin 8px")], ["Angka dan satuan ditulis berdempetan.", "Angka 8 belum punya satuan."], 15),
-      ex("css-satuan-rem", "replace_code", "Huruf yang bisa diperbesar", "Ganti `32px` dan `16px` dengan `rem`. Anggap 1rem = 16px.", `<h1>Kedai Rani</h1>\n<p>Kopi lokal.</p>`,
+      ex("css-satuan-rem", "replace_code", "Huruf yang bisa diperbesar", "Ganti `32px` dan `16px` dengan `rem`. Anggap 1rem = 16px.", `<h1>Kedai Sabrina</h1>\n<p>Kopi lokal.</p>`,
         `h1 {\n  font-size: 32px;\n}\n\np {\n  font-size: 16px;\n}`, `h1 {\n  font-size: 2rem;\n}\n\np {\n  font-size: 1rem;\n}`, [2, 6], [rule("h1", "font-size: 2rem", "Judul 2rem"), rule("p", "font-size: 1rem", "Paragraf 1rem")], ["Bagi angka piksel dengan 16."], 20),
     ],
   },

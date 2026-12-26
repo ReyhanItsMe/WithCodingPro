@@ -246,11 +246,11 @@ console.log(Buffer.byteLength(teks));
 Satu emoji bisa memakan 3 atau 4 byte. Untuk ukuran file dan `Content-Length`, yang dipakai adalah jumlah byte.
 ### Mengubah bentuk
 ```node
-const data = Buffer.from("rani:rahasia");
+const data = Buffer.from("sabrina:rahasia");
 console.log(data.toString("base64"));
 console.log(data.toString("base64url"));
 console.log(data.toString("hex"));
-console.log(Buffer.from("cmFuaTpyYWhhc2lh", "base64").toString());
+console.log(Buffer.from("c2FicmluYTpyYWhhc2lh", "base64").toString());
 ```
 : base64 :: Byte menjadi huruf biasa, supaya bisa ditempel di JSON atau email.
 : base64url :: Sama, tetapi aman untuk alamat web.
@@ -283,7 +283,7 @@ function bukaBasic(header) {
   return { nama: teks.slice(0, batas), sandi: teks.slice(batas + 1) };
 }
 ```
-= bukaBasic("Basic cmFuaTpyYWhhc2lh") ==> {"nama":"rani","sandi":"rahasia"}
+= bukaBasic("Basic c2FicmluYTpyYWhhc2lh") ==> {"nama":"sabrina","sandi":"rahasia"}
 = bukaBasic("Bearer abc") ==> null
 = bukaBasic("Basic " + Buffer.from("a:b:c").toString("base64")) ==> {"nama":"a","sandi":"b:c"} :: Sandi yang memuat titik dua tetap utuh
 * Cari titik dua pertama dengan `indexOf`.
@@ -360,8 +360,8 @@ import { EventEmitter } from "node:events";
 const pintu = new EventEmitter();
 pintu.on("masuk", (nama) => console.log(`Selamat datang, ${nama}`));
 
-pintu.emit("masuk", "Rani");
-pintu.emit("masuk", "Budi");
+pintu.emit("masuk", "Sabrina");
+pintu.emit("masuk", "Raihan");
 ```
 ```solve
 import { EventEmitter } from "node:events";
@@ -369,10 +369,10 @@ import { EventEmitter } from "node:events";
 const pintu = new EventEmitter();
 pintu.once("masuk", (nama) => console.log(`Selamat datang, ${nama}`));
 
-pintu.emit("masuk", "Rani");
-pintu.emit("masuk", "Budi");
+pintu.emit("masuk", "Sabrina");
+pintu.emit("masuk", "Raihan");
 ```
-$ Selamat datang, Rani
+$ Selamat datang, Sabrina
 * Artinya “satu kali” dalam bahasa Inggris.
 ?? nd-events-suhu | tulis | Alarm suhu | 40
 Buat kelas `Sensor` turunan `EventEmitter`. Metode `ukur(suhu)` memberi kabar `"panas"` dengan isi `suhu` kalau suhunya **di atas** 80.

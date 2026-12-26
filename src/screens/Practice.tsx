@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Home, Lightbulb, RotateCcw, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NotFound } from "../App";
 import { exerciseById, lessons, projects } from "../../content";
 import { CodeEditor } from "../components/CodeEditor";
@@ -109,6 +109,15 @@ function ExerciseView({ entry }: { entry: NonNullable<ReturnType<typeof exercise
   const [solution, setSolution] = useState(false);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ value: Evaluation; code: string; xp: number; opened: boolean } | null>(null);
+  const bannerRef = useRef<HTMLDivElement>(null);
+  // Animasi banner diputar ulang di nodanya sendiri (bukan diganti key-nya), supaya hasil percobaan lama tidak tertinggal di atas hasil baru.
+  useEffect(() => {
+    const el = bannerRef.current;
+    if (!el || !result) return;
+    el.classList.remove("anim-celebrate", "anim-shake");
+    void el.offsetWidth;
+    el.classList.add(result.value.passed ? "anim-celebrate" : "anim-shake");
+  }, [attempt, result]);
   const exIndex = lesson.exercises.indexOf(x);
   const next = lesson.exercises[exIndex + 1];
   const nextLesson = nextAfter(s, lessons, lesson);
@@ -185,7 +194,7 @@ function ExerciseView({ entry }: { entry: NonNullable<ReturnType<typeof exercise
 
   const output = !result ? <p className="text-soft">{t("practice.none")}</p> : (
     <div key={round} className="min-w-0 space-y-5">
-      <div key={attempt} className={`rounded-xl border p-4 ${result.value.passed ? "anim-celebrate border-ok/40 bg-ok/8" : "anim-shake border-danger/40 bg-danger/8"}`}>
+      <div ref={bannerRef} className={`rounded-xl border p-4 ${result.value.passed ? "anim-celebrate border-ok/40 bg-ok/8" : "anim-shake border-danger/40 bg-danger/8"}`}>
         <h2 className={`text-[21px] font-semibold ${result.value.passed ? "text-ok" : "text-danger"}`}>{t(result.value.passed ? "practice.pass" : "practice.fail")}</h2>
         {result.value.passed && <p className="tabular text-soft">{result.xp ? <span className="anim-pop inline-block">{t("practice.xp", { xp: result.xp })}</span> : t("practice.again")}</p>}
         {result.opened && nextLesson && <p className="mt-1 text-soft">{t("gate.opened", { title: nextLesson.title })}</p>}

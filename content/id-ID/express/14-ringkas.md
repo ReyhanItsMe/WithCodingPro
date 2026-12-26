@@ -1,7 +1,7 @@
 # Ringkasan
 ## ej-dasar | Ringkasan dan latihan campuran | Semua yang penting di satu halaman, untuk mengulang. | 45 | ex-pasang,ex-routing,ex-mw,ex-pakai,ex-galat,ex-aman
 **Express** adalah kerangka server paling populer di Node.js. Isinya sedikit dan mudah dipahami: permintaan datang, melewati beberapa fungsi, lalu dijawab.
-Halaman ini mengulang bagian terpenting sambil membangun API Kedai Rani. Express yang asli ikut di dalam aplikasi, jadi hampir semua contoh bisa diubah dan dijalankan tanpa internet.
+Halaman ini mengulang bagian terpenting sambil membangun API Kedai Sabrina. Express yang asli ikut di dalam aplikasi, jadi hampir semua contoh bisa diubah dan dijalankan tanpa internet.
 ### Memasang
 ```bash
 mkdir kedai
@@ -22,7 +22,7 @@ import { once } from "node:events";
 const app = express();
 
 app.get("/", (req, res) => {
-  res.send("Kedai Rani buka");
+  res.send("Kedai Sabrina buka");
 });
 
 const server = app.listen(3000);
@@ -79,7 +79,7 @@ app.use((req, res, next) => {
 
 function wajibMasuk(req, res, next) {
   if (req.get("X-Kunci") !== "rahasia") return res.status(401).json({ galat: "Masuk dulu" });
-  req.pengguna = "Rani";
+  req.pengguna = "Sabrina";
   next();
 }
 
@@ -298,23 +298,23 @@ Tanpa `return`, kode di bawahnya tetap berjalan dan mencoba menjawab dua kali. S
 ! Error: listen EADDRINUSE: address already in use :::3000 | Port 3000 sedang dipakai. | Server lama masih menyala. | Hentikan dengan Ctrl+C, atau pakai port lain.
 ! TypeError: Missing parameter name at index 1: * | Pola alamatnya bergaya Express 4. | Memakai `*` tanpa nama. | Beri nama, misalnya `/{*sisa}`.
 ?? ej-dasar-pertama | tulis | Info kedai | 25
-Buat aplikasi Express di port 3000. GET `/api/info` menjawab JSON `{ "nama": "Kedai Rani", "buka": true }`.
+Buat aplikasi Express di port 3000. GET `/api/info` menjawab JSON `{ "nama": "Kedai Sabrina", "buka": true }`.
 ```solve
 import express from "express";
 
 const app = express();
 
 app.get("/api/info", (req, res) => {
-  res.json({ nama: "Kedai Rani", buka: true });
+  res.json({ nama: "Kedai Sabrina", buka: true });
 });
 
 app.listen(3000);
 ```
-= fetch("http://localhost:3000/api/info").then((r) => r.json()) ==> {"nama":"Kedai Rani","buka":true}
+= fetch("http://localhost:3000/api/info").then((r) => r.json()) ==> {"nama":"Kedai Sabrina","buka":true}
 * `import express from "express"`, lalu `const app = express();`.
 * Pakai `res.json(...)`.
 ?? ej-dasar-urutan | perbaiki | Isi kiriman yang kosong | 20
-POST `/salam` seharusnya menjawab `Halo Budi`, tetapi malah gagal. Perbaiki urutannya.
+POST `/salam` seharusnya menjawab `Halo Raihan`, tetapi malah gagal. Perbaiki urutannya.
 ```start
 import express from "express";
 
@@ -331,7 +331,7 @@ app.use(express.json());
 app.post("/salam", (req, res) => res.send(`Halo ${req.body.nama}`));
 app.listen(3000);
 ```
-= fetch("http://localhost:3000/salam", { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"nama":"Budi"}' }).then((r) => r.text()) ==> "Halo Budi"
+= fetch("http://localhost:3000/salam", { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"nama":"Raihan"}' }).then((r) => r.text()) ==> "Halo Raihan"
 * Middleware hanya berlaku untuk rute di bawahnya.
 ?? ej-dasar-cari | tulis | Mencari menu | 30
 Lengkapi rute `GET /cari` supaya `?kata=te` mengembalikan JSON berisi nama yang mengandung kata itu. Tanpa `kata`, kembalikan semuanya.

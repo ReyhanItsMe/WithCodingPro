@@ -249,7 +249,7 @@ FROM pelanggan;
 ```
 ```out
 nama | kota        | tanpa_jakarta
-Rani | Bandung     | Bandung
+Sabrina | Bandung     | Bandung
 Budi | Jakarta     | NULL
 Sari | Bandung     | Bandung
 Dewi | Belum diisi | NULL
@@ -363,7 +363,7 @@ SELECT nama, kota FROM pelanggan ORDER BY kota IS NULL, kota, nama;
 ```
 ```out
 nama | kota
-Rani | Bandung
+Sabrina | Bandung
 Sari | Bandung
 Budi | Jakarta
 Eko  | Surabaya
@@ -414,7 +414,7 @@ FROM pelanggan WHERE id <= 2;
 ```
 ```out
 label          | besar | panjang | awal
-Rani - Bandung | RANI  | 4       | rani
+Sabrina - Bandung | SABRINA  | 7       | sabrina
 Budi - Jakarta | BUDI  | 4       | budi
 ```
 : CONCAT(a, b, …) :: Menyambung teks. Kalau ada satu `NULL`, hasilnya `NULL`.

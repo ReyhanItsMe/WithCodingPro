@@ -357,13 +357,13 @@ Ini tabel pertama yang biasa dibuat orang:
 ```text
 pesanan
 id | pembeli | email          | menu                | total
-1  | Rani    | rani@contoh.id | Kopi susu, Roti     | 51000
-3  | Rani    | rani@contoh.id | Kopi susu           | 18000
+1  | Sabrina    | sabrina@contoh.id | Kopi susu, Roti     | 51000
+3  | Sabrina    | sabrina@contoh.id | Kopi susu           | 18000
 ```
 Masalahnya:
-- Rani mengganti email, lalu semua barisnya harus diubah. Satu terlewat, datanya bertentangan.
+- Sabrina mengganti email, lalu semua barisnya harus diubah. Satu terlewat, datanya bertentangan.
 - “Berapa Roti yang terjual?” tidak bisa dihitung, karena nama menu digabung dalam satu teks.
-- Pesanan dihapus, lalu data Rani ikut hilang.
+- Pesanan dihapus, lalu data Sabrina ikut hilang.
 Merapikannya disebut **normalisasi**.
 ### Aturan 1: satu kotak, satu nilai
 ```banding sql
@@ -422,7 +422,7 @@ SELECT * FROM pelanggan LIMIT 2;
 ```
 ```out
 id | nama | poin | email          | kota
-1  | Rani | 0    | rani@contoh.id | Bandung
+1  | Sabrina | 0    | sabrina@contoh.id | Bandung
 2  | Budi | 0    | budi@contoh.id | Jakarta
 ```
 Baris lama langsung mendapat nilai bawaan. Tanpa `DEFAULT`, kolom `NOT NULL` diisi 0 atau teks kosong.

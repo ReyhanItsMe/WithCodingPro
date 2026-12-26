@@ -211,7 +211,7 @@ function Promo() {
 export default function App() {
   return (
     <>
-      <h1>Kedai Rani</h1>
+      <h1>Kedai Sabrina</h1>
       <BatasGalat fallback={<p>Promo tidak bisa ditampilkan.</p>}>
         <Promo />
       </BatasGalat>
@@ -576,7 +576,7 @@ export default function App() {
   );
 }
 ```
-= isi("input", "Rani").then(() => kirim()).then(() => teks("p")) ==> "Halo, Rani" :: Balasan tampil setelah dikirim
+= isi("input", "Sabrina").then(() => kirim()).then(() => teks("p")) ==> "Halo, Sabrina" :: Balasan tampil setelah dikirim
 * `FormData` dibaca dengan `get`.
 * Formulir dihubungkan lewat `action`.
 ## rx-status-form | useFormStatus | Tombol kirim yang tahu keadaannya sendiri. | 6 | useFormStatus,form
@@ -1014,8 +1014,8 @@ import { useState } from "react";
 function Halaman({ nama }) {
   return (
     <article>
-      <title>{`${nama} | Kedai Rani`}</title>
-      <meta name="description" content={`Pesan ${nama} dari Kedai Rani`} />
+      <title>{`${nama} | Kedai Sabrina`}</title>
+      <meta name="description" content={`Pesan ${nama} dari Kedai Sabrina`} />
       <h2>{nama}</h2>
     </article>
   );
@@ -1046,7 +1046,7 @@ Dengan `precedence`, React mengurutkan CSS-nya, tidak memuat dua kali, dan menun
 ```jsx
 import { preconnect, preload } from "react-dom";
 
-preconnect("https://api.kedairani.id");
+preconnect("https://api.kedaisabrina.id");
 preload("/font/inter.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 ```
 : preconnect :: Membuka sambungan ke server lain lebih awal.

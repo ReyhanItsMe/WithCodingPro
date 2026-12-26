@@ -183,7 +183,7 @@ final class AlurPesanTest extends Kasus
         $this->kirim("/keranjang", ["id" => "1", "jumlah" => "3"]);
         self::assertStringContainsString("Rp54.000", $this->buka("/keranjang")->isi);
 
-        $isian = ["kunci" => $this->data["kunci_pesan"], "nama" => "Rani", "meja" => "7"];
+        $isian = ["kunci" => $this->data["kunci_pesan"], "nama" => "Sabrina", "meja" => "7"];
         $j = $this->kirim("/pesan", $isian);
         self::assertSame(303, $j->status);
         self::assertStringContainsString("Menunggu pembayaran", $this->buka($j->kepala["Location"])->isi);
@@ -197,7 +197,7 @@ final class AlurPesanTest extends Kasus
     {
         $this->kirim("/keranjang", ["id" => "4", "harga" => "1"]);
         $this->buka("/keranjang");
-        $this->kirim("/pesan", ["kunci" => $this->data["kunci_pesan"], "nama" => "Rani", "meja" => "7", "total" => "1"]);
+        $this->kirim("/pesan", ["kunci" => $this->data["kunci_pesan"], "nama" => "Sabrina", "meja" => "7", "total" => "1"]);
         self::assertSame(25000, self::$db->query("SELECT total FROM pesanan")->fetchColumn());
     }
 

@@ -47,7 +47,7 @@ Setiap baris ini harus gagal dengan tenang:
 : Memesan dua kali :: Tekan kembali setelah memesan, lalu kirim lagi. Yang terbuka nota yang sama.
 : Melompati hak :: Buka `/admin/menu` sebagai pelanggan. Jawabannya 403.
 : Menebak nota :: Ubah satu huruf di alamat nota. Jawabannya 404.
-: Menyisipkan HTML :: Beri nama pemesan `<b>Rani</b>`. Yang tampil tulisannya, bukan huruf tebal.
+: Menyisipkan HTML :: Beri nama pemesan `<b>Sabrina</b>`. Yang tampil tulisannya, bukan huruf tebal.
 : Isian aneh :: Buka `/?cari[]=x&halaman=-9`. Halamannya tetap tampil.
 ### Kalau macet
 Ikuti lima lapisan di materi **Mencari letak kesalahan**. Bandingkan juga filenya satu per satu dengan daftar di atas. Penyebab tersering adalah file yang terlewat dan `composer dump-autoload` yang belum dijalankan.

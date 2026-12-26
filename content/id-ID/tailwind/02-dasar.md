@@ -45,13 +45,13 @@ Ada juga `space-y-3`, yang memberi margin di antara anak-anak tanpa flex. Prakti
 Beri kartu padding 24px di semua sisi, tengahkan secara mendatar, dan beri paragrafnya margin atas 8px.
 ```start
 <div class="___ ___ max-w-sm bg-white">
-  <h2>Kedai Rani</h2>
+  <h2>Kedai Sabrina</h2>
   <p class="___">Buka setiap hari.</p>
 </div>
 ```
 ```solve
 <div class="p-6 mx-auto max-w-sm bg-white">
-  <h2>Kedai Rani</h2>
+  <h2>Kedai Sabrina</h2>
   <p class="mt-2">Buka setiap hari.</p>
 </div>
 ```

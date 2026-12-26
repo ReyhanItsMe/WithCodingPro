@@ -5,8 +5,10 @@ import { UpdatePrompt } from "./components/UpdateSheet";
 import { CategoryCelebration, DailyMascot } from "./components/Mascot";
 import { t } from "./lib/i18n";
 import { motionOn } from "./lib/motion";
-import { go, useRoute } from "./lib/router";
-import { keepScroll, keptScroll, visit } from "./lib/scroll";
+import { go, initBack, useRoute } from "./lib/router";
+import { cameFrom, keepScroll, keptScroll, visit } from "./lib/scroll";
+import { categories, exerciseById, lessons } from "../content";
+import { categoryOf } from "./lib/filters";
 import { playSfx } from "./lib/sfx";
 import { useStore } from "./lib/store";
 import { CategoryScreen } from "./screens/Category";
@@ -31,6 +33,35 @@ const SavedScreen = lazy(() => import("./screens/Saved").then((m) => ({ default:
 const ProfileEditScreen = lazy(() => import("./screens/ProfileEdit").then((m) => ({ default: m.ProfileEditScreen })));
 
 const NAV = [["home", Home], ["tracks", BookOpen], ["sandbox", Play], ["profile", User], ["settings", Settings]] as const;
+
+/** Halaman induk menurut letak layar di aplikasi. Tombol back hardware mengikuti ini, bukan riwayat kunjungan. */
+function backTargetFor(route: string): string | null {
+  const [screen, id] = route.split("/");
+  switch (screen) {
+    case "practice": {
+      const lesson = exerciseById.get(id)?.lesson;
+      return lesson ? `lesson/${lesson.id}` : "tracks";
+    }
+    case "lesson": {
+      const lesson = lessons.find((l) => l.id === id);
+      const cat = lesson && categoryOf(lesson);
+      return cat ? `category/${cat.id}` : "tracks";
+    }
+    case "category": return "tracks";
+    case "test": return categories.some((c) => c.id === id) ? `category/${id}` : "tracks";
+    case "filter":
+    case "saved": return "tracks";
+    case "project": return "projects";
+    case "profile": return id === "edit" ? "profile" : "home";
+    case "achievements":
+    case "levels": return "profile";
+    case "stats": return cameFrom() === "home" ? "home" : "profile";
+    case "music": return "settings";
+    case "home":
+    case "": return null;
+    default: return "home";
+  }
+}
 
 class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -105,6 +136,10 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.animations = animations ? "on" : "off";
   }, [animations]);
+
+  useEffect(() => {
+    initBack(backTargetFor);
+  }, []);
 
   useStudyTimer(onboarded && ["lesson", "practice", "test", "project", "sandbox"].includes(screen));
   // Tab utama membuka lagi di posisi terakhir. Layar lain selalu mulai dari atas.

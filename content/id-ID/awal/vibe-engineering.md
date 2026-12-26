@@ -30,7 +30,7 @@ Semua yang tidak kamu tulis akan ditebak. Sebutkan tujuan, aturan, batas, dan ca
 ### Beri konteks lewat AGENTS.md
 Banyak alat membaca file `AGENTS.md` di folder proyek. Isinya hal yang juga perlu diketahui rekan baru.
 ```text
-# Kedai Rani
+# Kedai Sabrina
 
 ## Perintah
 - Jalankan: npm run dev

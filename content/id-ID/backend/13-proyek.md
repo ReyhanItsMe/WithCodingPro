@@ -143,7 +143,7 @@ import express from "express";
 import { z } from "zod";
 import { once } from "node:events";
 
-const TOKEN = { "t-rani": { id: 3, peran: "pembeli" }, "t-budi": { id: 4, peran: "pembeli" }, "t-kurir": { id: 9, peran: "kurir" } };
+const TOKEN = { "t-sabrina": { id: 3, peran: "pembeli" }, "t-raihan": { id: 4, peran: "pembeli" }, "t-kurir": { id: 9, peran: "kurir" } };
 const Pesan = z.object({ barang: z.array(z.object({ menuId: z.int().positive(), jumlah: z.int().min(1).max(20) })).min(1).max(30) });
 const galat = (status, title) => Object.assign(new Error(title), { status });
 const pesanan = [];
@@ -180,13 +180,13 @@ const coba = async (method, path, token, isi) => {
   console.log(method, path, token ?? "-", "->", r.status, JSON.stringify(await r.json()));
 };
 await coba("POST", "/pesanan", undefined, {});
-await coba("POST", "/pesanan", "t-rani", { barang: [] });
-await coba("POST", "/pesanan", "t-rani", { barang: [{ menuId: 1, jumlah: 2 }] });
-await coba("GET", "/pesanan/1", "t-budi");
+await coba("POST", "/pesanan", "t-sabrina", { barang: [] });
+await coba("POST", "/pesanan", "t-sabrina", { barang: [{ menuId: 1, jumlah: 2 }] });
+await coba("GET", "/pesanan/1", "t-raihan");
 await coba("GET", "/pesanan/1", "t-kurir");
 server.close();
 ```
-Budi mendapat `404`, bukan `403`, supaya ia tidak tahu pesanan itu ada.
+Raihan mendapat `404`, bukan `403`, supaya ia tidak tahu pesanan itu ada.
 Token tetap di contoh ini hanya untuk mencoba. Gantilah dengan sesi dari bab *Login dan hak akses*, lalu sambungkan rutenya ke service dari pelajaran sebelumnya.
 ### Sebelum dirilis
 - Batas permintaan di login dan pemesanan.

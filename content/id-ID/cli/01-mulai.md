@@ -15,7 +15,7 @@ Halo dari terminal
 : CLI :: *Command-line interface*, cara memakai program lewat tulisan.
 : Prompt :: Tulisan di awal baris yang menandakan shell siap menerima perintah.
 ```text
-rani@laptop:~/kedai$ ls
+sabrina@laptop:~/kedai$ ls
 │    │      │      │ │
 │    │      │      │ perintahmu
 │    │      │      siap menerima
@@ -94,8 +94,8 @@ ls -l --human-readable foto
 ```
 ```out
 total 3.0K
--rw-r--r-- 1 rani rani 2.0K Dec 24 08:30 kopi.jpg
--rw-r--r-- 1 rani rani  900 Dec 24 08:30 teh.jpg
+-rw-r--r-- 1 sabrina sabrina 2.0K Dec 24 08:30 kopi.jpg
+-rw-r--r-- 1 sabrina sabrina  900 Dec 24 08:30 teh.jpg
 ```
 ### Aturannya
 - **Spasi memisahkan bagian.** `ls-l` salah, `ls -l` benar.

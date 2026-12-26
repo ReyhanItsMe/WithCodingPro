@@ -18,9 +18,9 @@ console.log(b());
 4. Panggilan kedua membuat lingkungan **lain**. Karena itu `a` dan `b` tidak saling memengaruhi.
 ### Yang disimpan adalah variabelnya, bukan nilainya
 ```run
-let nama = "Rani";
+let nama = "Sabrina";
 const sapa = () => `Halo ${nama}`;
-nama = "Budi";
+nama = "Raihan";
 console.log(sapa());
 ```
 Closure melihat isi variabel **saat dijalankan**, bukan saat dibuat.
@@ -89,7 +89,7 @@ for (let i = 0; i < 3; i++) {
 `this` bukan “objek tempat fungsi ditulis”. Nilainya bergantung pada **cara fungsi dipanggil**.
 ```run
 const kedai = {
-  nama: "Kedai Rani",
+  nama: "Kedai Sabrina",
   sapa() { return this?.nama; },
 };
 console.log(kedai.sapa());
@@ -97,7 +97,7 @@ console.log(kedai.sapa());
 const lepas = kedai.sapa;
 console.log(lepas());
 
-const lain = { nama: "Kedai Budi", sapa: kedai.sapa };
+const lain = { nama: "Kedai Raihan", sapa: kedai.sapa };
 console.log(lain.sapa());
 ```
 Fungsinya sama persis. Yang berbeda adalah objek di kiri titik saat pemanggilan.
@@ -120,12 +120,12 @@ console.log(toko.daftar());
 Fungsi panah tidak punya `this`. Ia memakai `this` dari kode di sekelilingnya, seperti variabel biasa. Karena itu cocok untuk callback di dalam method.
 ```banding
 const kedai = {
-  nama: "Rani",
+  nama: "Sabrina",
   sapa: () => this.nama,
 };
 ---
 const kedai = {
-  nama: "Rani",
+  nama: "Sabrina",
   sapa() { return this.nama; },
 };
 ---
@@ -175,17 +175,17 @@ const hasil = jalankan(() => keranjang.total());
 `akun.sapa()` gagal membaca `nama`. Perbaiki bentuk method-nya.
 ```start
 const akun = {
-  nama: "Rani",
+  nama: "Sabrina",
   sapa: () => `Halo ${this.nama}`,
 };
 ```
 ```solve
 const akun = {
-  nama: "Rani",
+  nama: "Sabrina",
   sapa() { return `Halo ${this.nama}`; },
 };
 ```
-= akun.sapa() ==> "Halo Rani"
+= akun.sapa() ==> "Halo Sabrina"
 * Fungsi panah tidak punya `this` sendiri.
 
 ## jl-bind | call, apply, dan bind | Menentukan this sendiri, dan membungkus fungsi. | 11 | bind,decorators
@@ -193,18 +193,18 @@ const akun = {
 function sapa(salam, tanda) {
   return `${salam}, ${this.nama}${tanda}`;
 }
-const rani = { nama: "Rani" };
+const sabrina = { nama: "Sabrina" };
 
-console.log(sapa.call(rani, "Halo", "!"));
-console.log(sapa.apply(rani, ["Hai", "?"]));
+console.log(sapa.call(sabrina, "Halo", "!"));
+console.log(sapa.apply(sabrina, ["Hai", "?"]));
 
-const sapaRani = sapa.bind(rani, "Pagi");
-console.log(sapaRani("."));
+const sapaSabrina = sapa.bind(sabrina, "Pagi");
+console.log(sapaSabrina("."));
 ```
 : call(x, a, b) :: Memanggil sekarang, dengan `this` = `x`.
 : apply(x, [a, b]) :: Sama, tetapi argumennya berupa array.
 : bind(x, a) :: Tidak memanggil. Mengembalikan fungsi baru dengan `this` dan argumen awal yang terkunci.
-`bind` tidak bisa ditimpa. `sapaRani.call({ nama: "Budi" })` tetap memakai Rani.
+`bind` tidak bisa ditimpa. `sapaSabrina.call({ nama: "Raihan" })` tetap memakai Sabrina.
 ### Membungkus fungsi
 Fungsi yang menambahkan kemampuan pada fungsi lain disebut **decorator**. Supaya bisa dipakai untuk method, `this` harus diteruskan.
 ```run
@@ -239,7 +239,7 @@ function ikat(f, objek, ...awal) {
 }
 ```
 = ikat(function (a, b) { return this.x + a + b; }, { x: 1 }, 10)(100) ==> 111
-= ikat(function () { return this.nama; }, { nama: "Rani" })() ==> "Rani"
+= ikat(function () { return this.nama; }, { nama: "Sabrina" })() ==> "Sabrina"
 !~ .bind( :: Tidak memakai bind
 * Kumpulkan argumen awal dengan `...awal`.
 * Panggil dengan `f.apply(objek, …)`.
@@ -585,7 +585,7 @@ document.querySelector("#b").addEventListener("click", () => {
 ### WeakMap dan WeakSet
 ```run
 const catatan = new WeakMap();
-let akun = { nama: "Rani" };
+let akun = { nama: "Sabrina" };
 catatan.set(akun, { dilihat: 3 });
 console.log(catatan.get(akun));
 akun = null; // objek dan catatannya boleh dibuang

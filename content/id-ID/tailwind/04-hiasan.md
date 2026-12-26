@@ -166,10 +166,10 @@ Efek buram berat untuk HP murah. Pakai di bidang kecil, dan jangan dianimasikan.
 ?? tw-filter-kaca | ganti | Kepala dengan efek kaca | 20
 Jadikan latar kepala putih dengan opasitas 70 persen, dan buramkan apa yang ada di belakangnya dengan ukuran `md`.
 ```start
-<header class="sticky top-0 bg-white p-4">Kedai Rani</header>
+<header class="sticky top-0 bg-white p-4">Kedai Sabrina</header>
 ```
 ```solve
-<header class="sticky top-0 bg-white/70 p-4 backdrop-blur-md">Kedai Rani</header>
+<header class="sticky top-0 bg-white/70 p-4 backdrop-blur-md">Kedai Sabrina</header>
 ```
 @ header.bg-white\/70 :: Latarnya tembus pandang
 @ header.backdrop-blur-md :: Bagian belakang diburamkan

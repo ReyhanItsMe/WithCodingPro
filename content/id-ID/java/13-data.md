@@ -69,8 +69,8 @@ ALTER TABLE menu ADD COLUMN keterangan VARCHAR(200);
 * Tabel yang sudah ada diubah dengan `ALTER TABLE`.
 ## jv-sp-jpa | Entity dan repository | Tabel menjadi kelas, query dari nama method. | 8 | jv-sp-jpa-doc,jv-sp-query
 ```java
-// src/main/java/id/kedairani/kedai/menu/Menu.java
-package id.kedairani.kedai.menu;
+// src/main/java/id/kedaisabrina/kedai/menu/Menu.java
+package id.kedaisabrina.kedai.menu;
 
 import jakarta.persistence.*;
 
@@ -103,8 +103,8 @@ public class Menu {
 }
 ```
 ```java
-// src/main/java/id/kedairani/kedai/menu/MenuRepository.java
-package id.kedairani.kedai.menu;
+// src/main/java/id/kedaisabrina/kedai/menu/MenuRepository.java
+package id.kedaisabrina.kedai.menu;
 
 import java.util.List;
 import java.util.Optional;
@@ -121,10 +121,10 @@ public interface MenuRepository extends JpaRepository<Menu, Long> {
 ```
 Kamu tidak menulis isinya. Spring Data membuatkan dari **nama methodnya**, atau dari `@Query`.
 ```java
-// src/main/java/id/kedairani/kedai/Coba.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/Coba.java
+package id.kedaisabrina.kedai;
 
-import id.kedairani.kedai.menu.*;
+import id.kedaisabrina.kedai.menu.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.*;
 
@@ -174,10 +174,10 @@ interface PelangganRepository extends JpaRepository<Pelanggan, Long> {
 * Isinya tidak perlu ditulis.
 ## jv-sp-relasi | Relasi dan N+1 | Pesanan dengan barisnya, tanpa ratusan query. | 9 | jv-persist,jv-sp-query
 ```java
-// src/main/java/id/kedairani/kedai/pesanan/Pesanan.java
-package id.kedairani.kedai.pesanan;
+// src/main/java/id/kedaisabrina/kedai/pesanan/Pesanan.java
+package id.kedaisabrina.kedai.pesanan;
 
-import id.kedairani.kedai.menu.Menu;
+import id.kedaisabrina.kedai.menu.Menu;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.*;
@@ -213,10 +213,10 @@ public class Pesanan {
 }
 ```
 ```java
-// src/main/java/id/kedairani/kedai/pesanan/BarisPesanan.java
-package id.kedairani.kedai.pesanan;
+// src/main/java/id/kedaisabrina/kedai/pesanan/BarisPesanan.java
+package id.kedaisabrina.kedai.pesanan;
 
-import id.kedairani.kedai.menu.Menu;
+import id.kedaisabrina.kedai.menu.Menu;
 import jakarta.persistence.*;
 
 @Entity
@@ -253,8 +253,8 @@ Harga **disalin** ke baris pesanan. Kalau besok harganya naik, pesanan lama tida
 : LAZY :: Isinya diambil saat dipakai. Tulis selalu pada `@ManyToOne`, karena bawaannya langsung mengambil.
 ### Masalah N+1
 ```java
-// src/main/java/id/kedairani/kedai/pesanan/PesananRepository.java
-package id.kedairani.kedai.pesanan;
+// src/main/java/id/kedaisabrina/kedai/pesanan/PesananRepository.java
+package id.kedaisabrina.kedai.pesanan;
 
 import java.util.List;
 import org.springframework.data.jpa.repository.*;
@@ -265,11 +265,11 @@ public interface PesananRepository extends JpaRepository<Pesanan, Long> {
 }
 ```
 ```java
-// src/main/java/id/kedairani/kedai/Coba.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/Coba.java
+package id.kedaisabrina.kedai;
 
-import id.kedairani.kedai.menu.MenuRepository;
-import id.kedairani.kedai.pesanan.*;
+import id.kedaisabrina.kedai.menu.MenuRepository;
+import id.kedaisabrina.kedai.pesanan.*;
 import jakarta.persistence.EntityManagerFactory;
 import java.time.Instant;
 import java.util.List;
@@ -364,10 +364,10 @@ interface PelangganRepository extends JpaRepository<Pelanggan, Long> {
 * Kata setelah `join` berarti "ambil".
 ## jv-sp-transaksi | Transaksi dan rebutan stok | @Transactional, kunci, dan yang sering gagal. | 8 | jv-sp-tx,jv-sp-lock
 ```java
-// src/main/java/id/kedairani/kedai/pesanan/PesananService.java
-package id.kedairani.kedai.pesanan;
+// src/main/java/id/kedaisabrina/kedai/pesanan/PesananService.java
+package id.kedaisabrina.kedai.pesanan;
 
-import id.kedairani.kedai.menu.MenuRepository;
+import id.kedaisabrina.kedai.menu.MenuRepository;
 import java.time.Instant;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -403,11 +403,11 @@ Optional<Menu> kunci(long id);
 ```
 Lima puluh orang memesan kopi yang tinggal 10, pada saat yang sama:
 ```java
-// src/main/java/id/kedairani/kedai/Coba.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/Coba.java
+package id.kedaisabrina.kedai;
 
-import id.kedairani.kedai.menu.*;
-import id.kedairani.kedai.pesanan.*;
+import id.kedaisabrina.kedai.menu.*;
+import id.kedaisabrina.kedai.pesanan.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.springframework.boot.CommandLineRunner;
@@ -470,8 +470,8 @@ public void pindah(Akun dari, Akun ke, long jumlah) {
 * Kalau langkah kedua gagal, langkah pertama ikut batal.
 ## jv-sp-halaman | Halaman dan proyeksi | Mengambil secukupnya. | 6 | jv-sp-paging,jv-sp-proyeksi
 ```java
-// src/main/java/id/kedairani/kedai/menu/MenuController.java
-package id.kedairani.kedai.menu;
+// src/main/java/id/kedaisabrina/kedai/menu/MenuController.java
+package id.kedaisabrina.kedai.menu;
 
 import java.util.List;
 import org.springframework.data.domain.*;
@@ -496,8 +496,8 @@ class MenuController {
 }
 ```
 ```java
-// src/main/java/id/kedairani/kedai/menu/MenuRingkas.java
-package id.kedairani.kedai.menu;
+// src/main/java/id/kedaisabrina/kedai/menu/MenuRingkas.java
+package id.kedaisabrina.kedai.menu;
 
 public record MenuRingkas(Long id, String nama, long harga) {}
 ```

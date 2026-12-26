@@ -18,7 +18,7 @@ app.use(helmet({
     },
   },
 }));
-app.get("/", (req, res) => res.send("<h1>Kedai Rani</h1>"));
+app.get("/", (req, res) => res.send("<h1>Kedai Sabrina</h1>"));
 app.listen(3000);
 ```
 ```bash
@@ -190,7 +190,7 @@ app.post("/masuk", batasMasuk, (req, res) => res.status(401).json({ galat: "Emai
 app.listen(3000);
 ```
 ```bash
-for i in 1 2 3 4; do curl -w ' %{http_code}\n' --json '{"email":"rani@contoh.id"}' http://localhost:3000/masuk; done
+for i in 1 2 3 4; do curl -w ' %{http_code}\n' --json '{"email":"sabrina@contoh.id"}' http://localhost:3000/masuk; done
 curl -D - -o /dev/null --json '{"email":"budi@contoh.id"}' http://localhost:3000/masuk | grep -i ratelimit
 ```
 ```out
@@ -298,8 +298,8 @@ app.listen(3000);
 ## ej-celah | Celah yang sering di Express | Enam kebiasaan yang membuka pintu. | 8 | ex-aman,owasp-node
 ### 1. Menyimpan seluruh req.body
 ```node
-const pengguna = { id: 1, nama: "Rani", peran: "pembeli" };
-const kiriman = JSON.parse('{ "nama": "Rani A.", "peran": "admin" }');
+const pengguna = { id: 1, nama: "Sabrina", peran: "pembeli" };
+const kiriman = JSON.parse('{ "nama": "Sabrina A.", "peran": "admin" }');
 
 console.log(Object.assign({ ...pengguna }, kiriman));
 console.log({ ...pengguna, nama: String(kiriman.nama) });
@@ -355,7 +355,7 @@ import express from "express";
 
 const app = express();
 app.use(express.json());
-const profil = { nama: "Rani", telepon: "0811", peran: "pembeli" };
+const profil = { nama: "Sabrina", telepon: "0811", peran: "pembeli" };
 app.patch("/profil", (req, res) => {
   Object.assign(profil, req.body);
   res.json(profil);
@@ -367,7 +367,7 @@ import express from "express";
 
 const app = express();
 app.use(express.json());
-const profil = { nama: "Rani", telepon: "0811", peran: "pembeli" };
+const profil = { nama: "Sabrina", telepon: "0811", peran: "pembeli" };
 app.patch("/profil", (req, res) => {
   const { nama = profil.nama, telepon = profil.telepon } = req.body;
   Object.assign(profil, { nama, telepon });
@@ -375,5 +375,5 @@ app.patch("/profil", (req, res) => {
 });
 app.listen(3000);
 ```
-= fetch("http://localhost:3000/profil", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: '{"nama":"Rani A.","peran":"admin"}' }).then((r) => r.json()) ==> {"nama":"Rani A.","telepon":"0811","peran":"pembeli"}
+= fetch("http://localhost:3000/profil", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: '{"nama":"Sabrina A.","peran":"admin"}' }).then((r) => r.json()) ==> {"nama":"Sabrina A.","telepon":"0811","peran":"pembeli"}
 * Ambil dua isian itu saja dari `req.body`.

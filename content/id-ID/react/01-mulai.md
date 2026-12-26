@@ -44,7 +44,7 @@ Ada dua paket yang selalu dipasang bersama. `react` berisi cara membuat komponen
 Materi ini memakai **React 19.3**, versi terbaru saat materi ditulis. Semua contoh dijalankan dengan React 19.3.1. Bagian yang baru ada di React 19 selalu disebutkan, supaya kamu tidak bingung saat membuka proyek lama.
 > Contoh di materi ini hidup. Tekan **Coba ubah** untuk mengubah kodenya langsung di aplikasi, tanpa internet dan tanpa memasang apa pun.
 ?? rx-apa-teks | ganti | Mengubah tulisan komponen | 15
-Ubah tulisannya menjadi `Selamat datang di Kedai Rani`.
+Ubah tulisannya menjadi `Selamat datang di Kedai Sabrina`.
 ```start
 export default function App() {
   return <h1>Halo</h1>;
@@ -52,10 +52,10 @@ export default function App() {
 ```
 ```solve
 export default function App() {
-  return <h1>Selamat datang di Kedai Rani</h1>;
+  return <h1>Selamat datang di Kedai Sabrina</h1>;
 }
 ```
-= teks("h1") ==> "Selamat datang di Kedai Rani" :: Judul berisi sapaan kedai
+= teks("h1") ==> "Selamat datang di Kedai Sabrina" :: Judul berisi sapaan kedai
 * Ubah tulisan di antara `<h1>` dan `</h1>` saja.
 ## rx-bekal | JavaScript yang wajib dikuasai | Destructuring, arrow function, map, dan modul. | 12 | mdn-destruktur,mdn-modul,rx-learn
 React adalah JavaScript. Banyak kebingungan di React sebenarnya berasal dari JavaScript yang belum dikuasai. Periksa enam hal ini dulu.
@@ -258,7 +258,7 @@ Kerangka React lainnya: `react-ts` untuk TypeScript, serta `react-compiler` dan 
 Buka folder proyek di editor, misalnya VS Code. Ganti isi `src/App.jsx`:
 ```jsx
 export default function App() {
-  return <h1>Selamat datang di Kedai Rani</h1>;
+  return <h1>Selamat datang di Kedai Sabrina</h1>;
 }
 ```
 Simpan. Browser langsung berubah **tanpa dimuat ulang**. Fitur ini bernama Hot Module Replacement, dan cara kerjanya dibahas di bab bundler.
@@ -350,7 +350,7 @@ import { createRoot } from "react-dom/client";
 
 function App() {
   console.log("App dijalankan");
-  return <p>Kedai Rani</p>;
+  return <p>Kedai Sabrina</p>;
 }
 
 createRoot(document.getElementById("root")).render(
@@ -401,7 +401,7 @@ function Kartu() {
 export default function App() {
   return (
     <main>
-      <h1>Kedai Rani</h1>
+      <h1>Kedai Sabrina</h1>
       <Kartu />
       <Kartu />
     </main>

@@ -75,7 +75,7 @@ export function Preview({ doc, fit = false, width }: { doc: string; fit?: boolea
       playSfx("error");
       setNotice({ text, n: ++count.current });
     };
-    inner.addEventListener("click", handle);
+    inner.addEventListener("click", handle, true);
     inner.addEventListener("submit", (event) => { event.preventDefault(); setNotice({ text: t("preview.form"), n: ++count.current }); });
   }, [fit, width]);
   useEffect(() => {

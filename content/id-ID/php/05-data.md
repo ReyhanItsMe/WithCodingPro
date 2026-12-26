@@ -142,15 +142,15 @@ Roti
 ```php
 <?php
 
-$data = ["nama" => "Café Rani", "alamat" => "/menu/kopi", "harga" => 18000.0];
+$data = ["nama" => "Café Sabrina", "alamat" => "/menu/kopi", "harga" => 18000.0];
 
 echo json_encode($data), "\n";
 echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), "\n";
 ```
 ```out
-{"nama":"Caf\u00e9 Rani","alamat":"\/menu\/kopi","harga":18000}
+{"nama":"Caf\u00e9 Sabrina","alamat":"\/menu\/kopi","harga":18000}
 {
-    "nama": "Café Rani",
+    "nama": "Café Sabrina",
     "alamat": "/menu/kopi",
     "harga": 18000
 }
@@ -176,10 +176,10 @@ Array menjadi daftar `[…]` hanya kalau kuncinya 0, 1, 2, dan seterusnya. Itu s
 ```php
 <?php
 
-var_dump(json_decode("{nama: Rani}", true));
+var_dump(json_decode("{nama: Sabrina}", true));
 
 try {
-    json_decode("{nama: Rani}", true, flags: JSON_THROW_ON_ERROR);
+    json_decode("{nama: Sabrina}", true, flags: JSON_THROW_ON_ERROR);
 } catch (JsonException $e) {
     echo "JSON rusak\n";
 }

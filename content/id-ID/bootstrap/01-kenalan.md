@@ -39,7 +39,7 @@ Cara tercepat adalah **CDN**: browser mengambil Bootstrap dari server umum.
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kedai Rani</title>
+    <title>Kedai Sabrina</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link href="gaya.css" rel="stylesheet">
   </head>
@@ -189,14 +189,14 @@ Bootstrap memakai enam ukuran. Batas perpindahannya disebut **breakpoint**.
 Semua breakpoint berarti “ukuran ini **ke atas**”. Karena itu, mulailah dari HP, lalu tambahkan perubahan untuk layar lebih besar. Cara ini disebut *mobile first*.
 ! Ada gulungan ke samping | Isi melebihi layar. | `row` dipakai tanpa container, sehingga margin negatifnya keluar. | Bungkus `row` dengan `container` atau `container-fluid`.
 ?? bs-container-bungkus | tulis | Isi yang terbungkus | 15
-Buat `<main>` yang menjadi container biasa, berisi satu `<h1>` bertuliskan `Kedai Rani`.
+Buat `<main>` yang menjadi container biasa, berisi satu `<h1>` bertuliskan `Kedai Sabrina`.
 ```solve
 <main class="container">
-  <h1>Kedai Rani</h1>
+  <h1>Kedai Sabrina</h1>
 </main>
 ```
 @ main.container > h1 :: Judul berada di dalam main.container
-~ Kedai Rani :: Judulnya Kedai Rani
+~ Kedai Sabrina :: Judulnya Kedai Sabrina
 * Kelas container boleh dipasang di tag apa pun, termasuk `<main>`.
 
 ## bs-grid | Grid 12 kolom | Baris, kolom, dan pembagiannya. | 11 | grid,columns

@@ -80,7 +80,7 @@ const Reservasi = z.object({
 
 const contoh = [
   { nama: "R", orang: "dua", mulai: "18.30", selesai: "20:00" },
-  { nama: "Rani", orang: 4, mulai: "20:00", selesai: "18:30" },
+  { nama: "Sabrina", orang: 4, mulai: "20:00", selesai: "18:30" },
 ];
 for (const isi of contoh) console.log(z.flattenError(Reservasi.safeParse(isi).error).fieldErrors);
 ```
@@ -188,7 +188,7 @@ Pemeriksaan tidak hanya untuk data masuk. `SELECT *` lalu `res.json(pengguna)` m
 import { z } from "zod";
 
 const PenggunaUmum = z.object({ id: z.number(), nama: z.string(), bergabung: z.date().transform((t) => t.toISOString().slice(0, 10)) });
-const dariDatabase = { id: 1, nama: "Rani", email: "rani@contoh.id", sandi: "scrypt$…", bergabung: new Date("2026-01-05T00:00:00Z") };
+const dariDatabase = { id: 1, nama: "Sabrina", email: "sabrina@contoh.id", sandi: "scrypt$…", bergabung: new Date("2026-01-05T00:00:00Z") };
 
 console.log(PenggunaUmum.parse(dariDatabase));
 console.log(z.array(PenggunaUmum).parse([dariDatabase]).length);
@@ -211,8 +211,8 @@ import express from "express";
 
 const app = express();
 const pengguna = [
-  { id: 1, nama: "Rani", sandi: "a" },
-  { id: 2, nama: "Budi", sandi: "b" },
+  { id: 1, nama: "Sabrina", sandi: "a" },
+  { id: 2, nama: "Raihan", sandi: "b" },
 ];
 app.get("/pengguna", (req, res) => res.json(pengguna));
 app.listen(3000);
@@ -222,13 +222,13 @@ import express from "express";
 
 const app = express();
 const pengguna = [
-  { id: 1, nama: "Rani", sandi: "a" },
-  { id: 2, nama: "Budi", sandi: "b" },
+  { id: 1, nama: "Sabrina", sandi: "a" },
+  { id: 2, nama: "Raihan", sandi: "b" },
 ];
 app.get("/pengguna", (req, res) => res.json(pengguna.map(({ id, nama }) => ({ id, nama }))));
 app.listen(3000);
 ```
-= fetch("http://localhost:3000/pengguna").then((r) => r.json()) ==> [{"id":1,"nama":"Rani"},{"id":2,"nama":"Budi"}]
+= fetch("http://localhost:3000/pengguna").then((r) => r.json()) ==> [{"id":1,"nama":"Sabrina"},{"id":2,"nama":"Raihan"}]
 * Pakai `map` dan ambil dua isian saja.
 ## ej-openapi | Dokumentasi dari skema | OpenAPI dan Swagger UI. | 7 | zod-json,swagger-ui
 Skema yang sudah kamu tulis bisa menjadi dokumentasi. Dengan begitu dokumennya tidak pernah tertinggal dari kodenya.
@@ -257,7 +257,7 @@ import { z } from "zod";
 const MenuBaru = z.object({ nama: z.string().min(1), harga: z.number().int().min(0) });
 const dokumen = {
   openapi: "3.1.0",
-  info: { title: "API Kedai Rani", version: "1.0.0" },
+  info: { title: "API Kedai Sabrina", version: "1.0.0" },
   paths: {
     "/api/menu": {
       post: {
@@ -279,7 +279,7 @@ curl http://localhost:3000/openapi.json | head -c 90; echo
 curl -o /dev/null -w '%{http_code} %{content_type}\n' http://localhost:3000/dokumen/
 ```
 ```out
-{"openapi":"3.1.0","info":{"title":"API Kedai Rani","version":"1.0.0"},"paths":{"/api/menu
+{"openapi":"3.1.0","info":{"title":"API Kedai Sabrina","version":"1.0.0"},"paths":{"/api/menu
 200 text/html; charset=utf-8
 ```
 Buka `/dokumen` di browser. Setiap rute bisa dicoba langsung dari halaman itu.

@@ -121,14 +121,14 @@ use Warung\Akun\TokoPengguna;
 
 (new Warung\Migrasi($db, __DIR__ . "/migrasi"))->jalankan();
 $toko = new TokoPengguna($db);
-$rani = $toko->daftar("Rani", "rani@contoh.id", "kopi susu tiap pagi");
+$sabrina = $toko->daftar("Sabrina", "sabrina@contoh.id", "kopi susu tiap pagi");
 
-echo $rani->nama, " ", $rani->peran->value, "\n";
-var_dump($toko->daftar("Rani lain", "rani@contoh.id", "sandi yang lain lagi"));
-var_dump($toko->cocok("rani@contoh.id", "salah"), $toko->cocok("rani@contoh.id", "kopi susu tiap pagi")?->id);
+echo $sabrina->nama, " ", $sabrina->peran->value, "\n";
+var_dump($toko->daftar("Sabrina lain", "sabrina@contoh.id", "sandi yang lain lagi"));
+var_dump($toko->cocok("sabrina@contoh.id", "salah"), $toko->cocok("sabrina@contoh.id", "kopi susu tiap pagi")?->id);
 ```
 ```out
-Rani pembeli
+Sabrina pembeli
 NULL
 NULL
 int(1)
@@ -370,10 +370,10 @@ $kirim = function (string $jalur, array $isian) use (&$data, $db) {
     echo $j->status, " ", $j->kepala["Location"] ?? "", " ", isset($data["pengguna"]) ? "masuk" : "tamu", "\n";
     $data["csrf"] ??= "t";
 };
-$kirim("/daftar", ["nama" => "Rani", "email" => "Rani@Contoh.id", "sandi" => "kopi susu tiap pagi"]);
+$kirim("/daftar", ["nama" => "Sabrina", "email" => "Sabrina@Contoh.id", "sandi" => "kopi susu tiap pagi"]);
 $kirim("/keluar", []);
-$kirim("/masuk", ["email" => "rani@contoh.id", "sandi" => "tebakan", "ke" => "/keranjang"]);
-$kirim("/masuk", ["email" => "rani@contoh.id", "sandi" => "kopi susu tiap pagi", "ke" => "/keranjang"]);
+$kirim("/masuk", ["email" => "sabrina@contoh.id", "sandi" => "tebakan", "ke" => "/keranjang"]);
+$kirim("/masuk", ["email" => "sabrina@contoh.id", "sandi" => "kopi susu tiap pagi", "ke" => "/keranjang"]);
 ```
 ```out
 303 / masuk
@@ -472,7 +472,7 @@ use Warung\Http\Permintaan;
 use Warung\Sesi;
 
 $toko = new TokoPengguna($db);
-$orang = [null, $toko->daftar("Rani", "rani@contoh.id", "kopi susu tiap pagi"), $toko->daftar("Ibu", "ibu@contoh.id", "warung buka jam tujuh", Peran::Admin)];
+$orang = [null, $toko->daftar("Sabrina", "sabrina@contoh.id", "kopi susu tiap pagi"), $toko->daftar("Ibu", "ibu@contoh.id", "warung buka jam tujuh", Peran::Admin)];
 
 foreach ($orang as $u) {
     $data = $u ? ["pengguna" => ["id" => $u->id, "sidik" => $u->sidik]] : [];
@@ -482,7 +482,7 @@ foreach ($orang as $u) {
 ```
 ```out
 Tamu: 303 /masuk?ke=%2Fadmin%2Fmenu
-Rani: 403 
+Sabrina: 403
 Ibu: 200 
 ```
 ### Milik siapa?
@@ -596,8 +596,8 @@ $batas = new Warung\Batas($db);
 
 for ($i = 1; $i <= 4; $i++) {
     try {
-        $batas->periksa("masuk:rani", 3, 15);
-        $batas->catat("masuk:rani");
+        $batas->periksa("masuk:sabrina", 3, 15);
+        $batas->catat("masuk:sabrina");
         echo "percobaan $i diperiksa\n";
     } catch (Warung\Http\Galat $g) {
         echo $g->status, " ", $g->getMessage(), " Retry-After: ", $g->kepala["Retry-After"], "\n";
@@ -829,20 +829,20 @@ use Warung\Akun\{AturUlang, TokoPengguna};
 
 (new Warung\Migrasi($db, __DIR__ . "/migrasi"))->jalankan();
 $toko = new TokoPengguna($db);
-$toko->daftar("Rani", "rani@contoh.id", "sandi lama sekali");
+$toko->daftar("Sabrina", "sabrina@contoh.id", "sandi lama sekali");
 $atur = new AturUlang($db, $toko);
-$token = $atur->buat("rani@contoh.id");
+$token = $atur->buat("sabrina@contoh.id");
 
 var_dump($atur->buat("asing@contoh.id"), strlen($token));
 var_dump($atur->pakai($token, "sandi baru sekali"), $atur->pakai($token, "sandi penyusup"));
-echo $toko->cocok("rani@contoh.id", "sandi baru sekali")->nama, "\n";
+echo $toko->cocok("sabrina@contoh.id", "sandi baru sekali")->nama, "\n";
 ```
 ```out
 NULL
 int(64)
 bool(true)
 bool(false)
-Rani
+Sabrina
 ```
 ! SMTP Error: Could not authenticate | Layanan email menolak nama atau sandinya. | Banyak layanan mewajibkan sandi khusus aplikasi. | Buat sandi aplikasi di pengaturan layanannya, jangan memakai sandi akunmu.
 ?? fp-lupa-token | perbaiki | Token yang bisa ditebak | 30

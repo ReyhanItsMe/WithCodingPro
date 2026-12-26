@@ -134,7 +134,7 @@ Server B sedang sakit, jadi dilewati.
 4. Pisahkan tabel yang sangat besar menurut waktu (*partitioning*).
 5. **Sharding**: membagi data ke beberapa database menurut kunci. Pilihan terakhir, karena JOIN dan transaksi lintas bagian menjadi sulit.
 ### Replika sedikit terlambat
-Rani mengganti nama, lalu halamannya dibaca dari replika yang belum menerima perubahan. Ia mengira perubahannya gagal. Solusinya: setelah seseorang menulis, baca dari database utama untuk orang itu selama beberapa detik.
+Sabrina mengganti nama, lalu halamannya dibaca dari replika yang belum menerima perubahan. Ia mengira perubahannya gagal. Solusinya: setelah seseorang menulis, baca dari database utama untuk orang itu selama beberapa detik.
 ### CAP
 Saat jaringan antarserver putus, kamu harus memilih: menolak permintaan supaya data tetap **konsisten**, atau tetap **menjawab** dengan data yang mungkin basi. Saldo memilih yang pertama, jumlah suka memilih yang kedua.
 ?? be-skala-replika | tulis | Memilih database | 40

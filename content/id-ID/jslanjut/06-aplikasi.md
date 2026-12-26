@@ -65,7 +65,7 @@ function gabung(pesanan, akun) {
   }));
 }
 ```
-= gabung([{ id: 1, akun: 5 }, { id: 2, akun: 9 }], [{ id: 5, nama: "Rani" }]) ==> [{"id":1,"akun":5,"nama":"Rani"},{"id":2,"akun":9,"nama":"?"}]
+= gabung([{ id: 1, akun: 5 }, { id: 2, akun: 9 }], [{ id: 5, nama: "Sabrina" }]) ==> [{"id":1,"akun":5,"nama":"Sabrina"},{"id":2,"akun":9,"nama":"?"}]
 !~ .find( :: Tidak memakai find
 ~ new Map( :: Memakai Map
 * Buat `Map` sebelum perulangannya.
@@ -300,7 +300,7 @@ function buatPemancar() {
 Aplikasi menjadi membingungkan saat data yang sama diubah dari banyak tempat. Solusinya: satu sumber data, dan satu pintu untuk mengubahnya.
 ### Mengubah tanpa merusak
 ```run
-const lama = { nama: "Rani", isi: [{ id: 1, n: 1 }, { id: 2, n: 1 }] };
+const lama = { nama: "Sabrina", isi: [{ id: 1, n: 1 }, { id: 2, n: 1 }] };
 const baru = {
   ...lama,
   isi: lama.isi.map((x) => (x.id === 2 ? { ...x, n: x.n + 1 } : x)),

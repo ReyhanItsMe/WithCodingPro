@@ -3,13 +3,13 @@
 **Spring Boot** adalah kerangka server yang paling banyak dipakai di Java. Server, JSON, dan catatan sudah terpasang dan siap jalan.
 1. Buka start.spring.io.
 2. Pilih Maven, Java, Spring Boot 4.2 (bukan SNAPSHOT), dan Java 25.
-3. Isi Group `id.kedairani` dan Artifact `kedai`.
+3. Isi Group `id.kedaisabrina` dan Artifact `kedai`.
 4. Tambahkan **Spring Web** dan **Validation**.
 5. Unduh, buka zip-nya, lalu buka foldernya di editor.
 Isi `pom.xml` jauh lebih pendek, karena `spring-boot-starter-parent` sudah menentukan versi ratusan pustaka yang cocok satu sama lain.
 ```java
-// src/main/java/id/kedairani/kedai/KedaiApplication.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/KedaiApplication.java
+package id.kedaisabrina.kedai;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -22,8 +22,8 @@ public class KedaiApplication {
 }
 ```
 ```java
-// src/main/java/id/kedairani/kedai/SapaController.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/SapaController.java
+package id.kedaisabrina.kedai;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -80,14 +80,14 @@ class JamController {
 ## jv-sp-suntik | Dependency injection | Spring yang membuat dan memasangkan objek. | 7 | jv-sp-di
 Kamu tidak menulis `new MenuService()`. Tandai kelasnya, minta lewat konstruktor, dan Spring yang memasangkan.
 ```java
-// src/main/java/id/kedairani/kedai/menu/Menu.java
-package id.kedairani.kedai.menu;
+// src/main/java/id/kedaisabrina/kedai/menu/Menu.java
+package id.kedaisabrina.kedai.menu;
 
 public record Menu(long id, String nama, long harga) {}
 ```
 ```java
-// src/main/java/id/kedairani/kedai/menu/MenuService.java
-package id.kedairani.kedai.menu;
+// src/main/java/id/kedaisabrina/kedai/menu/MenuService.java
+package id.kedaisabrina.kedai.menu;
 
 import java.util.Comparator;
 import java.util.List;
@@ -138,8 +138,8 @@ Karena satu bean dipakai banyak permintaan sekaligus, jangan menyimpan data mili
 ### Bean dari kelas milik orang lain
 Kamu tidak bisa menempelkan `@Service` pada `Clock`. Buat lewat `@Bean`:
 ```java
-// src/main/java/id/kedairani/kedai/Alat.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/Alat.java
+package id.kedaisabrina.kedai;
 
 import java.time.Clock;
 import org.springframework.context.annotation.Bean;
@@ -201,8 +201,8 @@ class StrukService {
 * Anotasinya sama dengan `MenuService`.
 ## jv-sp-rute | API lengkap | GET, POST, DELETE, dan statusnya. | 8 | jv-sp-map,jv-sp-respon
 ```java
-// src/main/java/id/kedairani/kedai/menu/MenuController.java
-package id.kedairani.kedai.menu;
+// src/main/java/id/kedaisabrina/kedai/menu/MenuController.java
+package id.kedaisabrina.kedai.menu;
 
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -315,8 +315,8 @@ class PesananController {
 ## jv-sp-periksa | Memeriksa kiriman | Aturan di record dan @Valid. | 7 | jv-sp-valid,jv-jakarta-valid
 Controller tadi menerima harga minus dan nama kosong. Tulis aturannya di record:
 ```java
-// src/main/java/id/kedairani/kedai/menu/MenuBaru.java
-package id.kedairani.kedai.menu;
+// src/main/java/id/kedaisabrina/kedai/menu/MenuBaru.java
+package id.kedaisabrina.kedai.menu;
 
 import jakarta.validation.constraints.*;
 
@@ -357,8 +357,8 @@ record Pendaftaran(
 * Anotasi ditulis di depan setiap isian.
 ## jv-sp-galat | Jawaban galat | ProblemDetail dan satu tempat untuk semua galat. | 8 | jv-sp-ex,jv-sp-problem,jv-rfc9457
 ```java
-// src/main/java/id/kedairani/kedai/PenangananGalat.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/PenangananGalat.java
+package id.kedaisabrina.kedai;
 
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -397,8 +397,8 @@ class PenangananGalat extends ResponseEntityExceptionHandler {
 }
 ```
 ```java
-// src/main/java/id/kedairani/kedai/TidakAda.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/TidakAda.java
+package id.kedaisabrina.kedai;
 
 public class TidakAda extends RuntimeException {
     public TidakAda(String apa, long id) {
@@ -447,7 +447,7 @@ ProblemDetail habis(StokHabis e) {
 # src/main/resources/application.properties
 spring.application.name=kedai
 spring.threads.virtual.enabled=true
-kedai.nama=Kedai Rani
+kedai.nama=Kedai Sabrina
 kedai.buka=08:00
 kedai.ongkir=12000
 ```
@@ -456,8 +456,8 @@ kedai.ongkir=12000
 kedai.ongkir=15000
 ```
 ```java
-// src/main/java/id/kedairani/kedai/PengaturanKedai.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/PengaturanKedai.java
+package id.kedaisabrina.kedai;
 
 import jakarta.validation.constraints.*;
 import java.time.LocalTime;
@@ -470,8 +470,8 @@ public record PengaturanKedai(@NotBlank String nama, @NotNull LocalTime buka, @M
 ```
 Tambahkan `@ConfigurationPropertiesScan` di atas kelas utama, lalu minta lewat konstruktor seperti bean lain.
 ```java
-// src/main/java/id/kedairani/kedai/InfoController.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/InfoController.java
+package id.kedaisabrina.kedai;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -494,10 +494,10 @@ cat a.txt; echo
 cat b.txt; echo
 ```
 ```out
-{"nama":"Kedai Rani","buka":"08:00:00","ongkir":12000}
-{"nama":"Kedai Rani Garut","buka":"08:00:00","ongkir":15000}
+{"nama":"Kedai Sabrina","buka":"08:00:00","ongkir":12000}
+{"nama":"Kedai Sabrina Garut","buka":"08:00:00","ongkir":15000}
 ```
-Baris pertama dari `application.properties`. Baris kedua dijalankan dengan `SPRING_PROFILES_ACTIVE=produksi` dan `KEDAI_NAMA="Kedai Rani Garut"`.
+Baris pertama dari `application.properties`. Baris kedua dijalankan dengan `SPRING_PROFILES_ACTIVE=produksi` dan `KEDAI_NAMA="Kedai Sabrina Garut"`.
 ### Siapa yang menang
 Dari yang paling kuat:
 1. Pilihan di terminal: `--kedai.ongkir=0`.
@@ -518,8 +518,8 @@ record PengaturanEmail(String pengirim, int maksimal) {}
 * Isian `pengirim` diisi dari `email.pengirim`.
 ## jv-sp-klien | Memanggil layanan lain | RestClient, batas waktu, dan mencoba ulang. | 7 | jv-sp-restclient,jv-sp-tahan
 ```java
-// src/main/java/id/kedairani/kedai/Ongkir.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/Ongkir.java
+package id.kedaisabrina.kedai;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -551,8 +551,8 @@ public class Ongkir {
 ```
 Untuk mencoba, kita tiru layanan kurirnya di server yang sama:
 ```java
-// src/main/java/id/kedairani/kedai/KurirTiruan.java
-package id.kedairani.kedai;
+// src/main/java/id/kedaisabrina/kedai/KurirTiruan.java
+package id.kedaisabrina.kedai;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

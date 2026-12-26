@@ -415,7 +415,7 @@ app.put("/api/menu/:id", khususAdmin, periksaMenu, ubahMenu);
 > `next("route")` jarang dibutuhkan. Kalau dua rutenya makin rumit, satu fungsi dengan `if` lebih mudah dibaca.
 ! Error [ERR_HTTP_HEADERS_SENT]: Cannot set headers after they are sent to the client | Ada dua jawaban untuk satu permintaan. | `next()` dipanggil setelah menjawab, atau `return` terlupa. | Pilih salah satu: menjawab, atau meneruskan.
 ?? ej-lompat-rangkai | tulis | Rangkaian bernama | 30
-Buat array `khususStaf` berisi dua fungsi: yang pertama menolak dengan 401 kalau header `X-Nama` kosong, yang kedua menolak dengan 403 kalau isinya bukan `rani`. Pasang di GET `/dapur` yang menjawab `selamat datang`.
+Buat array `khususStaf` berisi dua fungsi: yang pertama menolak dengan 401 kalau header `X-Nama` kosong, yang kedua menolak dengan 403 kalau isinya bukan `sabrina`. Pasang di GET `/dapur` yang menjawab `selamat datang`.
 ```start
 import express from "express";
 
@@ -432,12 +432,12 @@ const app = express();
 
 const khususStaf = [
   (req, res, next) => (req.get("X-Nama") ? next() : res.sendStatus(401)),
-  (req, res, next) => (req.get("X-Nama") === "rani" ? next() : res.sendStatus(403)),
+  (req, res, next) => (req.get("X-Nama") === "sabrina" ? next() : res.sendStatus(403)),
 ];
 app.get("/dapur", khususStaf, (req, res) => res.send("selamat datang"));
 
 app.listen(3000);
 ```
 = khususStaf.length ==> 2
-= Promise.all([{}, { "X-Nama": "budi" }, { "X-Nama": "rani" }].map((headers) => fetch("http://localhost:3000/dapur", { headers }).then((r) => r.status))) ==> [401,403,200]
+= Promise.all([{}, { "X-Nama": "budi" }, { "X-Nama": "sabrina" }].map((headers) => fetch("http://localhost:3000/dapur", { headers }).then((r) => r.status))) ==> [401,403,200]
 * Setiap fungsi memilih: `next()` atau menjawab.

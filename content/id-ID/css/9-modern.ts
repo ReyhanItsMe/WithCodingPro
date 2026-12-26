@@ -236,7 +236,7 @@ body { margin: 0; background: var(--latar); color: var(--teks); line-height: 1.6
   .kartu { animation: naik 500ms ease-out both; animation-delay: calc(var(--i) * 90ms); }
 }
 @keyframes naik { from { opacity: 0; translate: 0 16px; } }`, `<header class="kepala">
-  <strong>Kedai Rani</strong>
+  <strong>Kedai Sabrina</strong>
   <nav><a href="#menu">Menu</a></nav>
 </header>
 <main>

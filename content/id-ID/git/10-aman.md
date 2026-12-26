@@ -43,7 +43,7 @@ Urutannya terbalik. Susun ulang supaya langkah pertama adalah mencabut kunci, la
 Ini menulis ulang **semua commit** sejak file itu ada. Semua nama commit berubah, dan setiap orang harus menyalin ulang repo. Pastikan memang perlu.
 Pasang alatnya, misalnya `pip install git-filter-repo`, lalu mulai dari salinan baru:
 ```bash
-git clone git@github.com:rani/kedai.git kedai-bersih
+git clone git@github.com:sabrina/kedai.git kedai-bersih
 cd kedai-bersih
 git log --oneline -- pelanggan.csv
 git filter-repo --invert-paths --path pelanggan.csv --quiet
@@ -56,7 +56,7 @@ d82e65e Hapus data pelanggan
 72a5217 Tambah data pelanggan
 NOTICE: Removing 'origin' remote; see 'Why is my origin removed?'
         in the manual if you want to push back there.
-        (was git@github.com:rani/kedai.git)
+        (was git@github.com:sabrina/kedai.git)
 New history written in 0.06 seconds; now repacking/cleaning...
 Completely finished after 0.09 seconds.
 f9399bd (HEAD -> main) Tambah es teh
@@ -72,7 +72,7 @@ Kedua commit tentang `pelanggan.csv` hilang karena isinya menjadi kosong.
 ### Mengirim hasilnya
 `filter-repo` sengaja melepas `origin` supaya kamu tidak mengirim tanpa sadar. Pasang lagi, lalu:
 ```bash
-git remote add origin git@github.com:rani/kedai.git
+git remote add origin git@github.com:sabrina/kedai.git
 git push --force --mirror origin
 ```
 ### Setelah itu
@@ -103,7 +103,7 @@ Lalu daftarkan kunci publik yang sama di GitHub, **Settings → SSH and GPG keys
 ### Memeriksa di komputer
 Git perlu tahu kunci mana milik siapa:
 ```bash
-echo "rani@contoh.id $(cat ~/.ssh/id_ed25519.pub)" > ~/.ssh/penandatangan
+echo "sabrina@contoh.id $(cat ~/.ssh/id_ed25519.pub)" > ~/.ssh/penandatangan
 git config --global gpg.ssh.allowedSignersFile ~/.ssh/penandatangan
 ```
 ```bash
@@ -119,7 +119,7 @@ git log -2 --format="%h %G? %s"
 ### Perlukah?
 Untuk belajar tidak wajib. Untuk proyek yang dipakai banyak orang sangat disarankan, dan beberapa tim mewajibkannya lewat aturan **Require signed commits**.
 > Me-rebase membuat commit baru, jadi tanda tangannya dibuat ulang dengan kuncimu.
-! error: Load key "/home/rani/.ssh/id_ed25519.pub": No such file or directory | Git tidak menemukan kunci yang disebut. | Letaknya salah, atau kuncinya belum dibuat. | Periksa dengan `ls ~/.ssh`, lalu perbaiki `user.signingkey`.
+! error: Load key "/home/sabrina/.ssh/id_ed25519.pub": No such file or directory | Git tidak menemukan kunci yang disebut. | Letaknya salah, atau kuncinya belum dibuat. | Periksa dengan `ls ~/.ssh`, lalu perbaiki `user.signingkey`.
 ?? gt-tandatangan-atur | isi | Tanda tangan dengan SSH | 25
 Lengkapi supaya semua commit ditandatangani memakai kunci SSH.
 ```start
@@ -151,10 +151,10 @@ Buka **Settings → Developer settings → Personal access tokens → Fine-grain
 : GitHub App :: Untuk layanan yang melayani banyak akun.
 ### Jangan menaruh token di alamat
 ```banding bash
-git clone https://TOKEN@github.com/rani/kedai.git
+git clone https://TOKEN@github.com/sabrina/kedai.git
 ---
 gh auth login
-git clone https://github.com/rani/kedai.git
+git clone https://github.com/sabrina/kedai.git
 ---
 Cara pertama menyimpan token di `.git/config` dan di riwayat terminal.
 ```

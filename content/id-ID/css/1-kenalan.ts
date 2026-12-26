@@ -1,7 +1,7 @@
 import { chapter, code, compare, css, demo, ex, h, has, html, lacks, list, note, p, parts, rule, steps, trouble } from "./kit";
 
 const card = `<article class="kartu">
-  <h2>Rani</h2>
+  <h2>Sabrina</h2>
   <p>Belajar membuat web.</p>
 </article>`;
 
@@ -72,7 +72,7 @@ p { color: seagreen; }`, `<p>Teks ini hijau, karena aturan kedua ditulis terakhi
 <!-- index.html -->
 <head>
   <meta charset="utf-8">
-  <title>Kedai Rani</title>
+  <title>Kedai Sabrina</title>
   <link rel="stylesheet" href="gaya.css">
 </head>`),
       code(`
@@ -110,7 +110,7 @@ body {
     ],
     exercises: [
       { id: "css-pasang-link", mode: "fill_blank", lang: "html", title: "Hubungkan file CSS", brief: "Lengkapi supaya halaman memakai file `gaya.css`.",
-        starter: `<head>\n  <title>Kedai Rani</title>\n  <link rel="___" ___="gaya.css">\n</head>`, solution: `<head>\n  <title>Kedai Rani</title>\n  <link rel="stylesheet" href="gaya.css">\n</head>`, mark: [3],
+        starter: `<head>\n  <title>Kedai Sabrina</title>\n  <link rel="___" ___="gaya.css">\n</head>`, solution: `<head>\n  <title>Kedai Sabrina</title>\n  <link rel="stylesheet" href="gaya.css">\n</head>`, mark: [3],
         checks: [{ kind: "dom", selector: "link[rel='stylesheet'][href='gaya.css']", label: "Halaman terhubung ke gaya.css", count: 1 }], hints: ["`rel` berisi jenis hubungannya: lembar gaya, dalam bahasa Inggris.", "Alamat file memakai atribut yang sama dengan tautan."], xp: 20 },
       ex("css-pasang-pindah", "scratch", "Pindahkan dari atribut style", "Paragraf tadinya memakai `style=\"color: teal; padding: 12px\"`. Tulis ulang sebagai aturan untuk class `info`.", `<p class="info">Buka setiap hari.</p>`,
         ``, `.info {\n  color: teal;\n  padding: 12px;\n}`, [],

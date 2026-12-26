@@ -414,7 +414,7 @@ java -cp hasil kedai.Aplikasi
 ```out
 [Menu[nama=Kopi, harga=18000]]
 ```
-: package :: Baris pertama file. Biasanya nama domain yang dibalik, seperti `id.kedairani.menu`.
+: package :: Baris pertama file. Biasanya nama domain yang dibalik, seperti `id.kedaisabrina.menu`.
 : import :: Memakai kelas dari paket lain tanpa menulis nama lengkapnya.
 : public :: Tanpa ini, `Menu` hanya terlihat di dalam `kedai.menu`.
 : -d hasil :: Tempat menaruh file `.class`.

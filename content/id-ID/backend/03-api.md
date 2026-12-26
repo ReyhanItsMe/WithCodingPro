@@ -33,7 +33,7 @@ POST /pesanan/7/pembatalan
 ```
 ### Jangan kirim baris database apa adanya
 ```node
-const baris = { id: 3, nama: "Rani", email: "rani@contoh.id", sandi_hash: "scrypt$…", dibuat_pada: "2026-12-23" };
+const baris = { id: 3, nama: "Sabrina", email: "sabrina@contoh.id", sandi_hash: "scrypt$…", dibuat_pada: "2026-12-23" };
 
 const keluar = ({ id, nama, dibuat_pada }) => ({ id, nama, dibuatPada: dibuat_pada });
 console.log(keluar(baris));
@@ -51,7 +51,7 @@ function keluar(pengguna) {
   return { id: pengguna.id, nama: pengguna.nama };
 }
 ```
-= keluar({ id: 1, nama: "Rani", sandiHash: "x", token: "y" }) ==> {"id":1,"nama":"Rani"}
+= keluar({ id: 1, nama: "Sabrina", sandiHash: "x", token: "y" }) ==> {"id":1,"nama":"Sabrina"}
 * Tulis kolom yang boleh keluar satu per satu.
 ## be-status | Memilih kode status | Membedakan 400, 401, 403, 404, 409, dan 422. | 7 | mdn-status,rfc-http
 Kode status dibaca mesin. Klien memutuskan apakah harus mencoba lagi, meminta login, atau menampilkan pesan.
@@ -81,7 +81,7 @@ for (const s of [400, 409, 429, 503]) console.log(s, bolehUlang(s));
 ```
 Mengulang `400` tidak ada gunanya, karena jawabannya akan sama.
 ### 403 atau 404?
-Kalau Budi membuka pesanan Rani, `403` memberi tahu bahwa pesanan itu ada. Untuk data pribadi, `404` lebih aman karena tidak membocorkan apa pun.
+Kalau Raihan membuka pesanan Sabrina, `403` memberi tahu bahwa pesanan itu ada. Untuk data pribadi, `404` lebih aman karena tidak membocorkan apa pun.
 ```banding json
 { "status": 200, "error": "Menu tidak ditemukan" }
 ---
@@ -335,7 +335,7 @@ function urutan(teks = "") {
 = [urutan("-sandi"), urutan()] ==> [{"kolom":"nama","arah":"ASC"},{"kolom":"nama","arah":"ASC"}] :: Kolom asing diganti bawaan
 * Periksa kolomnya dengan `includes` pada daftar yang diizinkan.
 ## be-idempoten | Tombol bayar yang ditekan dua kali | Kunci idempotensi untuk POST. | 8 | stripe,rfc-http
-Rani menekan **Bayar**, lalu sinyalnya hilang. Apakah pembayarannya berhasil? Ia menekan lagi. Tanpa perlindungan, ia membayar dua kali.
+Sabrina menekan **Bayar**, lalu sinyalnya hilang. Apakah pembayarannya berhasil? Ia menekan lagi. Tanpa perlindungan, ia membayar dua kali.
 ### Klien mengirim kunci unik
 ```text
 POST /pembayaran

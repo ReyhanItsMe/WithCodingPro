@@ -25,8 +25,8 @@ Perhatikan urutannya: `COPY` yang berubah paling sering ditaruh di bawah, supaya
 
 ### Tiga perintah yang paling sering dipakai
 ```bash
-docker build -t kedai-rani .
-docker run -p 8000:8000 kedai-rani
+docker build -t kedai-sabrina .
+docker run -p 8000:8000 kedai-sabrina
 docker ps
 ```
 : docker build :: Membangun image dari Dockerfile. Tanda `-t` memberi nama image-nya.
@@ -53,7 +53,7 @@ docker run hello-world
 * `run` artinya menjalankan container dari image.
 
 ?? dk-dasar-dasar | perbaiki | Memilih image dasar yang benar | 25
-Aplikasi Kedai Rani ditulis dengan Python, tetapi Dockerfile di bawah ini memakai image Node.js. Perbaiki baris `FROM`-nya.
+Aplikasi Kedai Sabrina ditulis dengan Python, tetapi Dockerfile di bawah ini memakai image Node.js. Perbaiki baris `FROM`-nya.
 ```start
 FROM node:20-slim
 WORKDIR /app

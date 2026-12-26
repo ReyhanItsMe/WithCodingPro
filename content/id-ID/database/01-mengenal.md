@@ -23,10 +23,10 @@ Tabel `pesanan` tidak menulis nama pembelinya. Yang disimpan hanya nomornya, lal
 ```text
 pesanan                       pelanggan
 id | pelanggan_id | status    id | nama
-1  | 1            | selesai   1  | Rani
+1  | 1            | selesai   1  | Sabrina
 3  | 1            | selesai   2  | Budi
 ```
-Kalau Rani mengganti namanya, cukup satu baris yang diubah.
+Kalau Sabrina mengganti namanya, cukup satu baris yang diubah.
 ### MySQL dan SQL
 : MySQL :: Program yang menyimpan datanya. Berjalan di latar belakang dan menunggu perintah.
 : SQL :: Bahasa untuk memberi perintah.
@@ -171,7 +171,7 @@ INSERT INTO menu (kategori_id, nama, harga, stok) VALUES
   (1, 'Matcha latte', 28000, 5);
 
 INSERT INTO pelanggan (nama, email, kota) VALUES
-  ('Rani', 'rani@contoh.id', 'Bandung'),
+  ('Sabrina', 'sabrina@contoh.id', 'Bandung'),
   ('Budi', 'budi@contoh.id', 'Jakarta'),
   ('Sari', 'sari@contoh.id', 'Bandung'),
   ('Dewi', NULL, NULL),

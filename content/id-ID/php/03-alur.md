@@ -392,7 +392,7 @@ Hasil dari database hampir selalu berbentuk seperti ini, satu array untuk setiap
 ```php
 <?php
 
-$data = ["nama" => "Rani", "telepon" => null];
+$data = ["nama" => "Sabrina", "telepon" => null];
 
 var_dump(isset($data["nama"]), isset($data["telepon"]));
 var_dump(array_key_exists("telepon", $data));
@@ -800,10 +800,10 @@ function kirim(string $ke, string $isi, bool $penting = false, bool $salinan = f
     return "$ke: $isi" . ($salinan ? " (salinan)" : "");
 }
 
-echo kirim(ke: "Rani", isi: "Pesanan siap", salinan: true), "\n";
+echo kirim(ke: "Sabrina", isi: "Pesanan siap", salinan: true), "\n";
 ```
 ```out
-Rani: Pesanan siap (salinan)
+Sabrina: Pesanan siap (salinan)
 ```
 Dengan nama, kamu bisa melewati `$penting`. Pembaca juga langsung tahu arti `true`.
 ### Jangkauan variabel
@@ -872,10 +872,10 @@ $sapa = function (string $nama): string {
 };
 $ganda = fn(int $x): int => $x * 2;
 
-echo $sapa("Rani"), " ", $ganda(21), "\n";
+echo $sapa("Sabrina"), " ", $ganda(21), "\n";
 ```
 ```out
-Halo, Rani 42
+Halo, Sabrina 42
 ```
 ### Mengambil variabel dari luar
 ```php
@@ -1035,7 +1035,7 @@ Cocok untuk pengaturan. Isi `config.php`:
 <?php
 
 return [
-    "nama" => "Kedai Rani",
+    "nama" => "Kedai Sabrina",
     "zona" => "Asia/Jakarta",
 ];
 ```

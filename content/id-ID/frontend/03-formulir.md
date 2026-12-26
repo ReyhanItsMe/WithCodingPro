@@ -24,7 +24,7 @@ function pesan(input) {
   const label = input.labels[0].textContent;
   if (v.valueMissing) return `${label} belum diisi`;
   if (v.tooShort) return `${label} paling sedikit ${input.minLength} huruf`;
-  if (v.typeMismatch) return "Tulis alamat email lengkap, misalnya rani@contoh.id";
+  if (v.typeMismatch) return "Tulis alamat email lengkap, misalnya sabrina@contoh.id";
   return v.valid ? "" : input.validationMessage;
 }
 function periksa(input) {

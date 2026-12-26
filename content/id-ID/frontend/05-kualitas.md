@@ -536,7 +536,7 @@ await page.getByRole("button", { name: "Kirim" }).click();
 ### Manifest: identitas aplikasi
 ```json
 {
-  "name": "Kedai Rani",
+  "name": "Kedai Sabrina",
   "short_name": "Kedai",
   "start_url": "/",
   "display": "standalone",
@@ -679,7 +679,7 @@ Buka dari jendela penyamaran, jalankan Lighthouse, dan minta satu orang yang bel
 ! 404 untuk CSS setelah dirilis | Alamatnya menunjuk ke folder paling atas. | Diawali garis miring. | Pakai alamat relatif, atau atur `base` di Vite.
 ! Gambar tampil di laptop, tetapi hilang di situs | Besar kecil hurufnya berbeda. | Nama file `Kopi.JPG`, ditulis `kopi.jpg`. | Samakan, dan biasakan huruf kecil.
 ?? fe-rilis-alamat | perbaiki | Gaya yang hilang | 25 | html
-Situs ini dirilis di `https://rani.github.io/kedai/`. Perbaiki alamat CSS dan gambarnya.
+Situs ini dirilis di `https://sabrina.github.io/kedai/`. Perbaiki alamat CSS dan gambarnya.
 ```start
 <link rel="stylesheet" href="/css/dasar.css">
 <img src="/gambar/kopi.webp" alt="Kopi">

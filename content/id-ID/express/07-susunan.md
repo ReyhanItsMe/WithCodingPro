@@ -127,7 +127,7 @@ const kirimEmail = async (ke) => { throw new Error("belum ada server email"); };
 function buatApp() {
   const app = express();
   app.post("/daftar", async (req, res) => {
-    await kirimEmail("rani@contoh.id");
+    await kirimEmail("sabrina@contoh.id");
     res.sendStatus(201);
   });
   return app;
@@ -139,13 +139,13 @@ import express from "express";
 function buatApp({ kirimEmail }) {
   const app = express();
   app.post("/daftar", async (req, res) => {
-    await kirimEmail("rani@contoh.id");
+    await kirimEmail("sabrina@contoh.id");
     res.sendStatus(201);
   });
   return app;
 }
 ```
-= (async () => { const terkirim = []; buatApp({ kirimEmail: async (ke) => terkirim.push(ke) }).listen(3000); const r = await fetch("http://localhost:3000/daftar", { method: "POST" }); return [r.status, terkirim]; })() ==> [201,["rani@contoh.id"]]
+= (async () => { const terkirim = []; buatApp({ kirimEmail: async (ke) => terkirim.push(ke) }).listen(3000); const r = await fetch("http://localhost:3000/daftar", { method: "POST" }); return [r.status, terkirim]; })() ==> [201,["sabrina@contoh.id"]]
 * Ambil `kirimEmail` dari parameter dengan `{ }`.
 ## ej-konfig | Pengaturan yang diperiksa | Berhenti di awal, bukan di tengah malam. | 6 | zod,nd-env
 Semua isi `process.env` adalah teks, dan bisa tidak ada. Periksa sekali saat program dimulai.

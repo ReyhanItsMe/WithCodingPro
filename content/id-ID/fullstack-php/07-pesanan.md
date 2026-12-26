@@ -146,7 +146,7 @@ use Warung\Pesanan\TokoPesanan;
 
 (new Warung\Migrasi($db, __DIR__ . "/migrasi"))->jalankan();
 $toko = new TokoPesanan($db);
-$kode = $toko->buat([1 => 2, 4 => 1], "Rani", 7, str_repeat("a", 32));
+$kode = $toko->buat([1 => 2, 4 => 1], "Sabrina", 7, str_repeat("a", 32));
 $p = $toko->menurutKode($kode);
 
 echo strlen($kode), " huruf, meja {$p['meja']}, ", rupiah($p["total"]), ", {$p['status']}\n";
@@ -252,8 +252,8 @@ use Warung\Pesanan\TokoPesanan;
 
 $toko = new TokoPesanan($db);
 $kunci = bin2hex(random_bytes(16));
-$satu = $toko->buat([1 => 2], "Rani", 7, $kunci);
-$dua = $toko->buat([1 => 2], "Rani", 7, $kunci);
+$satu = $toko->buat([1 => 2], "Sabrina", 7, $kunci);
+$dua = $toko->buat([1 => 2], "Sabrina", 7, $kunci);
 
 var_dump($satu === $dua);
 echo $db->query("SELECT COUNT(*) FROM pesanan")->fetchColumn(), " pesanan, stok ", $db->query("SELECT stok FROM menu WHERE id = 1")->fetchColumn(), "\n";
@@ -434,7 +434,7 @@ Dua orang di dapur bisa mengetuk tombol yang sama. Yang kedua mendapat **409**, 
 <?php
 use Warung\Pesanan\{Status, TokoPesanan, UbahStatus};
 
-(new TokoPesanan($db))->buat([1 => 2], "Rani", 7, str_repeat("a", 32));
+(new TokoPesanan($db))->buat([1 => 2], "Sabrina", 7, str_repeat("a", 32));
 $ubah = new UbahStatus($db);
 $stok = fn () => $db->query("SELECT stok FROM menu WHERE id = 1")->fetchColumn();
 
@@ -581,7 +581,7 @@ if (tempat) {
 use Warung\Http\Permintaan;
 use Warung\Pesanan\{Status, TokoPesanan, UbahStatus};
 
-$kode = (new TokoPesanan($db))->buat([1 => 1], "Rani", 7, str_repeat("a", 32));
+$kode = (new TokoPesanan($db))->buat([1 => 1], "Sabrina", 7, str_repeat("a", 32));
 $data = [];
 $app = Warung\rakit([], fn () => $db, new Warung\Sesi($data));
 $buka = fn (string $tanda = "") => $app->tangani(new Permintaan("GET", "/potongan/pesanan/$kode", kepala: ["if-none-match" => $tanda]));
@@ -714,7 +714,7 @@ use Warung\Http\Permintaan;
 use Warung\Pesanan\{KabarBayar, TokoPesanan};
 
 (new Warung\Migrasi($db, __DIR__ . "/migrasi"))->jalankan();
-$kode = (new TokoPesanan($db))->buat([1 => 2], "Rani", 7, str_repeat("a", 32));
+$kode = (new TokoPesanan($db))->buat([1 => 2], "Sabrina", 7, str_repeat("a", 32));
 $data = [];
 $app = Warung\rakit(["rahasia_bayar" => "rahasia"], fn () => $db, new Warung\Sesi($data));
 
@@ -840,7 +840,7 @@ final readonly class Laporan
 ```php
 <?php
 $db->exec("INSERT INTO pesanan (kode, kunci, nama, meja, status, total, dibayar) VALUES
-    ('A', 'a', 'Rani', 1, 'selesai', 61000, '2026-12-01 09:00:00'),
+    ('A', 'a', 'Sabrina', 1, 'selesai', 61000, '2026-12-01 09:00:00'),
     ('B', 'b', 'Budi', 2, 'selesai', 18000, '2026-12-01 23:59:00'),
     ('C', 'c', 'Sari', 3, 'selesai', 40000, '2026-12-03 12:00:00')");
 $db->exec("INSERT INTO pesanan_item VALUES (1, 1, 'Kopi susu', 18000, 2), (1, 4, 'Nasi goreng', 25000, 1), (2, 1, 'Kopi susu', 18000, 1), (3, 5, 'Mi ayam', 20000, 2)");

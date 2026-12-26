@@ -310,7 +310,7 @@ Kode **TOTP** dari aplikasi autentikator jauh lebih aman daripada SMS. **Passkey
 ?? be-pulih-sama | perbaiki | Jawaban yang membocorkan akun | 30
 Jawaban ini memberi tahu apakah sebuah email terdaftar. Perbaiki supaya jawabannya selalu `{ status: 200, pesan: "Periksa emailmu" }`, tetapi email hanya dikirim kalau akunnya ada.
 ```start
-const akun = ["rani@contoh.id"];
+const akun = ["sabrina@contoh.id"];
 const terkirim = [];
 
 function lupaSandi(email) {
@@ -320,7 +320,7 @@ function lupaSandi(email) {
 }
 ```
 ```solve
-const akun = ["rani@contoh.id"];
+const akun = ["sabrina@contoh.id"];
 const terkirim = [];
 
 function lupaSandi(email) {
@@ -328,6 +328,6 @@ function lupaSandi(email) {
   return { status: 200, pesan: "Periksa emailmu" };
 }
 ```
-= [lupaSandi("rani@contoh.id"), lupaSandi("x@contoh.id")] ==> [{"status":200,"pesan":"Periksa emailmu"},{"status":200,"pesan":"Periksa emailmu"}]
-= (() => { terkirim.length = 0; lupaSandi("rani@contoh.id"); lupaSandi("x@contoh.id"); return terkirim; })() ==> ["rani@contoh.id"] :: Hanya akun yang ada menerima email
+= [lupaSandi("sabrina@contoh.id"), lupaSandi("x@contoh.id")] ==> [{"status":200,"pesan":"Periksa emailmu"},{"status":200,"pesan":"Periksa emailmu"}]
+= (() => { terkirim.length = 0; lupaSandi("sabrina@contoh.id"); lupaSandi("x@contoh.id"); return terkirim; })() ==> ["sabrina@contoh.id"] :: Hanya akun yang ada menerima email
 * Balik syaratnya, lalu sisakan satu `return`.

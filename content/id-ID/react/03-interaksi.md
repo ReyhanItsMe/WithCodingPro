@@ -403,16 +403,16 @@ Hasilnya hanya bertambah 1. Di render pertama `jumlah` bernilai 0, jadi ketiga b
 import { useState } from "react";
 
 export default function App() {
-  const [nama, setNama] = useState("Rani");
+  const [nama, setNama] = useState("Sabrina");
   return (
     <>
       <button onClick={() => setTimeout(() => console.log("Kirim ke", nama), 2000)}>Kirim ke {nama}</button>{" "}
-      <button onClick={() => setNama(nama === "Rani" ? "Budi" : "Rani")}>Ganti penerima</button>
+      <button onClick={() => setNama(nama === "Sabrina" ? "Raihan" : "Sabrina")}>Ganti penerima</button>
     </>
   );
 }
 ```
-Tekan **Kirim ke Rani**, lalu cepat tekan **Ganti penerima**. Pesannya tetap untuk Rani, karena itulah nilai saat tombol ditekan. Perilaku ini justru yang diinginkan.
+Tekan **Kirim ke Sabrina**, lalu cepat tekan **Ganti penerima**. Pesannya tetap untuk Sabrina, karena itulah nilai saat tombol ditekan. Perilaku ini justru yang diinginkan.
 ### Butuh nilai barunya sekarang?
 Simpan di variabel dulu.
 ```banding jsx
@@ -569,7 +569,7 @@ Urutannya penting. `{ jumlah: 2, ...pesanan }` membuat `jumlah` ditimpa lagi ole
 import { useState } from "react";
 
 export default function App() {
-  const [orang, setOrang] = useState({ nama: "Rani", alamat: { kota: "Bandung", kode: "40111" } });
+  const [orang, setOrang] = useState({ nama: "Sabrina", alamat: { kota: "Bandung", kode: "40111" } });
   function pindah() {
     setOrang({
       ...orang,
@@ -605,7 +605,7 @@ Tombol harus mengganti `kota` menjadi `Garut` tanpa menghilangkan `nama`.
 import { useState } from "react";
 
 export default function App() {
-  const [orang, setOrang] = useState({ nama: "Rani", kota: "Bandung" });
+  const [orang, setOrang] = useState({ nama: "Sabrina", kota: "Bandung" });
   return (
     <button onClick={() => setOrang({ kota: "Garut" })}>
       {orang.nama} di {orang.kota}
@@ -617,7 +617,7 @@ export default function App() {
 import { useState } from "react";
 
 export default function App() {
-  const [orang, setOrang] = useState({ nama: "Rani", kota: "Bandung" });
+  const [orang, setOrang] = useState({ nama: "Sabrina", kota: "Bandung" });
   return (
     <button onClick={() => setOrang({ ...orang, kota: "Garut" })}>
       {orang.nama} di {orang.kota}
@@ -625,7 +625,7 @@ export default function App() {
   );
 }
 ```
-= klik("button").then(() => teks("button")) ==> "Rani di Garut" :: Kota berubah dan nama tetap ada
+= klik("button").then(() => teks("button")) ==> "Sabrina di Garut" :: Kota berubah dan nama tetap ada
 * Salin isi lamanya dulu dengan `...orang`.
 ?? rx-objek-dalam | isi | Mengubah lapisan dalam | 25
 Lengkapi supaya hanya `harga.besar` yang menjadi 25000.
@@ -1042,7 +1042,7 @@ export default function App() {
 }
 ```
 = isi("input", "Al").then(() => kirim()).then(() => teks("small")) ==> "Nama terlalu pendek" :: Nama pendek ditolak
-= isi("input", "Rani").then(() => kirim()).then(() => [teks("p"), jumlah("small")]) ==> ["Tersimpan", 0] :: Nama yang benar tersimpan
+= isi("input", "Sabrina").then(() => kirim()).then(() => [teks("p"), jumlah("small")]) ==> ["Tersimpan", 0] :: Nama yang benar tersimpan
 * Periksa `nama.trim().length < 3`.
 * JSX boleh disimpan lewat `setPesan`.
 ## rx-form-bebas | Formulir tanpa state | defaultValue dan FormData. | 7 | input,form,mdn-formdata
@@ -1057,7 +1057,7 @@ export default function App() {
   }
   return (
     <form onSubmit={kirim}>
-      <label>Nama <input name="nama" defaultValue="Rani" /></label>{" "}
+      <label>Nama <input name="nama" defaultValue="Sabrina" /></label>{" "}
       <select name="ukuran" aria-label="Ukuran" defaultValue="besar">
         <option value="kecil">Kecil</option>
         <option value="besar">Besar</option>

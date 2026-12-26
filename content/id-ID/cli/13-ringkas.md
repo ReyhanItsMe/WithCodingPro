@@ -38,7 +38,7 @@ Tekan **Tab** untuk melengkapi nama otomatis, dan panah atas untuk mengulang per
 : Mencari tulisan :: Bash `grep kata a.txt`, PowerShell `sls kata a.txt`, cmd `findstr kata a.txt`.
 : Membersihkan layar :: `clear`, atau `cls` di cmd.
 Di PowerShell, `ls` dan `cat` hanya nama pendek untuk `Get-ChildItem` dan `Get-Content`. Pilihannya berbeda dari Linux, jadi `ls -la` tidak berlaku di sana.
-> Tempat file ditulis berbeda. Linux memakai `/home/rani/foto`, Windows memakai `C:\Users\Rani\foto`. Linux dan Termux juga membedakan huruf besar: `Foto` dan `foto` adalah dua folder.
+> Tempat file ditulis berbeda. Linux memakai `/home/sabrina/foto`, Windows memakai `C:\Users\Sabrina\foto`. Linux dan Termux juga membedakan huruf besar: `Foto` dan `foto` adalah dua folder.
 ### Mencoba dengan file sungguhan
 ```bash
 mkdir foto catatan

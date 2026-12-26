@@ -372,12 +372,12 @@ void main(String[] args) {
 }
 ```
 ```bash
-java Sapa.java Rani Putri
+java Sapa.java Sabrina Putri
 java Sapa.java
 echo "kode keluar $?"
 ```
 ```out
-Halo, Rani Putri
+Halo, Sabrina Putri
 Pakai: java Sapa.java <nama>
 kode keluar 1
 ```

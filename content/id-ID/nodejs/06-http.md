@@ -6,7 +6,7 @@ import { createServer } from "node:http";
 
 const server = createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
-  res.end("Selamat datang di Kedai Rani");
+  res.end("Selamat datang di Kedai Sabrina");
 });
 
 server.listen(3000, () => console.log("Siap di http://localhost:3000"));
@@ -385,7 +385,7 @@ import { extname, resolve, sep } from "node:path";
 import { pipeline } from "node:stream/promises";
 
 mkdirSync("umum", { recursive: true });
-writeFileSync("umum/index.html", "<h1>Kedai Rani</h1>");
+writeFileSync("umum/index.html", "<h1>Kedai Sabrina</h1>");
 writeFileSync("rahasia.txt", "kata sandi");
 
 const AKAR = resolve("umum");
@@ -610,20 +610,20 @@ wss.on("connection", (soket) => {
 server.listen(3000);
 await once(server, "listening");
 
-const rani = new WebSocket("ws://localhost:3000");
-const budi = new WebSocket("ws://localhost:3000");
-await Promise.all([rani, budi].map((x) => once(x, "open")));
+const sabrina = new WebSocket("ws://localhost:3000");
+const raihan = new WebSocket("ws://localhost:3000");
+await Promise.all([sabrina, raihan].map((x) => once(x, "open")));
 
-budi.onmessage = (e) => {
-  console.log("Budi menerima:", e.data);
-  rani.close();
-  budi.close();
+raihan.onmessage = (e) => {
+  console.log("Raihan menerima:", e.data);
+  sabrina.close();
+  raihan.close();
   server.close();
 };
-rani.send("Halo semua");
+sabrina.send("Halo semua");
 ```
 ```out
-Budi menerima: Halo semua
+Raihan menerima: Halo semua
 ```
 : wss.clients :: Semua yang sedang tersambung.
 : readyState === OPEN :: Masih tersambung. Periksa sebelum mengirim.

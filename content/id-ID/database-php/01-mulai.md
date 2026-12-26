@@ -303,7 +303,7 @@ $banyak = $db->query("SELECT COUNT(*) FROM pesanan")->fetchColumn();
 ~ ->fetchColumn( ) :: Hanya nilainya yang diambil
 * Hasilnya satu angka, bukan satu baris.
 ?? pdo-ambil-pilihan | isi | Isi untuk select | 20
-Lengkapi supaya hasilnya berbentuk `[1 => "Rani", 2 => "Budi", …]`.
+Lengkapi supaya hasilnya berbentuk `[1 => "Sabrina", 2 => "Raihan", …]`.
 ```start
 <?php
 

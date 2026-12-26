@@ -108,7 +108,7 @@ const kirim = async (ke) => {
   return `terkirim ke ${ke}`;
 };
 
-const hasil = await Promise.allSettled(["rani", "budi", "sari"].map(kirim));
+const hasil = await Promise.allSettled(["sabrina", "budi", "sari"].map(kirim));
 for (const h of hasil) console.log(h.status, h.value ?? h.reason.message);
 ```
 ### Jangan terlalu banyak sekaligus

@@ -4,7 +4,7 @@
 
 ### print dan variabel
 ```python
-nama = "Rani"
+nama = "Sabrina"
 print("Halo, " + nama + "!")
 ```
 : print :: Menampilkan nilai ke layar.
@@ -40,14 +40,14 @@ Fungsi membuat potongan kode bisa dipakai berulang kali dengan masukan yang berb
 > Materi pembuka ini memakai Python 3. Versi lengkapnya akan membahas kondisi, perulangan, kamus, galat, berkas, dan pustaka standar secara bertahap.
 
 ?? py-dasar-sapa | isi | Print pertama | 20
-Lengkapi programnya supaya menampilkan tulisan `Halo, Kedai Rani!`.
+Lengkapi programnya supaya menampilkan tulisan `Halo, Kedai Sabrina!`.
 ```start
 print(___)
 ```
 ```solve
-print("Halo, Kedai Rani!")
+print("Halo, Kedai Sabrina!")
 ```
-~ print("Halo, Kedai Rani!") :: print menampilkan teks di layar
+~ print("Halo, Kedai Sabrina!") :: print menampilkan teks di layar
 * Teks ditulis di antara tanda kutip dua.
 
 ?? py-dasar-list | ganti | Menambah isi list | 25

@@ -1,5 +1,5 @@
 # Proyek dan penutup
-## rx-proyek-rencana | Proyek: kasir Kedai Rani | Merancang sebelum menulis kode. | 9 | thinking-in-react,choosing-the-state-structure
+## rx-proyek-rencana | Proyek: kasir Kedai Sabrina | Merancang sebelum menulis kode. | 9 | thinking-in-react,choosing-the-state-structure
 Kita membuat kasir sederhana: memilih menu, mengatur jumlah, lalu membayar. Semua yang dipakai sudah kamu pelajari.
 ### Langkah 1: tulis kebutuhannya
 1. Menampilkan menu dengan harga, dan bisa dicari.

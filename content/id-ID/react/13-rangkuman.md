@@ -25,7 +25,7 @@ Komponen adalah **fungsi yang mengembalikan tampilan**. Namanya wajib diawali hu
 export default function App() {
   return (
     <main>
-      <h1>Kedai Rani</h1>
+      <h1>Kedai Sabrina</h1>
       <p>Buka setiap hari</p>
     </main>
   );
@@ -40,7 +40,7 @@ Tulisan mirip HTML itu bernama **JSX**. Sebelum dijalankan, JSX diubah menjadi J
 : { } :: Memasukkan nilai JavaScript.
 ```react
 export default function App() {
-  const nama = "Rani";
+  const nama = "Sabrina";
   const poin = 120;
   return (
     <>

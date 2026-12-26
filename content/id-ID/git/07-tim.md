@@ -22,7 +22,7 @@ Already up to date.
 Switched to a new branch 'perbaikan/harga-teh'
 [perbaikan/harga-teh 84323ff] Perbaiki harga teh tarik
  1 file changed, 1 insertion(+), 1 deletion(-)
-To git@github.com:rani/kedai.git
+To git@github.com:sabrina/kedai.git
  * [new branch]      perbaikan/harga-teh -> perbaikan/harga-teh
 branch 'perbaikan/harga-teh' set up to track 'origin/perbaikan/harga-teh'.
 ```
@@ -255,14 +255,14 @@ Langkah: buka /pesan, isi nama, tekan Kirim
 ## gt-fork | Menyumbang ke proyek orang lain | Fork, upstream, dan etika di proyek terbuka. | 9 | gh-fork,gh-sumbang,gh-sinkron
 Kamu tidak punya izin menulis di repo orang. Jalannya: buat salinan di akunmu, ubah di sana, lalu kirim PR ke repo asal.
 ```text
-kedai-pusat/menu  ──Fork──▶  rani/menu  ──clone──▶  komputermu
+kedai-pusat/menu  ──Fork──▶  sabrina/menu  ──clone──▶  komputermu
        ▲                                                │
-       └────────── pull request ◀── rani/menu ◀──push───┘
+       └────────── pull request ◀── sabrina/menu ◀──push───┘
 ```
 ### Menyiapkan
 Tekan **Fork** di GitHub, lalu salin fork milikmu dan daftarkan repo asalnya sebagai `upstream`:
 ```bash
-git clone git@github.com:rani/menu.git
+git clone git@github.com:sabrina/menu.git
 cd menu
 git remote add upstream git@github.com:kedai-pusat/menu.git
 git remote -v
@@ -270,8 +270,8 @@ git remote -v
 ```out
 Cloning into 'menu'...
 done.
-origin	git@github.com:rani/menu.git (fetch)
-origin	git@github.com:rani/menu.git (push)
+origin	git@github.com:sabrina/menu.git (fetch)
+origin	git@github.com:sabrina/menu.git (push)
 upstream	git@github.com:kedai-pusat/menu.git (fetch)
 upstream	git@github.com:kedai-pusat/menu.git (push)
 ```
@@ -293,7 +293,7 @@ Updating 8d04a7a..f9399bd
 Fast-forward
  menu.txt | 1 +
  1 file changed, 1 insertion(+)
-To git@github.com:rani/menu.git
+To git@github.com:sabrina/menu.git
    8d04a7a..f9399bd  main -> main
 ```
 Tombol **Sync fork** di GitHub melakukan hal yang sama.
@@ -334,21 +334,21 @@ Untuk repo private, fitur ini membutuhkan paket berbayar. Repo publik gratis.
 File `.github/CODEOWNERS` menentukan pemeriksa otomatis:
 ```text
 # Baris terakhir yang cocok yang dipakai
-*               @rani
+*               @sabrina
 /pembayaran/    @budi
-*.sql           @rani @budi
+*.sql           @sabrina @budi
 ```
 Setiap PR yang menyentuh folder `pembayaran` akan meminta Budi memeriksanya. Supaya wajib, nyalakan **Require review from Code Owners** di aturan tadi.
 ### Bekerja sendirian
 Nyalakan dua yang pertama saja. Keduanya mencegah kecelakaan tanpa memperlambatmu.
 ! remote: error: GH013: Repository rule violations found for refs/heads/main. | Pengirimanmu melanggar aturan repo. | Kamu mengirim langsung ke `main`, atau ada rahasia yang terdeteksi. | Baca baris di bawahnya. Biasanya: kirim ke cabang lain, lalu buka PR.
 ?? gt-lindungi-pemilik | tulis | Pemeriksa untuk folder | 25 | text
-Tulis isi `CODEOWNERS`: semua file diperiksa `@rani`, sedangkan folder `/api/` diperiksa `@budi`.
+Tulis isi `CODEOWNERS`: semua file diperiksa `@sabrina`, sedangkan folder `/api/` diperiksa `@budi`.
 ```solve
-* @rani
+* @sabrina
 /api/ @budi
 ```
-~ * @rani /api/ @budi :: Aturan umum di atas, yang khusus di bawah
+~ * @sabrina /api/ @budi :: Aturan umum di atas, yang khusus di bawah
 * Baris terakhir yang cocok yang menang.
 ## gt-konflik-pr | Tabrakan di pull request | Menyamakan cabangmu dengan main. | 7 | gh-konflik,git-rebase
 Tulisan "This branch has conflicts that must be resolved" berarti `main` sudah berubah di baris yang sama. Selesaikan di komputermu:
@@ -360,7 +360,7 @@ git merge origin/main
 ```out
 Already on 'promo'
 Your branch is up to date with 'origin/promo'.
-From git@github.com:rani/kedai
+From git@github.com:sabrina/kedai
    8d04a7a..8267364  main       -> origin/main
 Auto-merging menu.txt
 CONFLICT (content): Merge conflict in menu.txt
@@ -374,7 +374,7 @@ git push
 ```
 ```out
 [promo 67d8666] Gabungkan main ke promo
-To git@github.com:rani/kedai.git
+To git@github.com:sabrina/kedai.git
    4f2cbab..67d8666  promo -> promo
 ```
 Halaman PR langsung berubah menjadi bisa digabung.

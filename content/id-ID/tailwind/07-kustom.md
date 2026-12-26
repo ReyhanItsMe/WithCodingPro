@@ -2,7 +2,7 @@
 ## tw-theme | Warna dan huruf sendiri | @theme menambah kelas baru. | 10 | theme,colors,font-family
 Semua pengaturan Tailwind 4 ada di file CSS. Variabel di dalam `@theme` menghasilkan kelas.
 ```demo
-<h2 class="font-judul text-2xl text-merek">Kedai Rani</h2>
+<h2 class="font-judul text-2xl text-merek">Kedai Sabrina</h2>
 <button class="mt-3 rounded-kartu bg-merek px-4 py-2 text-white hover:bg-merek-tua">Pesan</button>
 ---
 @import "tailwindcss";
@@ -49,7 +49,7 @@ Mengganti `--font-sans` mengubah huruf seluruh halaman, karena itu huruf bawaann
 ?? tw-theme-merek | tulis | Warna merek | 20 | css
 Impor Tailwind, lalu tambahkan warna `kopi` bernilai `#6f4e37` dan jenis huruf `judul` bernilai `Georgia, serif`.
 ```page
-<h2 class="font-judul text-2xl text-kopi">Kedai Rani</h2>
+<h2 class="font-judul text-2xl text-kopi">Kedai Sabrina</h2>
 <p class="mt-2 bg-kopi p-3 text-white">Buka setiap hari</p>
 ```
 ```solve

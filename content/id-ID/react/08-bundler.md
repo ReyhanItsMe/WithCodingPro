@@ -69,13 +69,13 @@ Buka tab Network saat `npm run dev`. `App.jsx` diminta sebagai file tersendiri, 
 ```jsx
 // Yang kamu tulis
 import gaya from "./Kartu.module.css";
-<h1 className={gaya.judul}>Kedai Rani</h1>
+<h1 className={gaya.judul}>Kedai Sabrina</h1>
 ```
 ```js
 // Yang diterima browser (diringkas)
 import gaya from "/src/Kartu.module.css";
 import jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=6c094a3a";
-_jsxDEV("h1", { className: gaya.judul, children: "Kedai Rani" });
+_jsxDEV("h1", { className: gaya.judul, children: "Kedai Sabrina" });
 ```
 - `"./Kartu.module.css"` menjadi alamat lengkap.
 - Paket React diambil dari `node_modules/.vite/deps`, tempat simpanan Vite.
@@ -237,7 +237,7 @@ Ada dua tempat menyimpan berkas, dan perilakunya berbeda.
 import logo from "./assets/logo.png";
 
 export default function Kepala() {
-  return <img src={logo} alt="Kedai Rani" width="120" height="40" />;
+  return <img src={logo} alt="Kedai Sabrina" width="120" height="40" />;
 }
 ```
 `logo` berisi **alamat** gambarnya. Setelah dibangun, alamatnya menjadi seperti `/assets/logo-D2ARbA0d.png`. Kode acak itu berubah kalau isi gambarnya berubah, sehingga pengunjung tidak melihat versi lama dari simpanan browser.
@@ -245,7 +245,7 @@ Gambar di bawah 4 KB dimasukkan langsung ke dalam kode, supaya tidak perlu diund
 ### 2. Folder public
 Berkas di `public/` disalin apa adanya, tanpa kode acak. Tulis alamatnya mulai dari `/`, tanpa kata `public`.
 ```jsx
-<img src="/logo.png" alt="Kedai Rani" />
+<img src="/logo.png" alt="Kedai Sabrina" />
 ```
 ### Pilih yang mana?
 : Impor dari src :: Pilihan utama. Nama yang salah langsung ketahuan saat dibangun.
@@ -293,7 +293,7 @@ Alamat server di laptop berbeda dengan yang sudah terbit. Nilai seperti ini dita
 ```bash
 # .env
 VITE_ALAMAT_API=http://localhost:3000
-VITE_NAMA_TOKO=Kedai Rani
+VITE_NAMA_TOKO=Kedai Sabrina
 KATA_SANDI_DB=rahasia
 ```
 ```jsx
@@ -306,7 +306,7 @@ Tampilkan keduanya untuk membuktikannya:
 <p>{import.meta.env.VITE_NAMA_TOKO} {String(import.meta.env.KATA_SANDI_DB)}</p>
 ```
 ```out
-Kedai Rani undefined
+Kedai Sabrina undefined
 ```
 Nilai tanpa awalan `VITE_` tidak ikut, sehingga tidak bocor karena tidak sengaja.
 ### VITE_ berarti terbuka untuk umum

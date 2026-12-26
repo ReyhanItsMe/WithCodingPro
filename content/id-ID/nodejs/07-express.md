@@ -11,7 +11,7 @@ import express from "express";
 const app = express();
 
 app.get("/", (req, res) => {
-  res.send("Kedai Rani");
+  res.send("Kedai Sabrina");
 });
 
 app.listen(process.env.PORT ?? 3000, (galat) => {
@@ -151,7 +151,7 @@ app.use(express.json());
 
 const wajibMasuk = (req, res, next) => {
   if (req.get("Authorization") !== "Bearer rahasia") return res.status(401).json({ galat: "Masuk dulu" });
-  req.pengguna = { nama: "Rani" };
+  req.pengguna = { nama: "Sabrina" };
   next();
 };
 

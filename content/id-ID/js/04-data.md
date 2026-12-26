@@ -318,16 +318,16 @@ console.log(bahasa.pilihan);
 Titik mencari properti yang benar-benar bernama `pilihan`. Kurung siku memakai isi variabelnya.
 ### Mengubah, menambah, menghapus
 ```run
-const akun = { nama: "Rani" };
+const akun = { nama: "Sabrina" };
 akun.umur = 20;
-akun.nama = "Rani Putri";
+akun.nama = "Sabrina Putri";
 delete akun.umur;
 console.log(akun, "nama" in akun, "umur" in akun);
 ```
 ### Method
 ```run
 const kedai = {
-  nama: "Kedai Rani",
+  nama: "Kedai Sabrina",
   menu: ["Kopi", "Teh"],
   sapa() {
     return `Selamat datang di ${this.nama}`;
@@ -367,7 +367,7 @@ function ambil(objek, kunci) {
   return objek[kunci];
 }
 ```
-= ambil({ nama: "Rani" }, "nama") ==> "Rani"
+= ambil({ nama: "Sabrina" }, "nama") ==> "Sabrina"
 = ambil({ umur: 20 }, "umur") ==> 20
 * Titik tidak membaca isi variabel.
 
@@ -394,7 +394,7 @@ console.log(naik);
 ```
 ### Membaca bertingkat dengan aman
 ```run
-const akun = { nama: "Rani", alamat: null };
+const akun = { nama: "Sabrina", alamat: null };
 console.log(akun.alamat?.kota);
 console.log(akun.alamat?.kota ?? "Belum diisi");
 console.log(akun.sapa?.());
@@ -489,7 +489,7 @@ function aman({ sandi, ...sisa }) {
   return sisa;
 }
 ```
-= aman({ nama: "Rani", sandi: "123" }) ==> {"nama":"Rani"}
+= aman({ nama: "Sabrina", sandi: "123" }) ==> {"nama":"Sabrina"}
 = (() => { const a = { nama: "R", sandi: "1" }; aman(a); return a.sandi; })() ==> "1" :: Akun asli tetap utuh
 * Pisahkan `sandi`, dan kumpulkan lainnya dengan `...`.
 
@@ -572,7 +572,7 @@ const salin = (data) => structuredClone(data);
 ## js-json | JSON | Menyimpan dan bertukar data sebagai teks. | 8 | json
 **JSON** adalah cara menulis data sebagai teks. Hampir semua layanan di internet memakainya.
 ```run
-const akun = { nama: "Rani", umur: 20, hobi: ["kopi"], catatan: undefined };
+const akun = { nama: "Sabrina", umur: 20, hobi: ["kopi"], catatan: undefined };
 
 const teks = JSON.stringify(akun);
 console.log(teks);
@@ -662,7 +662,7 @@ function selisihHari(a, b) {
 ## js-debug | Membaca kesalahan | Cara mencari sebabnya, bukan menebak. | 9 | wrong,errors
 Pesan kesalahan terdiri dari tiga bagian: **jenis**, **penjelasan**, dan **letak**.
 ```run
-const akun = { nama: "Rani" };
+const akun = { nama: "Sabrina" };
 console.log("sebelum");
 console.log(akun.alamat.kota);
 console.log("sesudah");

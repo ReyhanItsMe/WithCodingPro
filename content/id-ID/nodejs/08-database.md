@@ -93,7 +93,7 @@ import { Database } from "node:sqlite";
 
 const db = new Database(":memory:");
 db.exec("CREATE TABLE pengguna (nama TEXT, sandi TEXT)");
-db.exec("INSERT INTO pengguna VALUES ('rani', 'x'), ('admin', 'y')");
+db.exec("INSERT INTO pengguna VALUES ('sabrina', 'x'), ('admin', 'y')");
 
 const masukan = "' OR '1'='1";
 console.log("ditempel:", db.prepare(`SELECT nama FROM pengguna WHERE nama = '${masukan}'`).all().length, "baris");

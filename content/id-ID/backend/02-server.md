@@ -156,7 +156,7 @@ const wajibLogin = (req, lanjut) => (req.pengguna ? lanjut() : { status: 401 });
 const profil = (req) => ({ status: 200, isi: req.pengguna });
 
 const tangani = rangkai(catat, wajibLogin, profil);
-console.log(await tangani({ path: "/saya", pengguna: "Rani" }));
+console.log(await tangani({ path: "/saya", pengguna: "Sabrina" }));
 console.log(await tangani({ path: "/saya" }));
 ```
 `catat` memanggil `lanjut()`, menunggu hasilnya, lalu mencatat. `wajibLogin` bisa berhenti tanpa memanggil lapisan berikutnya.

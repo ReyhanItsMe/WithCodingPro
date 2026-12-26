@@ -2,7 +2,7 @@
 ## jl-properti | Properti dari dalam | Descriptor, getter, setter, dan membekukan objek. | 11 | descriptors,objects
 Setiap properti punya nilai **dan** tiga sakelar tersembunyi.
 ```run
-const akun = { nama: "Rani" };
+const akun = { nama: "Sabrina" };
 console.log(Object.getOwnPropertyDescriptor(akun, "nama"));
 
 Object.defineProperty(akun, "id", { value: 7, enumerable: false, writable: false });
@@ -284,7 +284,7 @@ Isian anak baru dipasang **setelah** `super()` selesai. Constructor induk belum 
 const BisaDisimpan = (Dasar) => class extends Dasar {
   simpan() { return `${this.nama} disimpan`; }
 };
-class Akun { nama = "Rani"; }
+class Akun { nama = "Sabrina"; }
 class AkunLengkap extends BisaDisimpan(Akun) {}
 console.log(new AkunLengkap().simpan());
 ```
@@ -521,7 +521,7 @@ function* tanya() {
 }
 const t = tanya();
 console.log(t.next().value);
-console.log(t.next("Rani").value);
+console.log(t.next("Sabrina").value);
 console.log(t.next("Bandung").value);
 ```
 Nilai yang dikirim lewat `next(x)` menjadi hasil dari `yield`. Sebelum ada `async/await`, pustaka memakai cara ini untuk kode asinkron.
@@ -555,7 +555,7 @@ function* fib() {
 ## jl-symbol | Symbol | Kunci unik dan pengait bahasa. | 8 | symbol,protocols
 ```run
 const id = Symbol("id");
-const akun = { nama: "Rani", [id]: 7 };
+const akun = { nama: "Sabrina", [id]: 7 };
 console.log(akun[id], Object.keys(akun), JSON.stringify(akun));
 console.log(Symbol("a") === Symbol("a"));
 console.log(Symbol.for("app") === Symbol.for("app"));

@@ -3,7 +3,7 @@
 Browser membaca HTML lalu menyusunnya menjadi pohon objek bernama **DOM**, singkatan dari *Document Object Model*. JavaScript tidak mengubah file HTML. Ia mengubah pohon ini, dan layar langsung mengikuti.
 ```live
 <main id="isi">
-  <h1>Kedai Rani</h1>
+  <h1>Kedai Sabrina</h1>
   <p>Buka setiap hari.</p>
 </main>
 ---
@@ -219,7 +219,7 @@ function sapa(nama) {
 }
 ```
 = (sapa("<b>x</b>"), document.querySelector("#halo").children.length) ==> 0 :: Tag dari pengguna tidak menjadi elemen
-= (sapa("Rani"), document.querySelector("#halo").textContent) ==> "Halo Rani"
+= (sapa("Sabrina"), document.querySelector("#halo").textContent) ==> "Halo Sabrina"
 * Pakai properti yang memperlakukan isinya sebagai teks.
 
 ## jl-buat | Membuat dan menghapus elemen | createElement, append, template, dan remove. | 10 | modifying,dom

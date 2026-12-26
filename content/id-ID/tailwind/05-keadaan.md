@@ -50,7 +50,7 @@ Tambahkan warna `teal-800` saat ditunjuk, `teal-900` saat ditekan, dan garis lua
 <form class="max-w-sm space-y-4 rounded-xl bg-white p-5">
   <div>
     <label for="em" class="block font-medium">Email</label>
-    <input id="em" type="email" required placeholder="rani@contoh.id" class="mt-1 w-full rounded-lg border border-slate-400 px-3 py-2 placeholder:text-slate-500 user-invalid:border-rose-700 user-invalid:bg-rose-50">
+    <input id="em" type="email" required placeholder="sabrina@contoh.id" class="mt-1 w-full rounded-lg border border-slate-400 px-3 py-2 placeholder:text-slate-500 user-invalid:border-rose-700 user-invalid:bg-rose-50">
   </div>
   <label class="flex items-center gap-2"><input type="checkbox" class="size-5 accent-teal-700" checked> Kirim kabar terbaru</label>
   <button disabled class="rounded-lg bg-teal-700 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50">Kirim</button>
@@ -143,7 +143,7 @@ Saat kartu ditunjuk, judulnya menjadi `text-teal-700` dan panahnya bergeser `tra
 <input id="mail" type="email" required placeholder="nama@contoh.id" class="peer mt-1 w-full rounded-lg border border-slate-400 bg-white px-3 py-2 user-invalid:border-rose-700">
 <p class="mt-1 hidden text-sm text-rose-700 peer-user-invalid:block">Tulis alamat email yang lengkap.</p>
 ```
-Isi `rani`, lalu ketuk di luar kolom. Pesannya muncul tanpa JavaScript.
+Isi `sabrina`, lalu ketuk di luar kolom. Pesannya muncul tanpa JavaScript.
 > `peer` harus ditulis **sebelum** elemen yang bereaksi, dan keduanya punya induk yang sama. CSS tidak bisa melihat saudara di atasnya.
 ### Kartu yang bisa dipilih
 ```demo
@@ -271,7 +271,7 @@ Di Tailwind, `before:` dan `after:` otomatis punya `content: ""`. Kamu hanya per
 ### Bagian lain yang bisa diatur
 ```demo
 <p class="selection:bg-amber-300">Blok tulisan ini dengan jari atau tetikus.</p>
-<p class="mt-3 text-slate-600 first-letter:float-left first-letter:mr-2 first-letter:text-4xl first-letter:font-bold first-letter:text-teal-700">Rani membuka kedai kecil di ujung gang pada tahun 2019.</p>
+<p class="mt-3 text-slate-600 first-letter:float-left first-letter:mr-2 first-letter:text-4xl first-letter:font-bold first-letter:text-teal-700">Sabrina membuka kedai kecil di ujung gang pada tahun 2019.</p>
 <input type="file" aria-label="Unggah foto" class="mt-3 w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-teal-700 file:px-4 file:py-2 file:text-white">
 ```
 : selection: :: Tulisan yang sedang diblok.

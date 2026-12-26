@@ -43,7 +43,7 @@ export default chapter("Responsif dan media query", [
     exercises: [
       ex("css-responsif-dua", "scratch", "Dari satu ke dua kolom", "`.daftar` memakai grid satu kolom. Mulai lebar `600px`, ubah `grid-template-columns` menjadi `1fr 1fr`.", `<div class="daftar"><p>Kopi</p><p>Teh</p></div>`,
         ``, `.daftar {\n  display: grid;\n}\n\n@media (width >= 600px) {\n  .daftar {\n    grid-template-columns: 1fr 1fr;\n  }\n}`, [], [rule(".daftar", "display: grid", "Memakai grid"), within(["@media (width >= 600px)", "@media (min-width: 600px)"], ".daftar", ["grid-template-columns: 1fr 1fr", "grid-template-columns: repeat(2, 1fr)"], "Dua kolom mulai 600px")], ["Tulis aturan dasar dulu, baru `@media`."], 35),
-      ex("css-responsif-lebar", "replace_code", "Lebar yang kaku", "Kartu keluar dari layar HP. Ganti `width` supaya 500px menjadi batas maksimal.", `<div class="kartu">Kedai Rani</div>`,
+      ex("css-responsif-lebar", "replace_code", "Lebar yang kaku", "Kartu keluar dari layar HP. Ganti `width` supaya 500px menjadi batas maksimal.", `<div class="kartu">Kedai Sabrina</div>`,
         `.kartu {\n  width: 500px;\n  background: white;\n}`, `.kartu {\n  max-width: 500px;\n  background: white;\n}`, [2], [rule(".kartu", "max-width: 500px", "Batas maksimal 500px"), lacks("{ width: 500px", "Tidak ada lebar tetap")], ["Tambahkan `max-` di depannya."], 15),
     ],
   },

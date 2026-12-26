@@ -45,8 +45,8 @@ ORDER BY p.id, m.nama;
 ```
 ```out
 id | pembeli | menu        | jumlah | subtotal
-1  | Rani    | Kopi susu   | 2      | 36000
-1  | Rani    | Roti bakar  | 1      | 15000
+1  | Sabrina    | Kopi susu   | 2      | 36000
+1  | Sabrina    | Roti bakar  | 1      | 15000
 2  | Budi    | Nasi goreng | 1      | 25000
 2  | Budi    | Teh melati  | 1      | 10000
 ```
@@ -96,9 +96,9 @@ JOIN pelanggan AS b ON b.kota = a.kota AND b.id > a.id;
 ```
 ```out
 nama | sekota
-Rani | Sari
+Sabrina | Sari
 ```
-`b.id > a.id` mencegah Rani dipasangkan dengan dirinya sendiri, dan mencegah pasangan yang sama tampil dua kali.
+`b.id > a.id` mencegah Sabrina dipasangkan dengan dirinya sendiri, dan mencegah pasangan yang sama tampil dua kali.
 ! Column 'nama' in field list is ambiguous | Beberapa tabel punya kolom itu. | Tabelnya tidak disebutkan. | Tulis `menu.nama` atau `m.nama`.
 ?? db-join-menu | tulis | Menu dan kategorinya | 25
 Dari `menu AS m`, gabungkan `kategori AS k` dengan syarat `k.id = m.kategori_id`. Tampilkan `m.nama` dan `k.nama AS kategori`.
@@ -134,7 +134,7 @@ WHERE p.id >= 6;
 ```
 ```out
 id | pembeli
-6  | Rani
+6  | Sabrina
 7  | Sari
 8  | Tamu
 ```
@@ -178,7 +178,7 @@ GROUP BY c.id, c.nama;
 ```
 ```out
 nama | batal
-Rani | 0
+Sabrina | 0
 Budi | 0
 Sari | 1
 Dewi | 0
@@ -246,11 +246,11 @@ WHERE id IN (SELECT pelanggan_id FROM pesanan WHERE status = 'selesai');
 ```
 ```out
 nama
-Rani
+Sabrina
 Budi
 Dewi
 ```
-Rani punya tiga pesanan selesai, tetapi hanya tampil sekali. Dengan `JOIN`, namanya tampil tiga kali.
+Sabrina punya tiga pesanan selesai, tetapi hanya tampil sekali. Dengan `JOIN`, namanya tampil tiga kali.
 ### EXISTS: ada atau tidak
 ```sql
 SELECT m.nama FROM menu AS m
@@ -347,7 +347,7 @@ ORDER BY belanja DESC;
 ```
 ```out
 nama | belanja
-Rani | 112000
+Sabrina | 112000
 Dewi | 56000
 Budi | 35000
 ```

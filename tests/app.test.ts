@@ -289,7 +289,8 @@ describe("pratinjau HTML", () => {
     const doc = parse(`<base href="https://x.id"><meta http-equiv="refresh" content="0;url=/"><script>1</script><iframe src="/"></iframe><object data="/"></object>
       <a href="/kontak" target="_top" onclick="x()">a</a><svg><a xlink:href="/x"><text>b</text></a></svg><form action="/"><button formaction="/">k</button></form><img src="/kucing.png" alt="Kucing <b>">`);
     expect(doc.querySelectorAll("base, meta[http-equiv=refresh], script, iframe, object").length).toBe(0);
-    expect([...doc.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["javascript:void 0", "javascript:void 0"]);
+    expect([...doc.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/kontak", null]);
+    expect([...doc.querySelectorAll("a")].map((a) => a.getAttribute("data-wcp-href"))).toEqual(["/kontak", "/x"]);
     expect(doc.querySelectorAll("[onclick], [target], [action], [formaction]").length).toBe(0);
     expect(doc.querySelector("img")?.getAttribute("src")).toMatch(/^data:image\/svg/);
   });
@@ -383,7 +384,7 @@ describe("statistik", () => {
 
 describe("cadangan dan versi", () => {
   it("bolak-balik tanpa kehilangan data", () => {
-    const data = { ...initial, name: "Rani", xp: 40, animations: false, sfx: false };
+    const data = { ...initial, name: "Sabrina", xp: 40, animations: false, sfx: false };
     expect(parseBackup(serialize(data))).toEqual(data);
   });
   it("menerima cadangan lama tanpa kolom preferensi baru", () => {

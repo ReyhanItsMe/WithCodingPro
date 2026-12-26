@@ -48,12 +48,12 @@ Untuk nilai yang tidak pernah berubah, pakai `const`. Namanya tanpa `$` dan bias
 <?php
 
 const PAJAK = 0.11;
-const NAMA_KEDAI = "Kedai Rani";
+const NAMA_KEDAI = "Kedai Sabrina";
 
 echo NAMA_KEDAI, ": pajak ", PAJAK * 100, "%\n";
 ```
 ```out
-Kedai Rani: pajak 11%
+Kedai Sabrina: pajak 11%
 ```
 Mencoba mengisi ulang konstanta langsung menimbulkan kesalahan.
 ### Nilai disalin
@@ -340,16 +340,16 @@ echo "Rp" . number_format($harga, 0, ",", ".");
 ```php
 <?php
 
-$nama = "Rani";
+$nama = "Sabrina";
 
 echo "Halo, $nama\n";
 echo 'Halo, $nama\n', "\n";
 echo "Harga: {$nama}ku\n";
 ```
 ```out
-Halo, Rani
+Halo, Sabrina
 Halo, $nama\n
-Harga: Raniku
+Harga: Sabrinaku
 ```
 : "…" :: Variabel diganti isinya, dan `\n` menjadi baris baru.
 : '…' :: Ditulis apa adanya.
@@ -387,7 +387,7 @@ Garis miring terbalik membuat tanda setelahnya dibaca sebagai teks.
 ```php
 <?php
 
-$nama = "Rani";
+$nama = "Sabrina";
 $total = 36000;
 
 echo <<<TEKS
@@ -397,7 +397,7 @@ echo <<<TEKS
     TEKS;
 ```
 ```out
-Halo Rani,
+Halo Sabrina,
   pesananmu Rp36000.
 Terima kasih.
 ```
@@ -452,14 +452,14 @@ Fungsi teks menerima teks dan mengembalikan teks **baru**. Yang asli tidak berub
 ```php
 <?php
 
-$email = "  Rani@Contoh.ID ";
+$email = "  Sabrina@Contoh.ID ";
 $rapi = strtolower(trim($email));
 
 echo "[$rapi]\n";
 echo ucfirst("kopi susu"), " / ", ucwords("kopi susu"), "\n";
 ```
 ```out
-[rani@contoh.id]
+[sabrina@contoh.id]
 Kopi susu / Kopi Susu
 ```
 `trim` membuang spasi di awal dan akhir. Pakai untuk hampir semua isian formulir.

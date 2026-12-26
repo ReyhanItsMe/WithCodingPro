@@ -8,11 +8,11 @@ cd foto
 pwd
 ```
 ```out
-/home/rani/kedai
+/home/sabrina/kedai
 catatan
 foto
 menu.csv
-/home/rani/kedai/foto
+/home/sabrina/kedai/foto
 ```
 : pwd :: Di mana aku? *Print working directory*.
 : ls :: Ada apa di sini?
@@ -27,11 +27,11 @@ ls -la
 ```
 ```out
 total 17
-drwxr-xr-x 4 rani rani 4096 Dec 24 08:30 .
-drwxr-xr-x 3 rani rani 4096 Dec 24 08:30 ..
-drwxr-xr-x 2 rani rani 4096 Dec 24 08:30 catatan
-drwxr-xr-x 2 rani rani 4096 Dec 24 08:30 foto
--rw-r--r-- 1 rani rani   91 Dec 24 08:30 menu.csv
+drwxr-xr-x 4 sabrina sabrina 4096 Dec 24 08:30 .
+drwxr-xr-x 3 sabrina sabrina 4096 Dec 24 08:30 ..
+drwxr-xr-x 2 sabrina sabrina 4096 Dec 24 08:30 catatan
+drwxr-xr-x 2 sabrina sabrina 4096 Dec 24 08:30 foto
+-rw-r--r-- 1 sabrina sabrina   91 Dec 24 08:30 menu.csv
 ```
 Dari kiri: jenis dan izin, jumlah tautan, pemilik, grup, ukuran dalam byte, waktu berubah, nama. Huruf `d` di depan berarti folder.
 : ls -a :: Ikut tampilkan yang tersembunyi, yaitu yang namanya diawali titik.
@@ -72,7 +72,7 @@ cd -
 ## cl-alamat | Alamat file | Mutlak, relatif, dan tempat-tempat penting di sistem. | 7 | cl-fhs,cl-wsl-berkas
 Ada dua cara menunjuk file yang sama:
 ```bash
-cat /home/rani/kedai/catatan/minggu.txt
+cat /home/sabrina/kedai/catatan/minggu.txt
 cat catatan/minggu.txt
 ```
 : Mutlak :: Diawali `/`, dihitung dari akar. Benar dari folder mana pun.
@@ -80,22 +80,22 @@ cat catatan/minggu.txt
 ### Singkatan alamat
 : . :: Folder ini.
 : .. :: Folder di atasnya.
-: ~ :: Folder rumahmu, misalnya `/home/rani`.
+: ~ :: Folder rumahmu, misalnya `/home/sabrina`.
 : ~/kedai :: Folder `kedai` di rumahmu.
 ```bash
 realpath ../menu.csv
-basename /home/rani/kedai/menu.csv
-dirname /home/rani/kedai/menu.csv
+basename /home/sabrina/kedai/menu.csv
+dirname /home/sabrina/kedai/menu.csv
 ```
 ```out
-/home/rani/kedai/menu.csv
+/home/sabrina/kedai/menu.csv
 menu.csv
-/home/rani/kedai
+/home/sabrina/kedai
 ```
 ### Peta Linux
 ```text
 /
-├── home/rani   folder rumahmu
+├── home/sabrina   folder rumahmu
 ├── etc         pengaturan sistem
 ├── var/log     catatan program
 ├── usr/bin     program yang terpasang
@@ -103,15 +103,15 @@ menu.csv
 └── root        rumah milik pengelola sistem
 ```
 ### Di sistem lain
-: Windows :: Memakai huruf drive dan garis miring terbalik: `C:\Users\Rani\kedai`.
+: Windows :: Memakai huruf drive dan garis miring terbalik: `C:\Users\Sabrina\kedai`.
 : WSL :: Drive Windows ada di `/mnt/c`. Dari Windows, file Linux ada di `\\wsl.localhost`.
-: macOS :: Folder rumah di `/Users/rani`.
+: macOS :: Folder rumah di `/Users/sabrina`.
 : Termux :: Folder rumah di `/data/data/com.termux/files/home`. Folder unduhan ada di `~/storage/downloads` setelah `termux-setup-storage`.
 > Di WSL, simpan proyek di `~`, bukan di `/mnt/c`. Membaca ribuan file kecil dari drive Windows jauh lebih lambat.
 ?? cl-alamat-relatif | ganti | Dari mutlak ke relatif | 20
-Kamu berada di `/home/rani/kedai/foto`. Ganti alamat mutlak ini menjadi alamat relatif.
+Kamu berada di `/home/sabrina/kedai/foto`. Ganti alamat mutlak ini menjadi alamat relatif.
 ```start
-cat /home/rani/kedai/menu.csv
+cat /home/sabrina/kedai/menu.csv
 ```
 ```solve
 cat ../menu.csv
@@ -238,7 +238,7 @@ echo ---
 wc -l server.log
 ```
 ```out
-2026-12-24 08:01:12 INFO masuk rani
+2026-12-24 08:01:12 INFO masuk sabrina
 2026-12-24 08:03:40 ERROR pembayaran gagal QR-17
 ---
 2026-12-24 08:15:08 INFO pesanan 102 dibuat
@@ -367,13 +367,13 @@ Harga: $18000
 - Nama file dengan spasi: kutip, atau biarkan Tab melengkapinya.
 ### Menulis kutip di dalam kutip
 ```bash
-echo "Kata Rani: \"Enak\""
-echo 'Kata Rani: "Enak"'
+echo "Kata Sabrina: \"Enak\""
+echo 'Kata Sabrina: "Enak"'
 echo "It's kopi"
 ```
 ```out
-Kata Rani: "Enak"
-Kata Rani: "Enak"
+Kata Sabrina: "Enak"
+Kata Sabrina: "Enak"
 It's kopi
 ```
 ### Yang tidak boleh dikutip

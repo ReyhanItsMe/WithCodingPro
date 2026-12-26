@@ -170,7 +170,7 @@ function buat(judul) {
 Server dan aplikasi bertukar data sebagai teks. JSON adalah format teks yang paling umum dipakai.
 ```json
 {
-  "nama": "Rani",
+  "nama": "Sabrina",
   "level": 2,
   "aktif": true,
   "alamat": null,
@@ -179,9 +179,9 @@ Server dan aplikasi bertukar data sebagai teks. JSON adalah format teks yang pal
 ```
 `JSON.parse` mengubah teks menjadi objek. `JSON.stringify` melakukan kebalikannya.
 ```banding json
-{ 'nama': 'Rani', }
+{ 'nama': 'Sabrina', }
 ---
-{ "nama": "Rani" }
+{ "nama": "Sabrina" }
 ---
 JSON hanya menerima kutip dua dan tidak mengizinkan koma di akhir.
 ```
@@ -223,16 +223,16 @@ console.log(baca("{a: 1}"));
 ?? be-fix-json | perbaiki | JSON yang ditolak | 20
 Perbaiki teks JSON agar bisa dibaca.
 ```start
-const teks = '{"nama": "Rani", "level": 2,}';
+const teks = '{"nama": "Sabrina", "level": 2,}';
 const user = JSON.parse(teks);
 console.log(user.nama);
 ```
 ```solve
-const teks = '{"nama": "Rani", "level": 2}';
+const teks = '{"nama": "Sabrina", "level": 2}';
 const user = JSON.parse(teks);
 console.log(user.nama);
 ```
-$ Rani
+$ Sabrina
 ~ JSON.parse :: Data tetap dibaca lewat JSON.parse
 * Perhatikan karakter tepat sebelum kurung tutup.
 ?? be-fill-stringify | isi | Siapkan data untuk dikirim | 15
@@ -351,10 +351,10 @@ function tambah(barang) {
   keranjang.push(barang);
   return keranjang;
 }
-console.log("Rani:", tambah("Kopi"));
-console.log("Budi:", tambah("Teh"));
+console.log("Sabrina:", tambah("Kopi"));
+console.log("Raihan:", tambah("Teh"));
 ```
-Budi melihat kopi milik Rani, karena variabel itu dipakai bersama semua pengunjung. Isinya juga hilang saat server dinyalakan ulang.
+Raihan melihat kopi milik Sabrina, karena variabel itu dipakai bersama semua pengunjung. Isinya juga hilang saat server dinyalakan ulang.
 ### Simpan menurut pemiliknya
 ```node
 const keranjang = new Map();
@@ -363,8 +363,8 @@ function tambah(pengguna, barang) {
   keranjang.set(pengguna, isi);
   return isi;
 }
-console.log("Rani:", tambah("rani", "Kopi"));
-console.log("Budi:", tambah("budi", "Teh"));
+console.log("Sabrina:", tambah("sabrina", "Kopi"));
+console.log("Raihan:", tambah("raihan", "Teh"));
 ```
 Untuk aplikasi sungguhan, `Map` diganti dengan database atau Redis.
 ### Dua server, satu data
@@ -390,5 +390,5 @@ function kunjungan(nama) {
   return jumlah.get(nama);
 }
 ```
-= [kunjungan("rani"), kunjungan("rani"), kunjungan("budi")] ==> [1,2,1]
+= [kunjungan("sabrina"), kunjungan("sabrina"), kunjungan("raihan")] ==> [1,2,1]
 * Simpan hitungannya di `Map` dengan nama sebagai kunci.

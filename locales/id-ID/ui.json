@@ -262,7 +262,7 @@
     "empty": "Belum ada output.",
     "web_note": "JavaScript di dalam HTML tidak dijalankan. Pakai tab JS.",
     "clear": "Kosongkan",
-    "sample_js": "const nama = \"Rani\";\nconsole.log(\"Halo, \" + nama);\n",
+    "sample_js": "const nama = \"Sabrina\";\nconsole.log(\"Halo, \" + nama);\n",
     "sample_html": "<h1>Halo</h1>\n<p>Ini halaman pertamaku.</p>\n",
     "sample_css": "h1 {\n  color: rebeccapurple;\n}\n"
   },

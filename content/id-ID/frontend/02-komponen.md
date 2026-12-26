@@ -3,7 +3,7 @@
 Di layar lebar, tautan navigasi muat berjajar. Di HP tidak, jadi disembunyikan di balik satu tombol.
 ```live
 <header class="kepala">
-  <strong>Kedai Rani</strong>
+  <strong>Kedai Sabrina</strong>
   <button id="tombol" class="tombol" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" class="nav" aria-label="Utama">
     <a href="#menu" aria-current="page">Menu</a>

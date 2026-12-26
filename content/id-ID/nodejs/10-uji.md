@@ -127,14 +127,14 @@ async function daftar(email, { kirim }) {
 
 test("mengirim satu email sambutan", async (t) => {
   const kirim = t.mock.fn(async () => {});
-  await daftar("rani@contoh.id", { kirim });
+  await daftar("sabrina@contoh.id", { kirim });
   assert.equal(kirim.mock.callCount(), 1);
-  assert.deepEqual(kirim.mock.calls[0].arguments, ["rani@contoh.id", "Selamat datang"]);
+  assert.deepEqual(kirim.mock.calls[0].arguments, ["sabrina@contoh.id", "Selamat datang"]);
 });
 
 test("email yang salah tidak dikirimi", async (t) => {
   const kirim = t.mock.fn();
-  await assert.rejects(daftar("rani", { kirim }));
+  await assert.rejects(daftar("sabrina", { kirim }));
   assert.equal(kirim.mock.callCount(), 0);
 });
 ```

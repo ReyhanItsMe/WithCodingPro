@@ -8,9 +8,9 @@ ls -l buka.sh
 ./buka.sh
 ```
 ```out
--rw-r--r-- 1 rani rani 38 Dec 24 08:30 buka.sh
+-rw-r--r-- 1 sabrina sabrina 38 Dec 24 08:30 buka.sh
 bash: ./buka.sh: Permission denied
--rwxr-xr-x 1 rani rani 38 Dec 24 08:30 buka.sh
+-rwxr-xr-x 1 sabrina sabrina 38 Dec 24 08:30 buka.sh
 Kedai buka
 ```
 ### Membaca -rwxr-xr-x
@@ -90,11 +90,11 @@ Filenya dibuka memakai editormu sendiri, lalu disimpan sebagai root.
 > Setiap perintah dari internet yang diawali `sudo` pantas dibaca dua kali.
 ! user is not in the sudoers file | Akunmu tidak boleh memakai sudo. | Bukan pengelola di komputer ini. | Minta pengelolanya menambahkanmu ke grup `sudo` atau `wheel`.
 ?? cl-sudo-milik | tulis | Folder milik root | 20
-Folder `~/toko` terlanjur menjadi milik root. Kembalikan beserta seluruh isinya kepada pengguna dan grup `rani`.
+Folder `~/toko` terlanjur menjadi milik root. Kembalikan beserta seluruh isinya kepada pengguna dan grup `sabrina`.
 ```solve
-sudo chown -R rani:rani ~/toko
+sudo chown -R sabrina:sabrina ~/toko
 ```
-~ sudo chown -R rani:rani ~/toko :: Pemilik dan grupnya dikembalikan
+~ sudo chown -R sabrina:sabrina ~/toko :: Pemilik dan grupnya dikembalikan
 * Bentuknya `pemilik:grup`.
 ## cl-proses | Melihat dan menghentikan proses | ps, top, dan kill. | 7 | cl-ps-man,cl-kill,cl-signal
 Setiap program yang berjalan adalah **proses** dengan nomor unik, PID.
@@ -192,14 +192,14 @@ tmux attach -t rilis
 * Membuat memakai `-s`, kembali memakai `-t`.
 ## cl-lingkungan | Variabel lingkungan | Pengaturan yang diwariskan ke program. | 7 | cl-bash
 ```bash
-toko="Kedai Rani"
+toko="Kedai Sabrina"
 bash -c 'echo "Isi: [$toko]"'
 export toko
 bash -c 'echo "Isi: [$toko]"'
 ```
 ```out
 Isi: []
-Isi: [Kedai Rani]
+Isi: [Kedai Sabrina]
 ```
 Variabel biasa hanya dikenal shell-mu. Setelah `export`, program yang kamu jalankan ikut menerimanya.
 : export PORT=4000 :: Berlaku sampai terminal ditutup.
@@ -214,8 +214,8 @@ echo "$USER"
 echo "${EDITOR:-belum diatur}"
 ```
 ```out
-/home/rani
-rani
+/home/sabrina
+sabrina
 nano
 ```
 `${NAMA:-cadangan}` memakai nilai cadangan kalau variabelnya kosong.
@@ -247,7 +247,7 @@ command -v salam
 ```out
 bash: salam: command not found
 Halo dari skrip sendiri
-/home/rani/.local/bin/salam
+/home/sabrina/.local/bin/salam
 ```
 Skrip buatanmu kini bisa dipanggil dari folder mana pun.
 ### Dua kesalahan yang sering
@@ -303,7 +303,7 @@ buatmasuk pesanan/desember
 pwd
 ```
 ```out
-/home/rani/kedai/pesanan/desember
+/home/sabrina/kedai/pesanan/desember
 ```
 ### Melewati alias
 Tulis `\ls` atau `command ls` untuk memanggil yang asli.

@@ -16,7 +16,7 @@ import { renderToString } from "react-dom/server";
 console.log(renderToString(<App />));
 ```
 ```out
-<main><h1>Kedai Rani</h1><button>Suka <!-- -->0</button></main>
+<main><h1>Kedai Sabrina</h1><button>Suka <!-- -->0</button></main>
 ```
 1. Server menjalankan komponen dan mengirim HTML. Pengguna langsung melihat isinya.
 2. Browser mengunduh JavaScript.
@@ -175,7 +175,7 @@ app/
 ```tsx
 export default async function Halaman({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const jawaban = await fetch(`https://api.kedairani.id/menu/${id}`);
+  const jawaban = await fetch(`https://api.kedaisabrina.id/menu/${id}`);
   const menu = await jawaban.json();
   return <h1>{menu.nama}</h1>;
 }

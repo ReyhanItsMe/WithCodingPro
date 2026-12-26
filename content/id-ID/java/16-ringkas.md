@@ -15,12 +15,12 @@ java Main.java
 ```java
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Halo, Kedai Rani!");
+        System.out.println("Halo, Kedai Sabrina!");
     }
 }
 ```
 ```out
-Halo, Kedai Rani!
+Halo, Kedai Sabrina!
 ```
 : public class Main :: Semua kode ada di dalam kelas. Nama file publiknya harus sama: `Main.java`.
 : static void main :: Titik mulai program. `void` berarti tidak mengembalikan nilai.
@@ -28,11 +28,11 @@ Halo, Kedai Rani!
 Mulai Java 25, bentuk singkat ini juga boleh:
 ```java
 void main() {
-    IO.println("Halo, Kedai Rani!");
+    IO.println("Halo, Kedai Sabrina!");
 }
 ```
 ```out
-Halo, Kedai Rani!
+Halo, Kedai Sabrina!
 ```
 Bentuk singkat cocok untuk belajar. Di proyek dan di tutorial lain kamu akan lebih sering menemui bentuk lengkapnya, jadi halaman ini memakai yang lengkap.
 ### Variabel dan jenis data

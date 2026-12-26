@@ -3,7 +3,7 @@
 Tambahkan `flex` pada wadah. Semua anaknya langsung berjajar.
 ```demo
 <div class="flex items-center justify-between rounded-lg bg-white p-4">
-  <span class="font-semibold">Kedai Rani</span>
+  <span class="font-semibold">Kedai Sabrina</span>
   <button class="rounded bg-teal-700 px-3 py-1 text-white">Pesan</button>
 </div>
 ```
@@ -47,13 +47,13 @@ Tanpa `flex-wrap`, isinya dipaksa masuk satu baris dan bisa keluar dari layar HP
 Nama toko dan tombol harus berjajar, berada di ujung kiri dan kanan, serta rata tengah secara tegak.
 ```start
 <header class="___ ___ ___ p-4">
-  <strong>Kedai Rani</strong>
+  <strong>Kedai Sabrina</strong>
   <button>Keranjang</button>
 </header>
 ```
 ```solve
 <header class="flex items-center justify-between p-4">
-  <strong>Kedai Rani</strong>
+  <strong>Kedai Sabrina</strong>
   <button>Keranjang</button>
 </header>
 ```
@@ -83,7 +83,7 @@ Nama toko dan tombol harus berjajar, berada di ujung kiri dan kanan, serta rata 
 <div class="flex max-w-sm items-start gap-3 rounded-lg bg-white p-4">
   <div class="size-12 shrink-0 rounded-full bg-amber-300"></div>
   <div class="min-w-0 flex-1">
-    <p class="truncate font-semibold">Rani Kusumawardhani Prameswari</p>
+    <p class="truncate font-semibold">Sabrina Kusumawardhani Prameswari</p>
     <p class="text-sm text-slate-600">Kopinya enak, tempatnya tenang.</p>
   </div>
 </div>
@@ -105,13 +105,13 @@ Pada halaman sungguhan, ganti `h-56` dengan `min-h-dvh`.
 Foto harus tetap bulat, dan tulisan harus mengisi sisa ruang serta boleh mengecil.
 ```start
 <div class="flex gap-3">
-  <img class="size-12 rounded-full" src="rani.jpg" alt="Foto Rani">
+  <img class="size-12 rounded-full" src="sabrina.jpg" alt="Foto Sabrina">
   <div>Ulasan yang cukup panjang dari pelanggan setia.</div>
 </div>
 ```
 ```solve
 <div class="flex gap-3">
-  <img class="size-12 shrink-0 rounded-full" src="rani.jpg" alt="Foto Rani">
+  <img class="size-12 shrink-0 rounded-full" src="sabrina.jpg" alt="Foto Sabrina">
   <div class="min-w-0 flex-1">Ulasan yang cukup panjang dari pelanggan setia.</div>
 </div>
 ```
@@ -299,10 +299,10 @@ Saat tautan `#menu` ditekan, judulnya bisa bersembunyi di balik kepala yang mene
 ?? tw-lengket-kepala | isi | Kepala yang ikut turun | 20
 Buat kepala menempel di atas, berada di depan isi (`z-10`), dan berlatar putih.
 ```start
-<header class="___ ___ ___ ___ p-4">Kedai Rani</header>
+<header class="___ ___ ___ ___ p-4">Kedai Sabrina</header>
 ```
 ```solve
-<header class="sticky top-0 z-10 bg-white p-4">Kedai Rani</header>
+<header class="sticky top-0 z-10 bg-white p-4">Kedai Sabrina</header>
 ```
 @ header.sticky.top-0 :: Menempel di atas
 @ header.z-10.bg-white :: Di depan isi dan punya latar
@@ -372,7 +372,7 @@ Geser ke samping. Kartunya berhenti pas di awal tanpa JavaScript.
 <div class="overflow-x-auto rounded-lg bg-white" tabindex="0" role="region" aria-label="Daftar pesanan">
   <table class="min-w-[560px] text-left"><tbody>
     <tr><th class="p-3">Pesanan</th><th class="p-3">Pelanggan</th><th class="p-3">Tanggal</th><th class="p-3">Jumlah</th></tr>
-    <tr><td class="p-3">A-102</td><td class="p-3">Rani Kusuma</td><td class="p-3">23 Desember</td><td class="p-3">Rp54.000</td></tr>
+    <tr><td class="p-3">A-102</td><td class="p-3">Sabrina Kusuma</td><td class="p-3">23 Desember</td><td class="p-3">Rp54.000</td></tr>
   </tbody></table>
 </div>
 ```
@@ -425,7 +425,7 @@ Gambar dari pengguna ukurannya bermacam-macam. Patok bentuk wadahnya, lalu biark
 : object-top, object-center :: Bagian mana yang dipertahankan saat dipotong.
 ### Foto profil bulat
 ```html
-<img class="size-12 rounded-full object-cover" src="rani.jpg" alt="">
+<img class="size-12 rounded-full object-cover" src="sabrina.jpg" alt="">
 ```
 `alt=""` benar di sini kalau namanya sudah tertulis di sebelahnya.
 ### Gambar mengikuti sudut kartu

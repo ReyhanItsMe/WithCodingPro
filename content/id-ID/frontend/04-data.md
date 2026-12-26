@@ -122,7 +122,7 @@ Situs biasa memuat ulang seluruh halaman setiap kali tautan ditekan. **Aplikasi 
 <main id="isi" tabindex="-1"></main>
 ---
 const RUTE = [
-  [/^\/$/, () => ["Beranda", "Selamat datang di Kedai Rani."]],
+  [/^\/$/, () => ["Beranda", "Selamat datang di Kedai Sabrina."]],
   [/^\/menu$/, () => ["Menu", "Kopi, teh, dan roti."]],
   [/^\/menu\/(\d+)$/, (id) => ["Rincian", `Menu nomor ${id}.`]],
 ];
@@ -137,7 +137,7 @@ function buka(alamat) {
   const h1 = Object.assign(document.createElement("h1"), { textContent: hasil[0] });
   const p = Object.assign(document.createElement("p"), { textContent: hasil[1] });
   isi.replaceChildren(h1, p);
-  document.title = `${hasil[0]} | Kedai Rani`;
+  document.title = `${hasil[0]} | Kedai Sabrina`;
   for (const a of document.querySelectorAll("nav a")) {
     if (a.getAttribute("href") === alamat) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");

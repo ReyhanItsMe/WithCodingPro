@@ -7,7 +7,7 @@ cd kedai
 git init
 ```
 ```out
-Initialized empty Git repository in /home/rani/kedai/.git/
+Initialized empty Git repository in /home/sabrina/kedai/.git/
 ```
 Tidak ada yang tampak berubah, tetapi sekarang ada folder tersembunyi `.git`:
 ```bash
@@ -19,7 +19,7 @@ ls -A
 **Seluruh riwayat proyekmu** ada di dalam `.git`. Menghapus folder itu menghapus semua riwayat, sedangkan file kerjamu tetap ada.
 ### Menyimpan sesuatu
 ```bash
-echo '<h1>Kedai Rani</h1>' > index.html
+echo '<h1>Kedai Sabrina</h1>' > index.html
 git add index.html
 git commit -m "Tambah halaman awal"
 ```
@@ -192,7 +192,7 @@ git log -1
 ```
 ```out
 commit 971b6ac406a3781b26a757e51c37fc621759979f (HEAD -> main)
-Author: Rani <rani@contoh.id>
+Author: Sabrina <sabrina@contoh.id>
 Date:   Tue Dec 1 08:56:00 2026 +0700
 
     Naikkan harga teh tarik

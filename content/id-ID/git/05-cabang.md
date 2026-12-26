@@ -322,8 +322,8 @@ git worktree list
 ```out
 Preparing worktree (new branch 'perbaikan/total')
 HEAD is now at 8d04a7a Tambah gaya dasar
-/home/rani/kedai           8d04a7a [main]
-/home/rani/kedai-perbaikan 8d04a7a [perbaikan/total]
+/home/sabrina/kedai           8d04a7a [main]
+/home/sabrina/kedai-perbaikan 8d04a7a [perbaikan/total]
 ```
 Sekarang ada dua folder dengan satu riwayat. Commit di satu folder langsung terlihat di folder lainnya. Setelah selesai:
 ```bash
@@ -333,7 +333,7 @@ git worktree remove ../kedai-perbaikan
 : node_modules tidak ikut :: File yang diabaikan harus dipasang lagi di folder baru.
 
 Cara ini juga dipakai saat beberapa asisten AI mengerjakan tugas berbeda di proyek yang sama. Masing-masing mendapat folder sendiri.
-! fatal: 'main' is already used by worktree at '/home/rani/kedai' | Cabang itu sedang terbuka di folder lain. | Satu cabang tidak bisa dibuka dua kali. | Buat cabang baru dengan `-b`, atau tutup worktree yang lain.
+! fatal: 'main' is already used by worktree at '/home/sabrina/kedai' | Cabang itu sedang terbuka di folder lain. | Satu cabang tidak bisa dibuka dua kali. | Buat cabang baru dengan `-b`, atau tutup worktree yang lain.
 ?? gt-worktree-buka | isi | Folder kedua | 25
 Lengkapi supaya cabang baru `perbaikan/login` terbuka di folder `../kedai-login`.
 ```start

@@ -95,7 +95,7 @@ ls
 cat belanja.txt
 ```
 ```out
-/home/rani/catatan
+/home/sabrina/catatan
 belanja.txt
 Beli kopi
 ```
@@ -135,8 +135,8 @@ pwd
 ## gt-kenalan | Memperkenalkan diri | Nama, email, dan pengaturan yang cukup dilakukan sekali. | 7 | git-config,book-setel,gh-email
 Setiap commit membawa nama dan email pembuatnya. Isi sekali saja untuk setiap komputer:
 ```bash
-git config --global user.name "Rani"
-git config --global user.email "rani@contoh.id"
+git config --global user.name "Sabrina"
+git config --global user.email "sabrina@contoh.id"
 git config --global init.defaultBranch main
 ```
 Baris ketiga membuat cabang pertama bernama `main`, sama seperti di GitHub.
@@ -146,13 +146,13 @@ git config --global user.name
 git config --global init.defaultBranch
 ```
 ```out
-Rani
+Sabrina
 main
 ```
 ### Email yang tidak terlihat orang
 Email ini ikut tersimpan di setiap commit dan bisa dibaca siapa pun yang melihat repo publikmu. Kalau tidak mau, pakai alamat pengganti dari GitHub. Letaknya di **Settings → Emails**, bentuknya seperti ini:
 ```text
-12345678+rani@users.noreply.github.com
+12345678+sabrina@users.noreply.github.com
 ```
 ### Editor bawaan
 Kadang Git membuka editor untuk meminta tulisan. Bawaannya sering Vim, yang membingungkan kalau belum kenal. Ganti dengan yang kamu pakai:

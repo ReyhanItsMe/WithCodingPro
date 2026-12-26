@@ -98,14 +98,14 @@ curl -I https://kedai.id
 ## cl-ssh | Masuk ke server dengan SSH | Kunci, nama pendek, dan terowongan. | 9 | cl-ssh-man,cl-ssh-config,cl-ssh-keygen
 **SSH** membuka terminal di komputer lain lewat sambungan yang disandikan.
 ```bash
-ssh rani@203.0.113.10
+ssh sabrina@203.0.113.10
 ```
 Saat pertama kali, SSH menampilkan sidik jari server dan bertanya apakah kamu percaya. Cocokkan dengan yang tertera di panel penyedianya kalau ada.
 ### Masuk dengan kunci
 Kunci lebih aman daripada kata sandi, dan tidak perlu diketik:
 ```bash
-ssh-keygen -t ed25519 -C "laptop rani"
-ssh-copy-id rani@203.0.113.10
+ssh-keygen -t ed25519 -C "laptop sabrina"
+ssh-copy-id sabrina@203.0.113.10
 ```
 : id_ed25519 :: Kunci **rahasia**. Tidak pernah keluar dari komputermu. Beri kata sandi saat membuatnya.
 : id_ed25519.pub :: Kunci publik. Ini yang disalin ke server.
@@ -114,7 +114,7 @@ ssh-copy-id rani@203.0.113.10
 # ~/.ssh/config
 Host kedai
   HostName 203.0.113.10
-  User rani
+  User sabrina
   IdentityFile ~/.ssh/id_ed25519
 ```
 Setelah itu cukup `ssh kedai`. Nama yang sama berlaku untuk `scp`, `rsync`, dan Git.

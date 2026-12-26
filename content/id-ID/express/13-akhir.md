@@ -1,6 +1,6 @@
 # Proyek akhir
 ## ej-akhir-rancang | Merancang API pesan antar | Kebutuhan, tabel, dan daftar rute. | 8 | nd-sqlite,ex-routing
-Sekarang semuanya digabung menjadi satu API utuh untuk Kedai Rani: pembeli mendaftar, memesan, dan melihat pesanannya. Admin mengatur menu dan mengubah status pesanan.
+Sekarang semuanya digabung menjadi satu API utuh untuk Kedai Sabrina: pembeli mendaftar, memesan, dan melihat pesanannya. Admin mengatur menu dan mengubah status pesanan.
 ### Kebutuhan
 - Siapa pun boleh melihat menu.
 - Memesan harus masuk dulu, dan stok berkurang dengan benar.
@@ -307,8 +307,8 @@ import { z } from "zod";
 
 const Email = z.string().trim().toLowerCase().pipe(z.email());
 ```
-= Email.parse("  Rani@Contoh.ID ") ==> "rani@contoh.id"
-= ["rani", "", "a@b"].map((x) => Email.safeParse(x).success) ==> [false,false,false]
+= Email.parse("  Sabrina@Contoh.ID ") ==> "sabrina@contoh.id"
+= ["sabrina", "", "a@b"].map((x) => Email.safeParse(x).success) ==> [false,false,false]
 * `pipe` menyambungkan hasilnya ke `z.email()`.
 ## ej-akhir-pesanan | Menu dan pesanan | Transaksi, kepemilikan, dan perubahan status. | 9 | nd-sqlite,owasp-izin
 ```js
@@ -472,28 +472,28 @@ async function akun(email, peran = "pembeli") {
 const stok = () => db.prepare("SELECT stok FROM menu ORDER BY id").all().map((m) => m.stok);
 
 it("memesan mengurangi stok dan menghitung total", async () => {
-  const rani = await akun("rani@contoh.id");
-  const r = await rani.post("/api/pesanan").send({ isi: [{ menuId: 1, jumlah: 2 }, { menuId: 2, jumlah: 1 }] }).expect(201);
+  const sabrina = await akun("sabrina@contoh.id");
+  const r = await sabrina.post("/api/pesanan").send({ isi: [{ menuId: 1, jumlah: 2 }, { menuId: 2, jumlah: 1 }] }).expect(201);
   assert.equal(r.body.total, 46000);
   assert.deepEqual(stok(), [1, 9]);
 });
 it("pesanan yang gagal tidak mengubah apa pun", async () => {
-  const rani = await akun("rani@contoh.id");
-  await rani.post("/api/pesanan").send({ isi: [{ menuId: 2, jumlah: 1 }, { menuId: 1, jumlah: 9 }] }).expect(409);
+  const sabrina = await akun("sabrina@contoh.id");
+  await sabrina.post("/api/pesanan").send({ isi: [{ menuId: 2, jumlah: 1 }, { menuId: 1, jumlah: 9 }] }).expect(409);
   assert.deepEqual(stok(), [3, 10]);
-  await rani.get("/api/pesanan").expect(200, []);
+  await sabrina.get("/api/pesanan").expect(200, []);
 });
 it("pesanan orang lain tidak terlihat", async () => {
-  const rani = await akun("rani@contoh.id"), budi = await akun("budi@contoh.id");
-  const { body } = await rani.post("/api/pesanan").send({ isi: [{ menuId: 1, jumlah: 1 }] });
+  const sabrina = await akun("sabrina@contoh.id"), budi = await akun("budi@contoh.id");
+  const { body } = await sabrina.post("/api/pesanan").send({ isi: [{ menuId: 1, jumlah: 1 }] });
   await budi.get(`/api/pesanan/${body.id}`).expect(404);
   await request(app).get(`/api/pesanan/${body.id}`).expect(401);
 });
 it("hanya admin yang mengubah menu dan status", async () => {
-  const rani = await akun("rani@contoh.id"), bos = await akun("bos@contoh.id", "admin");
-  await rani.post("/api/menu").send({ nama: "Roti", harga: 1, stok: 1 }).expect(403);
+  const sabrina = await akun("sabrina@contoh.id"), bos = await akun("bos@contoh.id", "admin");
+  await sabrina.post("/api/menu").send({ nama: "Roti", harga: 1, stok: 1 }).expect(403);
   await bos.post("/api/menu").send({ nama: "Roti", harga: 15000, stok: 5 }).expect(201);
-  const { body } = await rani.post("/api/pesanan").send({ isi: [{ menuId: 1, jumlah: 3 }] });
+  const { body } = await sabrina.post("/api/pesanan").send({ isi: [{ menuId: 1, jumlah: 3 }] });
   await bos.patch(`/api/pesanan/${body.id}/status`).send({ status: "selesai" }).expect(409);
   await bos.patch(`/api/pesanan/${body.id}/status`).send({ status: "batal" }).expect(200);
   assert.deepEqual(stok(), [3, 10, 5]);
@@ -505,8 +505,8 @@ it("peran tidak bisa dititipkan saat mendaftar", async () => {
 it("menolak kiriman dari situs lain", () =>
   request(app).post("/api/akun/keluar").set("Sec-Fetch-Site", "cross-site").expect(403));
 it("keluar benar-benar menghapus sesi", async () => {
-  const rani = await akun("rani@contoh.id");
-  await rani.post("/api/akun/keluar").expect(204);
+  const sabrina = await akun("sabrina@contoh.id");
+  await sabrina.post("/api/akun/keluar").expect(204);
   assert.equal(db.prepare("SELECT count(*) AS n FROM sesi").get().n, 0);
 });
 ```
@@ -535,12 +535,12 @@ KUNCI_SESI=$(openssl rand -base64 32) npm run dev
 ```
 ```bash
 A=http://localhost:3000/api
-curl -c kue.txt --json '{"email":"rani@contoh.id","sandi":"kopi-susu-gula-aren"}' $A/akun/daftar; echo
+curl -c kue.txt --json '{"email":"sabrina@contoh.id","sandi":"kopi-susu-gula-aren"}' $A/akun/daftar; echo
 curl "$A/menu?kata=KOP"; echo
 curl -b kue.txt --json '{"isi":[{"menuId":1,"jumlah":2}]}' $A/pesanan; echo
 curl -b kue.txt --json '{"isi":[{"menuId":1,"jumlah":2}]}' $A/pesanan; echo
 curl -b kue.txt $A/pesanan/1; echo
-curl --json '{"email":"rani","sandi":"pendek"}' $A/akun/masuk
+curl --json '{"email":"sabrina","sandi":"pendek"}' $A/akun/masuk
 ```
 ```out
 {"id":1,"peran":"pembeli"}
@@ -552,26 +552,26 @@ curl --json '{"email":"rani","sandi":"pendek"}' $A/akun/masuk
 ```
 Contoh `curl` di atas dijalankan dengan dua menu yang sudah diisi. Untuk membuat admin pertama, ubah kolom `peran` langsung di database, bukan lewat API.
 ?? ej-akhir-uji-gagal | tulis | Tes stok yang tidak berubah | 35
-Tulis tes `it("stok kurang", ...)`: kirim POST `/api/pesanan` dengan `{ isi: [{ menuId: 1, jumlah: 99 }] }` memakai `rani`, harapkan 409, lalu pastikan `stok()` tetap `3` dengan `assert.equal`.
+Tulis tes `it("stok kurang", ...)`: kirim POST `/api/pesanan` dengan `{ isi: [{ menuId: 1, jumlah: 99 }] }` memakai `sabrina`, harapkan 409, lalu pastikan `stok()` tetap `3` dengan `assert.equal`.
 ```start
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { rani, stok } from "./bantu.js";
+import { sabrina, stok } from "./bantu.js";
 
 // Tulis tesnya di sini
 ```
 ```solve
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { rani, stok } from "./bantu.js";
+import { sabrina, stok } from "./bantu.js";
 
 it("stok kurang", async () => {
-  await rani.post("/api/pesanan").send({ isi: [{ menuId: 1, jumlah: 99 }] }).expect(409);
+  await sabrina.post("/api/pesanan").send({ isi: [{ menuId: 1, jumlah: 99 }] }).expect(409);
   assert.equal(stok(), 3);
 });
 ```
 ~ it("stok kurang", async () => { :: Tesnya async
-~ await rani.post("/api/pesanan") :: Mengirim pesanan
+~ await sabrina.post("/api/pesanan") :: Mengirim pesanan
 ~ .expect(409) :: Harus ditolak
 ~ assert.equal(stok(), 3) :: Stok tidak berubah
 * Kirim isinya dengan `.send({...})`.

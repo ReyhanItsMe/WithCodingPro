@@ -273,10 +273,10 @@ Hanya 1% baris yang masuk indeks, jadi ukurannya kecil.
 ### Biayanya
 Setiap `INSERT` dan `UPDATE` ikut memperbarui indeks. Buat untuk query yang nyata, lalu hapus yang tidak terpakai.
 ```banding sql
-SELECT * FROM pengguna WHERE lower(email) = 'rani@contoh.id';
+SELECT * FROM pengguna WHERE lower(email) = 'sabrina@contoh.id';
 ---
 CREATE INDEX pengguna_email ON pengguna (lower(email));
-SELECT * FROM pengguna WHERE lower(email) = 'rani@contoh.id';
+SELECT * FROM pengguna WHERE lower(email) = 'sabrina@contoh.id';
 ---
 Indeks biasa di `email` tidak dipakai kalau kolomnya dibungkus fungsi. Buat indeks dengan fungsi yang sama.
 ```
@@ -293,25 +293,25 @@ CREATE INDEX pesanan_toko ON pesanan (toko_id, dibuat);
 Memindahkan uang berarti mengurangi satu akun dan menambah akun lain. Kalau server mati di tengahnya, uangnya hilang. **Transaksi** menyatukan keduanya.
 ```sql
 CREATE TABLE akun (nama text PRIMARY KEY, saldo int CHECK (saldo >= 0));
-INSERT INTO akun VALUES ('Rani', 50000), ('Budi', 0);
+INSERT INTO akun VALUES ('Sabrina', 50000), ('Raihan', 0);
 
 BEGIN;
-UPDATE akun SET saldo = saldo + 80000 WHERE nama = 'Budi';
-UPDATE akun SET saldo = saldo - 80000 WHERE nama = 'Rani';
+UPDATE akun SET saldo = saldo + 80000 WHERE nama = 'Raihan';
+UPDATE akun SET saldo = saldo - 80000 WHERE nama = 'Sabrina';
 ROLLBACK;
 
 SELECT * FROM akun ORDER BY nama;
 ```
 ```out
 ERROR:  new row for relation "akun" violates check constraint "akun_saldo_check"
-DETAIL:  Failing row contains (Rani, -30000).
+DETAIL:  Failing row contains (Sabrina, -30000).
  nama | saldo
 ------+-------
- Budi |     0
- Rani | 50000
+ Raihan |     0
+ Sabrina | 50000
 (2 rows)
 ```
-Budi sempat bertambah, tetapi saldo Rani tidak cukup. `ROLLBACK` mengembalikan semuanya.
+Raihan sempat bertambah, tetapi saldo Sabrina tidak cukup. `ROLLBACK` mengembalikan semuanya.
 ### ACID
 : Atomicity :: Semua atau tidak sama sekali.
 : Consistency :: Aturan tabel tetap terpenuhi.
@@ -375,7 +375,7 @@ async function transaksi(c, kerja) {
 = (async () => { const isi = []; const c = { query: async (x) => { isi.push(x); }, release: () => isi.push("lepas") }; await transaksi(c, async () => { throw new Error("x"); }).catch(() => isi.push("dilempar")); return isi; })() ==> ["BEGIN","ROLLBACK","lepas","dilempar"] :: Gagal berarti dibatalkan dan dilepas
 * `catch` untuk membatalkan, `finally` untuk melepas.
 ## be-db-serentak | Dua orang, satu kopi terakhir | Mencegah perubahan yang saling menimpa. | 9 | pg-kunci,pg-isolasi
-Stok kopi tinggal 1. Rani dan Budi memesan pada saat yang sama.
+Stok kopi tinggal 1. Sabrina dan Raihan memesan pada saat yang sama.
 ```node
 let stok = 1;
 const jeda = () => new Promise((r) => setTimeout(r, 10));
@@ -387,7 +387,7 @@ async function pesan(nama) {
   stok = sisa - 1;            // menulis
   return `${nama}: dapat`;
 }
-console.log(await Promise.all([pesan("Rani"), pesan("Budi")]), "stok:", stok);
+console.log(await Promise.all([pesan("Sabrina"), pesan("Raihan")]), "stok:", stok);
 ```
 Keduanya membaca angka 1 sebelum ada yang menulis. Kesalahan seperti ini disebut **race condition**. Ia jarang muncul saat dicoba sendirian, dan sering muncul saat ramai.
 ### Cara 1: satu perintah bersyarat
@@ -446,7 +446,7 @@ Saat merilis, server lama dan baru hidup berdampingan beberapa menit. Kalau kolo
 ### Luaskan, pindahkan, ciutkan
 ```sql
 CREATE TABLE pengguna (id int PRIMARY KEY, nama text);
-INSERT INTO pengguna VALUES (1, 'Rani Putri');
+INSERT INTO pengguna VALUES (1, 'Sabrina Putri');
 
 -- 1. Luaskan: tambah kolom baru yang boleh kosong
 ALTER TABLE pengguna ADD COLUMN nama_lengkap text;
@@ -462,7 +462,7 @@ SELECT * FROM pengguna;
 ```out
  id | nama_lengkap
 ----+--------------
-  1 | Rani Putri
+  1 | Sabrina Putri
 (1 row)
 ```
 Setiap langkah dirilis terpisah, dan setiap langkah bisa dihentikan tanpa merusak apa pun.

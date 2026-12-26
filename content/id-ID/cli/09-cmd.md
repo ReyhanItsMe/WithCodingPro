@@ -1,6 +1,6 @@
 # Command Prompt
 ## cl-cmd-dasar | Perintah dasar cmd | Shell lama yang masih sering ditemui. | 7 | cl-cmd,cl-cmd-robocopy
-Buka dengan mengetik `cmd` di menu Start. Prompt-nya seperti `C:\Users\Rani>`.
+Buka dengan mengetik `cmd` di menu Start. Prompt-nya seperti `C:\Users\Sabrina>`.
 ```cmd
 cd kedai
 dir

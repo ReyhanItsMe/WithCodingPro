@@ -25,13 +25,13 @@ record Qris(String merchant) implements Pembayaran {
 }
 
 void main() {
-    List<Pembayaran> cara = List.of(new Tunai(), new Qris("Kedai Rani"));
+    List<Pembayaran> cara = List.of(new Tunai(), new Qris("Kedai Sabrina"));
     for (Pembayaran p : cara) IO.println(p.struk(18_000));
 }
 ```
 ```out
 [Tunai Rp18000]
-[QRIS ke Kedai Rani Rp18000]
+[QRIS ke Kedai Sabrina Rp18000]
 ```
 Perulangannya tidak peduli jenis pembayarannya. Ini disebut **polimorfisme**. Menambah cara bayar baru tidak mengubah kode lama.
 : implements :: Memenuhi janji interface. Boleh lebih dari satu, dipisah koma.
@@ -41,7 +41,7 @@ Perulangannya tidak peduli jenis pembayarannya. Ini disebut **polimorfisme**. Me
 ### Bergantung pada janji
 ```banding java
 class Kasir {
-    private final Qris bayar = new Qris("Kedai Rani");
+    private final Qris bayar = new Qris("Kedai Sabrina");
 }
 ---
 class Kasir {
@@ -122,11 +122,11 @@ class Harian extends Pegawai {
 }
 
 void main() {
-    for (Pegawai p : List.of(new Tetap("Rani"), new Harian("Budi", 20))) IO.println(p.info());
+    for (Pegawai p : List.of(new Tetap("Sabrina"), new Harian("Budi", 20))) IO.println(p.info());
 }
 ```
 ```out
-Rani: 5000000
+Sabrina: 5000000
 Budi: 3000000 (20 hari)
 ```
 : extends :: Mewarisi satu kelas. Hanya boleh satu.

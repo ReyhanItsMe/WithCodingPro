@@ -148,10 +148,10 @@ const masuk = async (app, nama) => {
 it("tanpa masuk ditolak", () => request(buatApp()).get("/pesanan/1").expect(401));
 it("pesanan hanya terlihat oleh pemiliknya", async () => {
   const app = buatApp();
-  const rani = await masuk(app, "rani"), budi = await masuk(app, "budi");
-  const { body } = await rani.post("/pesanan").send({ menu: "Kopi" }).expect(201);
-  await rani.get(`/pesanan/${body.id}`).expect(200, { id: body.id, menu: "Kopi" });
-  await budi.get(`/pesanan/${body.id}`).expect(404);
+  const sabrina = await masuk(app, "sabrina"), raihan = await masuk(app, "raihan");
+  const { body } = await sabrina.post("/pesanan").send({ menu: "Kopi" }).expect(201);
+  await sabrina.get(`/pesanan/${body.id}`).expect(200, { id: body.id, menu: "Kopi" });
+  await raihan.get(`/pesanan/${body.id}`).expect(404);
 });
 ```
 ```bash
@@ -175,26 +175,26 @@ Tes kedua inilah yang menemukan celah paling mahal. Tulis satu untuk setiap data
 Jalankan database itu dengan Docker, buat tabelnya dari migrasi, lalu kosongkan sebelum setiap tes. Pustaka **Testcontainers** bisa mengurusnya otomatis.
 > Jangan pernah mengarahkan tes ke database produksi. Hentikan tesnya kalau nama database tidak berakhiran `_tes`.
 ?? ej-uji-sesi-agen | isi | Dua orang berbeda | 25
-Lengkapi supaya setiap orang punya cookie sendiri, dan Budi mendapat 404 untuk catatan Rani.
+Lengkapi supaya setiap orang punya cookie sendiri, dan Raihan mendapat 404 untuk catatan Sabrina.
 ```start
-const rani = request.___(app);
-const budi = request.___(app);
-await rani.post("/masuk").send({ nama: "rani" });
-await budi.post("/masuk").send({ nama: "budi" });
-const { body } = await rani.post("/catatan").send({ isi: "rahasia" });
+const sabrina = request.___(app);
+const raihan = request.___(app);
+await sabrina.post("/masuk").send({ nama: "sabrina" });
+await raihan.post("/masuk").send({ nama: "raihan" });
+const { body } = await sabrina.post("/catatan").send({ isi: "rahasia" });
 await ___.get(`/catatan/${body.id}`).expect(___);
 ```
 ```solve
-const rani = request.agent(app);
-const budi = request.agent(app);
-await rani.post("/masuk").send({ nama: "rani" });
-await budi.post("/masuk").send({ nama: "budi" });
-const { body } = await rani.post("/catatan").send({ isi: "rahasia" });
-await budi.get(`/catatan/${body.id}`).expect(404);
+const sabrina = request.agent(app);
+const raihan = request.agent(app);
+await sabrina.post("/masuk").send({ nama: "sabrina" });
+await raihan.post("/masuk").send({ nama: "raihan" });
+const { body } = await sabrina.post("/catatan").send({ isi: "rahasia" });
+await raihan.get(`/catatan/${body.id}`).expect(404);
 ```
-~ const rani = request.agent(app) :: Rani punya agen sendiri
-~ const budi = request.agent(app) :: Budi punya agen sendiri
-~ await budi.get(`/catatan/${body.id}`).expect(404) :: Budi ditolak
+~ const sabrina = request.agent(app) :: Sabrina punya agen sendiri
+~ const raihan = request.agent(app) :: Raihan punya agen sendiri
+~ await raihan.get(`/catatan/${body.id}`).expect(404) :: Raihan ditolak
 * Yang mengingat cookie bernama `agent`.
 ## ej-ts | Express dengan TypeScript | Tipe untuk req, res, dan titipanmu. | 8 | nd-ts,ex-types
 ```bash

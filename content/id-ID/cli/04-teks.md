@@ -97,7 +97,7 @@ echo "pesanan baru" | tee -a pesanan.log
 `tee` menampilkan dan menulis. `-a` menambahkan di akhir. Untuk file milik root: `echo teks | sudo tee /etc/file`. Menulis `sudo echo teks > /etc/file` tidak berhasil, karena yang membuka file itu shell-mu, bukan `sudo`.
 ### Menulis beberapa baris
 ```bash
-toko="Kedai Rani"
+toko="Kedai Sabrina"
 cat > info.txt <<AKHIR
 Nama: $toko
 Buka: 08.00
@@ -105,7 +105,7 @@ AKHIR
 cat info.txt
 ```
 ```out
-Nama: Kedai Rani
+Nama: Kedai Sabrina
 Buka: 08.00
 ```
 Kalau ditulis `<<'AKHIR'` dengan kutip, variabelnya tidak diganti.

@@ -601,7 +601,7 @@ function baca(teks) {
     console.log("selalu berjalan");
   }
 }
-console.log(baca('{"nama":"Rani"}'));
+console.log(baca('{"nama":"Sabrina"}'));
 console.log(baca("rusak"));
 ```
 : try :: Kode yang mungkin gagal.
@@ -676,7 +676,7 @@ function daftar({ email }) {
 }
 
 try {
-  daftar({ email: "rani" });
+  daftar({ email: "sabrina" });
 } catch (e) {
   if (e instanceof ValidasiError) console.log(e.kolom, "→", e.message);
   else throw e;

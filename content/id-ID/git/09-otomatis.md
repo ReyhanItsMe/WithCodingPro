@@ -17,7 +17,7 @@ v1.0.0
 git push origin v1.0.0
 ```
 ```out
-To git@github.com:rani/kedai.git
+To git@github.com:sabrina/kedai.git
  * [new tag]         v1.0.0 -> v1.0.0
 ```
 `git push --follow-tags` mengirim commit beserta tag beranotasinya sekaligus.
@@ -282,7 +282,7 @@ Pindahkan isi issue ke variabel lingkungan `ISI`, lalu cetak `$ISI`.
 3. Pilih **Deploy from a branch**, cabang `main`, folder `/ (root)`.
 4. Tunggu sekitar satu menit.
 
-Alamatnya `https://rani.github.io/kedai/`. Repo bernama `rani.github.io` tayang di alamat utama tanpa nama folder.
+Alamatnya `https://sabrina.github.io/kedai/`. Repo bernama `sabrina.github.io` tayang di alamat utama tanpa nama folder.
 ### Untuk proyek yang perlu di-build
 Pilih sumber **GitHub Actions**, lalu:
 ```yaml
@@ -321,7 +321,7 @@ Isi **Custom domain**, arahkan DNS-nya, lalu nyalakan **Enforce HTTPS**. **Verif
 > Situs Pages dari repo private tetap bisa dibuka siapa saja, dan membutuhkan paket berbayar.
 ! 404 There isn't a GitHub Pages site here. | Belum ada situs di alamat itu. | Pages belum dinyalakan, atau `index.html` tidak ada di folder yang dipilih. | Periksa **Settings → Pages** dan nama filenya. Huruf besar-kecil berpengaruh.
 ?? gt-pages-gambar | perbaiki | Gambar yang hilang | 20 | html
-Situs ini tayang di `rani.github.io/kedai/`. Perbaiki alamat gambarnya supaya relatif terhadap halaman.
+Situs ini tayang di `sabrina.github.io/kedai/`. Perbaiki alamat gambarnya supaya relatif terhadap halaman.
 ```start
 <img src="/gambar/kopi.png" alt="Kopi susu">
 ```

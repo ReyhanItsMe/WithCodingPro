@@ -7,7 +7,7 @@ Komponen hanya boleh mengembalikan satu elemen. Kalau tidak ingin menambah `div`
 export default function App() {
   return (
     <>
-      <h1>Kedai Rani</h1>
+      <h1>Kedai Sabrina</h1>
       <p>Buka setiap hari</p>
     </>
   );
@@ -90,7 +90,7 @@ export default function App() {
 ## rx-kurawal | Menampilkan nilai JavaScript | Kurung kurawal sebagai pintu ke JavaScript. | 8 | javascript-in-jsx-with-curly-braces,common
 Di dalam JSX, tanda `{ }` berarti: jalankan JavaScript di sini, lalu tampilkan hasilnya.
 ```react
-const kedai = { nama: "Kedai Rani", kota: "Bandung" };
+const kedai = { nama: "Kedai Sabrina", kota: "Bandung" };
 
 export default function App() {
   const harga = 18000;
@@ -326,14 +326,14 @@ Buat variabel baru. Untuk objek dan array, mengubah isinya bahkan merusak data m
 ```
 ! Cannot read properties of undefined (reading 'toLocaleString') | Props yang dipakai kosong. | Induk lupa memberi `harga`, atau namanya berbeda. | Samakan nama props di induk dan anak, atau beri nilai bawaan.
 ?? rx-props-kartu | tulis | Kartu pelanggan | 25
-Buat komponen `Pelanggan` yang menerima `nama` dan `kota`, lalu menampilkan `<p>Rani dari Bandung</p>`. `kota` memakai nilai bawaan `Bandung`.
+Buat komponen `Pelanggan` yang menerima `nama` dan `kota`, lalu menampilkan `<p>Sabrina dari Bandung</p>`. `kota` memakai nilai bawaan `Bandung`.
 ```start
 // Tulis komponen Pelanggan di sini
 
 export default function App() {
   return (
     <>
-      <Pelanggan nama="Rani" />
+      <Pelanggan nama="Sabrina" />
       <Pelanggan nama="Budi" kota="Garut" />
     </>
   );
@@ -347,13 +347,13 @@ function Pelanggan({ nama, kota = "Bandung" }) {
 export default function App() {
   return (
     <>
-      <Pelanggan nama="Rani" />
+      <Pelanggan nama="Sabrina" />
       <Pelanggan nama="Budi" kota="Garut" />
     </>
   );
 }
 ```
-= daftar("p") ==> ["Rani dari Bandung", "Budi dari Garut"] :: Kedua kalimat benar
+= daftar("p") ==> ["Sabrina dari Bandung", "Budi dari Garut"] :: Kedua kalimat benar
 * Mulai dengan `function Pelanggan({ nama, kota = "Bandung" })`.
 ?? rx-props-angka | perbaiki | Harga yang salah jumlah | 15
 Totalnya tampil `1000010000`, bukan `20000`. Perbaiki cara memberi harganya.
@@ -420,7 +420,7 @@ function Halaman({ kepala, children }) {
 
 export default function App() {
   return (
-    <Halaman kepala={<h1>Kedai Rani</h1>}>
+    <Halaman kepala={<h1>Kedai Sabrina</h1>}>
       <p>Silakan memesan.</p>
     </Halaman>
   );
@@ -508,7 +508,7 @@ export default function App() {
 Cocok untuk memilih satu dari dua di tengah JSX.
 ```react
 function Salam({ masuk }) {
-  return <p>{masuk ? "Halo, Rani" : "Silakan masuk"}</p>;
+  return <p>{masuk ? "Halo, Sabrina" : "Silakan masuk"}</p>;
 }
 
 export default function App() {

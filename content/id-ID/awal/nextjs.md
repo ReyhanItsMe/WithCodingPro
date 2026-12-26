@@ -28,7 +28,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: { default: "Kedai Rani", template: "%s | Kedai Rani" },
+  title: { default: "Kedai Sabrina", template: "%s | Kedai Sabrina" },
   description: "Kopi, teh, dan roti setiap hari.",
 };
 
@@ -243,7 +243,7 @@ import { jamBuka } from "./lib/jam";
 export default async function Beranda() {
   return (
     <>
-      <h1>Kedai Rani</h1>
+      <h1>Kedai Sabrina</h1>
       <p>Buka pukul {await jamBuka()}</p>
     </>
   );
@@ -281,8 +281,8 @@ export default function Galat({ error }: { error: Error & { digest?: string } })
 Halaman lain tetap berjalan. Di produksi, pesan galat dari server disembunyikan dan diganti `digest`, kode untuk dicari di catatan server.
 ### Rahasia dan variabel lingkungan
 ```ini
-DATABASE_URL=mysql://rani:sandi@localhost/kedai
-NEXT_PUBLIC_NAMA=Kedai Rani
+DATABASE_URL=mysql://sabrina:sandi@localhost/kedai
+NEXT_PUBLIC_NAMA=Kedai Sabrina
 ```
 Simpan di `.env.local`, dan jangan ikut dikirim ke Git. Yang berawalan `NEXT_PUBLIC_` **ikut terkirim ke browser**, jadi jangan pernah dipakai untuk rahasia.
 ### Membangun dan merilis
@@ -368,14 +368,14 @@ export default async function Halaman({ params }: { params: Promise<{ id: string
 * `params` adalah Promise.
 * Fungsi terakhir sudah diimpor di atas.
 ?? nx-dasar-api | tulis | Route Handler | 25
-Tulis isi `app/api/info/route.ts`: GET menjawab JSON `{ nama: "Kedai Rani" }`.
+Tulis isi `app/api/info/route.ts`: GET menjawab JSON `{ nama: "Kedai Sabrina" }`.
 ```solve
 export async function GET() {
-  return Response.json({ nama: "Kedai Rani" });
+  return Response.json({ nama: "Kedai Sabrina" });
 }
 ```
 ~ export async function GET( :: Fungsi GET diekspor
-~ return Response.json( { nama : "Kedai Rani" :: Jawabannya berupa JSON
+~ return Response.json( { nama : "Kedai Sabrina" :: Jawabannya berupa JSON
 * Nama fungsinya sama dengan metode HTTP, dengan huruf besar.
 * Pakai `Response.json(...)`.
 ?? nx-dasar-aksi | tulis | Server Action yang memeriksa | 40

@@ -145,7 +145,7 @@ Tiga nilai benar/salah menghasilkan 8 kombinasi, misalnya memuat sekaligus gagal
 import { useState } from "react";
 
 export default function App() {
-  const [depan, setDepan] = useState("Rani");
+  const [depan, setDepan] = useState("Sabrina");
   const [belakang, setBelakang] = useState("Putri");
   const lengkap = `${depan} ${belakang}`;
   return (
@@ -185,10 +185,10 @@ Ubah nama yang sedang dipilih. Tulisan di bawahnya ikut berubah. Kalau yang disi
 Data berlapis menyulitkan perubahan. Ratakan seperti tabel database: simpan `id` yang menunjuk ke data lain.
 ```js
 // Sulit diubah
-const kota = { nama: "Bandung", kedai: [{ nama: "Rani", menu: [{ nama: "Kopi" }] }] };
+const kota = { nama: "Bandung", kedai: [{ nama: "Sabrina", menu: [{ nama: "Kopi" }] }] };
 
 // Lebih mudah
-const kedai = { 1: { nama: "Rani", menuId: [10, 11] } };
+const kedai = { 1: { nama: "Sabrina", menuId: [10, 11] } };
 const menu = { 10: { nama: "Kopi" }, 11: { nama: "Teh" } };
 ```
 ### Jangan menyalin props ke state
@@ -340,10 +340,10 @@ function Obrolan({ nama }) {
 }
 
 export default function App() {
-  const [nama, setNama] = useState("Rani");
+  const [nama, setNama] = useState("Sabrina");
   return (
     <>
-      <button onClick={() => setNama("Rani")}>Rani</button> <button onClick={() => setNama("Budi")}>Budi</button>
+      <button onClick={() => setNama("Sabrina")}>Sabrina</button> <button onClick={() => setNama("Raihan")}>Raihan</button>
       <Obrolan nama={nama} />
     </>
   );
@@ -366,10 +366,10 @@ function Obrolan({ nama }) {
 }
 
 export default function App() {
-  const [nama, setNama] = useState("Rani");
+  const [nama, setNama] = useState("Sabrina");
   return (
     <>
-      <button onClick={() => setNama("Rani")}>Rani</button> <button onClick={() => setNama("Budi")}>Budi</button>
+      <button onClick={() => setNama("Sabrina")}>Sabrina</button> <button onClick={() => setNama("Raihan")}>Raihan</button>
       <Obrolan key={nama} nama={nama} />
     </>
   );
@@ -622,7 +622,7 @@ Cocok untuk context: tema, pengguna yang sedang masuk, bahasa, dan pengaturan.
 ### Semua pembaca ikut dirender
 Saat `value` berubah, semua komponen yang membacanya dirender ulang. Jangan menaruh data yang berubah setiap ketikan di satu context besar. Pisahkan menurut kebutuhannya.
 ?? rx-context-nama | isi | Nama pengguna tanpa props | 25
-Sediakan `Rani` lewat context, lalu baca di `Salam`.
+Sediakan `Sabrina` lewat context, lalu baca di `Salam`.
 ```start
 import { createContext, useContext } from "react";
 
@@ -661,15 +661,15 @@ function Kepala() {
 
 export default function App() {
   return (
-    <Pengguna value="Rani">
+    <Pengguna value="Sabrina">
       <Kepala />
     </Pengguna>
   );
 }
 ```
-= teks("header p") ==> "Halo, Rani" :: Nama terbaca dari context
+= teks("header p") ==> "Halo, Sabrina" :: Nama terbaca dari context
 * Membaca memakai `useContext(Pengguna)`.
-* Menyediakan memakai `value="Rani"`.
+* Menyediakan memakai `value="Sabrina"`.
 ## rx-context-reducer | Menggabungkan context dan reducer | Penyimpanan data kecil tanpa pustaka. | 11 | scaling-up-with-reducer-and-context,useReducer
 Reducer mengumpulkan aturan. Context menyebarkannya. Digabung, keduanya cukup untuk aplikasi menengah tanpa pustaka tambahan.
 ```react

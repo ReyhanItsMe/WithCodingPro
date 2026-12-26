@@ -98,11 +98,11 @@ javac -version
 Buat file `Main.java`:
 ```java
 void main() {
-    IO.println("Halo, Kedai Rani!");
+    IO.println("Halo, Kedai Sabrina!");
 }
 ```
 ```out
-Halo, Kedai Rani!
+Halo, Kedai Sabrina!
 ```
 Jalankan dari foldernya:
 ```bash
@@ -117,12 +117,12 @@ Bentuk singkat tadi resmi sejak Java 25. Di proyek dan tutorial lain, kamu akan 
 ```java
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Halo, Kedai Rani!");
+        System.out.println("Halo, Kedai Sabrina!");
     }
 }
 ```
 ```out
-Halo, Kedai Rani!
+Halo, Kedai Sabrina!
 ```
 : public class Main :: Semua kode ada di dalam kelas. Pada bentuk singkat, kelas ini dibuatkan.
 : static :: Bisa dipanggil tanpa membuat objek.

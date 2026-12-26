@@ -385,7 +385,7 @@ const app = express();
 
 // Tulis middlewarenya di sini
 
-app.get("/akun/profil", (req, res) => res.json({ nama: "Rani" }));
+app.get("/akun/profil", (req, res) => res.json({ nama: "Sabrina" }));
 app.get("/menu", (req, res) => res.json(["Kopi"]));
 app.listen(3000);
 ```
@@ -399,7 +399,7 @@ app.use("/akun", (req, res, next) => {
   next();
 });
 
-app.get("/akun/profil", (req, res) => res.json({ nama: "Rani" }));
+app.get("/akun/profil", (req, res) => res.json({ nama: "Sabrina" }));
 app.get("/menu", (req, res) => res.json(["Kopi"]));
 app.listen(3000);
 ```
@@ -438,7 +438,7 @@ Content-Length: 12
 
 Kopi  18000
 {"galat":"Forbidden"}
-{"galat":"ENOENT: no such file or directory, stat '/home/rani/kedai/struk/9.txt'"}
+{"galat":"ENOENT: no such file or directory, stat '/home/sabrina/kedai/struk/9.txt'"}
 ```
 : res.sendFile(nama, { root }) :: Ditampilkan di browser.
 : res.download(nama, namaBaru, { root }) :: Disimpan sebagai unduhan.

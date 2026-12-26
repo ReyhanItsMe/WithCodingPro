@@ -148,9 +148,9 @@ test("menyimpan lalu menampilkan pesan", async (t) => {
   const alamat = `http://localhost:${server.address().port}/api/pesan`;
   const kirim = (data) => fetch(alamat, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
 
-  assert.equal((await kirim({ nama: " Rani ", isi: "Enak!" })).status, 201);
+  assert.equal((await kirim({ nama: " Sabrina ", isi: "Enak!" })).status, 201);
   assert.equal((await kirim({ nama: "", isi: "x" })).status, 422);
-  assert.deepEqual(await (await fetch(alamat)).json(), [{ id: 1, nama: "Rani", isi: "Enak!" }]);
+  assert.deepEqual(await (await fetch(alamat)).json(), [{ id: 1, nama: "Sabrina", isi: "Enak!" }]);
 });
 ```
 `listen(0)` meminta pintu kosong mana pun, supaya tidak bentrok dengan server yang sedang berjalan.
@@ -260,7 +260,7 @@ function periksa(data) {
   return { nilai: { nama } };
 }
 ```
-= periksa({ nama: " Rani " }) ==> {"nilai":{"nama":"Rani"}}
+= periksa({ nama: " Sabrina " }) ==> {"nilai":{"nama":"Sabrina"}}
 = periksa({ nama: "  " }) ==> {"galat":"Nama wajib diisi"}
 = periksa({ nama: 5 }) ==> {"galat":"Nama wajib diisi"} :: Angka ditolak
 = periksa(undefined) ==> {"galat":"Nama wajib diisi"} :: Tanpa data tidak membuat program berhenti

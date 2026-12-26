@@ -50,9 +50,9 @@ c856051 Ubah warna judul
 git log -3 --format="%h %an, %ad: %s" --date=format:%d/%m/%Y
 ```
 ```out
-ab076f5 Rani, 01/12/2026: Merge branch 'harga'
+ab076f5 Sabrina, 01/12/2026: Merge branch 'harga'
 c856051 Budi, 01/12/2026: Ubah warna judul
-7fb5682 Rani, 01/12/2026: Naikkan harga teh tarik
+7fb5682 Sabrina, 01/12/2026: Naikkan harga teh tarik
 ```
 : %h :: Nama pendek commit.
 : %an :: Nama pembuat.
@@ -73,13 +73,13 @@ git log --oneline --graph --all
 ~ --all :: Semua cabang ikut
 * Ketiganya ada di contoh kedua.
 ?? gt-log-saring | tulis | Mencari satu orang di satu file | 25
-Tampilkan riwayat ringkas milik `Rani` yang hanya mengubah `menu.txt`. Tulis nama filenya di akhir, setelah dua tanda hubung.
+Tampilkan riwayat ringkas milik `Sabrina` yang hanya mengubah `menu.txt`. Tulis nama filenya di akhir, setelah dua tanda hubung.
 ```solve
-git log --oneline --author="Rani" -- menu.txt
+git log --oneline --author="Sabrina" -- menu.txt
 ```
 ~ git log :: Riwayat dibaca
 ~ --oneline :: Ringkas
-~ --author="Rani" :: Hanya milik Rani
+~ --author="Sabrina" :: Hanya milik Sabrina
 ~ -- menu.txt :: Hanya file itu
 * Bentuknya: pilihan dulu, lalu ` -- `, lalu nama file.
 ## gt-tunjuk | Menunjuk satu commit | HEAD, tanda ~, dan melihat isi lama. | 7 | git-show,git-revisions
@@ -94,7 +94,7 @@ git show HEAD
 ```
 ```out
 commit 8d04a7a0e56e1da1ee96763aa0f3dd9d88441a15 (HEAD -> main)
-Author: Rani <rani@contoh.id>
+Author: Sabrina <sabrina@contoh.id>
 Date:   Tue Dec 1 08:49:00 2026 +0700
 
     Tambah gaya dasar
@@ -210,9 +210,9 @@ git log --oneline -S "hitungDiskon"
 git blame menu.txt
 ```
 ```out
-8fbb8ad (Rani 2026-12-01 08:35:00 +0700 1) Kopi hitam 10000
+8fbb8ad (Sabrina 2026-12-01 08:35:00 +0700 1) Kopi hitam 10000
 e6ae0fd (Budi 2026-12-01 08:56:00 +0700 2) Kopi susu 20000
-8fbb8ad (Rani 2026-12-01 08:35:00 +0700 3) Teh tarik 12000
+8fbb8ad (Sabrina 2026-12-01 08:35:00 +0700 3) Teh tarik 12000
 ```
 Setiap baris disertai commit terakhir yang mengubahnya, pembuatnya, dan waktunya. Commit paling pertama di repo diberi tanda `^` di depannya.
 Tujuannya bukan menyalahkan. Yang kamu cari adalah **alasannya**. Ambil nama commit di baris yang aneh, lalu baca:

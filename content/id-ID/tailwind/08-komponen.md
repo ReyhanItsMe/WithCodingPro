@@ -153,7 +153,7 @@ Tandai kolomnya salah dengan `aria-invalid`, hubungkan ke pesan ber-id `salah`, 
 ```live
 <header class="rounded-lg bg-white shadow-sm">
   <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between px-4 py-3">
-    <a href="#" class="text-lg font-bold text-teal-800">Kedai Rani</a>
+    <a href="#" class="text-lg font-bold text-teal-800">Kedai Sabrina</a>
     <button id="buka" type="button" aria-expanded="false" aria-controls="menu" class="group grid size-11 place-items-center rounded-lg hover:bg-slate-100 md:hidden">
       <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="group-aria-expanded:hidden" d="M4 7h16M4 12h16M4 17h16" /><path class="hidden group-aria-expanded:block" d="M6 6l12 12M18 6L6 18" /></svg>
       <span class="sr-only">Menu</span>

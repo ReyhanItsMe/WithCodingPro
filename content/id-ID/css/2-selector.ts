@@ -180,7 +180,7 @@ input:checked + span { font-weight: bold; }`, `<p><label>Email <input type="emai
 .wajib::after { content: " *"; color: crimson; }
 .kutipan::before { content: "“"; font-size: 2em; color: teal; }
 .cerita::first-letter { font-size: 2.4em; font-weight: bold; }
-.cerita::selection { background: gold; }`, `<p class="wajib">Nama lengkap</p>\n<p class="kutipan">Kopi terbaik di kota.</p>\n<p class="cerita">Pada suatu pagi, Rani membuka kedainya.</p>`),
+.cerita::selection { background: gold; }`, `<p class="wajib">Nama lengkap</p>\n<p class="kutipan">Kopi terbaik di kota.</p>\n<p class="cerita">Pada suatu pagi, Sabrina membuka kedainya.</p>`),
       parts(
         ["::before", "Kotak baru sebelum isi elemen."],
         ["::after", "Kotak baru setelah isi elemen."],

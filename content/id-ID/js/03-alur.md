@@ -525,7 +525,7 @@ function total(nama, ...harga) {
   for (const h of harga) hasil += h;
   return `${nama}: ${hasil}`;
 }
-console.log(total("Rani", 18000, 10000, 5000));
+console.log(total("Sabrina", 18000, 10000, 5000));
 ```
 `...harga` mengumpulkan semua argumen setelah `nama` menjadi satu array. Harus ditulis paling akhir.
 ### Pilihan yang banyak

@@ -18,7 +18,7 @@ sudo apt install git curl unzip build-essential
 ```
 ### Letakkan proyek di Linux
 ```banding bash
-cd /mnt/c/Users/Rani/kedai
+cd /mnt/c/Users/Sabrina/kedai
 npm install
 ---
 cd ~/kedai
@@ -29,24 +29,24 @@ npm install
 ### Menyeberang
 : explorer.exe . :: Buka folder Linux ini di File Explorer.
 : code . :: Buka di VS Code dengan ekstensi WSL.
-: \\wsl.localhost\Ubuntu\home\rani :: Alamat file Linux dari Windows.
+: \\wsl.localhost\Ubuntu\home\sabrina :: Alamat file Linux dari Windows.
 : clip.exe < file :: Salin isi file ke papan klip Windows.
 Server yang berjalan di WSL bisa dibuka di browser Windows lewat `http://localhost:3000`.
 ### Membatasi memori
-Buat `C:\Users\Rani\.wslconfig`, lalu jalankan `wsl --shutdown`:
+Buat `C:\Users\Sabrina\.wslconfig`, lalu jalankan `wsl --shutdown`:
 ```ini
 [wsl2]
 memory=4GB
 processors=2
 ```
 ?? cl-wsl-pindah | tulis | Memindahkan proyek ke Linux | 25
-Di dalam WSL, salin folder `/mnt/c/Users/Rani/kedai` ke folder rumahmu, masuk ke sana, lalu buka di VS Code.
+Di dalam WSL, salin folder `/mnt/c/Users/Sabrina/kedai` ke folder rumahmu, masuk ke sana, lalu buka di VS Code.
 ```solve
-cp -r /mnt/c/Users/Rani/kedai ~/
+cp -r /mnt/c/Users/Sabrina/kedai ~/
 cd ~/kedai
 code .
 ```
-~ cp -r /mnt/c/Users/Rani/kedai ~/ :: Disalin ke folder rumah
+~ cp -r /mnt/c/Users/Sabrina/kedai ~/ :: Disalin ke folder rumah
 ~ cd ~/kedai :: Masuk ke salinannya
 ~ code . :: Dibuka di VS Code
 * Folder disalin dengan `-r`.
@@ -129,7 +129,7 @@ ssh-copy-id hp
 scp -r kedai hp:~/
 ```
 ### Sebaliknya: laptop dari HP
-Pasang server SSH di laptop Linux (`sudo apt install openssh-server`), lalu dari Termux `ssh rani@192.168.1.7`. Laptop lama bisa menjadi server belajarmu.
+Pasang server SSH di laptop Linux (`sudo apt install openssh-server`), lalu dari Termux `ssh sabrina@192.168.1.7`. Laptop lama bisa menjadi server belajarmu.
 ### Tetap hidup saat layar mati
 `termux-wake-lock` menahan HP supaya tidak menidurkan Termux. Lepaskan dengan `termux-wake-unlock`, karena baterai cepat habis.
 ?? cl-hubung-masuk | tulis | Masuk ke HP | 20

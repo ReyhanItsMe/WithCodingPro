@@ -67,7 +67,7 @@ Dasbor memakai banyak hal sekaligus: warna bernama, container query, dan menu ya
 <div id="hal" class="bg-latar text-tulisan">
   <div class="md:grid md:grid-cols-[180px_minmax(0,1fr)]">
     <aside class="border-garis p-3 max-md:border-b md:min-h-96 md:border-r">
-      <strong class="block px-3 py-2">Kedai Rani</strong>
+      <strong class="block px-3 py-2">Kedai Sabrina</strong>
       <nav aria-label="Dasbor" class="flex gap-1 overflow-x-auto md:flex-col">
         <a href="#" aria-current="page" class="rounded-lg px-3 py-2 whitespace-nowrap hover:bg-permukaan aria-[current=page]:bg-utama aria-[current=page]:text-di-utama">Ringkasan</a>
         <a href="#" class="rounded-lg px-3 py-2 whitespace-nowrap hover:bg-permukaan">Pesanan</a>
@@ -201,7 +201,7 @@ Angka dikalikan 4px. Jadi `4` berarti 16px dan `6` berarti 24px.
 : w-full, max-w-md :: Lebar penuh, dan batas lebar.
 ### Tulisan dan warna
 ```demo 420
-<h1 class="text-2xl font-bold tracking-tight text-slate-900">Kedai Rani</h1>
+<h1 class="text-2xl font-bold tracking-tight text-slate-900">Kedai Sabrina</h1>
 <p class="mt-1 text-sm text-slate-600">Kopi hangat, dekat rumah.</p>
 <p class="mt-3 text-red-700">Kesalahan memakai red-700, supaya mudah dibaca.</p>
 ```

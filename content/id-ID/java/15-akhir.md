@@ -488,7 +488,7 @@ class AlurPinjamTest {
     MockMvcTester web;
 
     private MvcTestResult pinjam(long buku, String anggota) {
-        return web.post().uri("/api/pinjaman").with(user("rani").roles("PETUGAS"))
+        return web.post().uri("/api/pinjaman").with(user("sabrina").roles("PETUGAS"))
             .contentType(MediaType.APPLICATION_JSON)
             .content("{\"bukuId\":%d,\"anggota\":\"%s\"}".formatted(buku, anggota)).exchange();
     }

@@ -90,7 +90,7 @@ import express from "express";
 
 const app = express();
 app.set("view engine", "ejs");
-app.locals.kedai = "Kedai Rani";
+app.locals.kedai = "Kedai Sabrina";
 app.locals.rupiah = (n) => n.toLocaleString("id-ID");
 
 app.get("/", (req, res) => {
@@ -104,7 +104,7 @@ curl http://localhost:3000/
 ```out
 <!doctype html>
 <html lang="id">
-<title>Menu - Kedai Rani</title>
+<title>Menu - Kedai Sabrina</title>
 
 <ul>
   <li>Kopi: Rp18.000</li>
@@ -124,7 +124,7 @@ res.render("menu", { kata: String(req.query.kata ?? "") });
 Isi yang dikirim ke `render` juga bisa memuat pengaturan EJS. Mengirim `req.query` mentah memberi pengguna jalan untuk menjalankan kode di servermu.
 ```
 Template menjalankan JavaScript, jadi jangan pernah membuat template dari tulisan pengguna.
-! Error: Failed to lookup view "menu" in views directory "/home/rani/kedai/views" | Template tidak ditemukan. | Nama filenya berbeda, atau server dijalankan dari folder lain. | Atur `app.set("views", path.join(import.meta.dirname, "views"))`.
+! Error: Failed to lookup view "menu" in views directory "/home/sabrina/kedai/views" | Template tidak ditemukan. | Nama filenya berbeda, atau server dijalankan dari folder lain. | Atur `app.set("views", path.join(import.meta.dirname, "views"))`.
 ! ReferenceError: menu is not defined | Templatenya memakai nama yang tidak dikirim. | Isian itu lupa disertakan di `res.render`. | Kirim datanya, atau pakai `locals.menu` untuk memeriksa ada tidaknya.
 ?? ej-templat-aman | perbaiki | Komentar yang berbahaya | 25 | html
 Komentar pengunjung ditulis apa adanya, sehingga `<script>` ikut berjalan. Perbaiki tanda EJS-nya.
@@ -166,7 +166,7 @@ app.post("/pesan", (req, res) => {
 
 const server = app.listen(3000);
 await once(server, "listening");
-for (const nama of ["<", "Rani"]) {
+for (const nama of ["<", "Sabrina"]) {
   const r = await fetch("http://localhost:3000/pesan", { method: "POST", body: new URLSearchParams({ nama }), redirect: "manual" });
   console.log(r.status, r.headers.get("location") ?? await r.text());
 }

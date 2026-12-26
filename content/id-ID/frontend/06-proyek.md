@@ -9,7 +9,7 @@ Proyek pertama tidak memakai JavaScript. Tujuannya satu halaman yang menjawab ti
 5. Kaki halaman.
 ### Hasilnya
 ```demo 340,820
-<header class="kepala"><a class="merek" href="#atas">Kedai Rani</a><nav aria-label="Utama"><a href="#menu">Menu</a><a href="#lokasi">Lokasi</a></nav></header>
+<header class="kepala"><a class="merek" href="#atas">Kedai Sabrina</a><nav aria-label="Utama"><a href="#menu">Menu</a><a href="#lokasi">Lokasi</a></nav></header>
 <main id="atas">
   <section class="pembuka">
     <div><h1>Kopi pagi, lima langkah dari stasiun.</h1><p>Disangrai sendiri di Bandung sejak 2019. Buka setiap hari.</p><a class="tombol" href="#menu">Lihat menu</a></div>
@@ -24,7 +24,7 @@ Proyek pertama tidak memakai JavaScript. Tujuannya satu halaman yang menjawab ti
   </section>
   <section id="lokasi"><h2>Mampir</h2><address>Jalan Contoh 12, Bandung</address><dl><dt>Senin sampai Jumat</dt><dd>06.00 sampai 21.00</dd><dt>Akhir pekan</dt><dd>07.00 sampai 22.00</dd></dl></section>
 </main>
-<footer>© 2026 Kedai Rani</footer>
+<footer>© 2026 Kedai Sabrina</footer>
 ---
 :root { --latar: #fbf7f0; --kertas: #fff; --tinta: #2a1d14; --redup: #6b5647; --utama: #9a3412; }
 * { box-sizing: border-box; margin: 0; }
@@ -59,9 +59,9 @@ footer { color: var(--redup); }
 : Satu media query :: Sisanya menyesuaikan sendiri lewat `clamp` dan `auto-fit`.
 ### Isi `<head>`
 ```html
-<title>Kedai Rani, kopi pagi dekat Stasiun Bandung</title>
+<title>Kedai Sabrina, kopi pagi dekat Stasiun Bandung</title>
 <meta name="description" content="Kopi sangrai sendiri, roti srikaya, dan sarapan. Buka setiap hari.">
-<meta property="og:title" content="Kedai Rani">
+<meta property="og:title" content="Kedai Sabrina">
 <meta property="og:image" content="https://kedai.example/bagikan.jpg">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
 ```
@@ -86,13 +86,13 @@ function buka(tanggal) {
 = buka(new Date(2026, 11, 27, 21, 59)) ==> true :: Minggu malam
 * `getDay()` memberi 0 untuk Minggu dan 6 untuk Sabtu.
 ?? fe-landas-head | tulis | Isi head | 35 | html
-Tulis judul “Kedai Rani”, keterangan halaman “Kopi pagi di Bandung”, dan gambar `og:image` ke `https://kedai.example/bagikan.jpg`.
+Tulis judul “Kedai Sabrina”, keterangan halaman “Kopi pagi di Bandung”, dan gambar `og:image` ke `https://kedai.example/bagikan.jpg`.
 ```solve
-<title>Kedai Rani</title>
+<title>Kedai Sabrina</title>
 <meta name="description" content="Kopi pagi di Bandung">
 <meta property="og:image" content="https://kedai.example/bagikan.jpg">
 ```
-~ <title>Kedai Rani</title> :: Judulnya ada
+~ <title>Kedai Sabrina</title> :: Judulnya ada
 ~ name="description" content="Kopi pagi di Bandung" :: Keterangan untuk mesin pencari
 ~ property="og:image" content="https://kedai.example/bagikan.jpg" :: Gambar saat dibagikan
 * `description` memakai `name`, sedangkan `og:` memakai `property`.

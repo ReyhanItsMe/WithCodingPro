@@ -154,7 +154,7 @@ function gagalDihitung(x) {
 ## js-teks | Teks dan template literal | Tiga jenis kutip dan cara menyisipkan nilai. | 8 | string,numbers
 Teks boleh diapit kutip tunggal, kutip ganda, atau **backtick**.
 ```run
-const nama = "Rani";
+const nama = "Sabrina";
 const umur = 20;
 
 console.log("Halo, " + nama + ". Umurmu " + umur + ".");
@@ -166,7 +166,7 @@ console.log(`Tahun depan ${umur + 1}.`);
 : ${ } :: Isinya kode JavaScript. Hasilnya dimasukkan ke dalam teks.
 ### Beberapa baris
 ```run
-const struk = `Kedai Rani
+const struk = `Kedai Sabrina
 Kopi   18000
 Teh    10000`;
 console.log(struk);
@@ -203,14 +203,14 @@ console.log(`Pesanan: ${menu}`);
 $ Pesanan: Es kopi
 * Pakai backtick di kedua ujungnya.
 ?? js-teks-sapa | tulis | Kalimat sapaan | 25
-Tulis fungsi `sapa(nama, meja)` yang mengembalikan `Halo Rani, silakan ke meja 4.`
+Tulis fungsi `sapa(nama, meja)` yang mengembalikan `Halo Sabrina, silakan ke meja 4.`
 ```solve
 function sapa(nama, meja) {
   return `Halo ${nama}, silakan ke meja ${meja}.`;
 }
 ```
-= sapa("Rani", 4) ==> "Halo Rani, silakan ke meja 4."
-= sapa("Budi", 7) ==> "Halo Budi, silakan ke meja 7."
+= sapa("Sabrina", 4) ==> "Halo Sabrina, silakan ke meja 4."
+= sapa("Raihan", 7) ==> "Halo Raihan, silakan ke meja 7."
 * Pakai backtick dan `${ }`.
 * Titik di akhir kalimat ikut dihitung.
 
@@ -277,16 +277,16 @@ function slug(judul) {
 ?? js-metode-simpan | perbaiki | Hasil yang terbuang | 20
 Spasinya tidak hilang karena hasil `trim()` tidak disimpan.
 ```start
-let email = " rani@contoh.id ";
+let email = " sabrina@contoh.id ";
 email.trim();
 console.log(email);
 ```
 ```solve
-let email = " rani@contoh.id ";
+let email = " sabrina@contoh.id ";
 email = email.trim();
 console.log(email);
 ```
-$ rani@contoh.id
+$ sabrina@contoh.id
 * Isi ulang `email` dengan hasilnya.
 
 ## js-ubah-tipe | Mengubah tipe | Dari teks ke angka, dan sebaliknya. | 9 | convert,coercion
@@ -511,10 +511,10 @@ console.log(!punyaKartu);
 ### Berhenti lebih awal
 `&&` berhenti di nilai falsy pertama, dan `||` berhenti di nilai truthy pertama. Yang dikembalikan adalah **nilainya**, bukan selalu `true` atau `false`.
 ```run
-console.log("Rani" && "Budi");
-console.log("" && "Budi");
+console.log("Sabrina" && "Raihan");
+console.log("" && "Raihan");
 console.log("" || "Tamu");
-console.log("Rani" || "Tamu");
+console.log("Sabrina" || "Tamu");
 ```
 ### Nilai cadangan
 ```run

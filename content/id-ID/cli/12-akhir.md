@@ -5,7 +5,7 @@ Kamu akan membuat `laporan.sh` yang membaca dua file catatan lalu menampilkan ri
 Buat folder dan dua file ini:
 ```text
 server.log
-2026-12-24 08:01:12 INFO masuk rani
+2026-12-24 08:01:12 INFO masuk sabrina
 2026-12-24 08:03:40 ERROR pembayaran gagal QR-17
 2026-12-24 08:04:02 INFO pesanan 101 dibuat
 2026-12-24 08:09:55 WARN stok kopi susu habis
@@ -192,8 +192,8 @@ Only in kedai: node_modules
 Hanya `node_modules` yang berbeda, dan itu disengaja.
 ### Menjadwalkan dan mengirim ke tempat lain
 ```text
-0 2 * * * /home/rani/bin/cadangan.sh /home/rani/kedai /home/rani/simpan >> /home/rani/simpan.log 2>&1
-30 2 * * * rsync -a /home/rani/simpan/ kedai:~/simpan/
+0 2 * * * /home/sabrina/bin/cadangan.sh /home/sabrina/kedai /home/sabrina/simpan >> /home/sabrina/simpan.log 2>&1
+30 2 * * * rsync -a /home/sabrina/simpan/ kedai:~/simpan/
 ```
 Pakai aturan **3-2-1**: tiga salinan, di dua jenis tempat, satu di lokasi lain. Untuk database, jangan menyalin filenya. Pakai `mysqldump` atau `pg_dump`, lalu cadangkan hasilnya.
 ### Kembangkan sendiri

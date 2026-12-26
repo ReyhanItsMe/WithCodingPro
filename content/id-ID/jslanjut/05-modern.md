@@ -82,7 +82,7 @@ async function buka() {
 ## jl-proxy | Proxy dan Reflect | Menyela operasi pada objek. | 14 | proxy
 **Proxy** membungkus objek dan menyela setiap operasi: membaca, menulis, menghapus, bahkan memanggil.
 ```run
-const akun = { nama: "Rani", umur: 20 };
+const akun = { nama: "Sabrina", umur: 20 };
 const dijaga = new Proxy(akun, {
   get(target, kunci, penerima) {
     if (!(kunci in target)) throw new Error(`Tidak ada properti "${String(kunci)}"`);

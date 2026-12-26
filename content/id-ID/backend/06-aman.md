@@ -108,7 +108,7 @@ Mengembalikan asal apa pun sama saja dengan mengizinkan semua situs membaca data
 ```
 CORS hanya berlaku di browser. curl dan server lain tidak mengikutinya, jadi CORS **bukan** pengganti login.
 ### CSRF: siapa yang mengirim
-Rani sedang login di `kedai.id`, lalu membuka situs jahat. Situs itu mengirim formulir ke `kedai.id/transfer`. Browser ikut menyertakan cookie Rani.
+Sabrina sedang login di `kedai.id`, lalu membuka situs jahat. Situs itu mengirim formulir ke `kedai.id/transfer`. Browser ikut menyertakan cookie Sabrina.
 Cegah dengan beberapa lapis:
 - Cookie `SameSite=Lax` atau `Strict`.
 - Jangan mengubah data lewat `GET`.
@@ -266,7 +266,7 @@ function samarkan(data) {
   return Object.fromEntries(Object.entries(data).map(([k, v]) => [k, ["sandi", "token"].includes(k.toLowerCase()) ? "***" : v]));
 }
 ```
-= samarkan({ nama: "Rani", Token: "abc", sandi: "x" }) ==> {"nama":"Rani","Token":"***","sandi":"***"}
+= samarkan({ nama: "Sabrina", Token: "abc", sandi: "x" }) ==> {"nama":"Sabrina","Token":"***","sandi":"***"}
 = (() => { const d = { sandi: "x" }; samarkan(d); return d.sandi; })() ==> "x" :: Data asli tidak ikut berubah
 * `Object.entries` dan `Object.fromEntries` membuat objek baru.
 ## be-batas | Membatasi permintaan | Mencegah tebakan sandi dan penyalahgunaan. | 7 | owasp-api,mdn-429
@@ -285,7 +285,7 @@ function buatBatas({ isi, perDetik }) {
   };
 }
 const batas = buatBatas({ isi: 2, perDetik: 1 });
-for (const ms of [0, 10, 20, 1500]) console.log(ms, batas("rani", ms));
+for (const ms of [0, 10, 20, 1500]) console.log(ms, batas("sabrina", ms));
 ```
 Cara ini mengizinkan lonjakan kecil, tetapi menjaga rata-ratanya.
 ### Jawaban saat ditolak

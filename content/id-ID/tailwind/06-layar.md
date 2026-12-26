@@ -39,10 +39,10 @@ Pola `mx-auto max-w-* px-4` dipakai hampir di semua situs: di tengah, tidak terl
 ?? tw-layar-judul | perbaiki | Awalan yang terbalik | 20
 Judul ini seharusnya rata tengah di HP dan rata kiri mulai `md`. Perbaiki kelasnya.
 ```start
-<h1 class="sm:text-center text-left text-2xl">Kedai Rani</h1>
+<h1 class="sm:text-center text-left text-2xl">Kedai Sabrina</h1>
 ```
 ```solve
-<h1 class="text-center md:text-left text-2xl">Kedai Rani</h1>
+<h1 class="text-center md:text-left text-2xl">Kedai Sabrina</h1>
 ```
 @ h1.text-center.md\:text-left :: Tengah di HP, kiri mulai md
 @ h1:not(.text-left):not(.sm\:text-center) :: Kelas yang lama sudah diganti

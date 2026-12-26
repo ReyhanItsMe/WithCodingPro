@@ -61,7 +61,7 @@ p { margin: 20px 0; background: white; }`, `<p>Margin bawah 20px</p>\n<p>Margin 
     exercises: [
       ex("css-box-sizing", "fill_blank", "Lebar yang pas", "Lengkapi supaya padding dan garis termasuk dalam lebar 200px.", `<div class="kotak">Isi kotak</div>`,
         `.kotak {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid teal;\n  ___: ___;\n}`, `.kotak {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid teal;\n  box-sizing: border-box;\n}`, [5], [rule(".kotak", "box-sizing: border-box", "Memakai border-box")], ["Nama propertinya berarti “cara mengukur kotak”."], 15),
-      ex("css-box-tengah", "scratch", "Kotak di tengah", "Buat `.kartu` selebar maksimal `320px`, padding atas-bawah `12px` dan kiri-kanan `20px` (satu baris), lalu tengahkan dengan `margin-inline`.", `<div class="kartu">Kedai Rani</div>`,
+      ex("css-box-tengah", "scratch", "Kotak di tengah", "Buat `.kartu` selebar maksimal `320px`, padding atas-bawah `12px` dan kiri-kanan `20px` (satu baris), lalu tengahkan dengan `margin-inline`.", `<div class="kartu">Kedai Sabrina</div>`,
         ``, `.kartu {\n  max-width: 320px;\n  padding: 12px 20px;\n  margin-inline: auto;\n}`, [], [rule(".kartu", "max-width: 320px", "Lebar maksimal 320px"), rule(".kartu", "padding: 12px 20px", "Padding dua nilai"), rule(".kartu", "margin-inline: auto", "Berada di tengah")], ["Nilai pertama padding untuk atas-bawah."], 25),
     ],
   },
@@ -96,7 +96,7 @@ p { margin: 20px 0; background: white; }`, `<p>Margin bawah 20px</p>\n<p>Margin 
       h("Perbandingan sisi"),
       demo(`
 .sampul { aspect-ratio: 16 / 9; width: 100%; max-width: 260px; background: teal; }
-.foto { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; }`, `<div class="sampul"></div>\n<p><img class="foto" src="rani.jpg" alt="Rani"></p>`),
+.foto { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; }`, `<div class="sampul"></div>\n<p><img class="foto" src="sabrina.jpg" alt="Sabrina"></p>`),
       parts(
         ["aspect-ratio: 16 / 9", "Tinggi dihitung dari lebar. Tempat gambar sudah tersedia sebelum gambarnya selesai dimuat."],
         ["object-fit: cover", "Gambar memenuhi kotak tanpa gepeng. Tepinya boleh terpotong."],
@@ -118,7 +118,7 @@ img, video {
     exercises: [
       ex("css-ukuran-gambar", "scratch", "Gambar yang menyesuaikan", "Buat semua `img` tidak melebihi lebar induknya dan tetap proporsional.", `<img src="kopi.jpg" alt="Segelas kopi">`,
         ``, `img {\n  max-width: 100%;\n  height: auto;\n}`, [], [rule("img", "max-width: 100%", "Lebar maksimal 100%"), rule("img", "height: auto", "Tinggi menyesuaikan")], ["Batasi lebarnya, biarkan tingginya otomatis."], 20),
-      ex("css-ukuran-foto", "fix_bug", "Foto yang gepeng", "Tambahkan satu properti supaya foto memenuhi kotak tanpa berubah bentuk.", `<img class="foto" src="rani.jpg" alt="Rani">`,
+      ex("css-ukuran-foto", "fix_bug", "Foto yang gepeng", "Tambahkan satu properti supaya foto memenuhi kotak tanpa berubah bentuk.", `<img class="foto" src="sabrina.jpg" alt="Sabrina">`,
         `.foto {\n  width: 120px;\n  height: 120px;\n}`, `.foto {\n  width: 120px;\n  height: 120px;\n  object-fit: cover;\n}`, [3], [rule(".foto", "object-fit: cover", "Foto memakai cover")], ["Propertinya diawali `object-`."], 15),
     ],
   },
@@ -174,7 +174,7 @@ div { width: 90px; height: 60px; background: teal; display: inline-block; margin
     exercises: [
       ex("css-border-jenis", "fix_bug", "Garis yang hilang", "Tambahkan jenis garis penuh.", `<div class="kartu">Promo</div>`,
         `.kartu {\n  padding: 12px;\n  border: 2px teal;\n}`, `.kartu {\n  padding: 12px;\n  border: 2px solid teal;\n}`, [3], [rule(".kartu", "border: 2px solid teal", "Garis 2px solid teal")], ["Letaknya di antara tebal dan warna."], 10),
-      ex("css-border-avatar", "scratch", "Foto bulat", "Buat `.avatar` berukuran `80px` × `80px`, berbentuk lingkaran, dengan garis `3px solid teal`.", `<img class="avatar" src="rani.jpg" alt="Rani">`,
+      ex("css-border-avatar", "scratch", "Foto bulat", "Buat `.avatar` berukuran `80px` × `80px`, berbentuk lingkaran, dengan garis `3px solid teal`.", `<img class="avatar" src="sabrina.jpg" alt="Sabrina">`,
         ``, `.avatar {\n  width: 80px;\n  height: 80px;\n  border-radius: 50%;\n  border: 3px solid teal;\n}`, [], [rule(".avatar", "width: 80px", "Lebar 80px"), rule(".avatar", "height: 80px", "Tinggi 80px"), rule(".avatar", "border-radius: 50%", "Berbentuk lingkaran"), rule(".avatar", "border: 3px solid teal", "Ada garis teal")], ["Lingkaran memakai persen."], 25),
     ],
   },
@@ -236,7 +236,7 @@ div { height: 70px; margin-bottom: 8px; }
       trouble("Gambar latar tidak muncul", "Kotaknya tidak punya tinggi, atau alamatnya salah.", "Elemen kosong tingginya 0.", "Beri `min-height` atau `aspect-ratio`, lalu periksa alamat dari letak file CSS."),
     ],
     exercises: [
-      ex("css-latar-cover", "fill_blank", "Memenuhi sampul", "Lengkapi supaya gambar memenuhi kotak dan bagian tengahnya terlihat.", `<div class="sampul">Kedai Rani</div>`,
+      ex("css-latar-cover", "fill_blank", "Memenuhi sampul", "Lengkapi supaya gambar memenuhi kotak dan bagian tengahnya terlihat.", `<div class="sampul">Kedai Sabrina</div>`,
         `.sampul {\n  min-height: 120px;\n  background-image: linear-gradient(teal, gold);\n  background-size: ___;\n  background-position: ___;\n}`, `.sampul {\n  min-height: 120px;\n  background-image: linear-gradient(teal, gold);\n  background-size: cover;\n  background-position: center;\n}`, [4, 5], [rule(".sampul", "background-size: cover", "Memenuhi kotak"), rule(".sampul", "background-position: center", "Bagian tengah terlihat")], ["Kata Inggris untuk “menutupi”."], 15),
       ex("css-latar-gradien", "scratch", "Gradien tombol", "Beri `.tombol` gradien ke kanan dari `teal` ke `navy`, dan teks `white`.", `<button class="tombol" type="button">Pesan</button>`,
         ``, `.tombol {\n  background: linear-gradient(to right, teal, navy);\n  color: white;\n}`, [], [rule(".tombol", ["background: linear-gradient(to right, teal, navy)", "background-image: linear-gradient(to right, teal, navy)", "background: linear-gradient(90deg, teal, navy)"], "Gradien teal ke navy"), rule(".tombol", "color: white", "Teks putih")], ["`linear-gradient(arah, warna1, warna2)`."], 25),

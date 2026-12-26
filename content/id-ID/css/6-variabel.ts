@@ -84,7 +84,7 @@ export default chapter("Variabel dan tema", [
       trouble("Warna kembali ke bawaan, bukan ke baris sebelumnya", "Nilai variabel tidak cocok dengan propertinya.", "Kesalahan `var()` baru ketahuan saat dihitung, jadi cadangan di baris atasnya sudah dibuang.", "Tulis cadangan di dalam `var()`, misalnya `var(--utama, teal)`."),
     ],
     exercises: [
-      ex("css-variabel-pakai", "fill_blank", "Variabel pertama", "Buat variabel `--utama` dan pakai di dua aturan.", `<h2>Kedai Rani</h2>\n<p class="tombol">Pesan</p>`,
+      ex("css-variabel-pakai", "fill_blank", "Variabel pertama", "Buat variabel `--utama` dan pakai di dua aturan.", `<h2>Kedai Sabrina</h2>\n<p class="tombol">Pesan</p>`,
         `:root {\n  ___: teal;\n}\n\nh2 {\n  color: ___(--utama);\n}\n\n.tombol {\n  background: ___(--utama);\n}`, `:root {\n  --utama: teal;\n}\n\nh2 {\n  color: var(--utama);\n}\n\n.tombol {\n  background: var(--utama);\n}`, [2, 6, 10], [rule(":root", "--utama: teal", "Variabel dibuat"), rule("h2", "color: var(--utama)", "Dipakai di h2"), rule(".tombol", "background: var(--utama)", "Dipakai di tombol")], ["Nama variabel diawali `--`.", "Dipakai lewat fungsi `var`."]),
       ex("css-variabel-varian", "scratch", "Varian tombol", "`.tombol` memakai `--latar` bernilai `teal` untuk `background`. Buat `.tombol.hapus` yang hanya mengganti `--latar` menjadi `crimson`.", `<button class="tombol" type="button">Simpan</button>\n<button class="tombol hapus" type="button">Hapus</button>`,
         ``, `.tombol {\n  --latar: teal;\n  background: var(--latar);\n}\n\n.tombol.hapus {\n  --latar: crimson;\n}`, [], [rule(".tombol", "--latar: teal", "Nilai awal teal"), rule(".tombol", ["background: var(--latar)", "background-color: var(--latar)"], "Latar memakai variabel"), rule([".tombol.hapus", ".hapus"], "--latar: crimson", "Varian hanya mengganti variabel")], ["Aturan kedua cukup satu baris."], 35),
@@ -138,7 +138,7 @@ h2 { font-size: clamp(1.5rem, 1rem + 3vw, 3rem); line-height: 1.1; margin: 0; }`
     exercises: [
       ex("css-hitung-spasi", "fix_bug", "Hitungan yang gagal", "Perbaiki penulisan `calc()`.", `<div class="isi">Isi utama</div>`,
         `.isi {\n  width: calc(100%-80px);\n  background: white;\n}`, `.isi {\n  width: calc(100% - 80px);\n  background: white;\n}`, [2], [{ kind: "source", pattern: "width\\s*:\\s*calc\\(\\s*100%\\s+-\\s+80px\\s*\\)", label: "Tanda kurang diapit spasi" }], ["Beri spasi di kiri dan kanan tanda kurang."], 15),
-      ex("css-hitung-clamp", "scratch", "Judul yang lentur", "Beri `h1` ukuran minimal `1.5rem`, ideal `1rem + 3vw`, dan maksimal `3rem`.", `<h1>Kedai Rani</h1>`,
+      ex("css-hitung-clamp", "scratch", "Judul yang lentur", "Beri `h1` ukuran minimal `1.5rem`, ideal `1rem + 3vw`, dan maksimal `3rem`.", `<h1>Kedai Sabrina</h1>`,
         ``, `h1 {\n  font-size: clamp(1.5rem, 1rem + 3vw, 3rem);\n}`, [], [rule("h1", "font-size: clamp(1.5rem, 1rem + 3vw, 3rem)", "Ukuran memakai clamp")], ["Urutannya: minimal, ideal, maksimal."], 25),
     ],
   },

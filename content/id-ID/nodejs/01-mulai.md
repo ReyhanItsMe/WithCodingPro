@@ -101,10 +101,10 @@ console.log(`Halo, ${nama}!`);
 ```
 Lalu jalankan dari folder yang sama:
 ```bash
-node halo.mjs Rani
+node halo.mjs Sabrina
 ```
 ```out
-Halo, Rani!
+Halo, Sabrina!
 ```
 : process.argv[0] :: Alamat program Node.js.
 : process.argv[1] :: Alamat file yang dijalankan.
@@ -141,14 +141,14 @@ Program dimulai ulang setiap kali file yang dipakainya disimpan. Kamu tidak perl
 Tekan **Ctrl+C**. Program biasa berhenti sendiri setelah tidak ada lagi yang ditunggu. Server tidak berhenti sendiri, karena selalu menunggu tamu.
 ! Cannot find module '/home/kamu/halo.js' | File itu tidak ada di folder ini. | Salah folder atau salah nama. | Periksa isi folder dengan `ls`, lalu pindah dengan `cd`.
 ?? nd-jalan-argv | tulis | Membaca masukan terminal | 25
-Tulis `sapa(argv)`. Parameternya berbentuk seperti `process.argv`. Kembalikan `"Halo, Rani!"` sesuai masukan pertama, atau `"Halo, teman!"` kalau tidak ada masukan.
+Tulis `sapa(argv)`. Parameternya berbentuk seperti `process.argv`. Kembalikan `"Halo, Sabrina!"` sesuai masukan pertama, atau `"Halo, teman!"` kalau tidak ada masukan.
 ```solve
 function sapa(argv) {
   const nama = argv[2] ?? "teman";
   return `Halo, ${nama}!`;
 }
 ```
-= sapa(["node", "halo.mjs", "Rani"]) ==> "Halo, Rani!"
+= sapa(["node", "halo.mjs", "Sabrina"]) ==> "Halo, Sabrina!"
 = sapa(["node", "halo.mjs"]) ==> "Halo, teman!"
 * Dua isi pertama adalah alamat Node.js dan alamat file.
 ## nd-proyek | Proyek dan package.json | Kartu identitas sebuah proyek. | 7 | npm-json,api-packages

@@ -80,9 +80,9 @@ app.use((req, res, next) => {
 app.post("/masuk", (req, res) => {
   if (req.body.sandi !== "contoh-saja") return res.status(401).json({ galat: "Email atau kata sandi salah" });
   const sid = randomBytes(32).toString("base64url");
-  sesi.set(sid, { pengguna: { nama: "Rani" }, habis: Date.now() + 86_400_000 });
+  sesi.set(sid, { pengguna: { nama: "Sabrina" }, habis: Date.now() + 86_400_000 });
   res.cookie("sid", sid, { httpOnly: true, secure: true, sameSite: "lax", maxAge: 86_400_000 });
-  res.json({ nama: "Rani" });
+  res.json({ nama: "Sabrina" });
 });
 app.get("/saya", (req, res) => (req.pengguna ? res.json(req.pengguna) : res.sendStatus(401)));
 app.post("/keluar", (req, res) => {

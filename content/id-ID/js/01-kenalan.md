@@ -53,11 +53,11 @@ JavaScript dipasang di HTML dengan elemen `<script>`.
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <title>Kedai Rani</title>
+  <title>Kedai Sabrina</title>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <h1>Kedai Rani</h1>
+  <h1>Kedai Sabrina</h1>
 </body>
 </html>
 ```
@@ -179,7 +179,7 @@ function total() {
 ## js-variabel | Menyimpan nilai | Kapan memakai const dan let. | 10 | variables,let
 Variabel adalah nama untuk sebuah nilai. Dengan nama, nilai yang sama bisa dipakai lagi tanpa ditulis ulang.
 ```run
-const nama = "Rani";
+const nama = "Sabrina";
 let skor = 0;
 
 skor = skor + 10;

@@ -11,8 +11,8 @@ CREATE TABLE akun (
 );
 ```
 ```java
-// src/main/java/id/kedairani/kedai/akun/Akun.java
-package id.kedairani.kedai.akun;
+// src/main/java/id/kedaisabrina/kedai/akun/Akun.java
+package id.kedaisabrina.kedai.akun;
 
 import jakarta.persistence.*;
 import java.util.Optional;
@@ -41,8 +41,8 @@ interface AkunRepository extends JpaRepository<Akun, Long> {
 }
 ```
 ```java
-// src/main/java/id/kedairani/kedai/akun/Keamanan.java
-package id.kedairani.kedai.akun;
+// src/main/java/id/kedaisabrina/kedai/akun/Keamanan.java
+package id.kedaisabrina.kedai.akun;
 
 import org.springframework.context.annotation.*;
 import org.springframework.http.*;
@@ -93,8 +93,8 @@ class Keamanan {
 }
 ```
 ```java
-// src/main/java/id/kedairani/kedai/akun/AkunController.java
-package id.kedairani.kedai.akun;
+// src/main/java/id/kedaisabrina/kedai/akun/AkunController.java
+package id.kedaisabrina.kedai.akun;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -241,8 +241,8 @@ Menyalakan seluruh aplikasi untuk setiap tes itu lambat. Spring bisa menyalakan 
 : @DataJpaTest :: Hanya repository dan database.
 : @SpringBootTest :: Semuanya. Untuk beberapa alur penting.
 ```java
-// src/test/java/id/kedairani/kedai/AlurAkunTest.java
-package id.kedairani.kedai;
+// src/test/java/id/kedaisabrina/kedai/AlurAkunTest.java
+package id.kedaisabrina.kedai;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
@@ -280,7 +280,7 @@ class AlurAkunTest {
     @Test
     void pembeliTidakBisaMembukaLaporan() {
         assertThat(web.get().uri("/api/admin/laporan").with(user("budi").roles("PEMBELI"))).hasStatus(403);
-        assertThat(web.get().uri("/api/admin/laporan").with(user("rani").roles("ADMIN"))).hasStatusOk();
+        assertThat(web.get().uri("/api/admin/laporan").with(user("sabrina").roles("ADMIN"))).hasStatusOk();
     }
 }
 ```

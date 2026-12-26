@@ -99,7 +99,7 @@ await Promise.all(Array.from({ length: 500 }, () => sekali("menu", lambat)));
 console.log("panggilan:", n);
 ```
 ### Kunci harus lengkap
-Kalau jawabannya tergantung pengguna atau bahasa, keduanya harus ada di kunci: `profil:3:id`. Kunci yang kurang lengkap bisa menampilkan data Rani kepada Budi.
+Kalau jawabannya tergantung pengguna atau bahasa, keduanya harus ada di kunci: `profil:3:id`. Kunci yang kurang lengkap bisa menampilkan data Sabrina kepada Raihan.
 > Jangan menyimpan stok atau saldo di cache untuk mengambil keputusan. Baca langsung dari database.
 ?? be-cache-hapus | perbaiki | Harga lama masih tampil | 35
 Setelah harga diubah, `baca` tetap memberi harga lama. Perbaiki `ubah` supaya cache-nya dihapus setelah database berubah.
@@ -195,8 +195,8 @@ DEL menu:1
 : Sorted set :: Kumpulan berurut menurut nilai, cocok untuk papan peringkat.
 : Stream :: Catatan kejadian yang bisa dibaca beberapa kelompok pekerja.
 ```bash
-ZINCRBY peringkat 50 rani
-ZINCRBY peringkat 80 budi
+ZINCRBY peringkat 50 sabrina
+ZINCRBY peringkat 80 raihan
 ZREVRANGE peringkat 0 9 WITHSCORES
 ```
 ### Dari JavaScript

@@ -42,21 +42,21 @@ console.log(typeof createServer(app).listen);
 Express sengaja kecil. Database, pemeriksaan data, dan login kamu pilih sendiri. Kebebasan itu enak, tetapi susunan proyek menjadi tanggung jawabmu.
 > Materi ini memakai **Express 5**. Tutorial lama sering memakai versi 4. Perbedaannya dikumpulkan di bab Produksi.
 ?? ej-apa-urut | tulis | Dua fungsi, satu jawaban | 25
-Buat aplikasi di port 3000. Sebuah `app.use` mengisi `req.kedai = "Kedai Rani"` lalu meneruskan. GET `/` menjawab teks dari `req.kedai`.
+Buat aplikasi di port 3000. Sebuah `app.use` mengisi `req.kedai = "Kedai Sabrina"` lalu meneruskan. GET `/` menjawab teks dari `req.kedai`.
 ```solve
 import express from "express";
 
 const app = express();
 
 app.use((req, res, next) => {
-  req.kedai = "Kedai Rani";
+  req.kedai = "Kedai Sabrina";
   next();
 });
 app.get("/", (req, res) => res.send(req.kedai));
 
 app.listen(3000);
 ```
-= fetch("http://localhost:3000/", { signal: AbortSignal.timeout(400) }).then((r) => r.text()) ==> "Kedai Rani"
+= fetch("http://localhost:3000/", { signal: AbortSignal.timeout(400) }).then((r) => r.text()) ==> "Kedai Sabrina"
 * Tulis `app.use` di atas `app.get`.
 * Jangan lupa memanggil `next()`.
 ## ej-proyek | Menyiapkan proyek | Dari folder kosong sampai server menyala. | 8 | ex-pasang,api-app
@@ -240,7 +240,7 @@ for (const nama of ["x-powered-by", "etag", "query parser", "trust proxy", "case
 
 app.disable("x-powered-by");
 app.set("json spaces", 2);
-app.locals.namaKedai = "Kedai Rani";
+app.locals.namaKedai = "Kedai Sabrina";
 console.log(app.enabled("x-powered-by"), app.get("json spaces"), app.locals.namaKedai);
 ```
 : x-powered-by :: Header yang mengumumkan server ini memakai Express. Matikan saja.
@@ -258,7 +258,7 @@ import express from "express";
 
 const app = express();
 app.___("x-powered-by");
-app.___.nama = "Kedai Rani";
+app.___.nama = "Kedai Sabrina";
 app.get("/", (req, res) => res.send(req.app.locals.nama));
 app.listen(3000);
 ```
@@ -267,9 +267,9 @@ import express from "express";
 
 const app = express();
 app.disable("x-powered-by");
-app.locals.nama = "Kedai Rani";
+app.locals.nama = "Kedai Sabrina";
 app.get("/", (req, res) => res.send(req.app.locals.nama));
 app.listen(3000);
 ```
-= fetch("http://localhost:3000/").then(async (r) => [r.headers.has("x-powered-by"), await r.text()]) ==> [false,"Kedai Rani"]
+= fetch("http://localhost:3000/").then(async (r) => [r.headers.has("x-powered-by"), await r.text()]) ==> [false,"Kedai Sabrina"]
 * Lawan dari `app.enable` adalah `app.disable`.

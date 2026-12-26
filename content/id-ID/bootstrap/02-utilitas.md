@@ -236,7 +236,7 @@ Lencana harus berada di pojok kanan atas kotak. Perbaiki kelas kotak dan lencana
 ```demo 420
 <img src="kedai.jpg" class="img-fluid rounded" alt="Suasana kedai">
 <div class="mt-3 d-flex gap-3 align-items-center">
-  <img src="rani.jpg" class="rounded-circle object-fit-cover" width="64" height="64" alt="Rani">
+  <img src="sabrina.jpg" class="rounded-circle object-fit-cover" width="64" height="64" alt="Sabrina">
   <img src="kopi.jpg" class="img-thumbnail" width="120" alt="Kopi">
 </div>
 ```
@@ -264,10 +264,10 @@ Di pratinjau aplikasi ini gambar diganti kotak abu-abu, karena file gambarnya ti
 ?? bs-gambar-profil | isi | Foto profil bulat | 20
 Jadikan foto ini lingkaran, dan jangan sampai gepeng.
 ```start
-<img src="rani.jpg" width="80" height="80" alt="Rani" class="___ ___">
+<img src="sabrina.jpg" width="80" height="80" alt="Sabrina" class="___ ___">
 ```
 ```solve
-<img src="rani.jpg" width="80" height="80" alt="Rani" class="rounded-circle object-fit-cover">
+<img src="sabrina.jpg" width="80" height="80" alt="Sabrina" class="rounded-circle object-fit-cover">
 ```
 @ img.rounded-circle.object-fit-cover[alt] :: Bulat dan tidak gepeng
 * Kelas kedua mirip dengan properti CSS `object-fit`.
@@ -299,7 +299,7 @@ Ratakan angka ke kanan dengan `text-end` supaya mudah dibandingkan.
 <div class="table-responsive">
   <table class="table text-nowrap">
     <thead><tr><th>Kode</th><th>Pelanggan</th><th>Tanggal</th><th>Pembayaran</th><th>Status</th></tr></thead>
-    <tbody><tr><td>INV-01</td><td>Rani Lestari</td><td>23 Des 2026</td><td>Tunai</td><td>Lunas</td></tr></tbody>
+    <tbody><tr><td>INV-01</td><td>Sabrina Lestari</td><td>23 Des 2026</td><td>Tunai</td><td>Lunas</td></tr></tbody>
   </table>
 </div>
 ```
@@ -310,14 +310,14 @@ Tabel ini polos dan keluar dari layar HP. Beri kelas dasar, lalu bungkus supaya 
 ```start
 <table>
   <tr><th>Kode</th><th>Pelanggan</th></tr>
-  <tr><td>INV-01</td><td>Rani</td></tr>
+  <tr><td>INV-01</td><td>Sabrina</td></tr>
 </table>
 ```
 ```solve
 <div class="table-responsive">
   <table class="table">
     <tr><th>Kode</th><th>Pelanggan</th></tr>
-    <tr><td>INV-01</td><td>Rani</td></tr>
+    <tr><td>INV-01</td><td>Sabrina</td></tr>
   </table>
 </div>
 ```

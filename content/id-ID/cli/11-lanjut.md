@@ -5,8 +5,8 @@ crontab -e
 ```
 ```text
 # menit jam tanggal bulan hari  perintah
-0 2 * * *     /home/rani/bin/cadangan.sh >> /home/rani/cadangan.log 2>&1
-*/15 8-17 * * 1-5   /home/rani/bin/periksa.sh
+0 2 * * *     /home/sabrina/bin/cadangan.sh >> /home/sabrina/cadangan.log 2>&1
+*/15 8-17 * * 1-5   /home/sabrina/bin/periksa.sh
 ```
 Yang pertama setiap pukul 02.00. Yang kedua setiap 15 menit, pukul 8 sampai 17, Senin sampai Jumat.
 : * :: Setiap.
@@ -24,7 +24,7 @@ Penyebabnya hampir selalu salah satu dari ini:
 : Galat tidak terlihat :: Simpan keluarannya ke file seperti contoh.
 ### Jangan sampai bertumpuk
 ```bash
-flock -n /tmp/cadangan.lock /home/rani/bin/cadangan.sh
+flock -n /tmp/cadangan.lock /home/sabrina/bin/cadangan.sh
 ```
 Kalau yang lama belum selesai, yang baru langsung mundur.
 ### Di Windows
@@ -36,12 +36,12 @@ Di server modern, timer lebih mudah diperiksa: `systemctl list-timers` menampilk
 ?? cl-cron-senin | ganti | Jadwal mingguan | 25 | text
 Ubah jadwal ini supaya berjalan setiap **Senin** pukul 06.30.
 ```start
-0 2 * * * /home/rani/bin/laporan.sh
+0 2 * * * /home/sabrina/bin/laporan.sh
 ```
 ```solve
-30 6 * * 1 /home/rani/bin/laporan.sh
+30 6 * * 1 /home/sabrina/bin/laporan.sh
 ```
-~ 30 6 * * 1 /home/rani/bin/laporan.sh :: Menit 30, jam 6, hari Senin
+~ 30 6 * * 1 /home/sabrina/bin/laporan.sh :: Menit 30, jam 6, hari Senin
 * Urutannya menit, jam, tanggal, bulan, hari.
 ## cl-alat | Alat modern yang layak dipasang | fzf, ripgrep, fd, bat, dan zoxide. | 7 | cl-fzf,cl-rg,cl-fd,cl-bat,cl-zoxide
 Perintah bawaan selalu ada di server. Alat di bawah membuat komputermu sendiri lebih nyaman.

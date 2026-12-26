@@ -183,7 +183,7 @@ app.get("/", (req, res) => res.json({ halo: res.locals.nama, sejak: req.app.loca
 
 const server = app.listen(3000);
 await once(server, "listening");
-const hasil = await Promise.all(["Rani", "Budi"].map((n) => fetch(`http://localhost:3000/?nama=${n}`).then((r) => r.text())));
+const hasil = await Promise.all(["Sabrina", "Raihan"].map((n) => fetch(`http://localhost:3000/?nama=${n}`).then((r) => r.text())));
 console.log(hasil.join("\n"));
 server.close();
 ```
@@ -200,7 +200,7 @@ app.use(async (req, res, next) => {
   next();
 });
 ---
-Banyak permintaan berjalan bergantian di program yang sama. Dengan variabel global, Budi bisa melihat data Rani saat keduanya datang bersamaan.
+Banyak permintaan berjalan bergantian di program yang sama. Dengan variabel global, Raihan bisa melihat data Sabrina saat keduanya datang bersamaan.
 ```
 Kebocoran seperti ini jarang terlihat saat mencoba sendirian, dan baru muncul ketika situsnya ramai.
 ?? ej-titipan-bahasa | tulis | Titip bahasa | 25
@@ -257,7 +257,7 @@ app.use((req, res, next) => {
   };
   next();
 });
-app.get("/", (req, res) => res.json({ nama: "Rani", sandi: "x", akun: [{ token: "y", id: 1 }] }));
+app.get("/", (req, res) => res.json({ nama: "Sabrina", sandi: "x", akun: [{ token: "y", id: 1 }] }));
 
 const server = app.listen(3000);
 await once(server, "listening");

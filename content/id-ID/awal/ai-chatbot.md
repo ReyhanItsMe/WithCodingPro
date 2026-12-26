@@ -11,7 +11,7 @@ Contoh di materi ini memakai model tiruan, jadi semuanya bisa dijalankan tanpa i
 ### Percakapan hanyalah sebuah array
 Model **tidak mengingat** apa pun. Setiap kali bertanya, kamu mengirim ulang seluruh percakapan.
 ```run
-const pesan = [{ role: "system", content: "Kamu pelayan Kedai Rani. Jawab singkat." }];
+const pesan = [{ role: "system", content: "Kamu pelayan Kedai Sabrina. Jawab singkat." }];
 
 function modelTiruan(semua) {
   const nama = semua.map((p) => p.content.match(/namaku (\w+)/i)?.[1]).find(Boolean);
@@ -63,7 +63,7 @@ Pasang juga batas pemakaian di akun layanan, dan batasi jumlah pertanyaan per pe
 ```banding text
 Jawab pertanyaan pelanggan dengan baik.
 ---
-Kamu membantu pelanggan Kedai Rani.
+Kamu membantu pelanggan Kedai Sabrina.
 - Jawab dalam bahasa Indonesia, paling banyak dua kalimat.
 - Pakai hanya data di bagian DATA. Kalau tidak ada, katakan tidak tahu dan sarankan menghubungi kasir.
 - Jangan menjanjikan diskon.
