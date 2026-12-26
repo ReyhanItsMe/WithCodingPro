@@ -76,7 +76,7 @@ export interface ProjectEntry { name: string; path: string; dir: boolean; size: 
 export interface StageFile { name: string; text: string }
 
 export const pickProjectFolder = async (): Promise<string | null> =>
-  isTauri() ? invoke<string | null>("project_pick").catch(() => null) : null;
+  isTauri() ? invoke<string | null>("project_pick") : null;
 export const scanProject = async (dir: string): Promise<ProjectEntry[]> =>
   isTauri() ? invoke<ProjectEntry[]>("project_scan", { dir }).catch(() => []) : [];
 export const readProjectText = async (path: string): Promise<string | null> =>

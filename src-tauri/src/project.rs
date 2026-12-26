@@ -74,15 +74,23 @@ fn walk(dir: &Path, depth: usize, out: &mut Vec<ProjectEntry>) {
 
 #[tauri::command]
 pub async fn project_pick(app: AppHandle) -> Result<Option<String>, String> {
-    tauri::async_runtime::spawn_blocking(move || {
-        use tauri_plugin_dialog::DialogExt;
-        let picked = app.dialog().file().blocking_pick_folder();
-        Ok(picked
-            .and_then(|p| p.into_path().ok())
-            .map(|p| p.to_string_lossy().into_owned()))
-    })
-    .await
-    .map_err(|e| e.to_string())?
+    #[cfg(desktop)]
+    {
+        tauri::async_runtime::spawn_blocking(move || {
+            use tauri_plugin_dialog::DialogExt;
+            let picked = app.dialog().file().blocking_pick_folder();
+            Ok(picked
+                .and_then(|p| p.into_path().ok())
+                .map(|p| p.to_string_lossy().into_owned()))
+        })
+        .await
+        .map_err(|e| e.to_string())?
+    }
+    #[cfg(not(desktop))]
+    {
+        let _ = app;
+        Err("Buka folder hanya tersedia di desktop".into())
+    }
 }
 
 #[tauri::command]

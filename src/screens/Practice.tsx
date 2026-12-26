@@ -407,7 +407,13 @@ export function SandboxScreen() {
 
   const pickFolder = async () => {
     playSfx("click");
-    const picked = await pickProjectFolder();
+    let picked: string | null = null;
+    try {
+      picked = await pickProjectFolder();
+    } catch {
+      setNote(t("sandbox.folder_failed"));
+      return;
+    }
     if (!picked) return;
     const entries = await scanProject(picked);
     if (!entries.length) {
