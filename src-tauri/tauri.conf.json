@@ -21,7 +21,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost https://api.github.com music: http://music.localhost; media-src 'self' blob:; worker-src blob:; object-src 'none'; base-uri 'none'",
+      "csp": "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; frame-src 'self' http://127.0.0.1:*; connect-src 'self' ipc: http://ipc.localhost https://api.github.com music: http://music.localhost; media-src 'self' blob:; worker-src blob:; object-src 'none'; base-uri 'none'",
       "dangerousDisableAssetCspModification": [
         "style-src"
       ]
