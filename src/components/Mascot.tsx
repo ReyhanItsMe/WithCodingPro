@@ -18,7 +18,7 @@ const SAMBUT = "mascot/sambut.webp";
 const RENTANG = "mascot/rentang.webp";
 const SEDIH = "mascot/sedih.webp";
 
-/** Art maskot, bergantian antar-bingkai supaya tidak kaku. Satu bingkai saja berarti diam. */
+/** Art maskot full-body, bergantian antar-bingkai supaya tidak kaku. Satu bingkai saja berarti diam. */
 export function MascotArt({ frames, className = "" }: { frames: string[]; className?: string }) {
   const animated = useStore((s) => s.animations);
   const [frame, setFrame] = useState(0);
@@ -28,7 +28,7 @@ export function MascotArt({ frames, className = "" }: { frames: string[]; classN
     return () => clearInterval(timer);
   }, [frames.length, animated]);
   return (
-    <span className={`relative block overflow-hidden bg-black ${className}`}>
+    <span className={`block overflow-hidden ${className}`}>
       {frames.map((src, i) => (
         <img
           key={src}
@@ -37,31 +37,33 @@ export function MascotArt({ frames, className = "" }: { frames: string[]; classN
           width={640}
           height={960}
           decoding="async"
-          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${frame === i ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full object-contain object-bottom transition-opacity duration-300 ${frame === i ? "opacity-100" : "opacity-0"}`}
         />
       ))}
     </span>
   );
 }
 
-/** Bingkai kartu maskot: latar gelap, tombol tutup di kanan atas, maskot tetap yang utama. */
-function MascotShell({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+/** Panggung maskot: tanpa kotak dan tanpa latar yang bisa diklik. Karakter besar di kanan, gelembung chat di kiri, hanya × yang menutup. */
+function MascotShell({ frames, frameClassName = "", onClose, children, actions }: { frames: string[]; frameClassName?: string; onClose: () => void; children: ReactNode; actions: ReactNode }) {
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/75 p-3 backdrop-blur-[2px] sm:items-center" role="dialog" aria-modal="true">
-      <div className="mascot relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-3xl border border-raised bg-surface shadow-2xl">
-        <button className="icon-btn absolute top-3 right-3 z-10 bg-black/60 text-white" aria-label={t("common.close")} onClick={onClose}>
-          <X size={20} />
-        </button>
-        {children}
+    <div className="fixed inset-0 z-40 overflow-hidden bg-black/95" role="dialog" aria-modal="true">
+      <MascotArt frames={frames} className={`absolute top-0 right-0 bottom-0 w-[80vw] max-w-[480px] ${frameClassName}`} />
+      <button className="icon-btn absolute top-3 right-3 z-30 bg-white/10 text-white" aria-label={t("common.close")} onClick={onClose}>
+        <X size={20} />
+      </button>
+      <div className="absolute top-[9%] left-3 z-10 max-h-[62dvh] w-[62%] max-w-[340px] overflow-y-auto sm:top-[14%] sm:left-6">
+        <Bubble>{children}</Bubble>
       </div>
+      <div className="absolute bottom-4 left-3 z-10 grid w-[62%] max-w-[340px] gap-2 sm:left-6">{actions}</div>
     </div>
   );
 }
 
-/** Gelembung percakapan maskot. */
+/** Gelembung percakapan maskot, ekornya menunjuk ke karakter di kanan. */
 const Bubble = ({ children }: { children: ReactNode }) => (
-  <div className="relative mx-4 -mt-4 rounded-2xl bg-raised p-4 shadow-lg">
-    <span aria-hidden className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-raised" />
+  <div className="relative rounded-2xl bg-raised p-4 shadow-xl">
+    <span aria-hidden className="absolute -bottom-1.5 right-10 size-3 rotate-45 bg-raised" />
     <div className="relative text-[15px] leading-relaxed text-soft">{children}</div>
   </div>
 );
@@ -69,28 +71,31 @@ const Bubble = ({ children }: { children: ReactNode }) => (
 /** Kartu perayaan: maskot melompat, satu tombol lanjut, satu tombol kembali ke Beranda. */
 export function Celebration({ title, body, primaryLabel, onPrimary, onClose }: { title: string; body: string; primaryLabel: string; onPrimary: () => void; onClose: () => void }) {
   return (
-    <MascotShell onClose={onClose}>
-      <MascotArt frames={[SENANG]} className="anim-jump h-60 sm:h-64" />
-      <Bubble>
-        <p className="font-head text-[19px] font-bold text-ink">{title}</p>
-        <p className="mt-1">{body}</p>
-      </Bubble>
-      <div className="grid gap-2 p-4">
-        <button className="btn btn-main w-full" onClick={onPrimary}>
-          {primaryLabel}
-        </button>
-        <button
-          className="btn btn-side w-full"
-          onClick={() => {
-            playSfx("nav");
-            onClose();
-            go("home", true);
-          }}
-        >
-          <Home size={17} />
-          {t("mascot.back_home")}
-        </button>
-      </div>
+    <MascotShell
+      frames={[SENANG]}
+      frameClassName="anim-jump"
+      onClose={onClose}
+      actions={
+        <>
+          <button className="btn btn-main w-full" onClick={onPrimary}>
+            {primaryLabel}
+          </button>
+          <button
+            className="btn btn-side w-full"
+            onClick={() => {
+              playSfx("nav");
+              onClose();
+              go("home", true);
+            }}
+          >
+            <Home size={17} />
+            {t("mascot.back_home")}
+          </button>
+        </>
+      }
+    >
+      <p className="font-head text-[19px] font-bold text-ink">{title}</p>
+      <p className="mt-1">{body}</p>
     </MascotShell>
   );
 }
@@ -186,19 +191,19 @@ export function DailyMascot({ onVisibility }: { onVisibility?: (open: boolean) =
     go(lesson ? `lesson/${lesson.id}` : "tracks", true);
   };
   return (
-    <MascotShell onClose={close}>
-      <MascotArt frames={[sad ? SEDIH : RENTANG]} className="h-64 sm:h-72" />
-      <Bubble>
-        <p className="font-head text-[19px] font-bold text-ink">{t(sad ? "mascot.sad_title" : "mascot.daily_title")}</p>
-        <p className="mt-1">{t(sad ? "mascot.sad_body" : note.streak > 0 ? "mascot.streak_alive" : "mascot.daily_fresh", { n: sad ? note.missed : note.streak })}</p>
-        {!sad && nextTitle && <p className="mt-2 text-[14px] text-muted">{t("mascot.daily_next", { title: nextTitle })}</p>}
-      </Bubble>
-      <div className="p-4">
+    <MascotShell
+      frames={[sad ? SEDIH : RENTANG]}
+      onClose={close}
+      actions={
         <button className="btn btn-main w-full" onClick={goNext}>
           <Flame size={18} />
           {t(sad ? "mascot.again" : "mascot.continue")}
         </button>
-      </div>
+      }
+    >
+      <p className="font-head text-[19px] font-bold text-ink">{t(sad ? "mascot.sad_title" : "mascot.daily_title")}</p>
+      <p className="mt-1">{t(sad ? "mascot.sad_body" : note.streak > 0 ? "mascot.streak_alive" : "mascot.daily_fresh", { n: sad ? note.missed : note.streak })}</p>
+      {!sad && nextTitle && <p className="mt-2 text-[14px] text-muted">{t("mascot.daily_next", { title: nextTitle })}</p>}
     </MascotShell>
   );
 }
@@ -220,30 +225,32 @@ export function CategoryIntro({ category, onClose }: { category: Category; onClo
       if (next) go(`lesson/${next.id}`);
     };
     return (
-      <MascotShell onClose={close}>
-        <MascotArt frames={[SAMBUT, TUNJUK]} className="h-56 sm:h-60" />
-        <Bubble>
-          <p className="font-head text-[19px] font-bold text-ink">{t("mascot.intro_title", { name: category.name })}</p>
-          <p className="mt-1">{category.about}</p>
-          <p className="mt-1">{t("mascot.intro_body")}</p>
-          <p className="tabular mt-2 text-[13px] text-muted">
-            {t("mascot.intro_meta", {
-              lessons: list.length,
-              exercises: list.reduce((n, l) => n + l.exercises.length, 0),
-              minutes: list.reduce((n, l) => n + l.minutes, 0),
-            })}
-          </p>
-        </Bubble>
-        <div className="grid gap-2 p-4">
-          {next && (
-            <button className="btn btn-main w-full" onClick={goNext}>
-              {t(started ? "home.resume" : "category.begin")}
+      <MascotShell
+        frames={[SAMBUT, TUNJUK]}
+        onClose={close}
+        actions={
+          <>
+            {next && (
+              <button className="btn btn-main w-full" onClick={goNext}>
+                {t(started ? "home.resume" : "category.begin")}
+              </button>
+            )}
+            <button className="btn btn-side w-full" onClick={close}>
+              {t("mascot.look_first")}
             </button>
-          )}
-          <button className="btn btn-side w-full" onClick={close}>
-            {t("mascot.look_first")}
-          </button>
-        </div>
+          </>
+        }
+      >
+        <p className="font-head text-[19px] font-bold text-ink">{t("mascot.intro_title", { name: category.name })}</p>
+        <p className="mt-1">{category.about}</p>
+        <p className="mt-1">{t("mascot.intro_body")}</p>
+        <p className="tabular mt-2 text-[13px] text-muted">
+          {t("mascot.intro_meta", {
+            lessons: list.length,
+            exercises: list.reduce((n, l) => n + l.exercises.length, 0),
+            minutes: list.reduce((n, l) => n + l.minutes, 0),
+          })}
+        </p>
       </MascotShell>
     );
   }
@@ -263,27 +270,29 @@ export function CategoryIntro({ category, onClose }: { category: Category; onClo
     if (need) go(`test/${need.id}`);
   };
   return (
-    <MascotShell onClose={close}>
-      <MascotArt frames={[TUNJUK, SAMBUT]} className="h-56 sm:h-60" />
-      <Bubble>
-        <p className="font-head text-[19px] font-bold text-ink">{t("mascot.locked_title", { name: category.name })}</p>
-        <p className="mt-1">{t("mascot.locked_body", { names: listOf(missing.map((n) => n.name)), name: category.name })}</p>
-      </Bubble>
-      <div className="grid gap-2 p-4">
-        {step && (
-          <button className="btn btn-main w-full" onClick={goLesson}>
-            {t(!introDone(s) ? "gate.intro_open" : started ? "gate.resume" : "gate.start", { name: from?.name ?? "" })}
+    <MascotShell
+      frames={[TUNJUK, SAMBUT]}
+      onClose={close}
+      actions={
+        <>
+          {step && (
+            <button className="btn btn-main w-full" onClick={goLesson}>
+              {t(!introDone(s) ? "gate.intro_open" : started ? "gate.resume" : "gate.start", { name: from?.name ?? "" })}
+            </button>
+          )}
+          {need && hasTest(need) && !cleared(s, need) && (
+            <button className="btn btn-side w-full" onClick={goTest}>
+              {t("mascot.locked_test", { name: need.name })}
+            </button>
+          )}
+          <button className="btn btn-side w-full" onClick={close}>
+            {t("mascot.look_first")}
           </button>
-        )}
-        {need && hasTest(need) && !cleared(s, need) && (
-          <button className="btn btn-side w-full" onClick={goTest}>
-            {t("mascot.locked_test", { name: need.name })}
-          </button>
-        )}
-        <button className="btn btn-side w-full" onClick={close}>
-          {t("mascot.look_first")}
-        </button>
-      </div>
+        </>
+      }
+    >
+      <p className="font-head text-[19px] font-bold text-ink">{t("mascot.locked_title", { name: category.name })}</p>
+      <p className="mt-1">{t("mascot.locked_body", { names: listOf(missing.map((n) => n.name)), name: category.name })}</p>
     </MascotShell>
   );
 }
