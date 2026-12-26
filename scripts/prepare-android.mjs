@@ -1,4 +1,4 @@
-// Menyesuaikan proyek hasil `tauri android init`: warna awal gelap, area aman layar, dan plugin musik.
+// Menyesuaikan proyek hasil `tauri android init`: warna awal gelap, area aman layar, plugin musik, dan cleartext untuk preview localhost.
 import { copyFileSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const main = new URL("../src-tauri/gen/android/app/src/main/", import.meta.url);
@@ -48,4 +48,28 @@ for (const dir of readdirSync(res).filter((name) => name.startsWith("values"))) 
   writeFileSync(file, next);
 }
 if (patched === 0) throw new Error("themes.xml tidak ditemukan; templat Tauri mungkin berubah");
-console.log(`MainActivity, MusicPlugin, dan ${patched} tema disesuaikan.`);
+
+// Izinkan HTTP polos (cleartext) agar preview localhost halaman Coba Code bisa dimuat;
+// Android memblokirnya secara default dengan ERR_CLEARTEXT_NOT_PERMITTED.
+const manifestFile = new URL("AndroidManifest.xml", main);
+const manifest = readFileSync(manifestFile, "utf8");
+let cleartextPatched = false;
+const manifestNext = manifest.replace(/<application\b[^>]*>/s, (tag) => {
+  cleartextPatched = true;
+  const stripped = tag
+    .replace(/\s*android:usesCleartextTraffic="[^"]*"/, "")
+    .replace(/\s*android:networkSecurityConfig="[^"]*"/, "");
+  return stripped.replace(/\s*(\/)?>$/, (_match, slash) => ` android:usesCleartextTraffic="true"${slash ?? ""}>`);
+});
+if (!cleartextPatched) throw new Error("tag application tidak ditemukan di AndroidManifest.xml; templat Tauri mungkin berubah");
+writeFileSync(manifestFile, manifestNext);
+
+// Sabuk pengaman: bila templat membawa konfigurasi keamanan jaringan, izinkan cleartext di sana juga.
+try {
+  const nscFile = new URL("xml/network_security_config.xml", res);
+  const nsc = readFileSync(nscFile, "utf8");
+  writeFileSync(nscFile, nsc.replaceAll('cleartextTrafficPermitted="false"', 'cleartextTrafficPermitted="true"'));
+} catch {
+  // Tidak ada berkasnya, tidak masalah.
+}
+console.log(`MainActivity, MusicPlugin, ${patched} tema, dan cleartext manifest disesuaikan.`);
