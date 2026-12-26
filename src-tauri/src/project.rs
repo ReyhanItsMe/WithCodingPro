@@ -158,10 +158,11 @@ pub fn serve_project(
     let root_str = root.to_string_lossy().into_owned();
     {
         let guard = state.0.lock().map_err(|e| e.to_string())?;
-        if let Some(h) = guard.as_ref() {
-            if h.dir == root_str && h.port == port {
-                return Ok(format!("http://127.0.0.1:{port}/"));
-            }
+        let same_server = guard
+            .as_ref()
+            .is_some_and(|h| h.dir == root_str && h.port == port);
+        if same_server {
+            return Ok(format!("http://127.0.0.1:{port}/"));
         }
     }
     if let Some(old) = state.0.lock().map_err(|e| e.to_string())?.take() {
@@ -309,12 +310,15 @@ fn percent_decode(s: &str) -> String {
     let mut out: Vec<u8> = Vec::with_capacity(bytes.len());
     let mut i = 0;
     while i < bytes.len() {
-        if bytes[i] == b'%' && i + 2 < bytes.len() {
-            if let Ok(v) = u8::from_str_radix(&s[i + 1..i + 3], 16) {
-                out.push(v);
-                i += 3;
-                continue;
-            }
+        let decoded = if bytes[i] == b'%' && i + 2 < bytes.len() {
+            u8::from_str_radix(&s[i + 1..i + 3], 16).ok()
+        } else {
+            None
+        };
+        if let Some(v) = decoded {
+            out.push(v);
+            i += 3;
+            continue;
         }
         out.push(bytes[i]);
         i += 1;
