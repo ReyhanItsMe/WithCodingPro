@@ -4674,6 +4674,93 @@
         },
         {
           "url": "https://docs.python.org/3/library/functions.html"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/stdlib.html"
+        },
+        {
+          "url": "https://docs.python.org/3/library/pathlib.html"
+        },
+        {
+          "url": "https://docs.python.org/3/library/json.html"
+        },
+        {
+          "url": "https://docs.python.org/3/library/typing.html"
+        },
+        {
+          "url": "https://docs.python.org/3/library/collections.html"
+        },
+        {
+          "url": "https://docs.python.org/3/library/random.html"
+        },
+        {
+          "url": "https://docs.python.org/3/library/venv.html"
+        },
+        {
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+        },
+        {
+          "url": "https://docs.docker.com/storage/volumes/"
+        },
+        {
+          "url": "https://docs.docker.com/network/"
+        },
+        {
+          "url": "https://docs.docker.com/build/building/multi-stage/"
+        },
+        {
+          "url": "https://docs.docker.com/build/cache/"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch08-02-strings.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch08-01-vectors.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch10-01-syntax.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch10-02-traits.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch13-01-closures.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch15-01-box.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch15-05-interior-mutability.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch17-01-futures-and-syntax.html"
+        },
+        {
+          "url": "https://nextjs.org/docs/app/guides/streaming"
         }
       ]
     }

@@ -21,6 +21,7 @@ const SOURCES = {
   "ex-routing": express("Routing", "guide/routing.html"), "ex-static": express("Serving static files", "starter/static-files.html"), "ex-errors": express("Error handling", "guide/error-handling.html"), "ex-security": express("Production best practices: security", "advanced/best-practice-security.html"), mysql2: S("MySQL2 documentation", "https://sidorares.github.io/node-mysql2/docs"),
   "go-tour": S("A Tour of Go", "https://go.dev/tour/welcome/1"), "go-http": S("Go: net/http", "https://pkg.go.dev/net/http"), "go-routing": S("Go: Routing enhancements for Go 1.22", "https://go.dev/blog/routing-enhancements"), "go-context": S("Go: Data race detector", "https://go.dev/doc/articles/race_detector"), "go-effective": S("Effective Go", "https://go.dev/doc/effective_go"), "go-test": S("Go: Add a test", "https://go.dev/doc/tutorial/add-a-test"),
   "rs-book": book("Introduction", "ch00-00-introduction"), "rs-vars": book("Variables and mutability", "ch03-01-variables-and-mutability"), "rs-own": book("What is ownership?", "ch04-01-what-is-ownership"), "rs-borrow": book("References and borrowing", "ch04-02-references-and-borrowing"), "rs-struct": book("Structs", "ch05-01-defining-structs"), "rs-enum": book("Enums", "ch06-01-defining-an-enum"), "rs-error": book("Recoverable errors with Result", "ch09-02-recoverable-errors-with-result"), "rs-iter": book("Iterators", "ch13-02-iterators"), "rs-thread": book("Threads", "ch16-01-threads"), "rs-cargo": S("The Cargo Book", "https://doc.rust-lang.org/cargo/"), "rs-test": book("How to write tests", "ch11-01-writing-tests"),
+  "rs-string": book("String", "ch08-02-strings"), "rs-vec": book("Vec", "ch08-01-vectors"), "rs-panic": book("To panic! or not to panic!", "ch09-03-to-panic-or-not-to-panic"), "rs-generic": book("Generic data types", "ch10-01-syntax"), "rs-trait": book("Traits", "ch10-02-traits"), "rs-lifetime": book("Lifetime syntax", "ch10-03-lifetime-syntax"), "rs-closure": book("Closures", "ch13-01-closures"), "rs-box": book("Box<T>", "ch15-01-box"), "rs-dalam": book("Interior mutability", "ch15-05-interior-mutability"), "rs-async": book("Futures and syntax", "ch17-01-futures-and-syntax"),
   "gh-flow": S("GitHub: GitHub flow", "https://docs.github.com/en/get-started/using-github/github-flow"),
   "ai-ollama": S("Ollama: Chat API", "https://docs.ollama.com/api/chat"),
   "ai-openai": S("OpenAI: Text generation", "https://developers.openai.com/api/docs/guides/text"),
@@ -59,6 +60,7 @@ const SOURCES = {
   "nx-rute": next("Route handlers", "route-handlers"),
   "nx-galat": next("Error handling", "error-handling"),
   "nx-meta": next("Metadata", "metadata-and-og-images"),
+  "nx-stream": S("Next.js: Streaming", "https://nextjs.org/docs/app/guides/streaming"),
   "nx-rilis": next("Deploying", "deploying"),
   "nx-aman": S("Next.js: Data security", "https://nextjs.org/docs/app/guides/data-security"),
   "cp-struktur": cpp("Structure of a program", "statements-and-the-structure-of-a-program"),
@@ -77,9 +79,11 @@ const SOURCES = {
   "dk-mulai": S("Docker: Get started", "https://docs.docker.com/get-started/"),
   "dk-dockerfile": S("Docker: Dockerfile concepts", "https://docs.docker.com/build/concepts/dockerfile/"),
   "dk-compose": S("Docker Compose documentation", "https://docs.docker.com/compose/"),
+  "dk-container": S("Docker: What is a container?", "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"), "dk-volumes": S("Docker: Volumes", "https://docs.docker.com/storage/volumes/"), "dk-network": S("Docker: Networking overview", "https://docs.docker.com/network/"), "dk-multi": S("Docker: Multi-stage builds", "https://docs.docker.com/build/building/multi-stage/"), "dk-cache": S("Docker: Build cache", "https://docs.docker.com/build/cache/"), "dk-best": S("Docker: Dockerfile best practices", "https://docs.docker.com/build/building/best-practices/"),
   "py-tutorial": S("Python: Tutorial", "https://docs.python.org/3/tutorial/"),
   "py-data": S("Python: Data structures", "https://docs.python.org/3/tutorial/datastructures.html"),
   "py-fungsi": S("Python: Built-in functions", "https://docs.python.org/3/library/functions.html"),
+  "py-intro": S("Python: An Informal Introduction", "https://docs.python.org/3/tutorial/introduction.html"), "py-control": S("Python: More on Control Flow", "https://docs.python.org/3/tutorial/controlflow.html"), "py-modules": S("Python: Modules", "https://docs.python.org/3/tutorial/modules.html"), "py-io": S("Python: Input and Output", "https://docs.python.org/3/tutorial/inputoutput.html"), "py-errors": S("Python: Errors and Exceptions", "https://docs.python.org/3/tutorial/errors.html"), "py-classes": S("Python: Classes", "https://docs.python.org/3/tutorial/classes.html"), "py-stdlib": S("Python: Brief tour of the standard library", "https://docs.python.org/3/tutorial/stdlib.html"), "py-pathlib": S("Python: pathlib", "https://docs.python.org/3/library/pathlib.html"), "py-json": S("Python: json", "https://docs.python.org/3/library/json.html"), "py-typing": S("Python: typing", "https://docs.python.org/3/library/typing.html"), "py-collections": S("Python: collections", "https://docs.python.org/3/library/collections.html"), "py-random": S("Python: random", "https://docs.python.org/3/library/random.html"), "py-venv": S("Python: venv", "https://docs.python.org/3/library/venv.html"),
 };
 
 /** Nama file sama dengan id kategori. Setiap file berisi satu materi pembuka yang lengkap. */
