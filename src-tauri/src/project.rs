@@ -26,7 +26,7 @@ pub struct StageFile {
 
 pub struct ServerState(pub Mutex<Option<ServerHandle>>);
 
-struct ServerHandle {
+pub struct ServerHandle {
     stop: Arc<AtomicBool>,
     dir: String,
     port: u16,
