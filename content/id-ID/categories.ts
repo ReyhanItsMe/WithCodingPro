@@ -45,5 +45,6 @@ export const categories: Category[] = [
   make("cloudflare"),
   make("ai-chatbot"),
   make("agentic-ai"),
+  make("markdown"),
   make("vibe-engineering"),
 ];

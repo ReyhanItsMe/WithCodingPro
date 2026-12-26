@@ -557,7 +557,7 @@ describe("materi terkunci dan tes lompat", () => {
     }
   });
   it("pemula hanya melihat materi pertama, lalu terbuka satu per satu", () => {
-    expect(categories.filter((c) => categoryOpen(start, c)).map((c) => c.id)).toEqual([INTRO, "html", "php", "database", "java", "cpp", "rust", "cli", "git", "docker", "python", "cloudflare", "ai-chatbot", "vibe-engineering"]);
+    expect(categories.filter((c) => categoryOpen(start, c)).map((c) => c.id)).toEqual([INTRO, "html", "php", "database", "java", "cpp", "rust", "cli", "git", "docker", "python", "cloudflare", "ai-chatbot", "markdown", "vibe-engineering"]);
     const [a, b, c] = lessonsIn(cat("html"));
     expect([...openLessons(start, cat("html"))]).toEqual([a.id]);
     const read = { ...start, lessons: { ...start.lessons, [a.id]: "2026-12-23" } };

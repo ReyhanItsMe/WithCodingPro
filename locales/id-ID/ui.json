@@ -886,6 +886,10 @@
       "name": "Agentic AI",
       "about": "Agen yang merencanakan, bertindak, dan mengamati hasilnya."
     },
+    "markdown": {
+      "name": "Markdown & README",
+      "about": "Menulis heading, daftar, tautan, tabel, dan README yang rapi."
+    },
     "vibe-engineering": {
       "name": "Vibe Engineering",
       "about": "Membangun bersama AI dengan rencana, tes, dan tinjauan."

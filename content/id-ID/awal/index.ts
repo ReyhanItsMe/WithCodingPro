@@ -28,6 +28,8 @@ const SOURCES = {
   "ai-claude": S("Claude: Messages API", "https://platform.claude.com/docs/en/api/messages"),
   "ai-owasp": S("OWASP: Top 10 for LLM applications", "https://genai.owasp.org/llm-top-10/"),
   "ag-agen": S("Anthropic: Building effective agents", "https://www.anthropic.com/research/building-effective-agents"),
+  "md-panduan": S("GitHub: Basic writing and formatting syntax", "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"),
+  "md-readme": S("CommonMark Help", "https://commonmark.org/help/"),
   "ag-mcp": S("MCP: Introduction", "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"),
   "ag-spec": S("MCP: Specification", "https://modelcontextprotocol.io/specification/2026-07-28"),
   "ve-simon": S("Simon Willison: Vibe engineering", "https://simonwillison.net/2025/Oct/7/vibe-engineering/"),
@@ -84,7 +86,7 @@ const SOURCES = {
 const FILES: Record<string, [Track["id"], Lang, Lib?]> = {
   "apa-itu-coding": ["web", "text"], nextjs: ["fullstack", "tsx"], cpp: ["systems", "cpp"],
   laravel: ["fullstack", "php"], "fullstack-node": ["fullstack", "javascript"], "laravel-go": ["fullstack", "go"], rust: ["systems", "rust"],
-  cloudflare: ["devops", "javascript"], docker: ["devops", "dockerfile"], python: ["systems", "python"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "vibe-engineering": ["ai", "javascript"],
+  cloudflare: ["devops", "javascript"], docker: ["devops", "dockerfile"], python: ["systems", "python"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "markdown": ["web", "text"], "vibe-engineering": ["ai", "javascript"],
 };
 const texts = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
 export const starterLessons = Object.entries(FILES).flatMap(([category, [track, lang, lib]]) =>
