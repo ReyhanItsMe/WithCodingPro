@@ -132,7 +132,9 @@ pub fn project_stage(app: AppHandle, files: Vec<StageFile>) -> Result<String, St
         .join("coba-proyek");
     fs::create_dir_all(&base).map_err(|e| e.to_string())?;
     for f in &files {
-        let Some(name) = Path::new(&f.name).file_name() else { continue };
+        let Some(name) = Path::new(&f.name).file_name() else {
+            continue;
+        };
         fs::write(base.join(name), &f.text).map_err(|e| e.to_string())?;
     }
     Ok(base.to_string_lossy().into_owned())
@@ -238,14 +240,38 @@ fn handle(stream: &mut TcpStream, root: &Path) -> std::io::Result<()> {
     match fs::canonicalize(&target) {
         Ok(c) if c.starts_with(&root_canon) => match fs::read(&c) {
             Ok(bytes) => respond(stream, 200, "OK", content_type(&c), &bytes),
-            Err(_) => respond(stream, 404, "Not Found", "text/plain; charset=utf-8", b"404"),
+            Err(_) => respond(
+                stream,
+                404,
+                "Not Found",
+                "text/plain; charset=utf-8",
+                b"404",
+            ),
         },
-        Ok(_) => respond(stream, 403, "Forbidden", "text/plain; charset=utf-8", b"403"),
-        Err(_) => respond(stream, 404, "Not Found", "text/plain; charset=utf-8", b"404"),
+        Ok(_) => respond(
+            stream,
+            403,
+            "Forbidden",
+            "text/plain; charset=utf-8",
+            b"403",
+        ),
+        Err(_) => respond(
+            stream,
+            404,
+            "Not Found",
+            "text/plain; charset=utf-8",
+            b"404",
+        ),
     }
 }
 
-fn respond(stream: &mut TcpStream, code: u16, text: &str, ctype: &str, body: &[u8]) -> std::io::Result<()> {
+fn respond(
+    stream: &mut TcpStream,
+    code: u16,
+    text: &str,
+    ctype: &str,
+    body: &[u8],
+) -> std::io::Result<()> {
     let head = format!(
         "HTTP/1.1 {code} {text}\r\nContent-Type: {ctype}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
         body.len()
@@ -256,7 +282,13 @@ fn respond(stream: &mut TcpStream, code: u16, text: &str, ctype: &str, body: &[u
 }
 
 fn content_type(p: &Path) -> &'static str {
-    match p.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase().as_str() {
+    match p
+        .extension()
+        .and_then(|e| e.to_str())
+        .unwrap_or("")
+        .to_ascii_lowercase()
+        .as_str()
+    {
         "html" | "htm" => "text/html; charset=utf-8",
         "css" => "text/css; charset=utf-8",
         "js" | "mjs" => "text/javascript; charset=utf-8",
@@ -290,10 +322,15 @@ fn percent_decode(s: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
-
 fn workspace_root(app: &AppHandle) -> Result<PathBuf, String> {
     #[cfg(target_os = "android")]
     {
+        // Folder bersama di memori internal agar mudah ditemukan pengguna.
+        // Bila sistem menolak (scoped storage), fallback ke data aplikasi.
+        let shared = PathBuf::from("/storage/emulated/0/WithCodingPro");
+        if fs::create_dir_all(&shared).is_ok() {
+            return Ok(shared);
+        }
         app.path()
             .app_data_dir()
             .map_err(|e| e.to_string())
