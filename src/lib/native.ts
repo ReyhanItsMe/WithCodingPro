@@ -91,6 +91,15 @@ export const stageWebProject = async (files: StageFile[]): Promise<string | null
 /** Menjalankan server statis lokal untuk satu folder proyek, mengembalikan URL keperluan. */
 export const serveProject = async (dir: string, port: number): Promise<string | null> =>
   isTauri() ? invoke<string>("serve_project", { dir, port }).catch(() => null) : null;
+/** Menyiapkan folder kerja WithCodingPro/sandbox dan mengembalikan jalurnya. */
+export const initProjectRoot = async (): Promise<string | null> =>
+  isTauri() ? invoke<string>("project_init").catch(() => null) : null;
+export const makeProjectDir = async (parent: string, name: string): Promise<boolean> =>
+  isTauri() ? invoke("project_mkdir", { parent, name }).then(() => true).catch(() => false) : false;
+export const createProjectFile = async (parent: string, name: string, content: string): Promise<boolean> =>
+  isTauri() ? invoke("project_create_file", { parent, name, content }).then(() => true).catch(() => false) : false;
+export const stageProjectBytes = async (name: string, data: Uint8Array): Promise<boolean> =>
+  isTauri() ? invoke("project_stage_bytes", { name, data: Array.from(data) }).then(() => true).catch(() => false) : false;
 
 /** Versi dengan akhiran, misalnya `0.2.0-beta`, lebih lama daripada `0.2.0`. */
 export function compareVersions(a: string, b: string): number {

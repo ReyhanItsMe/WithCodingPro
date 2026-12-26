@@ -39,6 +39,7 @@ export interface Data {
   holidays: number[];
   fontSize: number;
   previewPort: number;
+  navHidden: boolean;
   ligatures: boolean;
   animations: boolean;
   sfx: boolean;
@@ -86,7 +87,7 @@ interface Actions {
 export const initial: Data = {
   onboarded: false, joined: "", name: "",
   profile: { bio: "", dream: "", birthday: "", city: "", job: "", school: "", hobby: "", contact: "" },
-  device: "mobile", tracks: ["web"], goal: 15, holidays: [], fontSize: 14, previewPort: 5790, ligatures: false,
+  device: "mobile", tracks: ["web"], goal: 15, holidays: [], fontSize: 14, previewPort: 5790, navHidden: false, ligatures: false,
   animations: true, sfx: true, sfxVolume: 50, language: "id-ID", reminder: false, autoUpdate: true,
   xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 }, days: [],
   lessons: {}, exercises: {}, projects: {}, bookmarks: [], pinned: [], skipped: {}, opened: [], asked: [], badges: {}, minutes: {}, offlineLesson: false,

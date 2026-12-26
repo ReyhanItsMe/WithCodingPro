@@ -1,4 +1,4 @@
-import { Award, BookOpen, ChevronDown, ChevronUp, Home, Play, Settings, User } from "lucide-react";
+import { Award, BookOpen, Home, Play, Settings, User } from "lucide-react";
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Loading } from "./components/ui";
 import { UpdatePrompt } from "./components/UpdateSheet";
@@ -20,6 +20,7 @@ import { ProfileScreen, SettingsScreen } from "./screens/Me";
 const PracticeScreen = lazy(() => import("./screens/Practice").then((m) => ({ default: m.PracticeScreen })));
 const ProjectScreen = lazy(() => import("./screens/Practice").then((m) => ({ default: m.ProjectScreen })));
 const SandboxScreen = lazy(() => import("./screens/Practice").then((m) => ({ default: m.SandboxScreen })));
+const LocalPreviewScreen = lazy(() => import("./screens/LocalPreview").then((m) => ({ default: m.LocalPreviewScreen })));
 const SkipTestScreen = lazy(() => import("./screens/SkipTest").then((m) => ({ default: m.SkipTestScreen })));
 const FilterScreen = lazy(() => import("./screens/Filter").then((m) => ({ default: m.FilterScreen })));
 const AchievementsScreen = lazy(() => import("./screens/Achievements").then((m) => ({ default: m.AchievementsScreen })));
@@ -48,6 +49,7 @@ function backTargetFor(route: string): string | null {
       return cat ? `category/${cat.id}` : "tracks";
     }
     case "category": return "tracks";
+    case "localprev": return "sandbox";
     case "test": return categories.some((c) => c.id === id) ? `category/${id}` : "tracks";
     case "filter":
     case "saved": return "tracks";
@@ -132,8 +134,7 @@ export function App() {
   const animations = useStore((s) => s.animations);
   const [dailyBusy, setDailyBusy] = useState(false);
   const main = useRef<HTMLElement>(null);
-  const [navHidden, setNavHidden] = useState(() => localStorage.getItem("withcodingpro-nav") === "hidden");
-  const toggleNav = (hidden: boolean) => { playSfx("click"); setNavHidden(hidden); localStorage.setItem("withcodingpro-nav", hidden ? "hidden" : "show"); };
+  const navHidden = useStore((s) => s.navHidden);
 
   useEffect(() => {
     document.documentElement.dataset.animations = animations ? "on" : "off";
@@ -163,6 +164,7 @@ export function App() {
       case "projects": return <ProjectsScreen />;
       case "project": return <ProjectScreen key={id} id={id} />;
       case "sandbox": return <SandboxScreen />;
+      case "localprev": return <LocalPreviewScreen id={id} />;
       case "tools": return <ToolsScreen />;
       case "music": return <MusicScreen />;
       case "profile": return id === "edit" ? <ProfileEditScreen /> : <ProfileScreen />;
@@ -176,7 +178,7 @@ export function App() {
     }
   };
   // Layar belajar & halaman sub memakai ruang penuh di HP.
-  const focus = ["category", "streak", "stats", "levels", "saved", "lesson", "practice", "test", "project", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
+  const focus = ["category", "streak", "stats", "levels", "saved", "lesson", "practice", "test", "project", "localprev", "filter", "achievements", "tools", "projects", "music"].includes(screen) || (screen === "profile" && id === "edit");
   return (
     <div className="flex h-full flex-col md:flex-row">
       <main ref={main} onScroll={(e) => { if (tab && e.target === e.currentTarget) keepScroll(route, e.currentTarget); }} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden md:order-2">
@@ -198,9 +200,7 @@ export function App() {
             </a>
           );
         })}
-        <button className="icon-btn flex flex-none items-center justify-center self-center md:hidden" aria-label={t("nav.hide")} onClick={() => toggleNav(true)}><ChevronDown size={18} /></button>
       </nav>
-      {navHidden && <button className="flex flex-none items-center justify-center border-t border-raised bg-surface py-1 text-muted md:hidden" aria-label={t("nav.show")} onClick={() => toggleNav(false)}><ChevronUp size={16} /></button>}
       <BadgeToast />
       <UpdatePrompt calm={NAV.some(([path]) => path === screen) && screen !== "sandbox" && !dailyBusy} />
       <CategoryCelebration />

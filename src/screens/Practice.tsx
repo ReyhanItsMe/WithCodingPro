@@ -1,4 +1,4 @@
-import { ArrowRight, Braces, Check, File, FileCode, FileImage, FileJson, FileText, FileType, Folder, FolderOpen, Home, Lightbulb, PanelLeft, Play, RotateCcw, Save, X } from "lucide-react";
+import { ArrowRight, Braces, Check, File, FileCode, FileImage, FileJson, FilePlus2, FileText, FileType, Folder, FolderPlus, Home, Lightbulb, PanelLeft, Play, RotateCcw, Save, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NotFound } from "../App";
 import { exerciseById, lessons, projects } from "../../content";
@@ -8,7 +8,7 @@ import { CodeBlock, ModeTag, Rich, Spinner, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
 import { takeDraft } from "../lib/draft";
 import { usePage, usesReact } from "../lib/libs";
-import { openLink, pickProjectFolder, readProjectBytes, readProjectText, saveText, scanProject, serveProject, stageWebProject, writeProjectText } from "../lib/native";
+import { createProjectFile, initProjectRoot, makeProjectDir, readProjectBytes, readProjectText, saveText, scanProject, serveProject, stageProjectBytes, stageWebProject, writeProjectText } from "../lib/native";
 import { go } from "../lib/router";
 import { evaluate, isReact, type Evaluation } from "../lib/runner";
 import { previewDoc } from "../lib/preview";
@@ -210,7 +210,7 @@ function ExerciseView({ entry }: { entry: NonNullable<ReturnType<typeof exercise
         next ? (
           <div className="flex gap-2">
             <button className="btn btn-side flex-none px-3!" aria-label={t("practice.to_lesson")} onClick={() => goAfterPass(`lesson/${lesson.id}`)}>{t("lesson.practice_back")}</button>
-            <button className="btn btn-main flex-1" onClick={() => goAfterPass(`practice/${next.id}`)}><span className="truncate">{t("practice.next")}</span><ArrowRight size={17} className="flex-none" /></button>
+            <button className="btn btn-main flex-1" onClick={() => goAfterPass(`practice/${next.id}`)}><span className="truncate">{t("practice.next_short")}</span><ArrowRight size={17} className="flex-none" /></button>
           </div>
         ) : (
           <div className="grid w-full grid-cols-3 gap-2">
@@ -229,12 +229,12 @@ function ExerciseView({ entry }: { entry: NonNullable<ReturnType<typeof exercise
         <button className="icon-btn" aria-label={t("practice.reset")} onClick={reset}><RotateCcw size={19} /></button>
         {passed ? (
           next ? (
-            <button className="btn btn-main" onClick={() => goAfterPass(`practice/${next.id}`)}><span className="hidden min-[420px]:inline">{t("practice.next")}</span><ArrowRight size={17} /></button>
+            <button className="btn btn-main" onClick={() => goAfterPass(`practice/${next.id}`)}><span className="hidden min-[420px]:inline">{t("practice.next_short")}</span><ArrowRight size={17} /></button>
           ) : (
-            <button className="btn btn-main" onClick={() => goAfterPass(nextLesson ? `lesson/${nextLesson.id}` : "tracks")}><span className="hidden min-[420px]:inline">{nextLesson ? t("practice.next_lesson") : t("nav.tracks")}</span><ArrowRight size={17} /></button>
+            <button className="btn btn-main" onClick={() => goAfterPass(nextLesson ? `lesson/${nextLesson.id}` : "tracks")}><span className="hidden min-[420px]:inline">{nextLesson ? t("practice.next_short") : t("nav.tracks")}</span><ArrowRight size={17} /></button>
           )
         ) : (
-          <button className="btn btn-main" disabled={busy} aria-label={t("practice.check")} onClick={() => void check()}>{busy ? <Spinner /> : <Check size={16} />}<span className="hidden min-[420px]:inline">{t(busy ? "practice.checking" : "practice.check")}</span></button>
+          <button className="btn btn-main" disabled={busy} aria-label={t("practice.check")} onClick={() => void check()}>{busy ? <Spinner /> : <Check size={16} />}<span className="hidden min-[420px]:inline">{t("practice.check_short")}</span></button>
         )}
       </TopBar>
       <Workspace tab={tab} setTab={setTab} brief={brief} result={output}
@@ -304,7 +304,7 @@ export function ProjectScreen({ id }: { id: string }) {
   );
 }
 
-/* ---------- Editor Coba: satu folder proyek, sidebar berkas, tab, putar HTML ke localhost ---------- */
+/* ---------- Editor Coba: workspace WithCodingPro/sandbox, sidebar berkas, tab, putar ke localhost aplikasi ---------- */
 
 interface PFile {
   path: string;
@@ -329,6 +329,7 @@ const parentRel = (rel: string) => {
   return i >= 0 ? rel.slice(0, i) : "";
 };
 const lastSeg = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
+const relOfPath = (root: string, p: string) => (p.startsWith(root) ? p.slice(root.length).replace(/^[\\/]/, "") : p);
 
 function fileIcon(name: string, dir = false) {
   if (dir) return <Folder size={16} className="flex-none text-warn" />;
@@ -342,30 +343,72 @@ function fileIcon(name: string, dir = false) {
   return <File size={16} className="flex-none text-muted" />;
 }
 
+const templateFor = (ext: string) =>
+  ext === "html"
+    ? "<!doctype html>\n<html lang=\"id\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Proyekku</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n\n<script src=\"script.js\"></script>\n</body>\n</html>\n"
+    : ext === "css" ? "/* style.css */\n"
+    : ext === "js" ? "// script.js\n"
+    : "# Judul Proyek\n\nTulis dokumentasi proyekmu di sini.\n";
+
+/** Markdown sederhana menjadi satu halaman HTML statis untuk pratinjau localhost. */
+function mdToHtml(md: string, title: string) {
+  const esc = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const inline = (x: string) => esc(x).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+  const out: string[] = [];
+  let inList = false;
+  let inCode = false;
+  let codeBuf: string[] = [];
+  const closeList = () => { if (inList) { out.push("</ul>"); inList = false; } };
+  for (const line of md.split("\n")) {
+    if (line.trim().startsWith("```")) {
+      if (inCode) { out.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`); codeBuf = []; inCode = false; }
+      else { closeList(); inCode = true; }
+      continue;
+    }
+    if (inCode) { codeBuf.push(line); continue; }
+    const h = line.match(/^(#{1,6})\s+(.*)$/);
+    if (h) { closeList(); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); continue; }
+    if (/^\s*---\s*$/.test(line)) { closeList(); out.push("<hr>"); continue; }
+    const item = line.match(/^\s*[-*]\s+(.*)$/);
+    if (item) {
+      if (!inList) { out.push("<ul>"); inList = true; }
+      out.push(`<li>${inline(item[1])}</li>`);
+      continue;
+    }
+    closeList();
+    if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+  }
+  if (inCode) out.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`);
+  closeList();
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.65;color:#111}pre{background:#f3f3f3;padding:12px;overflow:auto;border-radius:8px}code{background:#f3f3f3;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}</style></head><body>${out.join("\n")}</body></html>`;
+}
+
 export function SandboxScreen() {
   const s = useStore();
   const [draft] = useState(takeDraft);
   const lib = draft?.lib;
-  const [folderName, setFolderName] = useState("sandbox");
   const [folderRoot, setFolderRoot] = useState<string | null>(null);
-  const [initial] = useState(() => {
+  const folderName = "sandbox";
+  const [files, setFiles] = useState<PFile[]>(() => {
     const make = (name: string, content: string): PFile => ({ path: name, rel: name, name, dir: false, text: true, content, loaded: true, dirty: false });
     const js = make("script.js", draft?.javascript ?? t("sandbox.sample_js"));
     const css = make("style.css", draft?.css ?? t("sandbox.sample_css"));
     const html = make("index.html", draft?.html ?? t("sandbox.sample_html"));
-    const list = lib === "node" ? [js] : usesReact(lib) ? [css, js] : [html, css, js];
-    const wanted = draft && !draft.javascript && lib && lib !== "node" ? "index.html" : "script.js";
-    return { list, first: list.some((f) => f.name === wanted) ? wanted : list[0].path };
+    return lib === "node" ? [js] : usesReact(lib) ? [css, js] : [html, css, js];
   });
-  const [files, setFiles] = useState<PFile[]>(initial.list);
-  const firstPath = initial.first;
-  const [tabs, setTabs] = useState<string[]>([firstPath]);
-  const [active, setActive] = useState(firstPath);
+  const [tabs, setTabs] = useState<string[]>(["script.js"]);
+  const [active, setActive] = useState("script.js");
   const [sidebar, setSidebar] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [savedFlash, setSavedFlash] = useState(false);
+  const [selectedDir, setSelectedDir] = useState("");
+  const [createKind, setCreateKind] = useState<"file" | "folder" | null>(null);
+  const [draftName, setDraftName] = useState("");
+  const [draftExt, setDraftExt] = useState("html");
   const current = files.find((f) => f.path === active);
-  const canPlay = !lib && files.some((f) => !f.dir && f.name === "index.html" && parentRel(f.rel) === "");
+  const hasIndex = files.some((f) => !f.dir && f.rel === "index.html");
+  const currentMd = !!current && !current.dir && extOf(current.name) === "md";
+  const canPlay = !lib && (hasIndex || currentMd);
 
   useEffect(() => {
     if (!note) return;
@@ -380,8 +423,53 @@ export function SandboxScreen() {
 
   const patch = (path: string, patchFile: Partial<PFile>) => setFiles((prev) => prev.map((f) => (f.path === path ? { ...f, ...patchFile } : f)));
 
+  const applyEntries = (root: string, entries: { name: string; path: string; dir: boolean }[], keepOpen: boolean) => {
+    const mapped: PFile[] = entries.map((e) => {
+      const rel = relOfPath(root, e.path);
+      const old = files.find((f) => f.diskPath === e.path);
+      return old ?? { path: e.path, rel, name: e.name, dir: e.dir, text: !e.dir && isTextName(e.name), content: "", loaded: false, dirty: false, diskPath: e.dir ? undefined : e.path };
+    });
+    setFiles(mapped);
+    if (!keepOpen) {
+      const first = mapped.find((f) => !f.dir && f.rel === "index.html") ?? mapped.find((f) => !f.dir && f.text) ?? mapped.find((f) => !f.dir);
+      setTabs(first ? [first.path] : []);
+      setActive(first?.path ?? "");
+      if (first) void openFile(first);
+    } else {
+      setTabs((prev) => prev.filter((p) => mapped.some((f) => f.path === p)));
+      if (!mapped.some((f) => f.path === active)) {
+        const first = mapped.find((f) => !f.dir && f.text);
+        setActive(first?.path ?? "");
+        if (first) setTabs((prev) => (prev.includes(first.path) ? prev : [...prev, first.path]));
+      }
+    }
+  };
+
+  const initWorkspace = async () => {
+    const root = await initProjectRoot();
+    if (!root) return;
+    setFolderRoot(root);
+    let entries = await scanProject(root);
+    const hasFiles = entries.some((e) => !e.dir);
+    if (!hasFiles) {
+      for (const f of files) if (!f.dir && f.text) await createProjectFile(root, f.name, f.content);
+      entries = await scanProject(root);
+    }
+    applyEntries(root, entries, false);
+  };
+  useEffect(() => { void initWorkspace(); }, []);
+
+  const refresh = async () => {
+    if (!folderRoot) return;
+    applyEntries(folderRoot, await scanProject(folderRoot), true);
+  };
+
   const openFile = async (file: PFile) => {
     playSfx("click");
+    if (!file.text && !isImageName(file.name)) {
+      setNote(t("sandbox.external_only"));
+      return;
+    }
     if (!tabs.includes(file.path)) setTabs([...tabs, file.path]);
     setActive(file.path);
     if (file.loaded || !file.diskPath) return;
@@ -403,35 +491,6 @@ export function SandboxScreen() {
     const next = tabs.filter((p) => p !== path);
     setTabs(next);
     if (active === path) setActive(next[next.length - 1] ?? "");
-  };
-
-  const pickFolder = async () => {
-    playSfx("click");
-    let picked: string | null = null;
-    try {
-      picked = await pickProjectFolder();
-    } catch {
-      setNote(t("sandbox.folder_failed"));
-      return;
-    }
-    if (!picked) return;
-    const entries = await scanProject(picked);
-    if (!entries.length) {
-      setNote(t("sandbox.folder_failed"));
-      return;
-    }
-    const relOf = (p: string) => (p.startsWith(picked) ? p.slice(picked.length).replace(/^[\\/]/, "") : p);
-    const mapped: PFile[] = entries
-      .map((e) => ({ path: e.path, rel: relOf(e.path), name: e.name, dir: e.dir, text: !e.dir && isTextName(e.name), content: "", loaded: false, dirty: false, diskPath: e.dir ? undefined : e.path }))
-      .filter((f) => f.dir || f.text || isImageName(f.name));
-    const first = mapped.find((f) => !f.dir && f.rel === "index.html") ?? mapped.find((f) => !f.dir && f.text) ?? mapped.find((f) => !f.dir);
-    setFolderRoot(picked);
-    setFolderName(lastSeg(picked));
-    setFiles(mapped);
-    setTabs(first ? [first.path] : []);
-    setActive(first?.path ?? "");
-    setSidebar(false);
-    if (first) void openFile(first);
   };
 
   const save = async () => {
@@ -456,19 +515,54 @@ export function SandboxScreen() {
       let dir: string | null = null;
       if (folderRoot) {
         for (const f of files) if (f.dirty && f.diskPath && f.text) await writeProjectText(f.diskPath, f.content);
-        dir = folderRoot;
+        if (currentMd && current) {
+          const md = current.loaded ? current.content : (await readProjectText(current.diskPath ?? "")) ?? "";
+          const rootTexts: { name: string; text: string }[] = [];
+          for (const f of files) {
+            if (f.dir || !f.text || parentRel(f.rel) !== "" || f.name === "index.html") continue;
+            rootTexts.push({ name: f.name, text: f.loaded ? f.content : (await readProjectText(f.diskPath ?? "")) ?? "" });
+          }
+          dir = await stageWebProject([...rootTexts, { name: "index.html", text: mdToHtml(md, current.name) }]);
+          if (!dir) throw new Error("local");
+          for (const f of files) {
+            if (!f.dir && isImageName(f.name) && parentRel(f.rel) === "" && f.diskPath) {
+              const bytes = await readProjectBytes(f.diskPath);
+              if (bytes) await stageProjectBytes(f.name, bytes);
+            }
+          }
+        } else {
+          dir = folderRoot;
+        }
       } else {
         dir = await stageWebProject(files.filter((f) => f.text).map((f) => ({ name: f.name, text: f.content })));
       }
       if (!dir) throw new Error("local");
       const url = await serveProject(dir, s.previewPort);
       if (!url) throw new Error("local");
-      openLink(url);
       playSfx("success");
+      go("localprev/index.html");
     } catch {
       setNote(t("sandbox.play_failed"));
       playSfx("error");
     }
+  };
+
+  const createItem = async () => {
+    if (!folderRoot || !createKind) return;
+    const clean = draftName.trim();
+    if (!clean) return;
+    playSfx("click");
+    const parentAbs = selectedDir ? `${folderRoot}/${selectedDir}` : folderRoot;
+    const ok = createKind === "folder"
+      ? await makeProjectDir(parentAbs, clean)
+      : await createProjectFile(parentAbs, `${clean}.${draftExt}`, templateFor(draftExt));
+    if (!ok) {
+      setNote(t("sandbox.exists"));
+      return;
+    }
+    setCreateKind(null);
+    setDraftName("");
+    await refresh();
   };
 
   const langFor = (f: PFile): Lang => (usesReact(lib) && f.name === "script.js" ? "tsx" : TEXT_LANGS[extOf(f.name)] ?? "text");
@@ -482,10 +576,11 @@ export function SandboxScreen() {
       .filter((f) => parentRel(f.rel) === parent)
       .sort((a, b) => Number(b.dir) - Number(a.dir) || a.name.localeCompare(b.name))
       .flatMap((f) => {
+        const selected = f.dir && selectedDir === f.rel;
         const row = (
-          <button key={f.path} disabled={f.dir} onClick={() => { if (!f.dir) { void openFile(f); setSidebar(false); } }}
+          <button key={f.path} onClick={() => { playSfx("click"); if (f.dir) setSelectedDir(f.rel); else { void openFile(f); setSidebar(false); } }}
             style={{ paddingLeft: 8 + depth * 18 }}
-            className={`flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-left text-[14px] ${f.dir ? "font-semibold text-soft" : active === f.path ? "bg-raised font-semibold text-ink" : "text-muted"}`}>
+            className={`flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-left text-[14px] ${f.dir ? `font-semibold ${selected ? "bg-raised text-ink" : "text-soft"}` : active === f.path ? "bg-raised font-semibold text-ink" : "text-muted"}`}>
             {fileIcon(f.name, f.dir)}
             <span className="min-w-0 flex-1 truncate">{f.name}</span>
             {f.dirty && <span className="size-1.5 flex-none rounded-full bg-warn" />}
@@ -544,19 +639,44 @@ export function SandboxScreen() {
 
       {sidebar && (
         <>
-          <button aria-hidden tabIndex={-1} className="absolute inset-0 z-10 bg-black/50" onClick={() => setSidebar(false)} />
-          <aside className="absolute inset-y-0 left-0 z-20 flex w-72 max-w-[85%] flex-col border-r border-raised bg-surface shadow-xl">
+          <button aria-hidden tabIndex={-1} className="anim-fade-in absolute inset-0 z-10 bg-black/50" onClick={() => setSidebar(false)} />
+          <aside className="anim-slide-in absolute inset-y-0 left-0 z-20 flex w-72 max-w-[85%] flex-col border-r border-raised bg-surface shadow-xl">
             <div className="flex flex-none items-center gap-2 border-b border-raised px-3 py-2.5">
               <Folder size={17} className="flex-none text-warn" />
               <p className="min-w-0 flex-1 truncate font-semibold">{folderName}</p>
+              <button className="icon-btn" aria-label={t("sandbox.new_file")} onClick={() => { playSfx("click"); setCreateKind("file"); }}><FilePlus2 size={17} /></button>
+              <button className="icon-btn" aria-label={t("sandbox.new_folder")} onClick={() => { playSfx("click"); setCreateKind("folder"); }}><FolderPlus size={17} /></button>
               <button className="icon-btn" aria-label={t("common.close")} onClick={() => { playSfx("click"); setSidebar(false); }}><X size={17} /></button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto p-2">{rows("", 0)}</div>
-            <div className="flex-none border-t border-raised p-2">
-              <button className="btn btn-side w-full" onClick={() => void pickFolder()}><FolderOpen size={16} />{t("sandbox.open_folder")}</button>
-            </div>
+            <p className="flex-none truncate border-t border-raised px-3 py-2 font-mono text-[11px] text-muted" title={folderRoot ?? ""}>
+              {folderRoot ? `WithCodingPro/sandbox${selectedDir ? `/${selectedDir}` : ""}` : "sandbox"}
+            </p>
           </aside>
         </>
+      )}
+
+      {createKind && (
+        <div className="anim-fade-in absolute inset-0 z-30 flex items-center justify-center bg-black/50 p-4" onClick={() => setCreateKind(null)}>
+          <div className="anim-pop w-full max-w-sm space-y-3 rounded-2xl bg-surface p-4 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-[17px] font-semibold">{createKind === "file" ? t("sandbox.new_file") : t("sandbox.new_folder")}</h2>
+            <p className="truncate font-mono text-[12px] text-muted">sandbox/{selectedDir}</p>
+            <input autoFocus value={draftName} onChange={(e) => setDraftName(e.target.value)} placeholder={createKind === "file" ? "index" : t("sandbox.new_folder")}
+              onKeyDown={(e) => { if (e.key === "Enter") void createItem(); }}
+              className="field" aria-label={t("sandbox.new_file")} />
+            {createKind === "file" && (
+              <div className="flex flex-wrap gap-2">
+                {["html", "css", "js", "md"].map((ext) => (
+                  <button key={ext} className="chip" aria-pressed={draftExt === ext} onClick={() => { playSfx("toggle"); setDraftExt(ext); }}>{ext}</button>
+                ))}
+              </div>
+            )}
+            <div className="flex gap-2">
+              <button className="btn btn-side flex-1" onClick={() => setCreateKind(null)}>{t("common.cancel")}</button>
+              <button className="btn btn-main flex-1" disabled={!draftName.trim()} onClick={() => void createItem()}>{t("sandbox.create")}</button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

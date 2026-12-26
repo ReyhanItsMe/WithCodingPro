@@ -48,6 +48,10 @@ pub fn run() {
             project::project_read_bytes,
             project::project_write,
             project::project_stage,
+            project::project_stage_bytes,
+            project::project_init,
+            project::project_mkdir,
+            project::project_create_file,
             project::serve_project
         ])
         .run(tauri::generate_context!())

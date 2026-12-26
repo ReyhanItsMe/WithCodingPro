@@ -289,3 +289,69 @@ fn percent_decode(s: &str) -> String {
     }
     String::from_utf8_lossy(&out).into_owned()
 }
+
+
+fn workspace_root(app: &AppHandle) -> Result<PathBuf, String> {
+    #[cfg(target_os = "android")]
+    {
+        app.path()
+            .app_data_dir()
+            .map_err(|e| e.to_string())
+            .map(|p| p.join("WithCodingPro"))
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        app.path()
+            .home_dir()
+            .map_err(|e| e.to_string())
+            .map(|p| p.join("WithCodingPro"))
+    }
+}
+
+/// Menyiapkan folder kerja WithCodingPro (sandbox + backup) dan mengembalikan folder sandbox.
+#[tauri::command]
+pub fn project_init(app: AppHandle) -> Result<String, String> {
+    let base = workspace_root(&app)?;
+    for sub in ["sandbox", "backup"] {
+        fs::create_dir_all(base.join(sub)).map_err(|e| e.to_string())?;
+    }
+    Ok(base.join("sandbox").to_string_lossy().into_owned())
+}
+
+fn safe_child(parent: &str, name: &str) -> Result<PathBuf, String> {
+    let n = Path::new(name).file_name().ok_or("nama tidak valid")?;
+    Ok(Path::new(parent).join(n))
+}
+
+#[tauri::command]
+pub fn project_mkdir(parent: String, name: String) -> Result<(), String> {
+    let dir = safe_child(&parent, &name)?;
+    if dir.exists() {
+        return Err("exists".into());
+    }
+    fs::create_dir(&dir).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub fn project_create_file(parent: String, name: String, content: String) -> Result<(), String> {
+    let file = safe_child(&parent, &name)?;
+    if file.exists() {
+        return Err("exists".into());
+    }
+    fs::write(&file, content).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub fn project_stage_bytes(app: AppHandle, name: String, data: Vec<u8>) -> Result<String, String> {
+    let base = app
+        .path()
+        .app_cache_dir()
+        .map_err(|e| e.to_string())?
+        .join("coba-proyek");
+    fs::create_dir_all(&base).map_err(|e| e.to_string())?;
+    let Some(file_name) = Path::new(&name).file_name() else {
+        return Err("nama tidak valid".into());
+    };
+    fs::write(base.join(file_name), &data).map_err(|e| e.to_string())?;
+    Ok(base.to_string_lossy().into_owned())
+}
