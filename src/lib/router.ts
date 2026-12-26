@@ -16,16 +16,6 @@ const routeOf = () => window.location.hash.replace(/^#\/?/, "");
 let current = routeOf();
 let targetOf: ((route: string) => string | null) | null = null;
 let ready = false;
-/** Popstate dari navigasi aplikasi sendiri (mengubah hash selalu menembakkannya) yang masih ditunggu; kedaluwarsa sendiri supaya tidak bocor. */
-let expectPops = 0;
-let expectTimer = 0;
-function expectPop(): void {
-  expectPops += 1;
-  window.clearTimeout(expectTimer);
-  expectTimer = window.setTimeout(() => {
-    expectPops = 0;
-  }, 600);
-}
 
 function arm(): void {
   window.history.pushState(GUARD, "", `#/${current}`);
@@ -48,11 +38,7 @@ function climb(leaf: boolean): void {
 }
 function onPop(event: PopStateEvent): void {
   const guard = Boolean((event.state as { wcp?: boolean } | null)?.wcp);
-  if (expectPops > 0) {
-    // Popstate dari navigasi aplikasi sendiri, bukan tombol back.
-    expectPops -= 1;
-    if (routeOf() === current) return;
-  }
+  // Navigasi aplikasi sendiri memakai pushState, jadi setiap popstate berasal dari tombol back/maju browser.
   if (routeOf() === current) {
     // Mendarat tepat di bawah penjaga yang baru terbuka (back), atau di penjaga itu sendiri (maju).
     if (!guard) climb(true);
@@ -67,7 +53,7 @@ export function initBack(target: (route: string) => string | null): void {
   ready = true;
   targetOf = target;
   window.addEventListener("popstate", onPop);
-  // Tautan pagar biasa tidak melewati go(), jadi dialihkan ke go() supaya popstate navigasinya bisa dibedakan dari tombol back.
+  // Tautan pagar biasa tidak melewati go(), jadi dialihkan ke go() supaya semua navigasi memakai pushState.
   document.addEventListener("click", (event) => {
     const link = (event.target as Element | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
     if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -80,9 +66,9 @@ export function initBack(target: (route: string) => string | null): void {
   arm();
 }
 export function go(path: string, replace = false): void {
-  if (path !== current) expectPop();
   current = path;
-  if (replace) window.location.replace(`#/${path}`);
-  else window.location.hash = `/${path}`;
+  if (replace) window.history.replaceState(null, "", `#/${path}`);
+  else window.history.pushState(null, "", `#/${path}`);
   if (ready) arm();
+  announce();
 }
