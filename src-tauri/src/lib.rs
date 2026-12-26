@@ -1,4 +1,5 @@
 mod music;
+mod project;
 
 use serde::Serialize;
 use sysinfo::System;
@@ -36,10 +37,18 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(music::init())
         .register_asynchronous_uri_scheme_protocol(music::SCHEME, music::serve)
+        .manage(project::ServerState(std::sync::Mutex::new(None)))
         .invoke_handler(tauri::generate_handler![
             device_info,
             music::music_pick,
-            music::music_scan
+            music::music_scan,
+            project::project_pick,
+            project::project_scan,
+            project::project_read_text,
+            project::project_read_bytes,
+            project::project_write,
+            project::project_stage,
+            project::serve_project
         ])
         .run(tauri::generate_context!())
         .expect("gagal menjalankan WithCodingPro");

@@ -1,7 +1,8 @@
 import { ChevronRight, RotateCcw } from "lucide-react";
 import { TopBar } from "../components/ui";
 import { orderedCategories } from "../lib/access";
-import { countActiveFilters, findLessons, useFilterStore, type DurationFilter, type LevelFilter, type SortFilter, type StatusFilter } from "../lib/filters";
+import { categoryGroups, type CategoryGroupId } from "../../content/id-ID/categories";
+import { countActiveFilters, findLessons, useFilterStore, type DurationFilter, type GroupFilter, type LevelFilter, type SortFilter, type StatusFilter } from "../lib/filters";
 import { t } from "../lib/i18n";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
@@ -20,7 +21,18 @@ export function FilterScreen() {
   const progress = useStore();
   const { lessons: done, bookmarks } = progress;
   const filters = useFilterStore();
-  const { level, status, duration, sort, setFilter, resetFilters } = filters;
+  const { level, status, duration, sort, group, setFilter, resetFilters } = filters;
+  const groupValue: GroupFilter = group ?? "all";
+  const groupTitles: Record<CategoryGroupId, string> = {
+    programming: t("tracks.group.programming"),
+    framework: t("tracks.group.framework"),
+    fullstack: t("tracks.group.fullstack"),
+    ai: t("tracks.group.ai"),
+    backend: t("tracks.group.backend"),
+    hosting: t("tracks.group.hosting"),
+    tools: t("tracks.group.tools"),
+    other: t("tracks.group.other"),
+  };
   const activeCount = countActiveFilters(filters);
   const matchCount = findLessons(filters, done, bookmarks).length;
 
@@ -39,6 +51,12 @@ export function FilterScreen() {
           <FilterRow label={t("category.title")}>
             {orderedCategories(progress).map((x) => (
               <button key={x.id} className="chip inline-flex items-center gap-1.5 pr-3!" onClick={() => { playSfx("nav"); go(`category/${x.id}`, true); }}>{x.name}<ChevronRight size={16} className="text-muted" /></button>
+            ))}
+          </FilterRow>
+
+          <FilterRow label={t("filter.group")}>
+            {([["all", t("tracks.all")], ["intro", t("tracks.group.intro")], ...categoryGroups.map((g) => [g, groupTitles[g]] as [GroupFilter, string])] as [GroupFilter, string][]).map(([g, label]) => (
+              <button key={g} className="chip" aria-pressed={groupValue === g} onClick={() => { playSfx("toggle"); setFilter({ group: g }); }}>{label}</button>
             ))}
           </FilterRow>
 

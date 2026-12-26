@@ -38,6 +38,7 @@ export interface Data {
   /** Hari libur seminggu: 0 = Minggu sampai 6 = Sabtu. Absen di hari ini tidak memutus streak. */
   holidays: number[];
   fontSize: number;
+  previewPort: number;
   ligatures: boolean;
   animations: boolean;
   sfx: boolean;
@@ -85,7 +86,7 @@ interface Actions {
 export const initial: Data = {
   onboarded: false, joined: "", name: "",
   profile: { bio: "", dream: "", birthday: "", city: "", job: "", school: "", hobby: "", contact: "" },
-  device: "mobile", tracks: ["web"], goal: 15, holidays: [], fontSize: 14, ligatures: false,
+  device: "mobile", tracks: ["web"], goal: 15, holidays: [], fontSize: 14, previewPort: 5790, ligatures: false,
   animations: true, sfx: true, sfxVolume: 50, language: "id-ID", reminder: false, autoUpdate: true,
   xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 }, days: [],
   lessons: {}, exercises: {}, projects: {}, bookmarks: [], pinned: [], skipped: {}, opened: [], asked: [], badges: {}, minutes: {}, offlineLesson: false,
@@ -175,7 +176,7 @@ export function parseBackup(raw: string): Data | null {
     if (Object.values(merged.skipped).some((v) => typeof v !== "string")) return null;
     if (data.opened === undefined) merged.opened = openedBefore(merged);
     const { current, longest, lastDay, freezes } = merged.streak;
-    if (![merged.xp, merged.goal, merged.fontSize, merged.sfxVolume, current, longest, freezes].every((n) => Number.isFinite(n) && n >= 0)) return null;
+    if (![merged.xp, merged.goal, merged.fontSize, merged.previewPort, merged.sfxVolume, current, longest, freezes].every((n) => Number.isFinite(n) && n >= 0)) return null;
     if (lastDay !== null && !/^\d{4}-\d{2}-\d{2}$/.test(lastDay)) return null;
     if (!Array.isArray(merged.holidays) || merged.holidays.length > 6 || merged.holidays.some((d) => !Number.isInteger(d) || d < 0 || d > 6) || new Set(merged.holidays).size !== merged.holidays.length) return null;
     merged.holidays = [...merged.holidays].sort((a, b) => a - b);

@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Home, Lightbulb, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Braces, Check, File, FileCode, FileImage, FileJson, FileText, FileType, Folder, FolderOpen, Home, Lightbulb, PanelLeft, Play, RotateCcw, Save, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NotFound } from "../App";
 import { exerciseById, lessons, projects } from "../../content";
@@ -6,16 +6,15 @@ import { CodeEditor } from "../components/CodeEditor";
 import { Broken, LiveFrame, Preview, UnknownClasses } from "../components/Preview";
 import { CodeBlock, ModeTag, Rich, Spinner, TopBar } from "../components/ui";
 import { t } from "../lib/i18n";
-import { takeDraft, usesPage } from "../lib/draft";
+import { takeDraft } from "../lib/draft";
 import { usePage, usesReact } from "../lib/libs";
-import { usesNode } from "../lib/node-code";
-import { saveText } from "../lib/native";
+import { openLink, pickProjectFolder, readProjectBytes, readProjectText, saveText, scanProject, serveProject, stageWebProject, writeProjectText } from "../lib/native";
 import { go } from "../lib/router";
-import { evaluate, isReact, runJs, runNode, type Evaluation, type RunResult } from "../lib/runner";
+import { evaluate, isReact, type Evaluation } from "../lib/runner";
 import { previewDoc } from "../lib/preview";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
-import type { Exercise, Lib } from "../lib/types";
+import type { Exercise, Lang, Lib } from "../lib/types";
 import { lessonOpen, nextAfter, passed as lessonPassed } from "../lib/access";
 import { LockedLesson } from "./Gate";
 
@@ -52,7 +51,7 @@ export function Checks({ result }: { result: Evaluation }) {
 }
 
 /** HP: satu panel per tab. Desktop: petunjuk dan hasil di kiri, editor di kanan. */
-export function Workspace({ tab, setTab, brief, editor, result, action }: { tab: Tab; setTab: (t: Tab) => void; brief: ReactNode; editor: ReactNode; result: ReactNode; action: ReactNode }) {
+export function Workspace({ tab, setTab, brief, editor, result, action }: { tab: Tab; setTab: (t: Tab) => void; brief: ReactNode; editor: ReactNode; result: ReactNode; action?: ReactNode }) {
   const hide = (name: Tab) => (tab === name ? "" : "hidden lg:block");
   return (
     <>
@@ -64,7 +63,7 @@ export function Workspace({ tab, setTab, brief, editor, result, action }: { tab:
         </div>
         <div className={`min-h-0 min-w-0 flex-1 flex-col ${tab === "editor" ? "flex" : "hidden lg:flex"}`}>{editor}</div>
       </div>
-      <footer className="flex flex-none gap-2 border-t border-raised bg-canvas p-3">{action}</footer>
+      {action ? <footer className="flex flex-none gap-2 border-t border-raised bg-canvas p-3">{action}</footer> : null}
     </>
   );
 }
@@ -207,6 +206,20 @@ function ExerciseView({ entry }: { entry: NonNullable<ReturnType<typeof exercise
       {isReact(x.lang) && x.html && !result.value.error && <LiveFrame key={attempt} js={result.code} html={x.html} lib={lesson.lib === "tailwind" ? "react-tailwind" : "react"} guard />}
       {(!RUNS.includes(x.lang) || (x.lang === "javascript" && x.checks.every((c) => c.kind === "source"))) && !(isReact(x.lang) && x.html) && <p className="text-[14px] text-muted">{t("practice.source_only")}</p>}
       {x.lang === "css" && <PlainPreview html={x.html ?? ""} css={result.code} lib={lesson.lib} />}
+      {passed && (
+        next ? (
+          <div className="flex gap-2">
+            <button className="btn btn-side flex-none px-3!" aria-label={t("practice.to_lesson")} onClick={() => goAfterPass(`lesson/${lesson.id}`)}>{t("lesson.practice_back")}</button>
+            <button className="btn btn-main flex-1" onClick={() => goAfterPass(`practice/${next.id}`)}><span className="truncate">{t("practice.next")}</span><ArrowRight size={17} className="flex-none" /></button>
+          </div>
+        ) : (
+          <div className="grid w-full grid-cols-3 gap-2">
+            <button className="btn btn-side min-w-0 px-2! text-[13px]" onClick={() => goAfterPass(`lesson/${lesson.id}`)}><span className="truncate">{t("practice.to_lesson_short")}</span></button>
+            <button className="btn btn-side min-w-0 px-2! text-[13px]" onClick={() => goAfterPass("home")}><Home size={16} className="flex-none" /><span className="truncate">{t("nav.home")}</span></button>
+            <button className="btn btn-main min-w-0 px-2! text-[13px]" onClick={() => goAfterPass(nextLesson ? `lesson/${nextLesson.id}` : "tracks")}><span className="truncate">{nextLesson ? t("practice.next_lesson") : t("nav.tracks")}</span><ArrowRight size={16} className="flex-none" /></button>
+          </div>
+        )
+      )}
     </div>
   );
 
@@ -214,41 +227,18 @@ function ExerciseView({ entry }: { entry: NonNullable<ReturnType<typeof exercise
     <div className="flex h-full min-w-0 flex-col">
       <TopBar title={x.title} back={`lesson/${lesson.id}`} replace>
         <button className="icon-btn" aria-label={t("practice.reset")} onClick={reset}><RotateCcw size={19} /></button>
+        {passed ? (
+          next ? (
+            <button className="btn btn-main" onClick={() => goAfterPass(`practice/${next.id}`)}><span className="hidden min-[420px]:inline">{t("practice.next")}</span><ArrowRight size={17} /></button>
+          ) : (
+            <button className="btn btn-main" onClick={() => goAfterPass(nextLesson ? `lesson/${nextLesson.id}` : "tracks")}><span className="hidden min-[420px]:inline">{nextLesson ? t("practice.next_lesson") : t("nav.tracks")}</span><ArrowRight size={17} /></button>
+          )
+        ) : (
+          <button className="btn btn-main" disabled={busy} aria-label={t("practice.check")} onClick={() => void check()}>{busy ? <Spinner /> : <Check size={16} />}<span className="hidden min-[420px]:inline">{t(busy ? "practice.checking" : "practice.check")}</span></button>
+        )}
       </TopBar>
       <Workspace tab={tab} setTab={setTab} brief={brief} result={output}
-        editor={<CodeEditor key={round} initial={x.starter} lang={x.lang} onChange={setCode} mark={{ lines: x.mark, mode: x.mode }} />}
-        action={passed ? (
-          next ? (
-            <>
-              <button className="btn btn-side flex-none px-3!" aria-label={t("practice.to_lesson")} onClick={() => goAfterPass(`lesson/${lesson.id}`)}>{t("lesson.practice_back")}</button>
-              <button className="btn btn-main flex-1" onClick={() => goAfterPass(`practice/${next.id}`)}>
-                <span className="truncate">{t("practice.next")}</span>
-                <ArrowRight size={17} className="flex-none" />
-              </button>
-            </>
-          ) : (
-            <div className="grid w-full grid-cols-3 gap-2">
-              <button className="btn btn-side min-w-0 px-2! text-[13px]" onClick={() => goAfterPass(`lesson/${lesson.id}`)}>
-                <span className="truncate">{t("practice.to_lesson_short")}</span>
-              </button>
-              <button className="btn btn-side min-w-0 px-2! text-[13px]" onClick={() => goAfterPass("home")}>
-                <Home size={16} className="flex-none" />
-                <span className="truncate">{t("nav.home")}</span>
-              </button>
-              <button className="btn btn-main min-w-0 px-2! text-[13px]" onClick={() => goAfterPass(nextLesson ? `lesson/${nextLesson.id}` : "tracks")}>
-                <span className="truncate">{nextLesson ? t("practice.next_lesson") : t("nav.tracks")}</span>
-                <ArrowRight size={16} className="flex-none" />
-              </button>
-            </div>
-          )
-        ) : tab === "brief" ? (
-          <>
-            <button className="btn btn-main flex-1 lg:hidden" onClick={() => { playSfx("click"); setTab("editor"); }}>{t("practice.editor")}</button>
-            <button className="btn btn-main hidden! flex-1 lg:inline-flex!" disabled={busy} onClick={() => void check()}>{t("practice.check")}</button>
-          </>
-        ) : (
-          <button className="btn btn-main flex-1" disabled={busy} onClick={() => void check()}>{busy && <Spinner />}{t(busy ? "practice.checking" : "practice.check")}</button>
-        )} />
+        editor={<CodeEditor key={round} initial={x.starter} lang={x.lang} onChange={setCode} mark={{ lines: x.mark, mode: x.mode }} />} />
     </div>
   );
 }
@@ -314,47 +304,254 @@ export function ProjectScreen({ id }: { id: string }) {
   );
 }
 
-const START = { javascript: t("sandbox.sample_js"), html: t("sandbox.sample_html"), css: t("sandbox.sample_css") };
+/* ---------- Editor Coba: satu folder proyek, sidebar berkas, tab, putar HTML ke localhost ---------- */
+
+interface PFile {
+  path: string;
+  rel: string;
+  name: string;
+  dir: boolean;
+  text: boolean;
+  content: string;
+  loaded: boolean;
+  dirty: boolean;
+  diskPath?: string;
+  url?: string;
+}
+
+const IMAGE_EXTS = ["png", "jpg", "jpeg", "gif", "webp", "svg", "avif", "bmp", "ico"];
+const TEXT_LANGS: Record<string, Lang> = { html: "html", htm: "html", css: "css", js: "javascript", mjs: "javascript", jsx: "jsx", tsx: "tsx", json: "json", md: "text", txt: "text" };
+const extOf = (name: string) => name.split(".").pop()?.toLowerCase() ?? "";
+const isImageName = (name: string) => IMAGE_EXTS.includes(extOf(name));
+const isTextName = (name: string) => extOf(name) in TEXT_LANGS;
+const parentRel = (rel: string) => {
+  const i = Math.max(rel.lastIndexOf("/"), rel.lastIndexOf("\\"));
+  return i >= 0 ? rel.slice(0, i) : "";
+};
+const lastSeg = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
+
+function fileIcon(name: string, dir = false) {
+  if (dir) return <Folder size={16} className="flex-none text-warn" />;
+  const ext = extOf(name);
+  if (ext === "html" || ext === "htm") return <FileCode size={16} className="flex-none text-danger" />;
+  if (ext === "css") return <FileType size={16} className="flex-none text-info" />;
+  if (ext === "js" || ext === "mjs" || ext === "jsx" || ext === "tsx") return <Braces size={16} className="flex-none text-warn" />;
+  if (ext === "json") return <FileJson size={16} className="flex-none text-ok" />;
+  if (IMAGE_EXTS.includes(ext)) return <FileImage size={16} className="flex-none text-muted" />;
+  if (ext === "md" || ext === "txt") return <FileText size={16} className="flex-none text-soft" />;
+  return <File size={16} className="flex-none text-muted" />;
+}
+
 export function SandboxScreen() {
+  const s = useStore();
   const [draft] = useState(takeDraft);
   const lib = draft?.lib;
-  const [lang, setLang] = useState<keyof typeof START>(lib && !draft?.javascript ? "html" : "javascript");
-  const [codes, setCodes] = useState(draft ? { javascript: draft.javascript, html: draft.html ?? START.html, css: draft.css ?? START.css } : START);
-  /** Kode yang menyentuh halaman dijalankan bersama HTML dan CSS di tab sebelahnya. */
-  const [page, setPage] = useState<{ n: number; js: string; html: string; css: string } | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [run, setRun] = useState<RunResult | null>(null);
-  const execute = async () => {
+  const [folderName, setFolderName] = useState("sandbox");
+  const [folderRoot, setFolderRoot] = useState<string | null>(null);
+  const [initial] = useState(() => {
+    const make = (name: string, content: string): PFile => ({ path: name, rel: name, name, dir: false, text: true, content, loaded: true, dirty: false });
+    const js = make("script.js", draft?.javascript ?? t("sandbox.sample_js"));
+    const css = make("style.css", draft?.css ?? t("sandbox.sample_css"));
+    const html = make("index.html", draft?.html ?? t("sandbox.sample_html"));
+    const list = lib === "node" ? [js] : usesReact(lib) ? [css, js] : [html, css, js];
+    const wanted = draft && !draft.javascript && lib && lib !== "node" ? "index.html" : "script.js";
+    return { list, first: list.some((f) => f.name === wanted) ? wanted : list[0].path };
+  });
+  const [files, setFiles] = useState<PFile[]>(initial.list);
+  const firstPath = initial.first;
+  const [tabs, setTabs] = useState<string[]>([firstPath]);
+  const [active, setActive] = useState(firstPath);
+  const [sidebar, setSidebar] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const [savedFlash, setSavedFlash] = useState(false);
+  const current = files.find((f) => f.path === active);
+  const canPlay = !lib && files.some((f) => !f.dir && f.name === "index.html" && parentRel(f.rel) === "");
+
+  useEffect(() => {
+    if (!note) return;
+    const id = setTimeout(() => setNote(null), 2600);
+    return () => clearTimeout(id);
+  }, [note]);
+  useEffect(() => {
+    if (!savedFlash) return;
+    const id = setTimeout(() => setSavedFlash(false), 1400);
+    return () => clearTimeout(id);
+  }, [savedFlash]);
+
+  const patch = (path: string, patchFile: Partial<PFile>) => setFiles((prev) => prev.map((f) => (f.path === path ? { ...f, ...patchFile } : f)));
+
+  const openFile = async (file: PFile) => {
     playSfx("click");
-    const node = lib === "node" || (!lib && usesNode(codes.javascript));
-    if (!node && (lib || usesPage(codes.javascript))) {
-      setRun(null);
-      setPage((old) => ({ n: (old?.n ?? 0) + 1, js: codes.javascript, html: codes.html, css: codes.css }));
+    if (!tabs.includes(file.path)) setTabs([...tabs, file.path]);
+    setActive(file.path);
+    if (file.loaded || !file.diskPath) return;
+    if (file.text) {
+      const text = await readProjectText(file.diskPath);
+      if (text !== null) patch(file.path, { content: text, loaded: true });
+    } else {
+      const bytes = await readProjectBytes(file.diskPath);
+      if (bytes) {
+        const ext = extOf(file.name);
+        const mime = ext === "svg" ? "image/svg+xml" : `image/${ext === "jpg" ? "jpeg" : ext}`;
+        patch(file.path, { url: URL.createObjectURL(new Blob([bytes.buffer as ArrayBuffer], { type: mime })), loaded: true });
+      }
+    }
+  };
+
+  const closeTab = (path: string) => {
+    playSfx("click");
+    const next = tabs.filter((p) => p !== path);
+    setTabs(next);
+    if (active === path) setActive(next[next.length - 1] ?? "");
+  };
+
+  const pickFolder = async () => {
+    playSfx("click");
+    const picked = await pickProjectFolder();
+    if (!picked) return;
+    const entries = await scanProject(picked);
+    if (!entries.length) {
+      setNote(t("sandbox.folder_failed"));
       return;
     }
-    setPage(null);
-    setBusy(true);
-    const out = await (node ? runNode(codes.javascript, [], 1000) : runJs(codes.javascript, [], 1000));
-    setRun(out);
-    setBusy(false);
-    playSfx(out.error || out.timedOut ? "error" : "success");
+    const relOf = (p: string) => (p.startsWith(picked) ? p.slice(picked.length).replace(/^[\\/]/, "") : p);
+    const mapped: PFile[] = entries
+      .map((e) => ({ path: e.path, rel: relOf(e.path), name: e.name, dir: e.dir, text: !e.dir && isTextName(e.name), content: "", loaded: false, dirty: false, diskPath: e.dir ? undefined : e.path }))
+      .filter((f) => f.dir || f.text || isImageName(f.name));
+    const first = mapped.find((f) => !f.dir && f.rel === "index.html") ?? mapped.find((f) => !f.dir && f.text) ?? mapped.find((f) => !f.dir);
+    setFolderRoot(picked);
+    setFolderName(lastSeg(picked));
+    setFiles(mapped);
+    setTabs(first ? [first.path] : []);
+    setActive(first?.path ?? "");
+    setSidebar(false);
+    if (first) void openFile(first);
   };
+
+  const save = async () => {
+    const f = current;
+    if (!f || !f.text || !f.loaded) return;
+    playSfx("click");
+    const ok = f.diskPath ? await writeProjectText(f.diskPath, f.content) : await saveText(f.name, f.content);
+    if (ok) {
+      patch(f.path, { dirty: false });
+      setSavedFlash(true);
+      setNote(t("sandbox.saved"));
+    } else {
+      setNote(t("project.save_failed"));
+      playSfx("error");
+    }
+  };
+
+  const play = async () => {
+    playSfx("click");
+    setNote(null);
+    try {
+      let dir: string | null = null;
+      if (folderRoot) {
+        for (const f of files) if (f.dirty && f.diskPath && f.text) await writeProjectText(f.diskPath, f.content);
+        dir = folderRoot;
+      } else {
+        dir = await stageWebProject(files.filter((f) => f.text).map((f) => ({ name: f.name, text: f.content })));
+      }
+      if (!dir) throw new Error("local");
+      const url = await serveProject(dir, s.previewPort);
+      if (!url) throw new Error("local");
+      openLink(url);
+      playSfx("success");
+    } catch {
+      setNote(t("sandbox.play_failed"));
+      playSfx("error");
+    }
+  };
+
+  const langFor = (f: PFile): Lang => (usesReact(lib) && f.name === "script.js" ? "tsx" : TEXT_LANGS[extOf(f.name)] ?? "text");
+  const crumbParent = (f: PFile) => {
+    const p = parentRel(f.rel);
+    return p ? lastSeg(p) : folderName;
+  };
+
+  const rows = (parent: string, depth: number): ReactNode[] =>
+    files
+      .filter((f) => parentRel(f.rel) === parent)
+      .sort((a, b) => Number(b.dir) - Number(a.dir) || a.name.localeCompare(b.name))
+      .flatMap((f) => {
+        const row = (
+          <button key={f.path} disabled={f.dir} onClick={() => { if (!f.dir) { void openFile(f); setSidebar(false); } }}
+            style={{ paddingLeft: 8 + depth * 18 }}
+            className={`flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-left text-[14px] ${f.dir ? "font-semibold text-soft" : active === f.path ? "bg-raised font-semibold text-ink" : "text-muted"}`}>
+            {fileIcon(f.name, f.dir)}
+            <span className="min-w-0 flex-1 truncate">{f.name}</span>
+            {f.dirty && <span className="size-1.5 flex-none rounded-full bg-warn" />}
+          </button>
+        );
+        return f.dir ? [row, ...rows(f.rel, depth + 1)] : [row];
+      });
+
   return (
-    <div className="flex h-full min-w-0 flex-col">
+    <div className="relative flex h-full min-w-0 flex-col">
       <h1 className="sr-only">{t("sandbox.title")}</h1>
-      <Tabs value={lang} onPick={setLang} items={lib === "node" ? [["javascript", "Node.js"]] : usesReact(lib) ? [["javascript", "JSX"], ["css", "CSS"]] : [["javascript", "JS"], ["html", "HTML"], ["css", "CSS"]]} />
-      <CodeEditor key={lang} initial={codes[lang]} lang={usesReact(lib) && lang === "javascript" ? "tsx" : lang} onChange={(value) => setCodes((c) => ({ ...c, [lang]: value }))} />
-      <div className="max-h-[42%] flex-none overflow-x-hidden overflow-y-auto border-t border-raised p-3" aria-live="polite">
-        {lang === "javascript" ? (
-          <div className="space-y-3">
-            <button className="btn btn-main w-full" disabled={busy} onClick={() => void execute()}>{busy && <Spinner />}{t(busy ? "sandbox.running" : "sandbox.run")}</button>
-            {page && <LiveFrame key={page.n} js={page.js} html={page.html} css={page.css} lib={lib} guard />}
-            {run && (run.logs.length ? <div className="anim-rise"><Output lines={run.logs} /></div> : !run.error && !run.timedOut && <p className="text-muted">{t("sandbox.empty")}</p>)}
-            {run?.error && <ErrorText error={run.error} />}
-            {run?.timedOut && <ErrorText error="timeout" />}
-          </div>
-        ) : lib && lib !== "node" ? <LiveFrame js={codes.javascript} html={codes.html} css={codes.css} lib={lib} guard /> : <div className="space-y-2"><Preview doc={previewDoc(codes.html, codes.css)} /><p className="text-[13px] text-muted">{t("sandbox.web_note")}</p></div>}
+      <header className="flex flex-none items-center gap-1 border-b border-raised bg-surface px-2 py-1.5">
+        <button className="icon-btn" aria-label={t("sandbox.project")} onClick={() => { playSfx("click"); setSidebar(true); }}><PanelLeft size={19} /></button>
+        <p className="min-w-0 flex-1 truncate px-1 font-mono text-[13px] text-soft" title={current ? `${folderName}/${current.rel}` : folderName}>
+          {current ? `.../${crumbParent(current)}/${current.name}` : `.../${folderName}`}
+        </p>
+        <button className="icon-btn disabled:opacity-40" aria-label={t("sandbox.play")} disabled={!canPlay} onClick={() => void play()}><Play size={19} /></button>
+        <button className="icon-btn disabled:opacity-40" aria-label={t("sandbox.save")} disabled={!current?.text} onClick={() => void save()}>{savedFlash ? <Check size={18} className="text-ok" /> : <Save size={18} />}</button>
+      </header>
+
+      <div role="tablist" aria-label={t("sandbox.files")} className="scroll-x flex-none items-center gap-1 border-b border-raised bg-canvas px-2 py-1.5">
+        {tabs.map((p) => {
+          const f = files.find((x) => x.path === p);
+          if (!f) return null;
+          const on = p === active;
+          return (
+            <span key={p} className={`inline-flex flex-none items-center gap-1 rounded-lg py-1 pl-2.5 pr-1 text-[13px] ${on ? "bg-raised font-semibold text-ink" : "text-muted"}`}>
+              <button role="tab" aria-selected={on} className="inline-flex max-w-36 items-center gap-1.5" onClick={() => { playSfx("click"); setActive(p); }}>
+                {fileIcon(f.name)}
+                {f.dirty && <span className="size-1.5 flex-none rounded-full bg-warn" />}
+                <span className="truncate">{f.name}</span>
+              </button>
+              <button className="icon-btn size-6!" aria-label={t("common.close")} onClick={() => closeTab(p)}><X size={13} /></button>
+            </span>
+          );
+        })}
+        {tabs.length === 0 && <span className="px-2 text-[13px] text-muted">{t("sandbox.pick_file")}</span>}
       </div>
+      {note && <p aria-live="polite" className="anim-pop flex-none border-b border-raised bg-surface px-3 py-1.5 text-[13px] text-soft">{note}</p>}
+
+      {current ? (
+        current.text ? (
+          current.loaded ? (
+            <CodeEditor key={current.path} initial={current.content} lang={langFor(current)} onChange={(v) => patch(current.path, { content: v, dirty: true })} />
+          ) : (
+            <div className="flex flex-1 items-center justify-center"><Spinner /></div>
+          )
+        ) : current.url ? (
+          <div className="min-h-0 flex-1 overflow-auto p-3"><img src={current.url} alt={current.name} className="mx-auto max-h-full rounded-lg object-contain" /></div>
+        ) : (
+          <div className="flex flex-1 items-center justify-center"><Spinner /></div>
+        )
+      ) : (
+        <div className="flex flex-1 items-center justify-center p-6 text-center text-muted">{t("sandbox.pick_file")}</div>
+      )}
+
+      {sidebar && (
+        <>
+          <button aria-hidden tabIndex={-1} className="absolute inset-0 z-10 bg-black/50" onClick={() => setSidebar(false)} />
+          <aside className="absolute inset-y-0 left-0 z-20 flex w-72 max-w-[85%] flex-col border-r border-raised bg-surface shadow-xl">
+            <div className="flex flex-none items-center gap-2 border-b border-raised px-3 py-2.5">
+              <Folder size={17} className="flex-none text-warn" />
+              <p className="min-w-0 flex-1 truncate font-semibold">{folderName}</p>
+              <button className="icon-btn" aria-label={t("common.close")} onClick={() => { playSfx("click"); setSidebar(false); }}><X size={17} /></button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto p-2">{rows("", 0)}</div>
+            <div className="flex-none border-t border-raised p-2">
+              <button className="btn btn-side w-full" onClick={() => void pickFolder()}><FolderOpen size={16} />{t("sandbox.open_folder")}</button>
+            </div>
+          </aside>
+        </>
+      )}
     </div>
   );
 }

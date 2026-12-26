@@ -72,6 +72,26 @@ export function openLink(url: string): void {
   else window.open(url, "_blank", "noopener");
 }
 
+export interface ProjectEntry { name: string; path: string; dir: boolean; size: number }
+export interface StageFile { name: string; text: string }
+
+export const pickProjectFolder = async (): Promise<string | null> =>
+  isTauri() ? invoke<string | null>("project_pick").catch(() => null) : null;
+export const scanProject = async (dir: string): Promise<ProjectEntry[]> =>
+  isTauri() ? invoke<ProjectEntry[]>("project_scan", { dir }).catch(() => []) : [];
+export const readProjectText = async (path: string): Promise<string | null> =>
+  isTauri() ? invoke<string>("project_read_text", { path }).catch(() => null) : null;
+export const readProjectBytes = async (path: string): Promise<Uint8Array | null> =>
+  isTauri() ? invoke<number[]>("project_read_bytes", { path }).then((b) => Uint8Array.from(b)).catch(() => null) : null;
+export const writeProjectText = async (path: string, text: string): Promise<boolean> =>
+  isTauri() ? invoke("project_write", { path, text }).then(() => true).catch(() => false) : false;
+/** Menulis berkas proyek web bawaan ke folder cache aplikasi, lalu mengembalikannya sebagai root server. */
+export const stageWebProject = async (files: StageFile[]): Promise<string | null> =>
+  isTauri() ? invoke<string>("project_stage", { files }).catch(() => null) : null;
+/** Menjalankan server statis lokal untuk satu folder proyek, mengembalikan URL keperluan. */
+export const serveProject = async (dir: string, port: number): Promise<string | null> =>
+  isTauri() ? invoke<string>("serve_project", { dir, port }).catch(() => null) : null;
+
 /** Versi dengan akhiran, misalnya `0.2.0-beta`, lebih lama daripada `0.2.0`. */
 export function compareVersions(a: string, b: string): number {
   const parse = (v: string) => { const [core, ...rest] = v.replace(/^v/, "").split("-"); return { core: core.split(".").map(Number), tail: rest.join("-") }; };

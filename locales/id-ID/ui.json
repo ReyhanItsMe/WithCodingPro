@@ -10,7 +10,9 @@
     "tracks": "Materi",
     "sandbox": "Coba",
     "profile": "Profil",
-    "settings": "Pengaturan"
+    "settings": "Pengaturan",
+    "hide": "Sembunyikan navigasi",
+    "show": "Tampilkan navigasi"
   },
   "common": {
     "back": "Kembali",
@@ -126,6 +128,7 @@
   },
   "filter": {
     "title": "Filter Materi",
+    "group": "Kelompok",
     "level": "Tingkat",
     "status": "Status belajar",
     "status_all": "Semua",
@@ -268,6 +271,15 @@
   },
   "sandbox": {
     "title": "Coba kode",
+    "project": "Proyek",
+    "files": "Berkas terbuka",
+    "open_folder": "Buka Folder",
+    "play": "Putar di browser (khusus HTML)",
+    "save": "Simpan berkas",
+    "saved": "Tersimpan",
+    "play_failed": "Gagal memulai pratinjau lokal",
+    "folder_failed": "Gagal membuka folder proyek",
+    "pick_file": "Pilih berkas dari daftar proyek di sidebar",
     "run": "Jalankan",
     "running": "Berjalan",
     "empty": "Belum ada output.",
@@ -711,6 +723,8 @@
     "language_hint": "Struktur variabel siap diperluas ke bahasa lain.",
     "language_soon": "Opsi ganti bahasa dinonaktifkan sementara karena paket bahasa lain belum tersedia.",
     "font": "Ukuran huruf kode",
+    "preview_port": "Port pratinjau lokal",
+    "preview_port_hint": "Dipakai tombol putar di editor Coba untuk membuka proyek HTML di 127.0.0.1. Hanya berkas HTML, CSS, dan JS statis dari satu folder proyek.",
     "ligatures": "Gabungkan simbol",
     "ligatures_hint": "Menampilkan != dan => sebagai satu simbol.",
     "reminder": "Pengingat pukul 19.00",

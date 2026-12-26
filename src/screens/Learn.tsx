@@ -14,8 +14,7 @@ import { go } from "../lib/router";
 import { usesReact } from "../lib/libs";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
-import { categoryGroups, groupOf, type CategoryGroupId } from "../../content/id-ID/categories";
-import type { Block, Category, Lib } from "../lib/types";
+import type { Block, Lib } from "../lib/types";
 import { cleared, introDone, isIntro, lessonOpen, nextAfter, nextFor, orderedCategories, passed } from "../lib/access";
 import { Celebration, nextUpLesson } from "../components/Mascot";
 import { markCelebrated } from "../lib/mascot";
@@ -31,21 +30,6 @@ export function TracksScreen() {
   const filtered = activeCount > 0 || query.trim() !== "";
   const matches = filtered ? findLessons(filters, done, bookmarks) : [];
   const found = filters.sort === "default" && introDone(store) ? [...matches.filter((l) => !isIntro(categoryOf(l))), ...matches.filter((l) => isIntro(categoryOf(l)))] : matches;
-  const ordered = orderedCategories(store);
-  const introCats = ordered.filter((x) => isIntro(x));
-  const lanes: { id: CategoryGroupId | "intro"; items: Category[] }[] = categoryGroups.map((g) => ({ id: g, items: ordered.filter((x) => !isIntro(x) && groupOf(x.id) === g) })).filter((s) => s.items.length > 0);
-  const sections = introDone(store) ? [...lanes, ...(introCats.length ? [{ id: "intro" as const, items: introCats }] : [])] : [...(introCats.length ? [{ id: "intro" as const, items: introCats }] : []), ...lanes];
-  const groupTitles: Record<CategoryGroupId | "intro", string> = {
-    intro: t("tracks.group.intro"),
-    programming: t("tracks.group.programming"),
-    framework: t("tracks.group.framework"),
-    fullstack: t("tracks.group.fullstack"),
-    ai: t("tracks.group.ai"),
-    backend: t("tracks.group.backend"),
-    hosting: t("tracks.group.hosting"),
-    tools: t("tracks.group.tools"),
-    other: t("tracks.group.other"),
-  };
 
   return (
     <Page title={t("tracks.title")}>
@@ -66,17 +50,11 @@ export function TracksScreen() {
       {!filtered ? (
         <>
           <Pinned />
-          {sections.map((s) => (
-            <section key={s.id} className="mt-7">
-              <h2 className="mb-3 text-[18px] font-semibold">{groupTitles[s.id]}</h2>
-              <div className="scroll-x -mx-5 px-5 pb-1 md:mx-0 md:px-0">
-                <div className="anim-stagger grid w-max flex-none grid-flow-col grid-rows-2 gap-3">
-                  {s.items.map((x) => <CategoryCard key={x.id} category={x} className="w-44 sm:w-52" />)}
-                </div>
-              </div>
-            </section>
-          ))}
-          <section className="mt-10">
+          <h2 className="mt-7 mb-3 text-[18px] font-semibold">{t("category.title")}</h2>
+          <div className="anim-stagger grid gap-4 sm:grid-cols-2">
+            {orderedCategories(store).map((x) => <CategoryCard key={x.id} category={x} />)}
+          </div>
+          <section className="mt-8">
             <h2 className="text-[18px] font-semibold">{t("tracks.upcoming")}</h2>
             <p className="mt-1 text-[14px] text-muted">{tracks.filter((x) => !x.ready).map((x) => x.name).join(", ")}</p>
           </section>

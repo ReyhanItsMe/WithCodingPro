@@ -242,6 +242,11 @@ export function SettingsScreen() {
           <div className="flex items-center gap-1"><button className="icon-btn bg-raised" aria-label="-" disabled={s.fontSize <= 12} onClick={() => { playSfx("click"); s.set({ fontSize: s.fontSize - 1 }); }}>−</button><span className="tabular w-11 text-center">{s.fontSize}</span><button className="icon-btn bg-raised" aria-label="+" disabled={s.fontSize >= 20} onClick={() => { playSfx("click"); s.set({ fontSize: s.fontSize + 1 }); }}>+</button></div>
         </Row>
         <Row label={t("settings.ligatures")} hint={t("settings.ligatures_hint")}><Switch label={t("settings.ligatures")} on={s.ligatures} onChange={(ligatures) => { playSfx("toggle"); s.set({ ligatures }); }} /></Row>
+        <Row label={t("settings.preview_port")} hint={t("settings.preview_port_hint")}>
+          <input type="number" inputMode="numeric" min={1024} max={65535} aria-label={t("settings.preview_port")} value={s.previewPort}
+            onChange={(e) => { const n = Number(e.target.value); if (Number.isInteger(n)) s.set({ previewPort: Math.min(65535, Math.max(1024, n)) }); }}
+            className="field w-24! text-right tabular" />
+        </Row>
       </Group>
 
       <Group title={t("settings.data")}>

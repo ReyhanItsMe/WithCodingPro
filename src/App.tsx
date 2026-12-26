@@ -1,4 +1,4 @@
-import { Award, BookOpen, Home, Play, Settings, User } from "lucide-react";
+import { Award, BookOpen, ChevronDown, ChevronUp, Home, Play, Settings, User } from "lucide-react";
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Loading } from "./components/ui";
 import { UpdatePrompt } from "./components/UpdateSheet";
@@ -132,6 +132,8 @@ export function App() {
   const animations = useStore((s) => s.animations);
   const [dailyBusy, setDailyBusy] = useState(false);
   const main = useRef<HTMLElement>(null);
+  const [navHidden, setNavHidden] = useState(() => localStorage.getItem("withcodingpro-nav") === "hidden");
+  const toggleNav = (hidden: boolean) => { playSfx("click"); setNavHidden(hidden); localStorage.setItem("withcodingpro-nav", hidden ? "hidden" : "show"); };
 
   useEffect(() => {
     document.documentElement.dataset.animations = animations ? "on" : "off";
@@ -180,7 +182,7 @@ export function App() {
       <main ref={main} onScroll={(e) => { if (tab && e.target === e.currentTarget) keepScroll(route, e.currentTarget); }} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden md:order-2">
         <Boundary key={`${screen}/${id}`}><Suspense fallback={<Loading />}>{view()}</Suspense></Boundary>
       </main>
-      <nav className={`${focus ? "hidden md:flex" : "flex"} flex-none border-t border-raised bg-surface md:w-56 md:flex-col md:gap-1 md:border-t-0 md:border-r md:p-3`}>
+      <nav className={`${focus || navHidden ? "hidden md:flex" : "flex"} flex-none border-t border-raised bg-surface md:w-56 md:flex-col md:gap-1 md:border-t-0 md:border-r md:p-3`}>
         <p className="hidden px-3 py-4 font-head text-lg font-bold md:block">WithCodingPro</p>
         {NAV.map(([name, Icon]) => {
           const on =
@@ -196,7 +198,9 @@ export function App() {
             </a>
           );
         })}
+        <button className="icon-btn flex flex-none items-center justify-center self-center md:hidden" aria-label={t("nav.hide")} onClick={() => toggleNav(true)}><ChevronDown size={18} /></button>
       </nav>
+      {navHidden && <button className="flex flex-none items-center justify-center border-t border-raised bg-surface py-1 text-muted md:hidden" aria-label={t("nav.show")} onClick={() => toggleNav(false)}><ChevronUp size={16} /></button>}
       <BadgeToast />
       <UpdatePrompt calm={NAV.some(([path]) => path === screen) && screen !== "sandbox" && !dailyBusy} />
       <CategoryCelebration />

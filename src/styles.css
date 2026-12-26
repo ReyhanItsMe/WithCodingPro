@@ -167,6 +167,7 @@
 .code-host .cm-editor { height: 100%; background: var(--bg-editor); color: var(--graphite-50); }
 .code-host .cm-editor.cm-focused { outline: none; }
 .code-host .cm-scroller { font-family: var(--font-code); line-height: 1.65; }
+.code-host .cm-content { padding-right: 72px !important; }
 .code-host .cm-gutters { background: var(--bg-editor); border: 0; color: var(--graphite-400); }
 .code-host .cm-activeLine, .code-host .cm-activeLineGutter { background: rgba(62, 62, 69, 0.35); }
 .code-host .cm-cursor { border-left-color: var(--graphite-50); border-left-width: 2px; }
