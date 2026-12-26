@@ -37,8 +37,8 @@ jobs:
           npx tauri android init --ci --skip-targets-install
           npx tauri icon app-icon.json
           node scripts/prepare-android.mjs
-      - name: Build APK 32-bit dan 64-bit
-        run: npx tauri android build --ci --apk --split-per-abi --target aarch64 armv7
+      - name: Build APK universal (32-bit dan 64-bit)
+        run: npx tauri android build --ci --apk --target aarch64 armv7
       - name: Tanda tangani dan periksa APK
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -53,18 +53,17 @@ jobs:
           VERSION=$(node -p "require('./package.json').version")
           mkdir -p out
           find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' -print
-          for PAIR in arm64:arm64-v8a arm:armeabi-v7a; do
-            FLAVOR=${PAIR%%:*}; ABI=${PAIR##*:}
-            SRC=$(find "src-tauri/gen/android/app/build/outputs/apk/$FLAVOR" -name '*release*.apk' | head -1)
-            OUT="out/WithCodingPro-v$VERSION-android-$ABI.apk"
-            "$TOOLS/zipalign" -f -P 16 4 "$SRC" "$OUT"
-            "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias withcodingpro --ks-pass env:KEYSTORE_PASSWORD "$OUT"
-            rm -f "$OUT.idsig"
-            "$TOOLS/apksigner" verify --verbose --print-certs "$OUT"
-            INFO=$("$TOOLS/aapt" dump badging "$OUT")
-            echo "$INFO" | grep -E "^package|dkVersion|uses-permission|native-code"
-            echo "$INFO" | grep -q "native-code: '$ABI'$" || { echo "::error::ABI APK salah, seharusnya $ABI"; exit 1; }
-          done
+          SRC=$(find src-tauri/gen/android/app/build/outputs/apk -name '*release*.apk' | head -1)
+          test -n "$SRC" || { echo "::error::APK tidak ditemukan"; exit 1; }
+          OUT="out/WithCodingPro-v$VERSION-android.apk"
+          "$TOOLS/zipalign" -f -P 16 4 "$SRC" "$OUT"
+          "$TOOLS/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias withcodingpro --ks-pass env:KEYSTORE_PASSWORD "$OUT"
+          rm -f "$OUT.idsig"
+          "$TOOLS/apksigner" verify --verbose --print-certs "$OUT"
+          INFO=$("$TOOLS/aapt" dump badging "$OUT")
+          echo "$INFO" | grep -E "^package|dkVersion|uses-permission|native-code"
+          echo "$INFO" | grep -q "'arm64-v8a'" || { echo "::error::APK universal tidak berisi arm64-v8a (64-bit)"; exit 1; }
+          echo "$INFO" | grep -q "'armeabi-v7a'" || { echo "::error::APK universal tidak berisi armeabi-v7a (32-bit)"; exit 1; }
           ls -lh out
       - uses: actions/upload-artifact@v7
         with: { name: android, path: out/*, if-no-files-found: error }
@@ -120,10 +119,12 @@ jobs:
           cd files
           sha256sum -- * > SHA256SUMS.txt
           cat SHA256SUMS.txt
+          # Versi uji coba (ada akhiran, mis. -beta) diterbitkan sebagai prerelease, jadi hanya ditawarkan ke pemakai versi uji coba.
+          if [[ "$TAG" == *-* ]]; then PRE="--prerelease"; else PRE="--latest"; fi
           # File ikut di perintah create, jadi rilis baru terlihat oleh aplikasi setelah semuanya terunggah.
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
             gh release upload "$TAG" --clobber -- *
           else
-            gh release create "$TAG" --verify-tag --title "WithCodingPro $TAG" --latest --notes-file "$RUNNER_TEMP/notes.md" -- *
+            gh release create "$TAG" --verify-tag --title "WithCodingPro $TAG" $PRE --notes-file "$RUNNER_TEMP/notes.md" -- *
           fi

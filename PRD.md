@@ -10,7 +10,7 @@
 | **Bahasa Default** | Bahasa Indonesia (`id-ID`) dengan sistem i18n berbasis variabel |
 | **Skema Versi** | MMP (`MAJOR.MINOR.PATCH` / Semantic Versioning) |
 | **Repositori & CI/CD** | GitHub (`ReyhanItsMe/WithCodingPro`) + GitHub Actions + GitHub Releases |
-| **Status** | Fase 0 (`v0.1.0`) berjalan; Fase 1 dalam pengembangan. Rilis uji coba pertama `v0.2.0-beta` |
+| **Status** | Fase 0 (`v0.1.0`) berjalan; Fase 1 dalam pengembangan. Rilis uji coba terbaru `v0.3.0-beta` |
 
 ---
 
@@ -411,7 +411,7 @@ Satu *source of truth* (mis. tag Git / skrip rilis) menyinkronkan versi ke:
 - **Popup**: Hanya muncul di layar utama. Isinya catatan semua versi yang terlewat, dengan tombol *Unduh* dan *Nanti saja* (menunda versi itu sampai besok). Setelah diperbarui, catatan versi baru tampil sekali.
 - **Versi uji coba**: Rilis bertanda *prerelease* hanya ditawarkan kepada pemakai versi uji coba.
 - **Desktop** *(direncanakan)*: Menggunakan `tauri-plugin-updater` dengan `latest.json` dan verifikasi *cryptographic signature* dari GitHub Releases.
-- **Android**: Mengambil metadata release terbaru dari GitHub Releases API, membandingkan versi MMP secara lokal, lalu otomatis menyarankan unduhan APK sesuai ABI perangkat (`armeabi-v7a` untuk 32-bit atau `arm64-v8a` untuk 64-bit) beserta *checksum* SHA-256.
+- **Android**: Mengambil metadata release terbaru dari GitHub Releases API, membandingkan versi MMP secara lokal, lalu otomatis menyarankan unduhan satu APK universal (berisi 32-bit dan 64-bit) beserta *checksum* SHA-256.
 
 ---
 
@@ -421,8 +421,7 @@ Satu *source of truth* (mis. tag Git / skrip rilis) menyinkronkan versi ke:
 
 | Platform | Arsitektur / Target | Runner GitHub Actions | Format Artefak |
 | :--- | :--- | :--- | :--- |
-| **Android (32-bit)** | `armv7-linux-androideabi` (`armeabi-v7a`) | `ubuntu-latest` | `WithCodingPro-vX.Y.Z-android-armeabi-v7a.apk` |
-| **Android (64-bit)** | `aarch64-linux-android` (`arm64-v8a`) | `ubuntu-latest` | `WithCodingPro-vX.Y.Z-android-arm64-v8a.apk` |
+| **Android (32-bit & 64-bit)** | `armv7-linux-androideabi` + `aarch64-linux-android` (satu APK universal) | `ubuntu-latest` | `WithCodingPro-vX.Y.Z-android.apk` |
 | **Android (Opsional Play Store)** | `armv7` + `aarch64` | `ubuntu-latest` | `WithCodingPro-vX.Y.Z-android.aab` |
 | **Windows** | `x86_64-pc-windows-msvc` *(opsi `aarch64`)* | `windows-latest` | `.exe` (NSIS installer), `.msi` |
 | **Linux** | `x86_64-unknown-linux-gnu` *(opsi `aarch64`)* | `ubuntu-22.04` *(kompatibilitas glibc)* | `.AppImage`, `.deb`, `.rpm` |
@@ -435,7 +434,7 @@ flowchart TD
     Push["Push / Pull Request ke main"] --> CI["CI Check Workflow\n- cargo clippy & cargo test\n- Frontend build & typecheck\n- Validasi skema materi & kunci i18n\n- Audit keamanan dependency"]
     Tag["Push Tag vMAJOR.MINOR.PATCH"] --> Prep["Release Prep\nValidasi format MMP & sinkronisasi versi"]
     Prep --> Desktop["Desktop Matrix (tauri-action)\nWindows (.exe/.msi) | Linux (.AppImage/.deb/.rpm)"]
-    Prep --> Android["Android Build Job\nNDK + Java + Rust targets\n(armv7 + aarch64, --split-per-abi)"]
+    Prep --> Android["Android Build Job\nNDK + Java + Rust targets\n(armv7 + aarch64, satu APK universal)"]
     Prep --> IOS["iOS Build Job (Opsional v1.x)\nSigning & Export .ipa"]
     Desktop --> Rel["GitHub Release\nUpload artefak + SHA256SUMS.txt + latest.json + changelog"]
     Android --> Rel
@@ -443,8 +442,8 @@ flowchart TD
 ```
 
 > **Catatan Teknis Penting Android di GitHub Actions**:
-> - Gunakan flag `--apk --split-per-abi --target aarch64 --target armv7` pada `tauri android build`.
-> - Tambahkan langkah *rename* eksplisit & verifikasi nama file APK setelah build karena terdapat riwayat isu penamaan file `armv7` pada versi tertentu `tauri-action` (mis. agar tidak salah diberi label `universal.apk`).
+> - Gunakan flag `--apk --target aarch64 --target armv7` pada `tauri android build` (tanpa `--split-per-abi`, supaya hasilnya satu APK universal berisi 32-bit dan 64-bit).
+> - Tambahkan langkah *rename* eksplisit & verifikasi isi APK setelah build (`aapt` harus menunjukkan `arm64-v8a` dan `armeabi-v7a`), supaya satu file APK benar-benar berisi 32-bit dan 64-bit.
 > - Simpan *Android Keystore* dan *Tauri Updater Signing Key* di **GitHub Secrets** agar artefak rilis resmi selalu bertanda tangan valid.
 
 ---
@@ -520,7 +519,7 @@ Walaupun aplikasi bersifat *offline-first* tanpa pelacakan diam-diam, kualitas p
 | Risiko | Dampak | Mitigasi |
 | :--- | :--- | :--- |
 | Ukuran APK membengkak karena compiler/runtime | Berat di HP 4 GB / sulit diunduh | Pisahkan validasi menjadi 3 Tier (WebView sandbox, validator Rust ringan, toolchain eksternal opsional) & gunakan *Content Pack*. |
-| Build Android 32-bit (`armv7`) gagal / salah nama di CI | Perangkat lama gagal instal | Pin versi NDK & target Rust, gunakan `--split-per-abi`, tambah langkah *rename* & pengecekan arsitektur APK (`aapt`/unzip check) di workflow. |
+| Build Android 32-bit (`armv7`) gagal / salah nama di CI | Perangkat lama gagal instal | Pin versi NDK & target Rust, tambah langkah *rename* & pengecekan isi APK (`aapt` harus menunjukkan `arm64-v8a` dan `armeabi-v7a`) di workflow. |
 | WebView sistem Android lama tidak mendukung CSS/JS baru | Tampilan rusak di HP jadul | Atur target transpile Vite kompatibel, hindari fitur CSS eksperimental tanpa fallback, uji di emulator API rendah & 32-bit. |
 | Perubahan API/security vulnerability pada dependency | Crash atau celah keamanan | Aktifkan Dependabot/Renovate, kunci `Cargo.lock` & lockfile JS, jalankan audit (`cargo audit` / `npm audit`) di CI. |
 | Kehilangan progres karena aplikasi offline & HP hilang | User kecewa | Sediakan pengingat & fitur ekspor 1-klik `.wcpbackup` yang mudah disimpan ke Drive/SD Card. |

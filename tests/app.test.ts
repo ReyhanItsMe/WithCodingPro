@@ -398,9 +398,9 @@ describe("pembaruan", () => {
   });
   it("memilih file yang cocok dan menolak alamat asing", () => {
     const asset = (name: string, base = page) => ({ name, browser_download_url: `${base}download/v0.3.0/${name}` });
-    const list = [release("v0.3.0", { assets: [asset("a-arm64-v8a.apk"), asset("a-armeabi-v7a.apk"), asset("a-setup.exe", "https://jahat.id/")] })];
-    expect(pickUpdate(list, "0.2.0", { os: "android", bits: 64, arch: "aarch64" } as never)?.url).toMatch(/arm64-v8a\.apk$/);
-    expect(pickUpdate(list, "0.2.0", { os: "android", bits: 32, arch: "arm" } as never)?.url).toMatch(/armeabi-v7a\.apk$/);
+    const list = [release("v0.3.0", { assets: [asset("a-android.apk"), asset("a-setup.exe", "https://jahat.id/")] })];
+    expect(pickUpdate(list, "0.2.0", { os: "android", bits: 64, arch: "aarch64" } as never)?.url).toMatch(/-android\.apk$/);
+    expect(pickUpdate(list, "0.2.0", { os: "android", bits: 32, arch: "arm" } as never)?.url).toMatch(/-android\.apk$/);
     expect(pickUpdate(list, "0.2.0", { os: "windows", bits: 64, arch: "x86_64" } as never)?.url).toBe(`${page}tag/v0.3.0`);
   });
   it("menunda satu versi, dan menampilkan catatan versi sekali saja", () => {

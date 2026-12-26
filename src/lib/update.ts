@@ -30,9 +30,9 @@ export function notesOf(version: string, text: string = changelog): NoteGroup[] 
   return part ? parseNotes(part.slice(part.indexOf("\n") + 1)) : [];
 }
 
-/** File yang cocok dengan perangkat. Di Linux ada beberapa jenis paket, jadi pengguna memilih sendiri di halaman rilis. */
+/** File yang cocok dengan perangkat. APK Android satu file untuk 32-bit dan 64-bit; di Linux ada beberapa jenis paket, jadi pengguna memilih sendiri di halaman rilis. */
 function fileFor(release: Release, info: DeviceInfo | null): string | undefined {
-  const end = info?.os === "android" ? (info.bits === 64 ? "arm64-v8a.apk" : "armeabi-v7a.apk") : info?.os === "windows" ? "-setup.exe" : undefined;
+  const end = info?.os === "android" ? "-android.apk" : info?.os === "windows" ? "-setup.exe" : undefined;
   const url = end && release.assets.find((x) => x.name.endsWith(end))?.browser_download_url;
   return url && url.startsWith(PAGE) ? url : undefined;
 }

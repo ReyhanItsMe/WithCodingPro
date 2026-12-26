@@ -3,7 +3,7 @@
 > **Belajar coding jadi aktif, ringan, offline-first, dan nyaman di mata — di HP maupun Desktop.**
 
 ![Status](https://img.shields.io/badge/status-fase%201%20(pengembangan)-3E3E45?style=flat-square&labelColor=0E0E10)
-![Version](https://img.shields.io/badge/version-v0.2.0--beta%20(MMP)-C9C9D2?style=flat-square&labelColor=0E0E10)
+![Version](https://img.shields.io/badge/version-v0.3.0--beta%20(MMP)-C9C9D2?style=flat-square&labelColor=0E0E10)
 ![Rust](https://img.shields.io/badge/Rust-1.100.1-FDBA74?style=flat-square&labelColor=0E0E10&logo=rust&logoColor=FDBA74)
 ![Tauri](https://img.shields.io/badge/Tauri-v2.13.1-67E8F9?style=flat-square&labelColor=0E0E10&logo=tauri&logoColor=67E8F9)
 ![React](https://img.shields.io/badge/React-19.3.1-7CC4FA?style=flat-square&labelColor=0E0E10&logo=react&logoColor=7CC4FA)
@@ -110,7 +110,7 @@ Build otomatis melalui **GitHub Actions** ditargetkan menghasilkan installer unt
 
 | Platform | Arsitektur | Format Artefak |
 | :--- | :--- | :--- |
-| **Android** | **32-bit (`armeabi-v7a`)** & **64-bit (`arm64-v8a`)** | `.apk` (terpisah per ABI) & opsi `.aab` |
+| **Android** | **32-bit & 64-bit** (satu APK universal) | `.apk` & opsi `.aab` |
 | **Windows** | `x86_64` *(opsi `ARM64`)* | `.exe` (NSIS), `.msi` |
 | **Linux** | `x86_64` *(opsi `ARM64`)* | `.AppImage`, `.deb`, `.rpm` |
 | **iOS** *(Tahap Lanjut)* | `aarch64-apple-ios` | `.ipa` (memerlukan signing Apple Developer) |
@@ -128,12 +128,12 @@ WithCodingPro menggunakan **MMP (`MAJOR.MINOR.PATCH`)** / *Semantic Versioning* 
 - **MINOR**: penambahan fitur, track belajar, mode latihan, atau bahasa baru.
 - **PATCH**: perbaikan bug, typo materi, optimasi performa, dan patch keamanan.
 
-Setiap rilis di **GitHub Releases** menyertakan artefak platform, `SHA256SUMS.txt`, dan catatan perubahan. Saat dibuka dan ada internet, aplikasi mengecek versi baru, menampilkan catatannya, dan menawarkan file yang cocok (APK menurut arsitektur, atau installer Windows). Pemasangannya tetap dilakukan pengguna; updater desktop otomatis (`tauri-plugin-updater`) masih direncanakan.
+Setiap rilis di **GitHub Releases** menyertakan artefak platform, `SHA256SUMS.txt`, dan catatan perubahan. Saat dibuka dan ada internet, aplikasi mengecek versi baru, menampilkan catatannya, dan menawarkan file yang cocok (satu APK untuk semua HP, atau installer Windows). Pemasangannya tetap dilakukan pengguna; updater desktop otomatis (`tauri-plugin-updater`) masih direncanakan.
 
 Cara merilis:
 1. Samakan versi di `package.json`, `src-tauri/tauri.conf.json` (juga `bundle.windows.wix.version`, tanpa akhiran), dan `src-tauri/Cargo.toml`.
 2. Tulis bagian `## X.Y.Z (tanggal)` di [CHANGELOG.md](./CHANGELOG.md). Isinya menjadi popup di aplikasi.
-3. Jalankan `node scripts/check-version.mjs`, lalu dorong tag `vX.Y.Z`. Versi uji coba memakai akhiran, misalnya `v0.2.0-beta`.
+3. Jalankan `node scripts/check-version.mjs`, lalu dorong tag `vX.Y.Z`. Versi uji coba memakai akhiran, misalnya `v0.3.0-beta`.
 
 ---
 
@@ -143,6 +143,7 @@ Cara merilis:
 - [x] Sistem desain **Graphite Dark Night**, tipografi Google Fonts, & *syntax highlighting* (**[DESIGN.md](./DESIGN.md)**)
 - [x] **Fase 0 (`v0.1.0`)**: Setup Tauri v2 + Rust + React 19 + Vite 8, tema, kerangka i18n, & workflow GitHub Actions (Android, Windows, Linux).
 - [x] **`v0.2.0-beta`**: Materi Backend lengkap, urutan belajar dengan tes lompat, sematan, dan pengecekan pembaruan otomatis.
+- [x] **`v0.3.0-beta`**: Materi Java lengkap dan satu APK universal untuk HP 32-bit maupun 64-bit.
 - [ ] **Fase 1 (`v1.0.0`)**: MVP lengkap (onboarding, tracks inti, latihan *Isi/Ganti/Hapus/Fix*, troubleshooting, proyek pertama, profil & achievement, offline SQLite, cek update GitHub Release, & backup `.wcpbackup`).
 - [ ] **Fase 2 (`v1.1.0+`)**: Track AI/Fullstack/Systems/DevOps, *Parsons Problem*, kamus/cheat sheet offline, *spaced repetition*, & *Content Pack* modular.
 - [ ] **Fase 3 (`v2.0.0`)**: Impor *Language Pack* komunitas, build iOS (`.ipa`), tema tambahan (*OLED Midnight* / *Warm Night*).
@@ -151,7 +152,7 @@ Cara merilis:
 
 ## Status Repositori
 
-Fondasi **Fase 0 (`v0.1.0`)** selesai dan **Fase 1** dalam pengembangan. Aplikasi sudah berjalan dengan track **Web Dasar**, **Frontend**, dan **Backend**. Progres saat ini disimpan di `localStorage`; penyimpanan SQLite dan updater desktop otomatis masih direncanakan. Versi uji coba tersedia di GitHub Releases mulai `v0.2.0-beta`.
+Fondasi **Fase 0 (`v0.1.0`)** selesai dan **Fase 1** dalam pengembangan. Aplikasi sudah berjalan dengan track **Web Dasar**, **Frontend**, dan **Backend**. Progres saat ini disimpan di `localStorage`; penyimpanan SQLite dan updater desktop otomatis masih direncanakan. Versi uji coba terbaru `v0.3.0-beta` tersedia di GitHub Releases.
 
 Pengembangan memerlukan **Node.js 24** (lihat `.nvmrc`): `npm ci`, `npm run dev`, `npm test`, `npm run build`.
 

@@ -2,7 +2,7 @@
 
 Setiap versi punya bagian `## versi (tanggal)`. Isinya tampil di popup pembaruan di aplikasi dan di GitHub Releases, jadi tulis untuk pengguna. `scripts/check-version.mjs` menolak versi tanpa catatan.
 
-## Berikutnya
+## 0.3.0-beta (2026-12-26)
 
 ### Materi baru
 - **Java** kini lengkap: 81 pelajaran dan 85 latihan dengan Java 25, dari program pertama sampai Maven, JUnit, database, dan Spring Boot 4. Proyek akhirnya API perpustakaan desa. Progres pelajaran lama tetap ada.
@@ -12,6 +12,7 @@ Setiap versi punya bagian `## versi (tanggal)`. Isinya tampil di popup pembaruan
 - **Git dan GitHub** kini lengkap: 70 pelajaran dan 91 latihan, dari commit pertama sampai pull request, tes otomatis, menayangkan situs, dan menyelamatkan pekerjaan yang terasa hilang. Progres pelajaran lama tetap ada.
 
 ### Fitur baru
+- **Satu APK untuk semua HP**: file Android kini berisi 32-bit dan 64-bit sekaligus, jadi tidak perlu memilih lagi saat mengunduh.
 - Halaman **Statistik**: waktu belajar per minggu, bulan, dan tahun dengan diagram batang, ditambah kemajuan materi dan kategori.
 - Level bertambah menjadi 50 dan butuh lebih banyak XP. XP kamu tetap, tetapi angka levelnya bisa turun.
 - Lencana bertambah menjadi 74.
