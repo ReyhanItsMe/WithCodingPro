@@ -48,3 +48,18 @@ export const categories: Category[] = [
   make("markdown"),
   make("vibe-engineering"),
 ];
+
+/** Subkategori di halaman Materi, dari atas ke bawah. Perkenalan (apa-itu-coding) tidak termasuk, posisinya diatur orderedCategories. */
+export type CategoryGroupId = "programming" | "framework" | "fullstack" | "ai" | "backend" | "hosting" | "tools" | "other";
+export const categoryGroups: CategoryGroupId[] = ["programming", "framework", "fullstack", "ai", "backend", "hosting", "tools", "other"];
+const GROUPS: Record<string, CategoryGroupId> = {
+  html: "programming", css: "programming", javascript: "programming", "javascript-lanjutan": "programming", php: "programming",
+  java: "programming", cpp: "programming", rust: "programming", python: "programming", "laravel-go": "programming",
+  react: "framework", nextjs: "framework", nodejs: "framework", express: "framework", laravel: "framework", bootstrap: "framework", tailwind: "framework",
+  frontend: "fullstack", "fullstack-php": "fullstack", "fullstack-node": "fullstack",
+  "ai-chatbot": "ai", "agentic-ai": "ai", "vibe-engineering": "ai",
+  backend: "backend", database: "backend", "database-php": "backend",
+  cloudflare: "hosting", docker: "hosting",
+  cli: "tools", git: "tools",
+};
+export const groupOf = (categoryId: string): CategoryGroupId => GROUPS[categoryId] ?? "other";

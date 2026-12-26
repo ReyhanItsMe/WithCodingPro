@@ -111,7 +111,18 @@
     "all": "Semua",
     "search_open": "Buka pencarian",
     "search_close": "Tutup pencarian",
-    "search_active": "Buka pencarian yang sedang aktif"
+    "search_active": "Buka pencarian yang sedang aktif",
+    "group": {
+      "intro": "Perkenalan",
+      "programming": "Bahasa Pemrograman",
+      "framework": "Framework & Library",
+      "fullstack": "Fullstack & Proyek",
+      "ai": "AI",
+      "backend": "Backend & Database",
+      "hosting": "Hosting & VPS",
+      "tools": "Tools",
+      "other": "Lainnya"
+    }
   },
   "filter": {
     "title": "Filter Materi",
