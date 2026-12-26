@@ -36,7 +36,7 @@ export function ProfileScreen() {
   const unlocked = BADGES.filter((b) => Boolean(s.badges[b.id])).length;
   const details = PROFILE_FIELDS.filter((k) => k !== "bio" && k !== "dream" && s.profile[k]);
   const facts: [string, number][] = [
-    ["profile.xp", s.xp], ["profile.streak", visibleStreak(s.streak, dayKey())], ["profile.longest", s.streak.longest],
+    ["profile.xp", s.xp], ["profile.streak", visibleStreak(s.streak, dayKey(), s.holidays)], ["profile.longest", s.streak.longest],
     ["profile.freeze", s.streak.freezes], ["profile.exercises", Object.keys(s.exercises).length], ["profile.minutes", Object.values(s.minutes).reduce((a, b) => a + b, 0)],
   ];
   return (
@@ -62,7 +62,7 @@ export function ProfileScreen() {
         <span className="tabular mt-2 block text-[13px] text-muted">{level.next === null ? t("profile.max") : t("profile.next", { n: level.next - s.xp })}</span>
       </a>
       <ul className="mt-3">
-        {([["stats", ChartColumn, t("stats.title"), t("stats.today_short", { time: duration(s.minutes[dayKey()] ?? 0) }), "text-ok"], ["streak", Flame, t("streak.title"), t("home.streak", { n: visibleStreak(s.streak, dayKey()) }), "text-warn"], ["saved", Bookmark, t("saved.title"), s.bookmarks.length ? t("saved.count", { n: s.bookmarks.length }) : t("saved.none"), "text-info"]] as const).map(([path, Icon, title, body, tone]) => (
+        {([["stats", ChartColumn, t("stats.title"), t("stats.today_short", { time: duration(s.minutes[dayKey()] ?? 0) }), "text-ok"], ["streak", Flame, t("streak.title"), t("home.streak", { n: visibleStreak(s.streak, dayKey(), s.holidays) }), "text-warn"], ["saved", Bookmark, t("saved.title"), s.bookmarks.length ? t("saved.count", { n: s.bookmarks.length }) : t("saved.none"), "text-info"]] as const).map(([path, Icon, title, body, tone]) => (
           <li key={path} className="border-b border-raised last:border-0">
             <a href={`#/${path}`} onClick={() => playSfx("nav")} className="flex min-h-14 items-center gap-3.5 py-2"><Icon size={20} className={`flex-none ${tone}`} /><span className="flex-1 font-semibold">{title}</span><span className="tabular text-[13px] text-muted">{body}</span><ChevronRight size={17} className="flex-none text-muted" /></a>
           </li>
@@ -198,6 +198,21 @@ export function SettingsScreen() {
       <Group title={t("settings.learning")}>
         <div className="py-3"><p className="mb-2 font-medium">{t("settings.goal")}</p><div className="grid grid-cols-4 gap-2">{[5, 15, 30, 60].map((n) => <button key={n} className="chip px-1!" aria-pressed={s.goal === n} aria-label={t("common.minutes", { n })} onClick={() => { playSfx("toggle"); s.set({ goal: n }); }}>{n}</button>)}</div></div>
         <div className="py-3"><p className="mb-2 font-medium">{t("settings.tracks")}</p><div className="flex flex-wrap gap-2">{tracks.filter((x) => x.ready).map((x) => <button key={x.id} className="chip" aria-pressed={s.tracks.includes(x.id)} onClick={() => toggleTrack(x.id)}>{x.name}</button>)}</div></div>
+        <div className="py-3">
+          <p className="mb-1 font-medium">{t("settings.holidays")}</p>
+          <p className="mb-2 text-[13px] text-muted">{t("settings.holidays_hint")}</p>
+          <div className="flex flex-wrap gap-2">
+            {[1, 2, 3, 4, 5, 6, 0].map((d) => {
+              const on = s.holidays.includes(d);
+              const name = new Date(2024, 0, 7 + d).toLocaleDateString(locale, { weekday: "long" });
+              return (
+                <button key={d} className="chip" aria-pressed={on} disabled={!on && s.holidays.length >= 6} onClick={() => { playSfx("toggle"); s.set({ holidays: on ? s.holidays.filter((x) => x !== d) : [...s.holidays, d] }); }}>
+                  {name.charAt(0).toUpperCase() + name.slice(1)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <Row label={t("settings.reminder")} hint={canSchedule() ? reminderNote : t("settings.reminder_na")}><Switch label={t("settings.reminder")} on={s.reminder} disabled={!canSchedule()} onChange={(on) => void remind(on)} /></Row>
       </Group>
 

@@ -35,6 +35,8 @@ export interface Data {
   device: DeviceMode;
   tracks: string[];
   goal: number;
+  /** Hari libur seminggu: 0 = Minggu sampai 6 = Sabtu. Absen di hari ini tidak memutus streak. */
+  holidays: number[];
   fontSize: number;
   ligatures: boolean;
   animations: boolean;
@@ -83,7 +85,7 @@ interface Actions {
 export const initial: Data = {
   onboarded: false, joined: "", name: "",
   profile: { bio: "", dream: "", birthday: "", city: "", job: "", school: "", hobby: "", contact: "" },
-  device: "mobile", tracks: ["web"], goal: 15, fontSize: 14, ligatures: false,
+  device: "mobile", tracks: ["web"], goal: 15, holidays: [], fontSize: 14, ligatures: false,
   animations: true, sfx: true, sfxVolume: 50, language: "id-ID", reminder: false, autoUpdate: true,
   xp: 0, streak: { current: 0, longest: 0, lastDay: null, freezes: 1 }, days: [],
   lessons: {}, exercises: {}, projects: {}, bookmarks: [], pinned: [], skipped: {}, opened: [], asked: [], badges: {}, minutes: {}, offlineLesson: false,
@@ -138,7 +140,7 @@ function award(next: Data, longest: number): Pick<Data, "xp" | "badges"> {
 function advance(state: Data, patch: Partial<Data>): Partial<Data> {
   const next = { ...state, ...patch };
   const today = dayKey();
-  const streak = touchStreak(next.streak, today);
+  const streak = touchStreak(next.streak, today, next.holidays);
   const { xp, badges } = award(next, streak.longest);
   const days = next.days.includes(today) ? next.days : [...next.days, today];
   const opened = [...new Set([...next.opened, ...openedCategories(next)])];
@@ -151,7 +153,7 @@ export const addMissedBadgeXp = <T extends Pick<Data, "xp" | "badges">>(data: T)
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 /** Versi data tersimpan dan file cadangan. */
 const SCHEMA = 3;
-const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days", "skipped", "opened", "asked", "pinned", "autoUpdate", "joined"]);
+const OPTIONAL_PREFS = new Set(["animations", "sfx", "sfxVolume", "language", "profile", "days", "skipped", "opened", "asked", "pinned", "autoUpdate", "joined", "holidays"]);
 
 /** Memeriksa isi backup sebelum menimpa progres. */
 export function parseBackup(raw: string): Data | null {
@@ -165,6 +167,7 @@ export function parseBackup(raw: string): Data | null {
         if (OPTIONAL_PREFS.has(key)) continue;
         return null;
       }
+      if (key === "holidays") continue;
       if (Array.isArray(sample) ? !Array.isArray(value) || value.some((v) => typeof v !== "string") : typeof value !== typeof sample) return null;
       if (isRecord(sample) && !isRecord(value)) return null;
     }
@@ -174,6 +177,8 @@ export function parseBackup(raw: string): Data | null {
     const { current, longest, lastDay, freezes } = merged.streak;
     if (![merged.xp, merged.goal, merged.fontSize, merged.sfxVolume, current, longest, freezes].every((n) => Number.isFinite(n) && n >= 0)) return null;
     if (lastDay !== null && !/^\d{4}-\d{2}-\d{2}$/.test(lastDay)) return null;
+    if (!Array.isArray(merged.holidays) || merged.holidays.length > 6 || merged.holidays.some((d) => !Number.isInteger(d) || d < 0 || d > 6) || new Set(merged.holidays).size !== merged.holidays.length) return null;
+    merged.holidays = [...merged.holidays].sort((a, b) => a - b);
     if (!["mobile", "desktop", "both"].includes(merged.device)) return null;
     if (Object.values(merged.projects).some((p) => !isRecord(p) || typeof p.code !== "string" || typeof p.step !== "number")) return null;
     if (Object.values(merged.exercises).some((e) => !isRecord(e))) return null;

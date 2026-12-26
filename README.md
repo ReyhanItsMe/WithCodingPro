@@ -59,9 +59,9 @@ Berbeda dari aplikasi yang hanya menyajikan bacaan teori, WithCodingPro membuat 
   - Kategori Git dan GitHub: 70 materi dan 91 latihan, dari commit pertama sampai cabang, pull request, Actions, Pages, keamanan, dan keadaan darurat.
   - Kategori Frontend: 34 materi dan 69 latihan yang menyatukan HTML, CSS, dan JavaScript tanpa framework, dari dialog dan tabel sampai empat proyek lengkap.
   - Kategori Apa Itu Coding?: dua bacaan singkat tanpa soal. Semua materi lain terbuka setelah ini selesai.
-  - 10 kategori lain (Next.js, C++, Cloudflare, AI Chatbot, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
+  - 12 kategori lain (Next.js, C++, Docker, Python, Cloudflare, AI Chatbot, Laravel, Rust, dan lainnya) berisi satu materi pembuka yang lengkap.
   - Pilihan bidang: **Frontend**, **Backend**, **Fullstack**, **Web Development**, **Mobile / App**, **AI & Data**, dan track tambahan (*Systems & CLI, DevOps & Git, Game Dev Dasar, Cybersecurity Dasar*).
-  - Halaman khusus per kategori dengan banner sendiri, 29 kategori.
+  - Halaman khusus per kategori dengan banner sendiri, 31 kategori.
   - Filter berdasarkan bahasa, level, status, durasi, tipe konten, dan kecocokan perangkat.
 - **Profil & Achievement (Gamifikasi)**
   - Profil lokal tanpa wajib login/akun cloud.

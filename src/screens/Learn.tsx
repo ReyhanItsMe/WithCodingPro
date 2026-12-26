@@ -15,7 +15,9 @@ import { usesReact } from "../lib/libs";
 import { playSfx } from "../lib/sfx";
 import { useStore } from "../lib/store";
 import type { Block, Lib } from "../lib/types";
-import { introDone, isIntro, lessonOpen, nextAfter, nextFor, orderedCategories, passed } from "../lib/access";
+import { cleared, introDone, isIntro, lessonOpen, nextAfter, nextFor, orderedCategories, passed } from "../lib/access";
+import { Celebration, nextUpLesson } from "../components/Mascot";
+import { markCelebrated } from "../lib/mascot";
 import { CategoryCard } from "./Category";
 import { LockedLesson } from "./Gate";
 
@@ -176,6 +178,7 @@ export function LessonScreen({ id }: { id: string }) {
   const open = lesson !== undefined && lessonOpen(store, lesson);
   useEffect(() => { if (open) openLesson(id); }, [open, id, openLesson]);
   const scroller = useRef<HTMLDivElement>(null);
+  const [party, setParty] = useState<null | { label: string; target: string }>(null);
   if (!lesson) return <NotFound />;
   if (!open) return <LockedLesson lesson={lesson} />;
   const category = categoryOf(lesson);
@@ -201,11 +204,19 @@ export function LessonScreen({ id }: { id: string }) {
   };
 
   const finish = () => {
+    const cat = categoryOf(lesson);
+    const clears = cat ? cleared({ ...store, lessons: { ...done, [id]: "selesai" } }, cat) : false;
+    if (clears && cat) markCelebrated(cat.id);
     finishLesson(id);
     playSfx("complete");
     const first = lesson.exercises.find((x) => !exercises[x.id]);
-    if (first) go(`practice/${first.id}`);
-    else if (intro && after && isIntro(categoryOf(after)) && !done[after.id]) go(`lesson/${after.id}`, true);
+    if (first) setParty({ label: t("lesson.practice"), target: `practice/${first.id}` });
+    else if (intro && after && isIntro(categoryOf(after)) && !done[after.id]) setParty({ label: t("common.next"), target: `lesson/${after.id}` });
+    else if (clears && cat) {
+      const up = nextUpLesson(store, cat.id);
+      setParty(up ? { label: t("mascot.next_material"), target: `lesson/${up.id}` } : { label: t("nav.tracks"), target: "tracks" });
+    } else if (nextLesson) setParty({ label: t("common.next"), target: `lesson/${nextLesson.id}` });
+    else setParty({ label: t("nav.tracks"), target: "tracks" });
   };
 
   return (
@@ -307,6 +318,15 @@ export function LessonScreen({ id }: { id: string }) {
           )}
         </article>
       </div>
+      {party && (
+        <Celebration
+          title={t("mascot.lesson_done", { title: lesson.title })}
+          body={t("mascot.lesson_done_body")}
+          primaryLabel={party.label}
+          onPrimary={() => { playSfx("nav"); setParty(null); go(party.target, true); }}
+          onClose={() => setParty(null)}
+        />
+      )}
     </div>
   );
 }

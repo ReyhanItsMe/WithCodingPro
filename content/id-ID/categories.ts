@@ -40,6 +40,8 @@ export const categories: Category[] = [
   make("rust"),
   make("cli"),
   make("git"),
+  make("docker"),
+  make("python"),
   make("cloudflare"),
   make("ai-chatbot"),
   make("agentic-ai"),

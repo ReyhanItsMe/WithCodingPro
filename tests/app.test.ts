@@ -25,6 +25,7 @@ import { APP_VERSION, compareVersions } from "../src/lib/native";
 import { notesOf, parseNotes, pickUpdate, postpone, postponed, takeWhatsNew } from "../src/lib/update";
 import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
 import { BADGES, dayKey, exerciseXp, LEVELS, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
+import { dailyNote, introSeen, markIntroSeen, markSadFor } from "../src/lib/mascot";
 import { buildProgram, evaluate, runNode, type runJs } from "../src/lib/runner";
 import { bestOf, duration, firstDay, lastWeek, monthsBetween, oldestShift, seriesOf } from "../src/lib/stats";
 import { computeBadgeFacts, initial, parseBackup, serialize, useStore } from "../src/lib/store";
@@ -208,6 +209,13 @@ describe("progres", () => {
     expect(touchStreak(base, "2026-12-23").current).toBe(1);
     expect(visibleStreak(base, "2026-12-23")).toBe(0);
   });
+  it("hari libur tidak memutus streak", () => {
+    // base.lastDay Minggu 2026-12-20. Libur Senin (1) berarti absen Senin tidak dihitung.
+    expect(touchStreak(base, "2026-12-22", [1])).toMatchObject({ current: 4, freezes: 1 });
+    expect(visibleStreak(base, "2026-12-22", [1])).toBe(3);
+    expect(visibleStreak(base, "2026-12-23", [1])).toBe(3);
+    expect(visibleStreak(base, "2026-12-23", [])).toBe(0);
+  });
   it("menghitung XP, level, dan progres lencana", () => {
     expect(exerciseXp(25, 0, false)).toBe(25);
     expect(exerciseXp(25, 2, false)).toBe(15);
@@ -225,6 +233,31 @@ describe("progres", () => {
   });
 });
 
+describe("maskot", () => {
+  const source = { joined: "2026-12-01", days: ["2026-12-19"], minutes: {} as Record<string, number>, streak: { current: 3, longest: 3, lastDay: "2026-12-19", freezes: 0 }, holidays: [] as number[] };
+  it("melewatkan hari libur saja tetap disambut hangat", () => {
+    // Terakhir aktif Sabtu 19, Minggu 20 libur, dibuka lagi Senin 21.
+    expect(dailyNote({ ...source, holidays: [0] }, "2026-12-21")).toMatchObject({ kind: "welcome", streak: 3 });
+  });
+  it("streak putus disambut sedih sekali, lalu semangat lagi", () => {
+    localStorage.removeItem("withcodingpro-sad-for");
+    expect(dailyNote(source, "2026-12-21")).toMatchObject({ kind: "sad", missed: 1 });
+    markSadFor("2026-12-19");
+    expect(dailyNote(source, "2026-12-21")?.kind).toBe("welcome");
+    localStorage.removeItem("withcodingpro-sad-for");
+  });
+  it("hari libur hari ini tanpa belajar dilewati", () => {
+    expect(dailyNote({ ...source, streak: { ...source.streak, lastDay: "2026-12-20" }, holidays: [1] }, "2026-12-21")).toBeNull();
+  });
+  it("sambutan materi hanya sekali per kategori", () => {
+    localStorage.removeItem("withcodingpro-intro-seen");
+    expect(introSeen("java")).toBe(false);
+    markIntroSeen("java");
+    expect(introSeen("java")).toBe(true);
+    localStorage.removeItem("withcodingpro-intro-seen");
+  });
+});
+
 describe("kategori", () => {
   it("memuat setiap materi tepat satu kali", () => {
     expect(lessons.filter((l) => !categoryOf(l)).map((l) => l.id)).toEqual([]);
@@ -233,6 +266,13 @@ describe("kategori", () => {
   });
   it("punya banner yang ringan", () => {
     for (const c of categories) if (c.banner) expect(statSync(`public/${c.banner}`).size).toBeLessThan(80_000);
+  });
+  it("docker dan python punya materi pembuka", () => {
+    for (const id of ["docker", "python"]) {
+      const c = categories.find((x) => x.id === id);
+      expect(c).toBeDefined();
+      expect(lessonsIn(c!).length).toBeGreaterThan(0);
+    }
   });
   it("menyaring materi menurut status dan kata", () => {
     const base = { query: "", level: "all", status: "all", duration: "all", sort: "default" } as const;
@@ -363,6 +403,11 @@ describe("cadangan dan versi", () => {
     expect(parseBackup(serialize({ ...initial, xp: "banyak" as never }))).toBeNull();
     expect(parseBackup(serialize({ ...initial, streak: {} as never }))).toBeNull();
     expect(parseBackup(serialize({ ...initial, profile: { ...initial.profile, bio: 5 as never } }))).toBeNull();
+  });
+  it("hari libur ikut tersimpan dan divalidasi", () => {
+    expect(parseBackup(serialize({ ...initial, holidays: [6, 0] }))?.holidays).toEqual([0, 6]);
+    expect(parseBackup(serialize({ ...initial, holidays: [0, 1, 2, 3, 4, 5, 6] }))).toBeNull();
+    expect(parseBackup(serialize({ ...initial, holidays: [7] }))).toBeNull();
   });
   it("membandingkan versi secara numerik", () => {
     expect(compareVersions("v0.10.0", "0.9.9")).toBeGreaterThan(0);
@@ -511,7 +556,7 @@ describe("materi terkunci dan tes lompat", () => {
     }
   });
   it("pemula hanya melihat materi pertama, lalu terbuka satu per satu", () => {
-    expect(categories.filter((c) => categoryOpen(start, c)).map((c) => c.id)).toEqual([INTRO, "html", "php", "database", "java", "cpp", "rust", "cli", "git", "cloudflare", "ai-chatbot", "vibe-engineering"]);
+    expect(categories.filter((c) => categoryOpen(start, c)).map((c) => c.id)).toEqual([INTRO, "html", "php", "database", "java", "cpp", "rust", "cli", "git", "docker", "python", "cloudflare", "ai-chatbot", "vibe-engineering"]);
     const [a, b, c] = lessonsIn(cat("html"));
     expect([...openLessons(start, cat("html"))]).toEqual([a.id]);
     const read = { ...start, lessons: { ...start.lessons, [a.id]: "2026-12-23" } };

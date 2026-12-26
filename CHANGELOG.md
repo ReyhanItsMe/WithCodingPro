@@ -2,6 +2,13 @@
 
 Setiap versi punya bagian `## versi (tanggal)`. Isinya tampil di popup pembaruan di aplikasi dan di GitHub Releases, jadi tulis untuk pengguna. `scripts/check-version.mjs` menolak versi tanpa catatan.
 
+## Berikutnya
+
+### Fitur baru
+- **Maskot pendamping**: sambutan di awal setiap materi (sekali per materi, dengan arahan khusus kalau materi masih terkunci), perayaan saat materi atau kategori tuntas dengan tombol lanjut dan kembali ke Beranda, sapaan hangat saat kamu kembali di hari baru, dan ekspresi kecewa sekali jika streak terputus sebelum kembali menyemangati.
+- **Hari libur di Pengaturan**: tandai hari tertentu, misalnya Minggu, supaya absen di hari itu tidak memutus streak. Maksimal 6 hari dalam seminggu.
+- Materi pembuka **Docker** dan **Python** dengan banner baru; versi lengkapnya menyusul.
+
 ## 0.3.0-beta (2026-12-26)
 
 ### Materi baru

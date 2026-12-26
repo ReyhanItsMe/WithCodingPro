@@ -30,7 +30,7 @@ export function HomeScreen() {
   const s = useStore();
   const today = dayKey();
   const minutes = s.minutes[today] ?? 0;
-  const streak = visibleStreak(s.streak, today);
+  const streak = visibleStreak(s.streak, today, s.holidays);
   const chip = useRef<HTMLDivElement>(null);
   const [away, setAway] = useState(false);
   const row = useKeptScroll("home/categories");

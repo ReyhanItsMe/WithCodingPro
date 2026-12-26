@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Check, ChevronRight, Lock } from "lucide-react";
 import { categories } from "../../content";
 import { PinButton } from "../components/Pinned";
@@ -11,6 +12,8 @@ import { useStore } from "../lib/store";
 import type { Category } from "../lib/types";
 import { categoryOpen, chaptersOf, cleared, hasChapterTest, hasTest, known, missingNeeds, nextIn, openLessons } from "../lib/access";
 import { CategoryGate } from "./Gate";
+import { CategoryIntro } from "../components/Mascot";
+import { introSeen, markIntroSeen } from "../lib/mascot";
 
 /** Banner 8:3. Kategori tanpa gambar memakai judul dengan gaya serupa. */
 export function Banner({ category, className = "" }: { category: Category; className?: string }) {
@@ -48,6 +51,7 @@ export function CategoryScreen({ id }: { id: string }) {
   const s = useStore();
   const { lessons: done, exercises } = s;
   const scroller = useKeptScroll(`category/${id}`);
+  const [intro, setIntro] = useState(() => !introSeen(id));
   if (!category) return <NotFound />;
   const list = lessonsIn(category);
   const finished = list.filter((l) => known(s, l.id)).length;
@@ -58,6 +62,7 @@ export function CategoryScreen({ id }: { id: string }) {
   return (
     <div className="flex h-full min-w-0 flex-col">
       <TopBar title={category.name} back="tracks" replace><PinButton id={category.id} /></TopBar>
+      {intro && <CategoryIntro category={category} onClose={() => { markIntroSeen(id); setIntro(false); }} />}
       <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
         <div className="anim-page mx-auto w-full max-w-3xl pb-12 md:px-8 md:pt-6">
           <Banner category={category} className="md:rounded-xl" />

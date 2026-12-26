@@ -72,13 +72,19 @@ const SOURCES = {
   "cp-ms-pintar": S("Microsoft: Smart pointers", "https://learn.microsoft.com/en-us/cpp/cpp/smart-pointers-modern-cpp"),
   "cp-pedoman": S("C++ Core Guidelines", "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"),
   "cp-gcc": S("GCC: Warning options", "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"),
+  "dk-mulai": S("Docker: Get started", "https://docs.docker.com/get-started/"),
+  "dk-dockerfile": S("Docker: Dockerfile concepts", "https://docs.docker.com/build/concepts/dockerfile/"),
+  "dk-compose": S("Docker Compose documentation", "https://docs.docker.com/compose/"),
+  "py-tutorial": S("Python: Tutorial", "https://docs.python.org/3/tutorial/"),
+  "py-data": S("Python: Data structures", "https://docs.python.org/3/tutorial/datastructures.html"),
+  "py-fungsi": S("Python: Built-in functions", "https://docs.python.org/3/library/functions.html"),
 };
 
 /** Nama file sama dengan id kategori. Setiap file berisi satu materi pembuka yang lengkap. */
 const FILES: Record<string, [Track["id"], Lang, Lib?]> = {
   "apa-itu-coding": ["web", "text"], nextjs: ["fullstack", "tsx"], cpp: ["systems", "cpp"],
   laravel: ["fullstack", "php"], "fullstack-node": ["fullstack", "javascript"], "laravel-go": ["fullstack", "go"], rust: ["systems", "rust"],
-  cloudflare: ["devops", "javascript"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "vibe-engineering": ["ai", "javascript"],
+  cloudflare: ["devops", "javascript"], docker: ["devops", "dockerfile"], python: ["systems", "python"], "ai-chatbot": ["ai", "javascript"], "agentic-ai": ["ai", "javascript"], "vibe-engineering": ["ai", "javascript"],
 };
 const texts = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
 export const starterLessons = Object.entries(FILES).flatMap(([category, [track, lang, lib]]) =>

@@ -2,6 +2,7 @@ import { Award, BookOpen, Home, Play, Settings, User } from "lucide-react";
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Loading } from "./components/ui";
 import { UpdatePrompt } from "./components/UpdateSheet";
+import { CategoryCelebration, DailyMascot } from "./components/Mascot";
 import { t } from "./lib/i18n";
 import { motionOn } from "./lib/motion";
 import { go, useRoute } from "./lib/router";
@@ -98,6 +99,7 @@ export function App() {
   const [screen = "home", id = "", part] = useRoute();
   const onboarded = useStore((s) => s.onboarded);
   const animations = useStore((s) => s.animations);
+  const [dailyBusy, setDailyBusy] = useState(false);
   const main = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -161,7 +163,9 @@ export function App() {
         })}
       </nav>
       <BadgeToast />
-      <UpdatePrompt calm={NAV.some(([path]) => path === screen) && screen !== "sandbox"} />
+      <UpdatePrompt calm={NAV.some(([path]) => path === screen) && screen !== "sandbox" && !dailyBusy} />
+      <CategoryCelebration />
+      <DailyMascot onVisibility={setDailyBusy} />
     </div>
   );
 }

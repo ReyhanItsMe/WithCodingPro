@@ -4653,6 +4653,21 @@
         },
         {
           "url": "https://www.slf4j.org/manual.html"
+        },
+        {
+          "url": "https://docs.docker.com/get-started/"
+        },
+        {
+          "url": "https://docs.docker.com/build/concepts/dockerfile/"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        },
+        {
+          "url": "https://docs.python.org/3/library/functions.html"
         }
       ]
     }

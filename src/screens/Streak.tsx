@@ -53,7 +53,7 @@ export function StreakScreen() {
   const s = useStore();
   const today = dayKey();
   const days = activeDays(s);
-  const streak = visibleStreak(s.streak, today);
+  const streak = visibleStreak(s.streak, today, s.holidays);
   const honor = honorState(s);
   const safe = s.streak.lastDay === today;
   const mood = safe ? "safe" : streak > 0 ? "pending" : s.streak.longest > 0 ? "broken" : "fresh";

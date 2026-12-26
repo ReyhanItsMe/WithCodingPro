@@ -14,11 +14,18 @@ const dayNumber = (key: string): number => {
   return Date.UTC(y, m - 1, d) / 86_400_000;
 };
 
-export function touchStreak(streak: Streak, today: string): Streak {
+/** Hari yang terlewat di antara dua tanggal, tanpa menghitung hari libur. */
+export function missedDays(lastDay: string, today: string, holidays: number[] = []): number {
+  let missed = 0;
+  for (let d = dayNumber(lastDay) + 1; d < dayNumber(today); d++) if (!holidays.includes(new Date(d * 86_400_000).getUTCDay())) missed += 1;
+  return missed;
+}
+
+export function touchStreak(streak: Streak, today: string, holidays: number[] = []): Streak {
   if (streak.lastDay === today) return streak;
   const gap = streak.lastDay ? dayNumber(today) - dayNumber(streak.lastDay) : Infinity;
   if (gap <= 0) return streak;
-  const missed = gap - 1;
+  const missed = streak.lastDay ? missedDays(streak.lastDay, today, holidays) : Infinity;
   const kept = missed <= streak.freezes;
   const current = kept ? streak.current + 1 : 1;
   const earned = current % 7 === 0 ? 1 : 0;
@@ -30,10 +37,10 @@ export function touchStreak(streak: Streak, today: string): Streak {
   };
 }
 
-/** Streak yang ditampilkan: nol jika sudah putus dan tidak tertolong freeze. */
-export function visibleStreak(streak: Streak, today: string): number {
+/** Streak yang ditampilkan: nol jika sudah putus dan tidak tertolong freeze. Hari libur tidak memutusnya. */
+export function visibleStreak(streak: Streak, today: string, holidays: number[] = []): number {
   if (!streak.lastDay) return 0;
-  return dayNumber(today) - dayNumber(streak.lastDay) - 1 <= streak.freezes ? streak.current : 0;
+  return missedDays(streak.lastDay, today, holidays) <= streak.freezes ? streak.current : 0;
 }
 
 /** Naik ke level 2 butuh 500 XP, lalu jaraknya bertambah 20 XP setiap naik. Level 50 kira-kira setara menuntaskan hampir semua materi. Namanya ada di `levels.*`. */

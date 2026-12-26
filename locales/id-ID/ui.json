@@ -738,7 +738,9 @@
     "language_name": "Bahasa Indonesia",
     "see_update": "Lihat isinya",
     "auto_update": "Cek pembaruan otomatis",
-    "auto_update_hint": "Bertanya ke GitHub setiap aplikasi dibuka saat ada internet. Data belajarmu tidak dikirim."
+    "auto_update_hint": "Bertanya ke GitHub setiap aplikasi dibuka saat ada internet. Data belajarmu tidak dikirim.",
+    "holidays": "Hari libur",
+    "holidays_hint": "Absen di hari yang ditandai libur tidak memutus streak. Maksimal 6 hari seminggu, misalnya Minggu."
   },
   "reminder": {
     "title": "Waktunya belajar",
@@ -907,6 +909,14 @@
     "cpp": {
       "name": "C++",
       "about": "Dasar bahasa, OOP, memori yang aman, dan STL."
+    },
+    "docker": {
+      "name": "Docker",
+      "about": "Membungkus aplikasi jadi image yang berjalan sama di mana saja, lalu menjalankannya sebagai container dan Compose. Ini materi pembukanya; versi lengkap menyusul."
+    },
+    "python": {
+      "name": "Python",
+      "about": "Bahasa yang ramah untuk memulai: print pertama, variabel, list, sampai fungsi. Ini materi pembukanya; versi lengkap menyusul."
     }
   },
   "track": {
@@ -1110,5 +1120,28 @@
     "min": "{m} menit",
     "hour": "{h} jam",
     "hour_min": "{h} jam {m} menit"
+  },
+  "mascot": {
+    "intro_title": "Selamat datang di {name}!",
+    "intro_body": "Tenang, kita pelan-pelan saja. Baca sedikit, kerjakan satu latihan, ulangi lagi — aku menemanimu di setiap materi.",
+    "intro_meta": "{lessons} materi · {exercises} latihan · sekitar {minutes} menit",
+    "look_first": "Lihat dulu saja",
+    "locked_title": "Eits, {name} masih terkunci",
+    "locked_body": "Tidak apa-apa, semua hal memang ada urutannya. Selesaikan {names} dulu ya — dari sana jalan ke {name} terbuka.",
+    "locked_test": "Selesaikan soal {name}",
+    "lesson_done": "Materi “{title}” selesai!",
+    "lesson_done_body": "Satu langkah lagi aman. Lanjutkan sekarang supaya ilmunya masih segar?",
+    "category_done_title": "{name} tuntas!",
+    "category_done_body": "Semua materi di {name} sudah kamu selesaikan. Itu pencapaian besar — rayakan dulu!",
+    "next_material": "Ke materi selanjutnya",
+    "back_home": "Kembali ke Beranda",
+    "daily_title": "Selamat datang kembali!",
+    "streak_alive": "Streak {n} harimu masih menyala. Selesaikan satu materi hari ini supaya apinya terus berapi!",
+    "daily_fresh": "Hari baru, energi baru. Satu materi kecil hari ini sudah cukup untuk menjaga streak-mu tetap hidup.",
+    "daily_next": "Berikutnya menunggumu: {title}",
+    "sad_title": "Yah, streak-nya putus…",
+    "sad_body": "Kamu melewatkan {n} hari tanpa belajar. Kecewa sedikit tidak apa-apa, menyerah jangan. Hari ini kita mulai lagi, pelan-pelan saja.",
+    "continue": "Ayo lanjutkan",
+    "again": "Mulai lagi yuk"
   }
 }
