@@ -5535,6 +5535,111 @@
         },
         {
           "url": "https://www.typescriptlang.org/tsconfig/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/runtime-apis/request/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/runtime-apis/response/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/runtime-apis/bindings/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/queue/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/runtime-apis/cache/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/cache/how-to/cache-rules/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/wrangler/configuration/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/wrangler/commands/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/configuration/cron-triggers/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/configuration/routing/custom-domains/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/configuration/routing/routes/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/kv/api/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/kv/get-started/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/d1/get-started/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/d1/worker-api/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/d1/reference/migrations/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/r2/api/workers/workers-api-reference/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/r2/get-started/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/queues/get-started/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/queues/configuration/configure-queues/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/durable-objects/get-started/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/pages/get-started/guide/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/pages/functions/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/pages/functions/routing/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/pages/functions/api-reference/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers-ai/get-started/rest-api/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers-ai/models/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers-ai/features/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/versions-and-deployments/"
         }
       ]
     }

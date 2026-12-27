@@ -917,7 +917,7 @@
     },
     "cloudflare": {
       "name": "Cloudflare",
-      "about": "DNS, CDN, keamanan, dan Workers di depan situsmu."
+      "about": "DNS, CDN, keamanan, Workers, KV, D1, R2, Durable Objects, Pages, sampai Workers AI."
     },
     "ai-chatbot": {
       "name": "AI Chatbot",
@@ -1189,7 +1189,7 @@
     "continue": "Ayo lanjutkan",
     "again": "Mulai lagi yuk",
     "content_update_title": "Materi baru datang!",
-    "content_update_body": "Ada {count} materi baru: 24 materi Golang (tipe, slice dan map, struct dan pointer, interface, error, defer, generik, goroutine dan channel, context, HTTP, JSON, berkas, sampai proyek API ongkir) dan 20 materi TypeScript (anotasi, tipe objek, union dan narrowing, generik dan constraint, utility types, kelas, callback, assertion, async, strict, modul, dan proyek katalog).",
+    "content_update_body": "Ada {count} materi Cloudflare baru: Request dan Response, routing, handler fetch/scheduled/queue, bindings dan secrets, KV, D1, R2, Queues, Cache API, cron, Durable Objects, Pages Functions, header keamanan, verifikasi Turnstile di server, Workers AI, static assets, konfigurasi wrangler, observability, sampai proyek pemendek URL.",
     "content_update_go": "Lihat materi barunya"
   }
 }

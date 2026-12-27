@@ -1,0 +1,56 @@
+import { readLessons } from "../js/kit";
+
+const S = (label: string, url: string) => ({ label, url });
+const cf = (label: string, page: string) => S(`Cloudflare: ${label}`, `https://developers.cloudflare.com/${page}`);
+
+const SOURCES = {
+  "cf-cara": cf("How Cloudflare works", "fundamentals/concepts/how-cloudflare-works/"),
+  "cf-dns": cf("Proxy status", "dns/proxy-status/"),
+  "cf-ssl": cf("Encryption modes", "ssl/origin-configuration/ssl-modes/"),
+  "cf-cache": cf("Default cache behavior", "cache/concepts/default-cache-behavior/"),
+  "cf-rate": cf("Rate limiting rules", "waf/rate-limiting-rules/"),
+  "cf-turnstile": cf("Turnstile validation", "turnstile/get-started/server-side-validation/"),
+  "cf-workers": cf("Workers guide", "workers/get-started/guide/"),
+  "cf-assets": cf("Static assets", "workers/static-assets/"),
+  "cf-limits": cf("Workers limits", "workers/platform/limits/"),
+  "cf-secrets": cf("Secrets", "workers/configuration/secrets/"),
+  "cf-tunnel": cf("Tunnel", "cloudflare-one/networks/connectors/cloudflare-tunnel/"),
+  "cf-fetch-handler": cf("Fetch handler", "workers/runtime-apis/handlers/fetch/"),
+  "cf-request": cf("Request API", "workers/runtime-apis/request/"),
+  "cf-response": cf("Response API", "workers/runtime-apis/response/"),
+  "cf-bindings": cf("Bindings", "workers/runtime-apis/bindings/"),
+  "cf-scheduled": cf("Scheduled handler", "workers/runtime-apis/handlers/scheduled/"),
+  "cf-queue-handler": cf("Queue handler", "workers/runtime-apis/handlers/queue/"),
+  "cf-cache-api": cf("Cache API", "workers/runtime-apis/cache/"),
+  "cf-cache-rules": cf("Cache Rules", "cache/how-to/cache-rules/"),
+  "cf-wrangler-config": cf("Wrangler configuration", "workers/wrangler/configuration/"),
+  "cf-wrangler-commands": cf("Wrangler commands", "workers/wrangler/commands/"),
+  "cf-cron": cf("Cron triggers", "workers/configuration/cron-triggers/"),
+  "cf-custom-domains": cf("Custom domains", "workers/configuration/routing/custom-domains/"),
+  "cf-routes": cf("Routes", "workers/configuration/routing/routes/"),
+  "cf-kv-api": cf("KV API", "kv/api/"),
+  "cf-kv-how": cf("How KV works", "kv/concepts/how-kv-works/"),
+  "cf-kv-start": cf("KV get started", "kv/get-started/"),
+  "cf-d1-start": cf("D1 get started", "d1/get-started/"),
+  "cf-d1-api": cf("D1 Worker API", "d1/worker-api/"),
+  "cf-d1-migrations": cf("D1 migrations", "d1/reference/migrations/"),
+  "cf-r2-api": cf("R2 Workers API", "r2/api/workers/workers-api-reference/"),
+  "cf-r2-start": cf("R2 get started", "r2/get-started/"),
+  "cf-queues-start": cf("Queues get started", "queues/get-started/"),
+  "cf-queues-config": cf("Configure Queues", "queues/configuration/configure-queues/"),
+  "cf-do-what": cf("What are Durable Objects", "durable-objects/concepts/what-are-durable-objects/"),
+  "cf-do-start": cf("Durable Objects get started", "durable-objects/get-started/"),
+  "cf-do-rules": cf("Durable Objects best practices", "durable-objects/best-practices/rules-of-durable-objects/"),
+  "cf-pages-guide": cf("Pages get started", "pages/get-started/guide/"),
+  "cf-pages-functions": cf("Pages Functions", "pages/functions/"),
+  "cf-pages-routing": cf("Pages Functions routing", "pages/functions/routing/"),
+  "cf-pages-context": cf("Pages Functions API reference", "pages/functions/api-reference/"),
+  "cf-ai-rest": cf("Workers AI REST API", "workers-ai/get-started/rest-api/"),
+  "cf-ai-models": cf("Workers AI models", "workers-ai/models/"),
+  "cf-ai-features": cf("Workers AI features", "workers-ai/features/"),
+  "cf-logs": cf("Workers Logs", "workers/observability/logs/workers-logs/"),
+  "cf-versions": cf("Versions and deployments", "workers/versions-and-deployments/"),
+};
+
+const files = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
+export const cloudflareLessons = Object.keys(files).sort().flatMap((name) => readLessons(files[name], { track: "devops", lang: "javascript", level: "beginner", category: "cloudflare" }, SOURCES));

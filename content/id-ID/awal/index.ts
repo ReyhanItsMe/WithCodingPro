@@ -30,17 +30,6 @@ const SOURCES = {
   "ve-simon": S("Simon Willison: Vibe engineering", "https://simonwillison.net/2025/Oct/7/vibe-engineering/"),
   "ve-agents": S("AGENTS.md", "https://agents.md/"),
   "ve-copilot": S("GitHub Copilot: Best practices", "https://docs.github.com/en/copilot/get-started/best-practices"),
-  "cf-cara": S("Cloudflare: How it works", "https://developers.cloudflare.com/fundamentals/concepts/how-cloudflare-works/"),
-  "cf-dns": S("Cloudflare: Proxy status", "https://developers.cloudflare.com/dns/proxy-status/"),
-  "cf-ssl": S("Cloudflare: Encryption modes", "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/"),
-  "cf-cache": S("Cloudflare: Default cache behavior", "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/"),
-  "cf-rate": S("Cloudflare: Rate limiting rules", "https://developers.cloudflare.com/waf/rate-limiting-rules/"),
-  "cf-turnstile": S("Cloudflare: Turnstile validation", "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/"),
-  "cf-workers": S("Cloudflare: Workers guide", "https://developers.cloudflare.com/workers/get-started/guide/"),
-  "cf-assets": S("Cloudflare: Static assets", "https://developers.cloudflare.com/workers/static-assets/"),
-  "cf-limits": S("Cloudflare: Workers limits", "https://developers.cloudflare.com/workers/platform/limits/"),
-  "cf-secrets": S("Cloudflare: Secrets", "https://developers.cloudflare.com/workers/configuration/secrets/"),
-  "cf-tunnel": S("Cloudflare: Tunnel", "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/"),
   "in-mdn-program": mdn("Computer programming", "Glossary/Computer_Programming"),
   "in-mdn-web": mdn("How the web works", "Learn_web_development/Getting_started/Web_standards/How_the_web_works"),
   "in-mdn-mulai": mdn("Getting started modules", "Learn_web_development/Getting_started"),
@@ -48,7 +37,7 @@ const SOURCES = {
 
 /** Nama file sama dengan id kategori. Setiap file berisi satu materi pembuka yang lengkap. */
 const FILES: Record<string, [Track["id"], Lang, Lib?]> = {
-  "apa-itu-coding": ["web", "text"], "laravel-go": ["fullstack", "go"], cloudflare: ["devops", "javascript"], "fullstack-node": ["fullstack", "javascript"], "vibe-engineering": ["ai", "javascript"],
+  "apa-itu-coding": ["web", "text"], "laravel-go": ["fullstack", "go"], "fullstack-node": ["fullstack", "javascript"], "vibe-engineering": ["ai", "javascript"],
 };
 const texts = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
 export const starterLessons = Object.entries(FILES).flatMap(([category, [track, lang, lib]]) =>
