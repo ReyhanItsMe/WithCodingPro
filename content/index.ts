@@ -17,6 +17,13 @@ import { frontendLessons } from "./id-ID/frontend";
 import { phpLessons } from "./id-ID/php";
 import { reactLessons } from "./id-ID/react";
 import { rustLessons } from "./id-ID/rust";
+import { nextjsLessons } from "./id-ID/nextjs";
+import { laravelLessons } from "./id-ID/laravel";
+import { pythonLessons } from "./id-ID/python";
+import { dockerLessons } from "./id-ID/docker";
+import { agenticAiLessons } from "./id-ID/agentic-ai";
+import { aiChatbotLessons } from "./id-ID/ai-chatbot";
+import { markdownLessons } from "./id-ID/markdown";
 import { tailwindLessons } from "./id-ID/tailwind";
 import { projectIdeas as ideas } from "./id-ID/projectIdeas";
 import { tools } from "./id-ID/tools";
@@ -26,7 +33,7 @@ import { projects } from "./id-ID/web";
 export { categories, projects, tools, tracks };
 /** Perkenalan selalu di depan. */
 const intro = starterLessons.filter((l) => l.category === INTRO);
-export const lessons = [...intro, ...htmlLessons, ...cssLessons, ...bootstrapLessons, ...tailwindLessons, ...jsLessons, ...jsAdvancedLessons, ...phpLessons, ...databaseLessons, ...databasePhpLessons, ...reactLessons, ...frontendLessons, ...nodeLessons, ...starterLessons.filter((l) => l.category !== INTRO), ...rustLessons, ...backendLessons, ...expressLessons, ...javaLessons, ...fullstackPhpLessons, ...cliLessons, ...gitLessons];
+export const lessons = [...intro, ...htmlLessons, ...cssLessons, ...bootstrapLessons, ...tailwindLessons, ...jsLessons, ...jsAdvancedLessons, ...phpLessons, ...databaseLessons, ...databasePhpLessons, ...reactLessons, ...frontendLessons, ...nodeLessons, ...starterLessons.filter((l) => l.category !== INTRO), ...rustLessons, ...nextjsLessons, ...laravelLessons, ...dockerLessons, ...pythonLessons, ...aiChatbotLessons, ...agenticAiLessons, ...markdownLessons, ...backendLessons, ...expressLessons, ...javaLessons, ...fullstackPhpLessons, ...cliLessons, ...gitLessons];
 export const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 /** Prasyarat diurutkan menurut urutan belajar, tanpa yang berulang. Id yang tidak dikenal tetap ikut supaya tertangkap tes. */
 export const projectIdeas = ideas.map((idea) => ({
