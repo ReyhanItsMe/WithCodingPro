@@ -1181,7 +1181,7 @@
     "continue": "Ayo lanjutkan",
     "again": "Mulai lagi yuk",
     "content_update_title": "Materi baru datang!",
-    "content_update_body": "Ada {count} materi baru: script module dan resource hints di HTML, breadcrumb, manifest, select kustom, History API, drag and drop, Web Animations, service worker, dan belasan pelengkap PHP dari ob_start sampai Pest dan Rector. Celah-celahnya kini tuntas di kategorinya masing-masing.",
+    "content_update_body": "Ada {count} materi Rust baru: kontrol aliran di Fondasi, trait bawaan dan konversi tipe, impl Trait dan dyn Trait, iterator lanjutan, error kustom, Arc dan Send/Sync, Tokio dan kanal async, macro dan unsafe, Cargo.toml dan workspace, sampai Serde, Axum, SQLx, serta tracing.",
     "content_update_go": "Lihat materi barunya"
   }
 }

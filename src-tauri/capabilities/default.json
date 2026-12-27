@@ -5166,6 +5166,138 @@
         },
         {
           "url": "https://getrector.com/documentation"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch03-05-control-flow.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/error/trait.Error.html"
+        },
+        {
+          "url": "https://docs.rs/thiserror"
+        },
+        {
+          "url": "https://docs.rs/anyhow"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/fmt/trait.Debug.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/fmt/trait.Display.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/clone/trait.Clone.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/marker/trait.Copy.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/cmp/trait.Ord.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/cmp/trait.PartialOrd.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/convert/trait.From.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/convert/trait.TryFrom.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/ops/trait.Add.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/reference/types/impl-trait.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch17-02-trait-objects.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/iter/trait.Iterator.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/cargo/reference/features.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/cargo/reference/workspaces.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-fmt.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/clippy/"
+        },
+        {
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-doc.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-test.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/sync/struct.Arc.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/sync/struct.RwLock.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/marker/trait.Send.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/marker/trait.Sync.html"
+        },
+        {
+          "url": "https://docs.rs/tokio"
+        },
+        {
+          "url": "https://docs.rs/tokio/latest/tokio/macro.select.html"
+        },
+        {
+          "url": "https://docs.rs/tokio/latest/tokio/sync/mpsc/index.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/pin/struct.Pin.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch19-06-macros.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/reference/macros.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/reference/procedural-macros.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/nomicon/meet-safe-and-unsafe.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/nomicon/ffi.html"
+        },
+        {
+          "url": "https://doc.rust-lang.org/book/ch11-03-test-organization.html"
+        },
+        {
+          "url": "https://docs.rs/criterion"
+        },
+        {
+          "url": "https://serde.rs/"
+        },
+        {
+          "url": "https://docs.rs/serde_json"
+        },
+        {
+          "url": "https://docs.rs/axum"
+        },
+        {
+          "url": "https://docs.rs/reqwest"
+        },
+        {
+          "url": "https://docs.rs/sqlx"
+        },
+        {
+          "url": "https://docs.rs/tracing"
         }
       ]
     }
