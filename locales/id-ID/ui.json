@@ -1181,7 +1181,7 @@
     "continue": "Ayo lanjutkan",
     "again": "Mulai lagi yuk",
     "content_update_title": "Materi baru datang!",
-    "content_update_body": "Ada {count} materi HTML modern baru: tombol pemicu tanpa JavaScript, dialog closedby, hidden until-found, accordion, JSON-LD, enterkeyhint, formaction, referrerpolicy, dan srcdoc. Fitur-fitur terbaru web, dibahas pelan-pelan.",
+    "content_update_body": "Ada {count} materi CSS baru: nomor otomatis, kolom koran, mode tulis dan logical properties, halaman cetak, border bergambar, teks bergradien, image-set, easing linear(), gerak di jalur, timeline bernama, posisi jangkar, transisi antarhalaman, dan style query. Fitur yang selama ini tersebar di kategori lain, kini tuntas di CSS.",
     "content_update_go": "Lihat materi barunya"
   }
 }

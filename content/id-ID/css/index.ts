@@ -8,6 +8,7 @@ import variables from "./6-variabel";
 import media from "./7-responsif";
 import motion from "./8-gerak";
 import modern from "./9-modern";
+import latest from "./10-terbaru";
 
 /** Urutan di sini adalah urutan belajar. */
-export const cssLessons: Lesson[] = [...intro, ...selectors, ...values, ...box, ...layout, ...variables, ...media, ...motion, ...modern];
+export const cssLessons: Lesson[] = [...intro, ...selectors, ...values, ...box, ...layout, ...variables, ...media, ...motion, ...modern, ...latest];

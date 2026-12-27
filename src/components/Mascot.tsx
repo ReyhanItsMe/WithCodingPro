@@ -214,8 +214,8 @@ export function DailyMascot({ onVisibility }: { onVisibility?: (open: boolean) =
   const goUpdate = () => {
     playSfx("nav");
     setNote(null);
-    const html = categories.find((c) => c.id === "html");
-    go(html && cleared(useStore.getState(), html) ? `lesson/${CONTENT_FIRST}` : "category/html", true);
+    const cat = categoryOf(lessons.find((l) => l.id === CONTENT_FIRST) ?? lessons[0]);
+    go(cat && cleared(useStore.getState(), cat) ? `lesson/${CONTENT_FIRST}` : `category/${cat?.id ?? "css"}`, true);
   };
   return (
     <MascotShell
