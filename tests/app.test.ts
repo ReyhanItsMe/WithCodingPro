@@ -585,7 +585,7 @@ describe("materi terkunci dan tes lompat", () => {
       expect(new Set(ids).size).toBe(ids.length);
       expect(buildTest(units, ids).questions.filter((q) => ids.includes(q.exercise.id)), c.id).toEqual([]);
     }
-    expect([...used].filter((id) => !hasTest(cat(id)))).toEqual(["laravel", "ai-chatbot"]);
+    expect([...used].filter((id) => !hasTest(cat(id)))).toEqual(["ai-chatbot"]);
   });
   it("lulus membuka kategori berikutnya, gagal hanya menyisakan bagian yang lemah", () => {
     const html = cat("html");

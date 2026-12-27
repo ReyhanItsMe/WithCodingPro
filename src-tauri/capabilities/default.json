@@ -4830,6 +4830,42 @@
         },
         {
           "url": "https://nextjs.org/docs/app/api-reference/functions/cookies"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/configuration"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/queries"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/pagination"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/collections"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/csrf"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/seeding"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/eloquent-factories"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/filesystem"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/artisan"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/responses"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/eloquent-resources"
+        },
+        {
+          "url": "https://laravel.com/docs/13.x/authentication"
         }
       ]
     }
