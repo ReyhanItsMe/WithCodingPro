@@ -1181,7 +1181,7 @@
     "continue": "Ayo lanjutkan",
     "again": "Mulai lagi yuk",
     "content_update_title": "Materi baru datang!",
-    "content_update_body": "Ada {count} materi CSS baru: nomor otomatis, kolom koran, mode tulis dan logical properties, halaman cetak, border bergambar, teks bergradien, image-set, easing linear(), gerak di jalur, timeline bernama, posisi jangkar, transisi antarhalaman, dan style query. Fitur yang selama ini tersebar di kategori lain, kini tuntas di CSS.",
+    "content_update_body": "Ada {count} materi JavaScript baru: penugasan logika ||= dan &&=, tagged template dan String.raw, debugging di DevTools, Clipboard API, Canvas 2D, IndexedDB, komunikasi antar-tab, membaca berkas, izin lokasi/notifikasi/berbagi, matchMedia, WeakRef, blok static, dan JSDoc dengan // @ts-check. Tuntas di kategori JavaScript-mu.",
     "content_update_go": "Lihat materi barunya"
   }
 }

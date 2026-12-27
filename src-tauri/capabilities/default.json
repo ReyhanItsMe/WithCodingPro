@@ -4959,6 +4959,75 @@
         },
         {
           "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR_assignment"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND_assignment"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_nullish_assignment"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/raw"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Debugging_JavaScript"
+        },
+        {
+          "url": "https://javascript.info/debugging-chrome"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/FileReader"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Blob/text"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakRef"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/FinalizationRegistry"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static"
+        },
+        {
+          "url": "https://jsdoc.app/"
+        },
+        {
+          "url": "https://www.typescriptlang.org/tsconfig"
         }
       ]
     }
