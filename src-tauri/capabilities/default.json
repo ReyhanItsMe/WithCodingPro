@@ -5298,6 +5298,120 @@
         },
         {
           "url": "https://docs.rs/tracing"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/if"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/switch"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/statements"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/functions"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/types"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/static_cast"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/reference"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/pointer"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/move_constructor"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/utility/move"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/memory/shared_ptr"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/memory/weak_ptr"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/enum"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/classes"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/operators"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/virtual"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/container/map"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/container/vector"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/lambda"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/ranges"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/templates"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/constraints"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/language/exceptions"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/utility/optional"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/utility/variant"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/io/basic_fstream"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/io/manip"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/utility/format/format"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/chrono"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/thread/thread"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/thread/mutex"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/thread/async"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/string/basic_string_view"
+        },
+        {
+          "url": "https://en.cppreference.com/w/cpp/filesystem"
+        },
+        {
+          "url": "https://cmake.org/cmake/help/latest/guide/tutorial/index.html"
+        },
+        {
+          "url": "https://sourceware.org/gdb/current/onlinedocs/gdb/"
+        },
+        {
+          "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+        },
+        {
+          "url": "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html"
         }
       ]
     }

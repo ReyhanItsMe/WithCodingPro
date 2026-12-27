@@ -1181,7 +1181,7 @@
     "continue": "Ayo lanjutkan",
     "again": "Mulai lagi yuk",
     "content_update_title": "Materi baru datang!",
-    "content_update_body": "Ada {count} materi Rust baru: kontrol aliran di Fondasi, trait bawaan dan konversi tipe, impl Trait dan dyn Trait, iterator lanjutan, error kustom, Arc dan Send/Sync, Tokio dan kanal async, macro dan unsafe, Cargo.toml dan workspace, sampai Serde, Axum, SQLx, serta tracing.",
+    "content_update_body": "Ada {count} materi C++ baru: kontrol aliran, fungsi dan referensi, move semantics, smart pointer, kelas dan operator, pewarisan, STL dan lambda, template dan concepts, exception, optional, berkas dan CMake, debugging, std::format, thread, sampai ranges — didalami dari satu materi pengantar yang tadinya memuat semuanya.",
     "content_update_go": "Lihat materi barunya"
   }
 }

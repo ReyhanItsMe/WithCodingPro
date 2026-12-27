@@ -6,7 +6,6 @@ const node = (label: string, page: string) => S(`Node.js: ${label}`, `https://no
 const laravel = (label: string, page: string) => S(`Laravel 13: ${label}`, `https://laravel.com/docs/13.x/${page}`);
 const express = (label: string, path: string) => S(`Express: ${label}`, `https://expressjs.com/en/${path}`);
 const S = (label: string, url: string) => ({ label, url });
-const cpp = (label: string, page: string) => S(`LearnCpp: ${label}`, `https://www.learncpp.com/cpp-tutorial/${page}/`);
 
 const SOURCES = {
   "mdn-fetch": mdn("Using the Fetch API", "Web/API/Fetch_API/Using_Fetch"),
@@ -45,24 +44,11 @@ const SOURCES = {
   "in-mdn-program": mdn("Computer programming", "Glossary/Computer_Programming"),
   "in-mdn-web": mdn("How the web works", "Learn_web_development/Getting_started/Web_standards/How_the_web_works"),
   "in-mdn-mulai": mdn("Getting started modules", "Learn_web_development/Getting_started"),
-  "cp-struktur": cpp("Structure of a program", "statements-and-the-structure-of-a-program"),
-  "cp-vector": cpp("std::vector", "introduction-to-stdvector-and-list-constructors"),
-  "cp-ref": cpp("References", "lvalue-references"),
-  "cp-kelas": cpp("Classes", "introduction-to-classes"),
-  "cp-virtual": cpp("Virtual functions", "virtual-functions"),
-  "cp-unik": cpp("std::unique_ptr", "stdunique_ptr"),
-  "cp-algo": cpp("Standard library algorithms", "introduction-to-standard-library-algorithms"),
-  "cp-ms": S("Microsoft: Modern C++", "https://learn.microsoft.com/en-us/cpp/cpp/welcome-back-to-cpp-modern-cpp"),
-  "cp-ms-stl": S("Microsoft: C++ standard library", "https://learn.microsoft.com/en-us/cpp/standard-library/cpp-standard-library-reference"),
-  "cp-ms-wadah": S("Microsoft: Containers", "https://learn.microsoft.com/en-us/cpp/standard-library/stl-containers"),
-  "cp-ms-pintar": S("Microsoft: Smart pointers", "https://learn.microsoft.com/en-us/cpp/cpp/smart-pointers-modern-cpp"),
-  "cp-pedoman": S("C++ Core Guidelines", "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"),
-  "cp-gcc": S("GCC: Warning options", "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"),
 };
 
 /** Nama file sama dengan id kategori. Setiap file berisi satu materi pembuka yang lengkap. */
 const FILES: Record<string, [Track["id"], Lang, Lib?]> = {
-  "apa-itu-coding": ["web", "text"], cpp: ["systems", "cpp"], "laravel-go": ["fullstack", "go"], cloudflare: ["devops", "javascript"], "fullstack-node": ["fullstack", "javascript"], "vibe-engineering": ["ai", "javascript"],
+  "apa-itu-coding": ["web", "text"], "laravel-go": ["fullstack", "go"], cloudflare: ["devops", "javascript"], "fullstack-node": ["fullstack", "javascript"], "vibe-engineering": ["ai", "javascript"],
 };
 const texts = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
 export const starterLessons = Object.entries(FILES).flatMap(([category, [track, lang, lib]]) =>

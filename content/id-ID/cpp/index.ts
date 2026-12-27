@@ -1,0 +1,62 @@
+import { readLessons } from "../js/kit";
+
+const S = (label: string, url: string) => ({ label, url });
+const cpp = (label: string, page: string) => S(`LearnCpp: ${label}`, `https://www.learncpp.com/cpp-tutorial/${page}/`);
+const cref = (label: string, page: string) => S(`cppreference: ${label}`, `https://en.cppreference.com/w/cpp/${page}`);
+
+const SOURCES = {
+  "cp-struktur": cpp("Structure of a program", "statements-and-the-structure-of-a-program"),
+  "cp-vector": cpp("std::vector", "introduction-to-stdvector-and-list-constructors"),
+  "cp-ref": cpp("References", "lvalue-references"),
+  "cp-kelas": cpp("Classes", "introduction-to-classes"),
+  "cp-virtual": cpp("Virtual functions", "virtual-functions"),
+  "cp-unik": cpp("std::unique_ptr", "stdunique_ptr"),
+  "cp-algo": cpp("Standard library algorithms", "introduction-to-standard-library-algorithms"),
+  "cp-ms": S("Microsoft: Modern C++", "https://learn.microsoft.com/en-us/cpp/cpp/welcome-back-to-cpp-modern-cpp"),
+  "cp-ms-stl": S("Microsoft: C++ standard library", "https://learn.microsoft.com/en-us/cpp/standard-library/cpp-standard-library-reference"),
+  "cp-ms-wadah": S("Microsoft: Containers", "https://learn.microsoft.com/en-us/cpp/standard-library/stl-containers"),
+  "cp-ms-pintar": S("Microsoft: Smart pointers", "https://learn.microsoft.com/en-us/cpp/cpp/smart-pointers-modern-cpp"),
+  "cp-pedoman": S("C++ Core Guidelines", "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"),
+  "cp-gcc": S("GCC: Warning options", "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"),
+  "cpref-if": cref("if", "language/if"),
+  "cpref-switch": cref("switch", "language/switch"),
+  "cpref-statement": cref("Flow control dan perulangan", "language/statements"),
+  "cpref-fungsi": cref("Functions", "language/functions"),
+  "cpref-tipe": cref("Fundamental types", "language/types"),
+  "cpref-cast": cref("static_cast", "language/static_cast"),
+  "cpref-ref": cref("Reference", "language/reference"),
+  "cpref-ptr": cref("Pointer", "language/pointer"),
+  "cpref-move": cref("Move constructor", "language/move_constructor"),
+  "cpref-moveutil": cref("std::move", "utility/move"),
+  "cpref-shared": cref("shared_ptr", "memory/shared_ptr"),
+  "cpref-weak": cref("weak_ptr", "memory/weak_ptr"),
+  "cpref-enum": cref("Enumeration types", "language/enum"),
+  "cpref-kelas": cref("Classes", "language/classes"),
+  "cpref-operator": cref("Operator overloading", "language/operators"),
+  "cpref-virtual": cref("Virtual functions", "language/virtual"),
+  "cpref-map": cref("std::map", "container/map"),
+  "cpref-vector": cref("std::vector", "container/vector"),
+  "cpref-lambda": cref("Lambda", "language/lambda"),
+  "cpref-ranges": cref("Ranges library", "ranges"),
+  "cpref-template": cref("Templates", "language/templates"),
+  "cpref-konsep": cref("Constraints and concepts", "language/constraints"),
+  "cpref-exception": cref("Exceptions", "language/exceptions"),
+  "cpref-optional": cref("std::optional", "utility/optional"),
+  "cpref-variant": cref("std::variant", "utility/variant"),
+  "cpref-fstream": cref("File I/O (fstream)", "io/basic_fstream"),
+  "cpref-manip": cref("I/O manipulators", "io/manip"),
+  "cpref-format": cref("std::format", "utility/format/format"),
+  "cpref-chrono": cref("Chrono library", "chrono"),
+  "cpref-thread": cref("std::thread", "thread/thread"),
+  "cpref-mutex": cref("std::mutex", "thread/mutex"),
+  "cpref-async": cref("std::async", "thread/async"),
+  "cpref-stringview": cref("std::string_view", "string/basic_string_view"),
+  "cpref-filesystem": cref("Filesystem library", "filesystem"),
+  "cp-cmake": S("CMake Tutorial", "https://cmake.org/cmake/help/latest/guide/tutorial/index.html"),
+  "cp-gdb": S("GDB Manual", "https://sourceware.org/gdb/current/onlinedocs/gdb/"),
+  "cp-asan": S("AddressSanitizer", "https://clang.llvm.org/docs/AddressSanitizer.html"),
+  "cp-ubsan": S("UndefinedBehaviorSanitizer", "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html"),
+};
+
+const files = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
+export const cppLessons = Object.keys(files).sort().flatMap((name) => readLessons(files[name], { track: "systems", lang: "cpp", level: "beginner", category: "cpp" }, SOURCES));
