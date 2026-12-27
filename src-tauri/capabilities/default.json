@@ -5412,6 +5412,129 @@
         },
         {
           "url": "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html"
+        },
+        {
+          "url": "https://go.dev/tour/basics/1"
+        },
+        {
+          "url": "https://go.dev/tour/flowcontrol/1"
+        },
+        {
+          "url": "https://go.dev/tour/moretypes/1"
+        },
+        {
+          "url": "https://go.dev/tour/methods/1"
+        },
+        {
+          "url": "https://go.dev/tour/concurrency/1"
+        },
+        {
+          "url": "https://pkg.go.dev/fmt"
+        },
+        {
+          "url": "https://pkg.go.dev/strconv"
+        },
+        {
+          "url": "https://pkg.go.dev/strings"
+        },
+        {
+          "url": "https://pkg.go.dev/slices"
+        },
+        {
+          "url": "https://pkg.go.dev/maps"
+        },
+        {
+          "url": "https://pkg.go.dev/cmp"
+        },
+        {
+          "url": "https://pkg.go.dev/errors"
+        },
+        {
+          "url": "https://pkg.go.dev/sync"
+        },
+        {
+          "url": "https://pkg.go.dev/context"
+        },
+        {
+          "url": "https://pkg.go.dev/time"
+        },
+        {
+          "url": "https://pkg.go.dev/net/http/httptest"
+        },
+        {
+          "url": "https://pkg.go.dev/encoding/json"
+        },
+        {
+          "url": "https://pkg.go.dev/os"
+        },
+        {
+          "url": "https://pkg.go.dev/path/filepath"
+        },
+        {
+          "url": "https://pkg.go.dev/testing"
+        },
+        {
+          "url": "https://pkg.go.dev/flag"
+        },
+        {
+          "url": "https://go.dev/ref/spec"
+        },
+        {
+          "url": "https://go.dev/doc/tutorial/getting-started"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/functions.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/interfaces.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/unions-and-intersections.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/literal-types.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/advanced-types.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/enums.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/classes.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/generics.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/modules.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/dom-manipulation.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+        },
+        {
+          "url": "https://www.typescriptlang.org/tsconfig/"
         }
       ]
     }

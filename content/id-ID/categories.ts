@@ -6,7 +6,7 @@ export const INTRO = "apa-itu-coding";
 /** Hanya kategori yang benar-benar butuh dasar yang punya syarat, supaya yang lain bisa dimulai kapan saja. */
 const NEEDS: Record<string, string[]> = {
   css: ["html"], bootstrap: ["css"], tailwind: ["css"],
-  javascript: ["html"], "javascript-lanjutan": ["javascript"], react: ["javascript"], frontend: ["css", "javascript-lanjutan"],
+  javascript: ["html"], "javascript-lanjutan": ["javascript"], react: ["javascript"], typescript: ["javascript"], frontend: ["css", "javascript-lanjutan"],
   nodejs: ["javascript"], backend: ["javascript"], "database-php": ["php", "database"],
   laravel: ["php"], "laravel-go": ["laravel"], "fullstack-php": ["css", "javascript", "database-php"], "fullstack-node": ["css", "nodejs", "database"],
   "agentic-ai": ["ai-chatbot"], nextjs: ["react"], express: ["nodejs"],
@@ -22,6 +22,7 @@ export const categories: Category[] = [
   make("tailwind"),
   make("javascript", (l) => l.track === "frontend" && l.level === "beginner"),
   make("javascript-lanjutan", (l) => l.track === "frontend"),
+  make("typescript"),
   make("react"),
   make("nextjs"),
   make("frontend"),
@@ -38,6 +39,7 @@ export const categories: Category[] = [
   make("java"),
   make("cpp"),
   make("rust"),
+  make("go"),
   make("cli"),
   make("git"),
   make("docker"),
@@ -55,6 +57,7 @@ export const categoryGroups: CategoryGroupId[] = ["programming", "framework", "f
 const GROUPS: Record<string, CategoryGroupId> = {
   html: "programming", css: "programming", javascript: "programming", "javascript-lanjutan": "programming", php: "programming",
   java: "programming", cpp: "programming", rust: "programming", python: "programming", "laravel-go": "programming",
+  typescript: "programming", go: "programming",
   react: "framework", nextjs: "framework", nodejs: "framework", express: "framework", laravel: "framework", bootstrap: "framework", tailwind: "framework",
   frontend: "fullstack", "fullstack-php": "fullstack", "fullstack-node": "fullstack",
   "ai-chatbot": "ai", "agentic-ai": "ai", "vibe-engineering": "ai",

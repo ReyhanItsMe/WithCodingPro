@@ -843,6 +843,10 @@
       "name": "JavaScript Lanjutan",
       "about": "DOM, event, closure, prototype, asinkron, performa, dan merancang aplikasi."
     },
+    "typescript": {
+      "name": "TypeScript",
+      "about": "JavaScript bertipe: anotasi, union, generik, kelas, dan async yang diperiksa tsc."
+    },
     "backend": {
       "name": "Backend",
       "about": "Dari HTTP pertama sampai API yang aman, cepat, teruji, dan siap dirilis."
@@ -898,6 +902,10 @@
     "rust": {
       "name": "Rust",
       "about": "Kepemilikan, peminjaman, Result, dan thread."
+    },
+    "go": {
+      "name": "Golang",
+      "about": "Bahasa Go dari package main sampai goroutine, channel, HTTP, dan proyek API."
     },
     "cli": {
       "name": "CLI dan Command Prompt",
@@ -1181,7 +1189,7 @@
     "continue": "Ayo lanjutkan",
     "again": "Mulai lagi yuk",
     "content_update_title": "Materi baru datang!",
-    "content_update_body": "Ada {count} materi C++ baru: kontrol aliran, fungsi dan referensi, move semantics, smart pointer, kelas dan operator, pewarisan, STL dan lambda, template dan concepts, exception, optional, berkas dan CMake, debugging, std::format, thread, sampai ranges — didalami dari satu materi pengantar yang tadinya memuat semuanya.",
+    "content_update_body": "Ada {count} materi baru: 24 materi Golang (tipe, slice dan map, struct dan pointer, interface, error, defer, generik, goroutine dan channel, context, HTTP, JSON, berkas, sampai proyek API ongkir) dan 20 materi TypeScript (anotasi, tipe objek, union dan narrowing, generik dan constraint, utility types, kelas, callback, assertion, async, strict, modul, dan proyek katalog).",
     "content_update_go": "Lihat materi barunya"
   }
 }
