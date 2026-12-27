@@ -25,7 +25,7 @@ import { APP_VERSION, compareVersions } from "../src/lib/native";
 import { notesOf, parseNotes, pickUpdate, postpone, postponed, takeWhatsNew } from "../src/lib/update";
 import { clock, mergeOrder, moveItem, shuffleFrom, step, titleOf } from "../src/lib/playlist";
 import { BADGES, dayKey, exerciseXp, LEVELS, levelOf, touchStreak, visibleStreak } from "../src/lib/progress";
-import { dailyNote, introSeen, markIntroSeen, markSadFor } from "../src/lib/mascot";
+import { contentUpdatePending, dailyNote, introSeen, markIntroSeen, markSadFor } from "../src/lib/mascot";
 import { buildProgram, evaluate, runNode, type runJs } from "../src/lib/runner";
 import { bestOf, duration, firstDay, lastWeek, monthsBetween, oldestShift, seriesOf } from "../src/lib/stats";
 import { computeBadgeFacts, initial, parseBackup, serialize, useStore } from "../src/lib/store";
@@ -255,6 +255,12 @@ describe("maskot", () => {
     markIntroSeen("java");
     expect(introSeen("java")).toBe(true);
     localStorage.removeItem("withcodingpro-intro-seen");
+  });
+  it("pengumuman materi baru hanya untuk pengguna lama yang belum melihatnya", () => {
+    expect(contentUpdatePending(1, 2, "2026-12-20", "2026-12-23")).toBe(true);
+    expect(contentUpdatePending(2, 2, "2026-12-20", "2026-12-23")).toBe(false);
+    expect(contentUpdatePending(0, 2, "2026-12-23", "2026-12-23")).toBe(false);
+    expect(contentUpdatePending(0, 2, "", "2026-12-23")).toBe(false);
   });
 });
 
@@ -592,9 +598,9 @@ describe("materi terkunci dan tes lompat", () => {
     const test = buildTest(testUnits(start, html), []);
     const good = gradeTest(test, test.questions.map((_, i) => i !== 0));
     expect([good.passed, good.weak.length, good.skip.length]).toEqual([true, 1, lessonsIn(html).length]);
-    const bad = gradeTest(test, test.questions.map((_, i) => i !== 0 && i !== 4));
+    const bad = gradeTest(test, test.questions.map((_, i) => i !== 0 && i !== 1 && i !== 4));
     expect(bad.passed).toBe(false);
-    expect(bad.weak.map((u) => u.name)).toEqual([test.units[0].name, test.units[4].name]);
+    expect(bad.weak.map((u) => u.name)).toEqual([test.units[0].name, test.units[1].name, test.units[4].name]);
     const p = { ...start, skipped: Object.fromEntries(bad.skip.map((id) => [id, "2026-12-23"])) };
     expect(categoryOpen(p, cat("css"))).toBe(false);
     const again = buildTest(testUnits(p, html), test.questions.map((q) => q.exercise.id));

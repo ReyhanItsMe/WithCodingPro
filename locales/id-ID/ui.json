@@ -1179,6 +1179,9 @@
     "sad_title": "Yah, streak-nya putus…",
     "sad_body": "Kamu melewatkan {n} hari tanpa belajar. Kecewa sedikit tidak apa-apa, menyerah jangan. Hari ini kita mulai lagi, pelan-pelan saja.",
     "continue": "Ayo lanjutkan",
-    "again": "Mulai lagi yuk"
+    "again": "Mulai lagi yuk",
+    "content_update_title": "Materi baru datang!",
+    "content_update_body": "Ada {count} materi HTML modern baru: tombol pemicu tanpa JavaScript, dialog closedby, hidden until-found, accordion, JSON-LD, enterkeyhint, formaction, referrerpolicy, dan srcdoc. Fitur-fitur terbaru web, dibahas pelan-pelan.",
+    "content_update_go": "Lihat materi barunya"
   }
 }

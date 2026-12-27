@@ -46,6 +46,27 @@ export const markSadFor = (lastDay: string) => {
   }
 };
 
+const CONTENT_SEEN = "withcodingpro-content-seen";
+/** Versi konten materi terakhir yang sudah diumumkan maskot. */
+export const contentSeen = (): number => {
+  try {
+    return Number(localStorage.getItem(CONTENT_SEEN) ?? 0) || 0;
+  } catch {
+    return 0;
+  }
+};
+export const markContentSeen = (version: number) => {
+  try {
+    if (version > contentSeen()) localStorage.setItem(CONTENT_SEEN, String(version));
+  } catch {
+    // Sama seperti di atas.
+  }
+};
+/** Pengumuman materi baru hanya untuk pengguna lama yang belum melihat versi konten ini. */
+export function contentUpdatePending(seen: number, latest: number, joined: string, today: string = dayKey()): boolean {
+  return seen < latest && joined !== "" && joined !== today;
+}
+
 export interface DailySource {
   joined: string;
   days: string[];
@@ -54,7 +75,7 @@ export interface DailySource {
   holidays: number[];
 }
 export interface DailyNote {
-  kind: "welcome" | "sad";
+  kind: "welcome" | "sad" | "update";
   /** Hari belajar yang terlewat (hari libur tidak dihitung), untuk sapaan sedih. */
   missed: number;
   streak: number;

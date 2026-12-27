@@ -1,11 +1,11 @@
 /** Maskot pendamping: sapaan harian, sambutan awal materi, dan perayaan selesai. */
-import { Flame, Home, X } from "lucide-react";
+import { Flame, Home, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { categories, lessons } from "../../content";
+import { categories, CONTENT_ADDED, CONTENT_FIRST, CONTENT_VERSION, lessons } from "../../content";
 import { categoryOpen, cleared, hasTest, introDone, missingNeeds, nextFor, nextIn, orderedCategories, type Progress } from "../lib/access";
 import { categoryOf, lessonsIn } from "../lib/filters";
 import { listOf, t } from "../lib/i18n";
-import { celebratedIds, dailyNote, DAILY_KEY, markCelebrated, markSadFor, type DailyNote } from "../lib/mascot";
+import { celebratedIds, contentSeen, contentUpdatePending, dailyNote, DAILY_KEY, markCelebrated, markContentSeen, markSadFor, type DailyNote } from "../lib/mascot";
 import { dayKey } from "../lib/progress";
 import { go } from "../lib/router";
 import { playSfx } from "../lib/sfx";
@@ -160,6 +160,26 @@ export function DailyMascot({ onVisibility }: { onVisibility?: (open: boolean) =
   const [nextTitle, setNextTitle] = useState("");
   useEffect(() => {
     const today = dayKey();
+    const seenVersion = contentSeen();
+    if (seenVersion < CONTENT_VERSION) {
+      if (contentUpdatePending(seenVersion, CONTENT_VERSION, useStore.getState().joined, today)) {
+        const found = dailyNote(useStore.getState(), today);
+        if (found?.kind !== "sad") {
+          markContentSeen(CONTENT_VERSION);
+          try {
+            localStorage.setItem(DAILY_KEY, today);
+          } catch {
+            // Sapaan harian dilewati hari ini.
+          }
+          setNote({ kind: "update", missed: 0, streak: found?.streak ?? 0 });
+          playSfx("achievement");
+          return;
+        }
+        // Streak putus didahulukan; pengumuman materi menyusul besok.
+      } else {
+        markContentSeen(CONTENT_VERSION);
+      }
+    }
     try {
       if (localStorage.getItem(DAILY_KEY) === today) return;
       localStorage.setItem(DAILY_KEY, today);
@@ -179,6 +199,7 @@ export function DailyMascot({ onVisibility }: { onVisibility?: (open: boolean) =
   }, [note, onVisibility]);
   if (!note) return null;
   const sad = note.kind === "sad";
+  const update = note.kind === "update";
   const close = () => {
     playSfx("click");
     setNote(null);
@@ -190,19 +211,25 @@ export function DailyMascot({ onVisibility }: { onVisibility?: (open: boolean) =
     setNote(null);
     go(lesson ? `lesson/${lesson.id}` : "tracks", true);
   };
+  const goUpdate = () => {
+    playSfx("nav");
+    setNote(null);
+    const html = categories.find((c) => c.id === "html");
+    go(html && cleared(useStore.getState(), html) ? `lesson/${CONTENT_FIRST}` : "category/html", true);
+  };
   return (
     <MascotShell
-      frames={[sad ? SEDIH : RENTANG]}
+      frames={[sad ? SEDIH : update ? SENANG : RENTANG]}
       onClose={close}
       actions={
-        <button className="btn btn-main w-full" onClick={goNext}>
-          <Flame size={18} />
-          {t(sad ? "mascot.again" : "mascot.continue")}
+        <button className="btn btn-main w-full" onClick={update ? goUpdate : goNext}>
+          {update ? <Sparkles size={18} /> : <Flame size={18} />}
+          {t(update ? "mascot.content_update_go" : sad ? "mascot.again" : "mascot.continue")}
         </button>
       }
     >
-      <p className="font-head text-[19px] font-bold text-ink">{t(sad ? "mascot.sad_title" : "mascot.daily_title")}</p>
-      <p className="mt-1">{t(sad ? "mascot.sad_body" : note.streak > 0 ? "mascot.streak_alive" : "mascot.daily_fresh", { n: sad ? note.missed : note.streak })}</p>
+      <p className="font-head text-[19px] font-bold text-ink">{t(update ? "mascot.content_update_title" : sad ? "mascot.sad_title" : "mascot.daily_title")}</p>
+      <p className="mt-1">{update ? t("mascot.content_update_body", { count: CONTENT_ADDED }) : t(sad ? "mascot.sad_body" : note.streak > 0 ? "mascot.streak_alive" : "mascot.daily_fresh", { n: sad ? note.missed : note.streak })}</p>
       {!sad && nextTitle && <p className="mt-2 text-[14px] text-muted">{t("mascot.daily_next", { title: nextTitle })}</p>}
     </MascotShell>
   );

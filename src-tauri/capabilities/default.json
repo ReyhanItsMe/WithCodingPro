@@ -4866,6 +4866,30 @@
         },
         {
           "url": "https://laravel.com/docs/13.x/authentication"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/beforematch_event"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/enterkeyhint"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Referrer_policy"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe"
+        },
+        {
+          "url": "https://schema.org/Article"
         }
       ]
     }
