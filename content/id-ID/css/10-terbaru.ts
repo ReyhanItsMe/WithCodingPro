@@ -776,4 +776,320 @@ blockquote:lang(ar) { direction: rtl; }`),
         `@container style(tema: gelap) {\n  .kartu { background: #334; }\n}`, `@container style(--tema: gelap) {\n  .kartu { background: #334; }\n}`, [1], [has("style(--tema: gelap)", "Nama dengan dua hubung")], ["Custom property selalu diawali dua tanda hubung."]),
     ],
   },
+  {
+    id: "css-anchor", title: "Posisi jangkar", summary: "anchor-name, position-anchor, dan position-area menempelkan tooltip pada tombolnya", minutes: 10, level: "intermediate",
+    sources: ["anchorPos"],
+    blocks: [
+      h("Menempel tanpa JavaScript"),
+      p("Tooltip, menu, dan badge biasanya diposisikan dengan JavaScript yang mengukur layar. Anchor positioning membiarkan CSS sendiri yang menempelkannya: satu elemen menjadi jangkar, elemen lain menempel padanya."),
+      demo(`
+.bungkus { position: relative; display: inline-block; margin: 44px 0 0 16px; }
+.tombol { anchor-name: --tombol; padding: 10px 18px; background: teal; color: white; border: 0; border-radius: 8px; font-size: 16px; }
+.gelembung {
+  position: absolute; position-anchor: --tombol;
+  inset-block-start: anchor(bottom); inset-inline-start: anchor(left);
+  margin-block-start: 10px; background: #223; color: white; padding: 8px 12px; border-radius: 8px; font-size: 14px;
+}`, `<div class="bungkus"><button class="tombol">Simpan</button><span class="gelembung">Tersimpan 2 menit lalu</span></div>`),
+      parts(
+        ["anchor-name: --tombol", "Dipasang pada elemen jangkar. Namanya custom ident, diawali dua tanda hubung."],
+        ["position-anchor: --tombol", "Dipasang pada elemen yang menempel, menunjuk jangkar yang sama."],
+        ["inset-block-start: anchor(bottom)", "Tepi atas gelembung sejajar dengan tepi bawah jangkar. margin-block-start menambah jaraknya."],
+        ["anchor(left)", "Tepi kiri gelembung sejajar tepi kiri jangkar. Pilihan lain: top, bottom, center, start, end, dan persen."],
+      ),
+      h("Cara ringkas: position-area"),
+      code(`
+.gelembung {
+  position: absolute;
+  position-anchor: --tombol;
+  position-area: block-end span-inline;
+  margin-block-start: 10px;
+}`),
+      parts(
+        ["position-area: block-end", "Tempatkan pada kotak grid 3x3 di sekitar jangkar. block-end berarti di bawah jangkar."],
+        ["span-inline", "Membentang selebar jangkar dalam sumbu inline."],
+        ["Dulu bernama inset-area", "Chrome lama memakai inset-area. Nama position-area adalah yang berlaku sekarang."],
+      ),
+      note("Anchor positioning sudah Baseline pada 2026. Bila tidak didukung, elemen tetap tampil di posisi absolut biasa, jadi sediakan posisi cadangan yang masuk akal terlebih dahulu."),
+    ],
+    troubles: [
+      trouble("Gelembung melayang di tempat salah", "Nama position-anchor dan anchor-name tidak sama, atau tidak diawali --.", "Samakan ejaannya persis: anchor-name: --tombol dan position-anchor: --tombol.", "Kedua nama harus identik termasuk dua tanda hubungnya."),
+      trouble("Tidak nempel ke jangkar", "position-anchor dipasang tetapi tidak ada anchor() maupun position-area.", "Tambahkan inset dengan anchor(...) atau position-area.", "Asosiasi saja tidak memposisikan; anchor() atau position-area yang menempatkan."),
+    ],
+    exercises: [
+      ex("css-anchor-nama", "fill_blank", "Beri nama jangkar", "Lengkapi supaya tombol menjadi jangkar bernama --tombol.", `<button class="tombol">Simpan</button>`,
+        `.tombol {\n  anchor-___: --tombol;\n}`, `.tombol {\n  anchor-name: --tombol;\n}`, [2], [rule(".tombol", "anchor-name: --tombol", "Jangkar bernama --tombol")], ["Nama jangkar dipasang lewat anchor-name."]),
+      ex("css-anchor-hubung", "fix_bug", "Hubung yang hilang", "Gelembung tidak menempel karena nama jangkarnya kurang tanda hubung. Perbaiki.", `<span class="gelembung">Halo</span>`,
+        `.gelembung {\n  position-anchor: tombol;\n}`, `.gelembung {\n  position-anchor: --tombol;\n}`, [2], [rule(".gelembung", "position-anchor: --tombol", "Menunjuk --tombol")], ["Nama jangkar selalu diawali dua tanda hubung."]),
+    ],
+  },
+  {
+    id: "css-view-transition", title: "Transisi antarhalaman", summary: "@view-transition dan view-transition-name membuat perpindahan halaman terasa menyatu", minutes: 9, level: "intermediate",
+    sources: ["viewTransitions"],
+    blocks: [
+      h("Berpindah tanpa kedip"),
+      p("Tanpa view transitions, halaman baru muncul seketika dengan kedipan putih. Dengan CSS ini, browser menganimasikan perpindahan antarhalaman, bahkan bisa membuat foto \"terbang\" dari daftar ke halaman detail."),
+      code(`
+@view-transition {
+  navigation: auto;
+}
+
+@supports (view-transition-name: none) {
+  .foto-utama { view-transition-name: foto-utama; }
+}`),
+      parts(
+        ["@view-transition", "Aturan di kedua halaman. navigation: auto mengaktifkan transisi untuk navigasi antarhalaman seasal."],
+        ["view-transition-name: foto-utama", "Nama yang sama di halaman asal dan tujuan. Elemen itu tampak berubah ukuran dan posisi dengan mulus."],
+        ["auto", "Nilai satu-satunya yang berlaku hari ini untuk navigasi lintas dokumen."],
+      ),
+      h("Mengatur tampilannya"),
+      code(`
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+::view-transition-old(root) { animation: pudar-keluar .3s ease both; }
+::view-transition-new(root) { animation: pudar-masuk .3s ease both; }
+
+@keyframes pudar-keluar { to { opacity: 0; } }
+@keyframes pudar-masuk { from { opacity: 0; } }`),
+      parts(
+        ["::view-transition-old(root)", "Tangkapan halaman lama yang sedang keluar."],
+        ["::view-transition-new(root)", "Tangkapan halaman baru yang sedang masuk."],
+        ["prefers-reduced-motion", "Transisi hanya untuk yang tidak keberatan animasi."],
+      ),
+      note("Versi dalam satu halaman memakai JavaScript document.startViewTransition() dan diajarkan di materi JavaScript Lanjutan. Versi CSS di sini bekerja antarhalaman tanpa satu baris pun JavaScript, dan hanya berlaku untuk navigasi seasal."),
+    ],
+    troubles: [
+      trouble("Foto tidak terbang ke halaman detail", "view-transition-name berbeda antara dua halaman, atau elemen lain memakai nama yang sama di satu halaman.", "Samakan namanya persis, dan pakai hanya pada satu elemen per halaman.", "Satu nama hanya untuk satu elemen dalam satu halaman."),
+      trouble("Transisi terasa terlalu lambat", "Animasi ::view-transition bawaan browser masih dipakai.", "Tulis durasi sendiri pada ::view-transition-old dan -new.", "Durasi diatur lewat pseudo-element root."),
+    ],
+    exercises: [
+      ex("css-viewtrans-nama", "fill_blank", "Nama untuk terbang", "Lengkapi supaya foto utama punya nama untuk animasi bersama.", `<img class="foto-utama" src="foto.jpg" alt="Foto utama">`,
+        `.foto-utama {\n  view-transition-___: foto-utama;\n}`, `.foto-utama {\n  view-transition-name: foto-utama;\n}`, [2], [rule(".foto-utama", "view-transition-name: foto-utama", "Nama bersama")], ["Propertinya view-transition-name."]),
+      ex("css-viewtrans-auto", "fix_bug", "Nilai navigasi salah", "Transisi antarhalaman mati karena nilainya bukan kata kunci yang dikenal. Perbaiki.", `<p>Masuk ke halaman berikut</p>`,
+        `@view-transition {\n  navigation: manuel;\n}`, `@view-transition {\n  navigation: auto;\n}`, [2], [rule("@view-transition", "navigation: auto", "navigation auto")], ["Kata kuncinya auto, bukan manuel."]),
+    ],
+  },
+  {
+    id: "css-interpolate-size", title: "Transisi tinggi otomatis", summary: "interpolate-size: allow-keywords membuat height: auto bisa ditransisikan", minutes: 8, level: "intermediate",
+    sources: ["interpolate"],
+    blocks: [
+      h("Tinggi yang dulu menolak ditransisikan"),
+      p("Bab Gerakan mengatasinya dengan trik grid `0fr` ke `1fr`. Cara modernnya lebih langsung: izinkan kata kunci seperti `auto` ikut diinterpolasi, lalu transisikan height seperti biasa."),
+      demo(`
+.panel { height: 0; overflow: hidden; interpolate-size: allow-keywords; transition: height .45s ease; background: #eef7f7; }
+.bungkus:hover .panel { height: auto; }
+.panel p { margin: 0; padding: 14px; }`, `<div class="bungkus" style="cursor:pointer"><strong>Arahkan kursor ke sini</strong><div class="panel"><p>Panel ini terbuka dengan tinggi otomatis, tanpa JavaScript dan tanpa trik grid.</p></div></div>`),
+      parts(
+        ["interpolate-size: allow-keywords", "Izinkan nilai kata kunci (auto, content, min-content) ikut diinterpolasi. Tulis di :root atau elemen terkait."],
+        ["height: 0 ke auto", "Kini transisi berjalan mulus di antara angka dan kata kunci."],
+        ["overflow: hidden", "Tetap diperlukan selama transisi agar isi tidak meluber."],
+      ),
+      code(`
+.penutup {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .4s ease;
+}
+.penutup.terbuka { grid-template-rows: 1fr; }
+
+/* sekarang bisa juga begini */
+.penutup-dua {
+  height: 0;
+  interpolate-size: allow-keywords;
+  transition: height .4s ease;
+}
+.penutup-dua.terbuka { height: auto; }`),
+      parts(
+        ["Trik grid 0fr ke 1fr", "Cara di bab Gerakan. Masih sah dan didukung luas; anaknya butuh overflow: hidden dan min-height: 0."],
+        ["interpolate-size", "Lebih pendek untuk height dan width, selama browsernya mendukung (Chrome dan Edge dulu, Firefox menyusul 2026)."],
+      ),
+      note("Untuk transisi display none ke block, tambahkan transition-behavior: allow-discrete dan atur keadaan awalnya di @starting-style seperti di bab Gerakan. interpolate-size juga berlaku untuk nilai lain yang bertumpu pada kata kunci, misalnya width: max-content."),
+    ],
+    troubles: [
+      trouble("Transisi langsung selesai tanpa animasi", "interpolate-size belum ditulis, atau transisinya ditulis sebagai transition: all height.", "Tulis interpolate-size: allow-keywords pada elemen yang sama, dan transisikan height secara eksplisit.", "Tanpa izin allow-keywords, auto meloncat."),
+      trouble("Isi terlihat sebelum terbuka", "overflow tidak disembunyikan.", "Tambahkan overflow: hidden pada panel selama transisi.", "Isi yang lebih tinggi dari kotak harus disembunyikan sementara."),
+    ],
+    exercises: [
+      ex("css-interpolate-isi", "fill_blank", "Izinkan kata kunci", "Lengkapi supaya panel boleh bertransisi menuju height: auto.", `<div class="panel"><p>Isi panel</p></div>`,
+        `.panel {\n  height: 0;\n  interpolate-size: allow-___;\n  transition: height .4s ease;\n}`, `.panel {\n  height: 0;\n  interpolate-size: allow-keywords;\n  transition: height .4s ease;\n}`, [3], [rule(".panel", "interpolate-size: allow-keywords", "Kata kunci diizinkan")], ["Kata kuncinya allow-keywords."]),
+      ex("css-interpolate-auto", "fix_bug", "Nilai yang tidak dikenal", "Panel tidak pernah terbuka karena kata kuncinya salah. Perbaiki.", `<div class="panel terbuka"><p>Isi panel</p></div>`,
+        `.panel.terbuka {\n  height: content;\n}`, `.panel.terbuka {\n  height: auto;\n}`, [2], [rule(".panel.terbuka", "height: auto", "Tinggi auto")], ["Kata kunci tingginya adalah auto."]),
+    ],
+  },
+  {
+    id: "css-field-sizing", title: "Input yang mengikuti isi", summary: "field-sizing: content membuat input dan textarea tumbuh mengikuti teks", minutes: 6, level: "beginner",
+    sources: ["fieldSizing"],
+    blocks: [
+      h("Kotak yang menyesuaikan"),
+      p("Input biasa punya lebar tetap. `field-sizing: content` membuat lebarnya mengikuti isi teks, seperti textarea yang tumbuh sendiri."),
+      demo(`
+.tumbuh { field-sizing: content; font-size: 16px; padding: 8px 10px; }
+.tegak { field-sizing: content; width: 24ch; max-width: 100%; font-size: 16px; padding: 8px 10px; }`, `<p><input class="tumbuh" value="Ketik, kotaknya ikut memanjang"></p><p><input class="tegak" value="Yang ini dibatasi 24ch dan max-width"></p>`),
+      parts(
+        ["field-sizing: content", "Ukuran kotak mengikuti isi, bukan nilai size atau width."],
+        ["min-width dan max-width", "Tetap berlaku sebagai batas. Gabungkan dengan ch agar batasnya mengikuti lebar karakter."],
+        ["Default-nya fixed", "Tanpa properti ini, input mengikuti atribut size dan CSS width seperti biasa."],
+      ),
+      code(`
+input.kecil { field-sizing: content; min-width: 12ch; }
+textarea.otomatis { field-sizing: content; max-width: 100%; }`),
+      note("field-sizing tersedia di semua browser utama sejak 2025. Untuk textarea, field-sizing: content menumbuhkan tingginya mengikuti baris teks, sehingga pengguna tidak perlu menarik pegangan resize."),
+    ],
+    troubles: [
+      trouble("Input tetap selebar layar", "Width: 100% pada induk atau elemen menimpa perilaku content.", "Hapus width besar itu, atau batasi dengan max-width dan min-width.", "field-sizing mengatur ukuran dasar; width eksplisit tetap menang."),
+      trouble("Kotak terlalu pendek untuk isinya", "min-width tidak ditulis.", "Tambahkan min-width: 12ch sebagai lantai ukuran.", "content mengikuti isi, tetapi lantai tetap dari min-width."),
+    ],
+    exercises: [
+      ex("css-field-isi", "fill_blank", "Ikuti isi", "Lengkapi supaya input tumbuh mengikuti teksnya.", `<input value="Nama panggilan">`,
+        `input {\n  field-sizing: ___;\n}`, `input {\n  field-sizing: content;\n}`, [2], [rule("input", "field-sizing: content", "Mengikuti isi")], ["Nilainya content, bukan auto."]),
+      ex("css-field-nilai", "fix_bug", "Nilai yang salah", "Input tidak tumbuh karena nilainya bukan kata kunci yang dikenal. Perbaiki.", `<input value="Nama panggilan">`,
+        `input {\n  field-sizing: auto;\n}`, `input {\n  field-sizing: content;\n}`, [2], [rule("input", "field-sizing: content", "content yang benar")], ["Kata kuncinya content; kebalikannya fixed."]),
+    ],
+  },
+  {
+    id: "css-content-visibility", title: "Lewati bagian yang jauh", summary: "content-visibility: auto membuat browser melewati render jauh di bawah", minutes: 7, level: "intermediate",
+    sources: ["contentVis"],
+    blocks: [
+      h("Halaman panjang yang ringan"),
+      p("Halaman berisi ratusan kartu membuat browser bekerja keras sebelum kamu menggulir. `content-visibility: auto` menyuruhnya melewati rendering bagian yang jauh dari layar sampai benar-benar didekati."),
+      demo(`
+.daftar { height: 190px; overflow-y: auto; border: 1px solid #ccc; border-radius: 10px; padding: 4px 14px; }
+.bagian { content-visibility: auto; contain-intrinsic-size: auto 120px; background: #eef7f7; border-radius: 10px; padding: 12px; margin: 12px 0; }`, `<div class="daftar"><section class="bagian"><h3>Bagian satu</h3><p>Bagian ini dekat, langsung digambar.</p></section><section class="bagian"><h3>Bagian dua</h3><p>Bagian ini jauh; digambar saat didekati.</p></section><section class="bagian"><h3>Bagian tiga</h3><p>Bagian ketiga juga menunggu giliran.</p></section></div>`),
+      parts(
+        ["content-visibility: auto", "Lewati rendering sampai elemen mendekati viewport, lalu gambar."],
+        ["contain-intrinsic-size: auto 120px", "Perkiraan tinggi saat dilewati, agar bilah gulir tidak meloncat-loncat. auto 120px berarti ingat tinggi terakhir, awalnya 120px."],
+        ["Tetap bisa dicari", "Teks yang dilewati tetap ditemukan Ctrl+F; browser menggulir dan menggambarnya."],
+      ),
+      code(`
+.katalog > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}`),
+      note("Jangan pasang pada konten yang interaktif atau elemen pertama di luar layar yang harus langsung terbaca teknologi bantu. Untuk halaman yang seluruh isinya penting segera, keuntungan kecepatan rendering lebih kecil daripada risiko kebingungan."),
+    ],
+    troubles: [
+      trouble("Bilah gulir meloncat saat menggulir", "contain-intrinsic-size belum ditulis, tinggi perkiraan tidak ada.", "Tambahkan contain-intrinsic-size: auto 300px; sesuaikan dengan tinggi khas bagiannya.", "Perkiraan tinggi menstabilkan guliran."),
+      trouble("Bagian mendadak kosong sesaat", "Elemen baru masuk viewport dan browser belum selesai menggambar.", "Turunkan ketinggian perkiraannya atau longgarkan contain-intrinsic-size.", "Bagian yang dilewati digambar ulang saat didekati; beri ruang yang wajar."),
+    ],
+    exercises: [
+      ex("css-content-isi", "fill_blank", "Lewati yang jauh", "Lengkapi supaya bagian jauh dilewati browser sampai didekati.", `<section class="bagian"><p>Isi</p></section>`,
+        `.bagian {\n  content-visibility: ___;\n  contain-intrinsic-size: auto 200px;\n}`, `.bagian {\n  content-visibility: auto;\n  contain-intrinsic-size: auto 200px;\n}`, [2], [rule(".bagian", "content-visibility: auto", "Otomatis dilewati"), rule(".bagian", "contain-intrinsic-size: auto 200px", "Perkiraan tinggi")], ["Nilainya auto; perkiraannya di contain-intrinsic-size."]),
+      ex("css-content-perkiraan", "fix_bug", "Perkiraan yang hilang", "Guliran meloncat karena tinggi perkiraan belum dipasang. Perbaiki.", `<section class="bagian"><p>Isi</p></section>`,
+        `.bagian {\n  content-visibility: auto;\n}`, `.bagian {\n  content-visibility: auto;\n  contain-intrinsic-size: auto 300px;\n}`, [2], [rule(".bagian", "contain-intrinsic-size: auto 300px", "Perkiraan 300px")], ["Tambahkan contain-intrinsic-size setelah content-visibility."]),
+    ],
+  },
+  {
+    id: "css-select-kustom", title: "Select yang bisa digaya penuh", summary: "appearance: base-select dan ::picker(select) membuka bagian dalam select asli.", minutes: 9, level: "intermediate",
+    sources: ["appearanceProp", "htmlSelect", "supports"],
+    blocks: [
+      h("Select bawaan, dibuka untuk CSS"),
+      p("Selama ini isi select tidak bisa digaya: panah dan daftar pilihan milik sistem operasi. Customizable select mengubahnya dengan satu deklarasi. Elemennya tetap `<select>` asli — keyboard, validasi, dan nilai form-nya sama — hanya bagian dalamnya yang kini terbuka untuk CSS."),
+      demo(`
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select { padding: 10px 14px; border: 2px solid teal; border-radius: 10px; font-size: 16px; background: white; }
+  ::picker(select) { border: 2px solid teal; border-radius: 10px; padding: 6px; margin-top: 6px; }
+  option { padding: 8px 10px; border-radius: 8px; }
+  option:checked { background: #d9f4ee; }
+}`, `<label>Ukuran:\n  <select>\n    <button><selectedcontent></selectedcontent></button>\n    <option value="s">Sedang</option>\n    <option value="b">Besar</option>\n    <option value="raksasa">Raksasa</option>\n  </select>\n</label>`),
+      parts(
+        ["appearance: base-select", "Pasang di select **dan** di `::picker(select)`-nya. Hanya di select, daftar pilihan tampil kosong."],
+        ["`<button>` sebagai anak pertama", "Menjadi kontrol tertutup select-nya. Di browser lama tombol ini diabaikan dan option tampil sebagai teks biasa — tetap berfungsi."],
+        ["`<selectedcontent>`", "Di dalam button: salinan option yang sedang terpilih, termasuk ikonnya bila ada."],
+        ["Option boleh berisi elemen", "Ikon, avatar, dan deskripsi kini sah di dalam `<option>`. Maknanya tetap harus ada di teks; ikon beri `aria-hidden=\"true\"`."],
+      ),
+      code(`
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select::picker-icon { color: teal; }
+  option::checkmark { color: tomato; }
+}`),
+      parts(
+        ["`select::picker-icon`", "Panah kecil di sisi select, kini bisa diganti warnanya."],
+        ["`option::checkmark`", "Tanda centang pada option terpilih, ikut bisa digaya."],
+      ),
+      note("Dukungan: Chrome 135+ dan Safari 27 sudah bisa; Firefox masih di balik flag, jadi belum Baseline penuh. Karena itu selalu bungkus dengan `@supports (appearance: base-select)`: browser yang belum mendukung menampilkan select biasa yang tetap bekerja penuh sebagai form."),
+    ],
+    troubles: [
+      trouble("Daftar pilihan tampil kosong", "appearance: base-select hanya dipasang di select, bukan di picker-nya.", "Picker tidak ikut dibuka sehingga option tidak punya tempat tampil.", "Pasang appearance: base-select pada select dan ::picker(select) sekaligus."),
+      trouble("Select terlihat rusak di sebagian browser", "Gaya base-select dipasang telanjang tanpa @supports.", "Browser tanpa dukungan membaca nilai yang tidak dikenalnya.", "Bungkus seluruh blok base-select dalam @supports (appearance: base-select)."),
+    ],
+    exercises: [
+      ex("css-select-buka", "fill_blank", "Buka select dan picker", "Lengkapi supaya select dan daftarnya sama-sama dibuka untuk CSS.", `<label>Ukuran <select><option value="s">Sedang</option></select></label>`,
+        `@supports (appearance: base-select) {\n  select,\n  ___(select) {\n    appearance: ___-select;\n  }\n}`, `@supports (appearance: base-select) {\n  select,\n  ::picker(select) {\n    appearance: base-select;\n  }\n}`, [3, 4], [has("::picker(select)", "Picker ikut dibuka"), has("appearance: base-select", "Deklarasi pembuka")], ["Picker-nya ::picker(select).", "Nilainya base-select, dipasang di keduanya."]),
+      ex("css-select-picker", "fix_bug", "Picker yang lupa", "Daftar pilihan kosong karena picker tidak ikut dibuka untuk CSS. Tambahkan aturan yang hilang.", `<label>Ukuran <select><option value="s">Sedang</option></select></label>`,
+        `select {\n  appearance: base-select;\n}`, `@supports (appearance: base-select) {\n  select,\n  ::picker(select) {\n    appearance: base-select;\n  }\n}`, [1], [has("::picker(select)", "Picker ditambahkan"), has("appearance: base-select", "base-select tetap ada")], ["Daftarnya adalah ::picker(select); ia harus ikut appearance: base-select."]),
+    ],
+  },
+  {
+    id: "css-eksperimental", title: "Empat fitur CSS yang masih muda", summary: "if(), sibling-index(), scroll-state queries, dan display: grid-lanes, dengan statusnya masing-masing.", minutes: 11, level: "intermediate",
+    sources: ["ifFunction", "siblingIndex", "containerRule", "displayProp"],
+    blocks: [
+      p("Empat fitur ini adalah arah CSS modern. Status dukungannya berbeda-beda, jadi materinya ditulis apa adanya: pelajari polanya, pakai yang sudah stabil untuk produksi, dan selalu siapkan cadangan untuk yang belum."),
+      h("if(): nilai bersyarat dalam satu properti"),
+      code(`
+.kartu {
+  padding: 16px;
+  padding: if(style(--tema: gelap): 32px; else: 16px);
+}
+.promo {
+  background: if(media(prefers-color-scheme: dark): #223; else: white);
+}`),
+      parts(
+        ["if(syarat: nilai; else: nilai)", "Memilih nilai satu properti berdasarkan syarat: `style()` (custom property, seperti style query), `media()`, atau `supports()`."],
+        ["Cadangan ditulis dulu", "Tulis nilai biasa sebelum baris if(). Browser yang belum mendukung if() membuang baris itu saja, dan nilai cadangan tetap berlaku."],
+      ),
+      p("Status if(): tersedia di Chromium, belum Baseline. Inilah sebabnya materi style query tempo hari menyebut if() sebagai cara mengubah elemen itu sendiri."),
+      h("sibling-index(): urutan tanpa JavaScript"),
+      demo(`
+.bar { display: flex; gap: 8px; align-items: end; margin: 0; }
+.bar li { list-style: none; width: calc(sibling-index() * 26px); height: 56px; background: teal; border-radius: 6px 6px 0 0; }`, `<ul class="bar"><li></li><li></li><li></li><li></li><li></li></ul>`),
+      parts(
+        ["sibling-index()", "Posisi elemen di antara saudaranya, mulai dari **1** (sama seperti :nth-child). Hasilnya integer, siap dihitung di calc()."],
+        ["sibling-count()", "Jumlah semua saudara. Berguna untuk delay animasi yang menyebar rata."],
+        ["Bukan counter()", "counter() mengembalikan teks untuk content. sibling-index() mengembalikan angka untuk perhitungan."],
+      ),
+      p("Status sibling-index(): Baseline sejak Agustus 2026, aman dipakai untuk stagger animasi dan ukuran bertingkat tanpa variabel --i buatan tulisan."),
+      h("Scroll-state queries: keadaan guliran di CSS"),
+      code(`
+.bar {
+  container-type: scroll-state;
+}
+@container scroll-state(stuck: top) {
+  .bar {
+    box-shadow: 0 4px 16px rgb(0 0 0 / .18);
+  }
+}`),
+      parts(
+        ["`container-type: scroll-state`", "Dipasang pada induk scroller. Query-nya membaca keadaan scroller terdekat."],
+        ["`stuck: top`", "Benar saat elemen menempel (sticky) di atas karena sudah mentok guliran. Saudara: `snapped`, `scrollable`, dan `scrolled` untuk arah gulir terakhir."],
+        ["Keadaan default di luar query", "Browser yang belum mendukung mengabaikan blok @container-nya. Jadi tulis tampilan normalnya lebih dulu, dan query hanya menambah keadaan khusus."],
+      ),
+      p("Status scroll-state: Chrome dan Edge sudah mendukung; Safari sedang mengimplementasikan dan Firefox belum mulai. Header yang berbayang hanya setelah menempel adalah showcase utamanya."),
+      h("display: grid-lanes: masonry bawaan"),
+      code(`
+.galeri {
+  display: grid;
+  display: grid-lanes;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}`),
+      parts(
+        ["grid-lanes", "Item mengisi kolom demi kolom seperti papan Pinterest, bukan baris demi baris seperti grid biasa. Tinggi tiap item boleh berbeda-beda tanpa celah dipaksa."],
+        ["Dulu bernama masonry", "Fitur lama yang dihidupkan kembali dengan nama dan model yang lebih selaras dengan grid."],
+      ),
+      note("grid-lanes masih eksperimental dan dukungan browsernya belum merata. Pola amannya sama: tulis `display: grid` biasa dulu, lalu tumpang dengan grid-lanes di dalam @supports (display: grid-lanes)."),
+    ],
+    troubles: [
+      trouble("if() membuat properti hilang sama sekali", "Baris if() adalah satu-satunya nilai dan browser tidak mendukungnya.", "Nilai dibuang seluruhnya, bukan kembali ke cadangan.", "Tulis nilai biasa sebelum baris if() agar selalu ada yang berlaku."),
+      trouble("Urutan stagger mulai dari elemen kedua", "Mengira sibling-index() mulai dari 0 seperti array.", "Padahal fungsi ini mulai dari 1 seperti :nth-child().", "Kalikan dengan sibling-index() apa adanya, atau kurangi 1 di dalam calc bila perlu mulai 0."),
+    ],
+    exercises: [
+      ex("css-eksperimen-stagger", "fill_blank", "Stagger tanpa variabel", "Lengkapi supaya tiap item lebarnya bertambah 40px mengikuti urutannya, tanpa menulis --i satu per satu.", `<ul><li class="item">1</li><li class="item">2</li><li class="item">3</li></ul>`,
+        `.item {\n  width: calc(___ * 40px);\n}`, `.item {\n  width: calc(sibling-index() * 40px);\n}`, [2], [rule(".item", "width: calc(sibling-index() * 40px)", "Lebar mengikuti urutan saudara")], ["Posisi saudara dibaca sibling-index()."]),
+      ex("css-eksperimen-stuck", "fix_bug", "Tipe wadah yang salah", "Bayangan header tidak pernah muncul: wadahnya bertipe size, padahal query scroll-state butuh tipe scroll-state. Perbaiki.", `<div class="bar">Menu</div>`,
+        `.bar {\n  container-type: size;\n}\n\n@container scroll-state(stuck: top) {\n  .bar { box-shadow: 0 4px 16px rgb(0 0 0 / .18); }\n}`, `.bar {\n  container-type: scroll-state;\n}\n\n@container scroll-state(stuck: top) {\n  .bar { box-shadow: 0 4px 16px rgb(0 0 0 / .18); }\n}`, [2], [rule(".bar", "container-type: scroll-state", "Wadah scroll-state"), has("scroll-state(stuck: top)", "Keadaan menempel di atas")], ["Query scroll-state membaca container-type: scroll-state."]),
+    ],
+  },
 ]);

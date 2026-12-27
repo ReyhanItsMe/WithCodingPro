@@ -37,8 +37,8 @@ export const exerciseById = new Map(
   lessons.flatMap((lesson) => lesson.exercises.map((exercise) => [exercise.id, { exercise, lesson }] as const)),
 );
 /** Versi konten materi: naikkan setiap ada materi baru. Maskot mengumumkannya sekali ke pengguna lama. */
-export const CONTENT_VERSION = 4;
+export const CONTENT_VERSION = 5;
 /** Jumlah materi baru pada versi konten saat ini, untuk teks pengumuman maskot. */
-export const CONTENT_ADDED = 13;
+export const CONTENT_ADDED = 38;
 /** Materi pertama pada versi konten saat ini. */
-export const CONTENT_FIRST = "js-penugasan-logika";
+export const CONTENT_FIRST = "html-script-modul";

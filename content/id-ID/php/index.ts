@@ -24,6 +24,13 @@ const MANUAL: Record<string, [string, string]> = {
   inheritance: ["Inheritance", "language.oop5.inheritance"], interfaces: ["Interfaces", "language.oop5.interfaces"], abstract: ["Abstract classes", "language.oop5.abstract"], traits: ["Traits", "language.oop5.traits"], enum: ["Enumerations", "language.enumerations"], enumbacked: ["Backed enumerations", "language.enumerations.backed"],
   exceptions: ["Exceptions", "language.error-handling.throwable"], errorexc: ["ErrorException", "class.errorexception"], errorhandler: ["set_error_handler", "function.set-error-handler"], namespaces: ["Namespaces", "language.namespaces"], autoload: ["Autoloading classes", "language.oop5.autoload"],
   generators: ["Generators", "language.generators.overview"], yield: ["Generator syntax", "language.generators.syntax"], curl: ["cURL", "book.curl"], streams: ["Streams", "book.stream"], assert: ["assert", "function.assert"], opcache: ["OPcache", "book.opcache"], fpm: ["FastCGI Process Manager", "install.fpm"], configuration: ["php.ini directives", "ini.core"],
+  obstart: ["ob_start", "function.ob-start"], mail: ["mail", "function.mail"], magicmethods: ["Magic methods", "language.oop5.magic"],
+  itagg: ["IteratorAggregate", "class.iteratoraggregate"], arrayaccess: ["ArrayAccess", "class.arrayaccess"], countable: ["Countable", "class.countable"], stringable: ["Stringable", "class.stringable"],
+  splstack: ["SplStack", "class.splstack"], splqueue: ["SplQueue", "class.splqueue"], splobj: ["SplObjectStorage", "class.splobjectstorage"], splpq: ["SplPriorityQueue", "class.splpriorityqueue"],
+  lsb: ["Late static bindings", "language.oop5.late-static-bindings"], weakmap: ["WeakMap", "class.weakmap"], fiber: ["Fiber", "class.fiber"], randomizer: ["Random\\Randomizer", "class.random-randomizer"],
+  sodium: ["Sodium functions", "ref.sodium"], openssl: ["OpenSSL functions", "ref.openssl"], argv: ["$argv and $argc", "reserved.variables.argv"], getopt: ["getopt", "function.getopt"], readline: ["Readline functions", "ref.readline"],
+  serialize: ["serialize", "function.serialize"], unserialize: ["unserialize", "function.unserialize"], varexport: ["var_export", "function.var-export"], jsonvalidate: ["json_validate", "function.json-validate"],
+  ziparchive: ["ZipArchive", "class.ziparchive"], gd: ["Image processing (GD)", "ref.image"],
 };
 const owasp = (label: string, page: string) => S(`OWASP: ${label}`, `https://cheatsheetseries.owasp.org/cheatsheets/${page}_Cheat_Sheet.html`);
 const SOURCES = {
@@ -33,6 +40,9 @@ const SOURCES = {
   composer: S("Composer: Basic usage", "https://getcomposer.org/doc/01-basic-usage.md"), psr4: S("PSR-4: Autoloader", "https://www.php-fig.org/psr/psr-4/"), psr12: S("PER Coding Style", "https://www.php-fig.org/per/coding-style/"),
   phpunit: S("PHPUnit", "https://phpunit.de/documentation.html"), phpunitwrite: S("PHPUnit 13: Writing tests", "https://docs.phpunit.de/en/13.0/writing-tests-for-phpunit.html"), phpstan: S("PHPStan: Getting started", "https://phpstan.org/user-guide/getting-started"), csfixer: S("PHP CS Fixer", "https://cs.symfony.com/"), guzzle: S("Guzzle", "https://docs.guzzlephp.org/en/stable/"),
   "mdn-http": S("MDN: Overview of HTTP", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"), "mdn-form": S("MDN: Sending form data", "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data"),
+  xdebug: S("Xdebug", "https://xdebug.org/docs"), pest: S("Pest", "https://pestphp.com/docs"), rector: S("Rector", "https://getrector.com/documentation"),
+  "mdn-csp": S("MDN: Content Security Policy", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"),
+  "mdn-hsts": S("MDN: Strict-Transport-Security", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security"),
   xss: owasp("Cross Site Scripting Prevention", "Cross_Site_Scripting_Prevention"), csrf: owasp("Cross-Site Request Forgery Prevention", "Cross-Site_Request_Forgery_Prevention"), "owasp-auth": owasp("Authentication", "Authentication"), "owasp-upload": owasp("File Upload", "File_Upload"), "owasp-php": owasp("PHP Configuration", "PHP_Configuration"),
 };
 

@@ -62,4 +62,12 @@ const SOURCES = {
   enterkeyhint: { label: "MDN: Atribut enterkeyhint", url: `${mdn}/Web/HTML/Reference/Global_attributes/enterkeyhint` },
   referrer: { label: "MDN: Kebijakan referrer", url: `${mdn}/Web/Security/Practical_implementation_guides/Referrer_policy` },
   jsonld: { label: "Schema.org: Article", url: "https://schema.org/Article" },
+  modules: { label: "MDN: JavaScript modules", url: `${mdn}/Web/JavaScript/Guide/Modules` },
+  rel: { label: "MDN: Atribut rel", url: `${mdn}/Web/HTML/Reference/Attributes/rel` },
+  link: { label: "MDN: Elemen link", url: `${mdn}/Web/HTML/Reference/Elements/link` },
+  manifest: { label: "MDN: Web App Manifest", url: `${mdn}/Web/Progressive_web_apps/Manifest` },
+  breadcrumb: { label: "W3C: Pola breadcrumb (APG)", url: "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/" },
+  devtools: { label: "MDN: Peralatan pengembang", url: `${mdn}/Tools` },
+  ghpages: { label: "GitHub Docs: GitHub Pages", url: "https://docs.github.com/en/pages" },
+  netlify: { label: "Netlify Docs", url: "https://docs.netlify.com/" },
 } as const;

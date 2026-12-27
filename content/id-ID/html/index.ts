@@ -7,6 +7,7 @@ import data from "./5-data";
 import html5 from "./6-html5";
 import closing from "./7-penutup";
 import modern from "./8-modern";
+import extra from "./9-pelengkap";
 
 /** Urutan di sini adalah urutan belajar. */
-export const htmlLessons: Lesson[] = [...intro, ...text, ...attributes, ...media, ...data, ...html5, ...closing, ...modern];
+export const htmlLessons: Lesson[] = [...intro, ...text, ...attributes, ...media, ...data, ...html5, ...closing, ...modern, ...extra];

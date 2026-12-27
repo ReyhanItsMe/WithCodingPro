@@ -114,4 +114,10 @@ export const SOURCES = {
   interpolate: { label: "MDN: interpolate-size", url: `${ref}/Properties/interpolate-size` },
   fieldSizing: { label: "MDN: field-sizing", url: `${ref}/Properties/field-sizing` },
   contentVis: { label: "MDN: content-visibility", url: `${ref}/Properties/content-visibility` },
+  appearanceProp: { label: "MDN: appearance", url: `${ref}/Properties/appearance` },
+  htmlSelect: { label: "MDN: Elemen select", url: `${mdn}/Web/HTML/Reference/Elements/select` },
+  ifFunction: { label: "MDN: if()", url: `${ref}/Values/if` },
+  siblingIndex: { label: "MDN: sibling-index()", url: `${ref}/Values/sibling-index` },
+  containerRule: { label: "MDN: @container", url: `${ref}/At-rules/@container` },
+  displayProp: { label: "MDN: display", url: `${ref}/Properties/display` },
 } as const;
