@@ -10,6 +10,7 @@ import { gitLessons } from "./id-ID/git";
 import { expressLessons } from "./id-ID/express";
 import { javaLessons } from "./id-ID/java";
 import { fullstackPhpLessons } from "./id-ID/fullstack-php";
+import { fullstackNodeLessons } from "./id-ID/fullstack-node";
 import { htmlLessons } from "./id-ID/html";
 import { jsAdvancedLessons, jsLessons } from "./id-ID/js";
 import { nodeLessons } from "./id-ID/nodejs";
@@ -37,7 +38,7 @@ import { projects } from "./id-ID/web";
 export { categories, projects, tools, tracks };
 /** Perkenalan selalu di depan. */
 const intro = starterLessons.filter((l) => l.category === INTRO);
-export const lessons = [...intro, ...htmlLessons, ...cssLessons, ...bootstrapLessons, ...tailwindLessons, ...jsLessons, ...jsAdvancedLessons, ...typescriptLessons, ...phpLessons, ...databaseLessons, ...databasePhpLessons, ...reactLessons, ...frontendLessons, ...nodeLessons, ...starterLessons.filter((l) => l.category !== INTRO), ...rustLessons, ...nextjsLessons, ...laravelLessons, ...dockerLessons, ...pythonLessons, ...aiChatbotLessons, ...agenticAiLessons, ...markdownLessons, ...cppLessons, ...goLessons, ...cloudflareLessons, ...backendLessons, ...expressLessons, ...javaLessons, ...fullstackPhpLessons, ...cliLessons, ...gitLessons];
+export const lessons = [...intro, ...htmlLessons, ...cssLessons, ...bootstrapLessons, ...tailwindLessons, ...jsLessons, ...jsAdvancedLessons, ...typescriptLessons, ...phpLessons, ...databaseLessons, ...databasePhpLessons, ...reactLessons, ...frontendLessons, ...nodeLessons, ...starterLessons.filter((l) => l.category !== INTRO), ...rustLessons, ...nextjsLessons, ...laravelLessons, ...dockerLessons, ...pythonLessons, ...aiChatbotLessons, ...agenticAiLessons, ...markdownLessons, ...cppLessons, ...goLessons, ...cloudflareLessons, ...backendLessons, ...expressLessons, ...javaLessons, ...fullstackPhpLessons, ...fullstackNodeLessons, ...cliLessons, ...gitLessons];
 export const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 /** Prasyarat diurutkan menurut urutan belajar, tanpa yang berulang. Id yang tidak dikenal tetap ikut supaya tertangkap tes. */
 export const projectIdeas = ideas.map((idea) => ({
@@ -49,8 +50,8 @@ export const exerciseById = new Map(
   lessons.flatMap((lesson) => lesson.exercises.map((exercise) => [exercise.id, { exercise, lesson }] as const)),
 );
 /** Versi konten materi: naikkan setiap ada materi baru. Maskot mengumumkannya sekali ke pengguna lama. */
-export const CONTENT_VERSION = 9;
+export const CONTENT_VERSION = 10;
 /** Jumlah materi baru pada versi konten saat ini, untuk teks pengumuman maskot. */
 export const CONTENT_ADDED = 20;
 /** Materi pertama pada versi konten saat ini. */
-export const CONTENT_FIRST = "cf-request";
+export const CONTENT_FIRST = "fn-apa";

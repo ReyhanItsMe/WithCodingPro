@@ -2,23 +2,13 @@ import type { Lang, Lib, Track } from "../../../src/lib/types";
 import { readLessons } from "../js/kit";
 
 const mdn = (label: string, path: string) => S(`MDN: ${label}`, `https://developer.mozilla.org/en-US/docs/${path}`);
-const node = (label: string, page: string) => S(`Node.js: ${label}`, `https://nodejs.org/api/${page}.html`);
 const laravel = (label: string, page: string) => S(`Laravel 13: ${label}`, `https://laravel.com/docs/13.x/${page}`);
-const express = (label: string, path: string) => S(`Express: ${label}`, `https://expressjs.com/en/${path}`);
 const S = (label: string, url: string) => ({ label, url });
 
 const SOURCES = {
-  "mdn-fetch": mdn("Using the Fetch API", "Web/API/Fetch_API/Using_Fetch"),
-  "mdn-status": mdn("HTTP response status codes", "Web/HTTP/Reference/Status"),
-  "nd-test": node("Test runner", "test"),
   "lv-testing": laravel("Testing", "testing"),
   "lv-releases": laravel("Release notes", "releases"),
   "lv-http": laravel("HTTP client", "http-client"),
-  "ex-routing": express("Routing", "guide/routing.html"),
-  "ex-static": express("Serving static files", "starter/static-files.html"),
-  "ex-errors": express("Error handling", "guide/error-handling.html"),
-  "ex-security": express("Production best practices: security", "advanced/best-practice-security.html"),
-  mysql2: S("MySQL2 documentation", "https://sidorares.github.io/node-mysql2/docs"),
   "go-tour": S("A Tour of Go", "https://go.dev/tour/welcome/1"),
   "go-http": S("Go: net/http", "https://pkg.go.dev/net/http"),
   "go-routing": S("Go: Routing enhancements for Go 1.22", "https://go.dev/blog/routing-enhancements"),
@@ -37,7 +27,7 @@ const SOURCES = {
 
 /** Nama file sama dengan id kategori. Setiap file berisi satu materi pembuka yang lengkap. */
 const FILES: Record<string, [Track["id"], Lang, Lib?]> = {
-  "apa-itu-coding": ["web", "text"], "laravel-go": ["fullstack", "go"], "fullstack-node": ["fullstack", "javascript"], "vibe-engineering": ["ai", "javascript"],
+  "apa-itu-coding": ["web", "text"], "laravel-go": ["fullstack", "go"], "vibe-engineering": ["ai", "javascript"],
 };
 const texts = import.meta.glob<string>("./*.md", { query: "?raw", import: "default", eager: true });
 export const starterLessons = Object.entries(FILES).flatMap(([category, [track, lang, lib]]) =>

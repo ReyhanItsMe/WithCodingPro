@@ -103,7 +103,7 @@ describe("materi", () => {
     expect((await evaluate(x.checks, x.lang, x.starter, x.lang === "css" ? undefined : x.html, runInVm, x.files)).passed).toBe(false);
     expect(x.mark.every((n) => n <= x.starter.split("\n").length)).toBe(true);
   }, 30_000);
-  it.each(Object.entries({ ...Object.fromEntries(categories.map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, tailwind: 60, javascript: 28, "javascript-lanjutan": 45, react: 90, nodejs: 70, backend: 55 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
+  it.each(Object.entries({ ...Object.fromEntries(categories.map((c) => [c.id, 1])), html: 24, css: 38, bootstrap: 38, tailwind: 60, javascript: 28, "javascript-lanjutan": 45, react: 90, nodejs: 70, backend: 55, "fullstack-node": 21 }))("materi kategori %s lengkap dan contohnya tidak salah tulis", (id, least) => {
     const found = lessonsIn(categories.find((c) => c.id === id)!);
     expect(found.length).toBeGreaterThanOrEqual(least);
     for (const l of found) {
@@ -286,6 +286,17 @@ describe("kategori", () => {
     expect(findLessons({ ...base, status: "done" }, done, []).map((l) => l.id)).toEqual([lessons[0].id]);
     expect(findLessons({ ...base, status: "todo" }, done, []).length).toBe(lessons.length - 1);
     expect(findLessons({ ...base, query: "tidakadakatainisamasekali" }, done, [])).toEqual([]);
+  });
+  it("pencarian memprioritaskan kategori, baru urutan materi di dalamnya", () => {
+    const base = { query: "", level: "all", status: "all", duration: "all", sort: "default" } as const;
+    const cloudflare = lessonsIn(categories.find((c) => c.id === "cloudflare")!);
+    const byCategoryWord = findLessons({ ...base, query: "cloudflare" }, {}, []);
+    expect(byCategoryWord.slice(0, cloudflare.length).map((l) => l.id)).toEqual(cloudflare.map((l) => l.id));
+    const intro = lessonsIn(categories.find((c) => c.id === INTRO)!);
+    const everything = findLessons({ ...base, query: "" }, {}, []);
+    expect(everything.slice(0, intro.length).map((l) => l.id)).toEqual(intro.map((l) => l.id));
+    const byTitle = findLessons({ ...base, query: "", sort: "title" }, {}, []);
+    expect(byTitle.slice(0, intro.length).map((l) => l.id)).toEqual([...intro].sort((a, b) => a.title.localeCompare(b.title, "id")).map((l) => l.id));
   });
 });
 

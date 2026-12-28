@@ -1,5 +1,5 @@
 import { ArrowRight, Bookmark, Check, ChevronRight, ExternalLink, Home, Lightbulb, Lock, Pencil, RotateCcw, SlidersHorizontal } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { NotFound } from "../App";
 import { lessonById, lessons, tracks } from "../../content";
 import { CollapsingSearch } from "../components/CollapsingSearch";
@@ -25,11 +25,25 @@ export function TracksScreen() {
   const store = useStore();
   const { lessons: done, bookmarks } = store;
   const filters = useFilterStore();
-  const { query, status, setFilter, resetFilters } = filters;
+  const { query, status, level, duration, sort, group, setFilter, resetFilters } = filters;
   const activeCount = countActiveFilters(filters);
   const filtered = activeCount > 0 || query.trim() !== "";
-  const matches = filtered ? findLessons(filters, done, bookmarks) : [];
+  const matches = useMemo(() => (filtered ? findLessons(filters, done, bookmarks) : []), [filtered, filters, done, bookmarks]);
   const found = filters.sort === "default" && introDone(store) ? [...matches.filter((l) => !isIntro(categoryOf(l))), ...matches.filter((l) => isIntro(categoryOf(l)))] : matches;
+  /** Hasil dirender bertahap: menggambar ratusan baris sekaligus membuat pencarian terasa lambat. */
+  const PAGE = 60;
+  const [visible, setVisible] = useState(PAGE);
+  useEffect(() => setVisible(PAGE), [query, status, level, duration, sort, group]);
+  const sections: { category?: ReturnType<typeof categoryOf>; items: typeof shown }[] = [];
+  const shown = found.slice(0, visible);
+  const byCategory = new Map<string, (typeof sections)[number]>();
+  for (const l of shown) {
+    const category = categoryOf(l);
+    const key = category?.id ?? "lainnya";
+    let section = byCategory.get(key);
+    if (!section) { section = { category, items: [] }; byCategory.set(key, section); sections.push(section); }
+    section.items.push(l);
+  }
 
   return (
     <Page title={t("tracks.title")}>
@@ -61,22 +75,32 @@ export function TracksScreen() {
         </>
       ) : (
         <>
-          <ul className="anim-stagger mt-4">
-            {found.map((l) => (
-              <li key={l.id} className="border-b border-raised last:border-0">
-                <a href={`#/lesson/${l.id}`} onClick={() => playSfx("nav")} className="flex min-h-18 items-center gap-3 py-3">
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{l.title}</span>
-                    <span className="block text-[14px] leading-snug text-soft">{l.summary}</span>
-                    <span className="text-[13px] text-muted">{categoryOf(l)?.name}, {t("common.minutes", { n: l.minutes })}</span>
-                  </span>
-                  {done[l.id]
-                    ? <Check size={20} className="flex-none text-ok" aria-label={t("common.done")} />
-                    : lessonOpen(store, l) ? <ChevronRight size={18} className="flex-none text-muted" /> : <Lock size={17} className="flex-none text-muted" aria-label={t("gate.locked")} />}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {sections.map((section) => (
+            <section key={section.category?.id ?? "lainnya"} className="mt-5">
+              <h2 className="mb-1 text-[14px] font-semibold text-muted">{section.category?.name}</h2>
+              <ul className="anim-stagger">
+                {section.items.map((l) => (
+                  <li key={l.id} className="border-b border-raised last:border-0">
+                    <a href={`#/lesson/${l.id}`} onClick={() => playSfx("nav")} className="flex min-h-18 items-center gap-3 py-3">
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold">{l.title}</span>
+                        <span className="block text-[14px] leading-snug text-soft">{l.summary}</span>
+                        <span className="text-[13px] text-muted">{t("common.minutes", { n: l.minutes })}</span>
+                      </span>
+                      {done[l.id]
+                        ? <Check size={20} className="flex-none text-ok" aria-label={t("common.done")} />
+                        : lessonOpen(store, l) ? <ChevronRight size={18} className="flex-none text-muted" /> : <Lock size={17} className="flex-none text-muted" aria-label={t("gate.locked")} />}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          {found.length > visible && (
+            <button className="btn btn-ghost mt-3 w-full" onClick={() => { playSfx("click"); setVisible((n) => n + PAGE); }}>
+              {t("tracks.more_results", { shown: visible, total: found.length })}
+            </button>
+          )}
           {found.length === 0 && <p className="mt-4 text-soft">{t("tracks.empty")}</p>}
           <button className="btn btn-ghost mt-2 px-0!" onClick={() => { playSfx("click"); resetFilters(); }}>{t("tracks.clear")}</button>
         </>

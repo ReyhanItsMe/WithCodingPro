@@ -115,6 +115,7 @@
     "search_open": "Buka pencarian",
     "search_close": "Tutup pencarian",
     "search_active": "Buka pencarian yang sedang aktif",
+    "more_results": "Muat lebih banyak ({shown} dari {total} materi)",
     "group": {
       "intro": "Perkenalan",
       "programming": "Bahasa Pemrograman",
@@ -892,8 +893,8 @@
       "about": "HTML, CSS, JavaScript, PHP, dan MySQL dalam satu aplikasi."
     },
     "fullstack-node": {
-      "name": "Fullstack Node.js",
-      "about": "HTML, CSS, JavaScript, Express, dan MySQL dalam satu aplikasi."
+      "name": "Full Stack Web Node.js",
+      "about": "HTML, CSS, JavaScript, Express, database, akun, sampai rilis."
     },
     "laravel-go": {
       "name": "Laravel dan Golang",
@@ -1189,7 +1190,7 @@
     "continue": "Ayo lanjutkan",
     "again": "Mulai lagi yuk",
     "content_update_title": "Materi baru datang!",
-    "content_update_body": "Ada {count} materi Cloudflare baru: Request dan Response, routing, handler fetch/scheduled/queue, bindings dan secrets, KV, D1, R2, Queues, Cache API, cron, Durable Objects, Pages Functions, header keamanan, verifikasi Turnstile di server, Workers AI, static assets, konfigurasi wrangler, observability, sampai proyek pemendek URL.",
+    "content_update_body": "Ada {count} materi Full Stack Web Node.js baru: peta aplikasi, rancangan, struktur proyek, halaman dan formulir, klien fetch yang tangguh, rute dan middleware, validasi server, kontrak JSON, pencarian dan pagination, repository SQLite, transaksi dan idempotency, register dan login, sesi dan cookie, otorisasi, unggah berkas aman, pekerjaan latar, realtime, pengujian, sampai rilis dan operasi.",
     "content_update_go": "Lihat materi barunya"
   }
 }

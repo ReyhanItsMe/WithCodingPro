@@ -1,4 +1,4 @@
-# Mulai dari sini
+# Proyek akhir
 ## fn-dasar | Aplikasi lengkap dengan Node.js | HTML, CSS, JavaScript, Express, dan database. | 35 | ex-routing,ex-static,ex-errors,ex-security,mysql2,mdn-fetch,mdn-status,nd-test
 Dengan Node.js, browser dan server memakai **bahasa yang sama**. Di sini kamu membuat **buku tamu**: pengunjung menulis pesan, server memeriksanya, database menyimpannya, dan semua orang bisa membacanya.
 > Kamu perlu dasar JavaScript, Node.js, dan SQL.

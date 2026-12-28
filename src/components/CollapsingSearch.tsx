@@ -13,6 +13,15 @@ export function CollapsingSearch({ value, onChange }: { value: string; onChange:
   const input = useRef<HTMLInputElement>(null);
   /** Posisi sebelum mencari, dipulihkan saat pencarian ditutup. */
   const place = useRef<number | null>(null);
+  /** Draf lokal: kolom mengetik langsung, pencarian ke toko materi menunggu jeda (~140 ms). */
+  const [draft, setDraft] = useState(value);
+  const delay = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sent = useRef(value);
+  useEffect(() => {
+    if (value !== sent.current) { sent.current = value; setDraft(value); }
+  }, [value]);
+  useEffect(() => () => { if (delay.current) clearTimeout(delay.current); }, []);
+  const send = (text: string) => { sent.current = text; onChange(text); };
   const [top, setTop] = useState(true);
   const [open, setOpen] = useState(false);
   const page = () => box.current?.closest("main") ?? null;
@@ -37,14 +46,17 @@ export function CollapsingSearch({ value, onChange }: { value: string; onChange:
     input.current?.focus({ preventScroll: true });
   };
   const type = (text: string) => {
-    onChange(text);
+    setDraft(text);
+    if (delay.current) clearTimeout(delay.current);
+    delay.current = setTimeout(() => send(text), 140);
     if (mode !== "open") return;
     place.current ??= page()?.scrollTop ?? null;
     page()?.scrollTo(0, 0);
   };
   const close = () => {
     playSfx("click");
-    flushSync(() => { onChange(""); setOpen(false); });
+    if (delay.current) clearTimeout(delay.current);
+    flushSync(() => { setDraft(""); send(""); setOpen(false); });
     if (place.current !== null) { input.current?.blur(); page()?.scrollTo(0, place.current); }
     else if (mode === "open") input.current?.blur();
     else input.current?.focus({ preventScroll: true });
@@ -56,11 +68,14 @@ export function CollapsingSearch({ value, onChange }: { value: string; onChange:
       <div className="search-box" data-mode={mode} role="search">
         <Search size={18} aria-hidden className="search-glass" />
         <input ref={input} type="search" enterKeyHint="search" aria-label={t("tracks.search")} placeholder={t("tracks.search")} tabIndex={mode === "icon" ? -1 : 0} aria-hidden={mode === "icon"}
-          value={value} onChange={(e) => type(e.target.value)} onBlur={() => setOpen(false)}
-          onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); if (e.key === "Escape" && (value || mode === "open")) { e.preventDefault(); close(); } }} />
+          value={draft} onChange={(e) => type(e.target.value)} onBlur={() => setOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") { if (delay.current) clearTimeout(delay.current); send(draft); e.currentTarget.blur(); }
+            if (e.key === "Escape" && (draft || mode === "open")) { e.preventDefault(); close(); }
+          }} />
         {mode === "icon"
-          ? <button className="absolute inset-0" aria-label={t(value ? "tracks.search_active" : "tracks.search_open")} onClick={expand}>{value && <span className="absolute top-2.5 right-2.5 size-2 rounded-full bg-info" />}</button>
-          : (value || mode === "open") && <button className="icon-btn absolute top-px right-px" aria-label={t(value ? "tracks.search_clear" : "tracks.search_close")} onPointerDown={(e) => e.preventDefault()} onClick={close}><X size={18} /></button>}
+          ? <button className="absolute inset-0" aria-label={t(draft ? "tracks.search_active" : "tracks.search_open")} onClick={expand}>{draft && <span className="absolute top-2.5 right-2.5 size-2 rounded-full bg-info" />}</button>
+          : (draft || mode === "open") && <button className="icon-btn absolute top-px right-px" aria-label={t(draft ? "tracks.search_clear" : "tracks.search_close")} onPointerDown={(e) => e.preventDefault()} onClick={close}><X size={18} /></button>}
       </div>
     </div>
   );

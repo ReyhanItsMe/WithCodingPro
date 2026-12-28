@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { ChevronRight, RotateCcw } from "lucide-react";
 import { TopBar } from "../components/ui";
 import { orderedCategories } from "../lib/access";
@@ -34,7 +35,7 @@ export function FilterScreen() {
     other: t("tracks.group.other"),
   };
   const activeCount = countActiveFilters(filters);
-  const matchCount = findLessons(filters, done, bookmarks).length;
+  const matchCount = useMemo(() => findLessons(filters, done, bookmarks).length, [filters, done, bookmarks]);
 
   return (
     <div className="flex h-full min-w-0 flex-col">
